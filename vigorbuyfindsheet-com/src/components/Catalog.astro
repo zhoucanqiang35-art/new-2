@@ -1,18 +1,24 @@
 ---
 import { categories } from '../lib/site';
+import ProductCard from './ProductCard.astro';
+import catalogItems from '../../public/data/catalog.json';
+
 const { category = '' } = Astro.props;
+const pageSize = 24;
+const matchingItems = catalogItems.filter((item) => !category || item.category === category);
+const initialItems = matchingItems.sort((a, b) => b.date - a.date).slice(0, pageSize);
 ---
-<div data-catalog data-category={category}>
+<div data-catalog data-category={category} data-page-size={pageSize}>
   <div class="catalog-rail"><form class="catalog-controls" role="search">
     <label><span data-t="search">Search products</span><input data-t-placeholder="searchHint" name="q" placeholder="Product name, ID, or product link" /></label>
-    <label><span data-t="categoryIndex">Category</span><select name="category"><option value="" data-t="allCategories">All categories</option>{categories.map(({ id,name }) => <option value={id} data-t={'cat:' + id}>{name}</option>)}</select></label>
+    <label><span data-t="categoryIndex">Category</span><select name="category"><option value="" data-t="allCategories" selected={!category}>All categories</option>{categories.map(({ id,name }) => <option value={id} data-t={'cat:' + id} selected={id === category}>{name}</option>)}</select></label>
     <label><span data-t="sort">Sort by</span><select name="sort"><option value="latest" data-t="latest">Latest</option><option value="popular" data-t="popular">Popular</option><option value="low" data-t="low">Price: low to high</option><option value="high" data-t="high">Price: high to low</option></select></label>
     <button class="button primary" type="submit" data-t="search">Search</button>
     <button class="reset-link" type="button" data-reset data-t="reset">Reset filters</button>
   </form></div>
   <div class="catalog-content">
   <div class="catalog-meta">
-    <p class="status" role="status">Loading products…</p>
+    <p class="status" role="status">{matchingItems.length.toLocaleString('en-US')} {matchingItems.length === 1 ? 'product' : 'products'}</p>
     <div class="catalog-view">
       <div class="view-toggle" role="group" aria-label="Product display">
         <button type="button" data-view="photos" aria-pressed="true" data-t="large">Large photos</button>
@@ -20,7 +26,9 @@ const { category = '' } = Astro.props;
       </div>
     </div>
   </div>
-  <div class="product-grid" data-results></div>
+  <div class="product-grid" data-results>
+    {initialItems.map((item) => <ProductCard item={item} />)}
+  </div>
   <nav class="pagination" aria-label="Product result pages" hidden>
     <button class="button quiet" type="button" data-step="-1" data-t="previous">Previous</button>
     <span data-page></span>
@@ -35,7 +43,12 @@ const { category = '' } = Astro.props;
   const results = root.querySelector('[data-results]');
   const status = root.querySelector('[role=status]');
   const pages = root.querySelector('.pagination');
-  const pageSize = 24;
+  const pageSize = Number(root.dataset.pageSize);
+  const params = new URLSearchParams(location.search);
+  if (['q', 'category', 'sort', 'page'].some((key) => params.has(key))) {
+    results.hidden = true;
+    status.textContent = 'Loading products…';
+  }
   const fields = {
     q: form.elements.namedItem('q'),
     category: form.elements.namedItem('category'),
@@ -96,6 +109,7 @@ const { category = '' } = Astro.props;
       const total = Math.max(1, Math.ceil(hits.length / pageSize));
       page = Math.min(page, total);
       results.replaceChildren(...hits.slice((page - 1) * pageSize, page * pageSize).map((item) => makeCard(item)));
+      results.hidden = false;
       status.textContent = hits.length ? hits.length.toLocaleString('en-US') + (hits.length === 1 ? ' product' : ' products') : 'No products found. Try a shorter keyword or a product ID.';
       pages.hidden = total <= 1;
       pages.querySelector('[data-page]').textContent = 'Page ' + page + ' of ' + total;
@@ -125,6 +139,7 @@ const { category = '' } = Astro.props;
     });
     window.addEventListener('popstate', () => { restore(); render(); });
   } catch {
-    status.textContent = 'The preview catalog could not load. Refresh to try again.';
+    results.hidden = false;
+    status.textContent = 'Search and filters could not load. Showing the latest products for this page.';
   }
 </script>
