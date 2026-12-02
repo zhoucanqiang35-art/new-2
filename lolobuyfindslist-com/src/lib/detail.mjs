@@ -4,7 +4,8 @@ import {agents, priceFor, purchaseFor, savedItems, shoppingOptions, toggleSaved}
 import {loadProductOptions, showProductOptions} from './product-options.mjs';
 
 const target = document.querySelector('#product-detail');
-const id = parseId(new URLSearchParams(location.search).get('id') ?? '');
+const initialProduct = JSON.parse(target.dataset.product || 'null');
+const id = initialProduct?.weidianId ?? parseId(new URLSearchParams(location.search).get('id') ?? '');
 
 function gallery(product, images, onPhotos) {
   const primary = productImage(product);
@@ -216,8 +217,8 @@ function render(product, photos) {
 
 async function init() {
   try {
-    const catalog = await readJson('/data/catalog.json');
-    const product = catalog.find((item) => id && item.weidianId === id);
+    const product = initialProduct ?? await readJson('/data/catalog.json')
+      .then(catalog => catalog.find((item) => id && item.weidianId === id));
     if (!product) {
       target.textContent = 'This item is missing from the saved catalog.';
       return;
@@ -225,7 +226,7 @@ async function init() {
     const galleries = await readJson('/data/gallery-' + id.slice(0, 4) + '.json').catch(() => ({}));
     render(product, Array.isArray(galleries[id]) ? galleries[id] : []);
   } catch {
-    target.textContent = 'The listing could not load. Reload the page to try again.';
+    if (!initialProduct) target.textContent = 'The listing could not load. Reload the page to try again.';
   }
 }
 

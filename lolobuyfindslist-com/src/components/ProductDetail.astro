@@ -1,0 +1,41 @@
+---
+import Layout from './Layout.astro';
+import {categoryLabel, originalUrl, productImage, purchaseUrl} from '../lib/catalog.mjs';
+import {priceFor} from '../lib/shopping.mjs';
+
+const {product} = Astro.props;
+const title = product ? product.name + ' | LoloBuy Findslist' : 'Product Detail | LoloBuy Findslist';
+const description = product
+  ? 'View seller photos, estimated item price and the Weidian listing for ' + product.name + ' on LoloBuy Findslist.'
+  : undefined;
+const estimate = product && priceFor(product.price);
+---
+<Layout page="product" {title} {description} indexableProduct={Boolean(product)}>
+  <section class="wrap page" id="product-page">
+    <a href="/spreadsheet/">Back to the spreadsheet</a>
+    <div id="product-detail" data-product={product && JSON.stringify(product)}>
+      {product ? (
+        <div class="listing-layout">
+          <div class="listing-gallery">
+            <div class="listing-stage">
+              <img class="detail-image" src={productImage(product)} alt={product.name} fetchpriority="high" />
+            </div>
+          </div>
+          <div class="listing-purchase">
+            <header class="listing-title">
+              <a href={'/spreadsheet/?category=' + encodeURIComponent(product.category)}>{categoryLabel(product.category)}</a>
+              <h1 translate="no">{product.name}</h1>
+              <p>Weidian item {product.weidianId}</p>
+            </header>
+            {estimate && <p class="detail-estimate">{estimate} estimated item price</p>}
+            <a class="button dark listing-buy" href={purchaseUrl(product.weidianId)} target="_blank" rel="sponsored noopener">Buy on LoloBuy</a>
+            <a href={originalUrl(product.weidianId)} target="_blank" rel="noopener">Original Weidian listing</a>
+          </div>
+        </div>
+      ) : <p class="result-status" role="status">Loading the listing…</p>}
+    </div>
+  </section>
+</Layout>
+<script>
+  import '../lib/detail.mjs';
+</script>

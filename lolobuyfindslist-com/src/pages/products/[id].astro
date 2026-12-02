@@ -1,0 +1,10 @@
+---
+import ProductDetail from '../../components/ProductDetail.astro';
+import catalog from '../../../public/data/catalog.json';
+
+export function getStaticPaths() {
+  return catalog.map(product => ({params: {id: product.weidianId}, props: {product}}));
+}
+const {product} = Astro.props;
+---
+<ProductDetail {product} />

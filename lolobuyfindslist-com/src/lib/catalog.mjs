@@ -1,6 +1,6 @@
 export const sourceOrigin = 'https://findspreadsheet.com';
 export const registrationUrl = 'https://www.lolobuy.com/index?inviteCode=199df';
-export const productUrl = (id) => '/product/?id=' + encodeURIComponent(id);
+export const productUrl = (id) => '/products/' + encodeURIComponent(id) + '/';
 export const originalUrl = (id) => 'https://weidian.com/item.html?itemID=' + encodeURIComponent(id);
 export const purchaseUrl = (id) => {
   const url = new URL('https://www.lolobuy.com/productDetail/1783404849631986');
