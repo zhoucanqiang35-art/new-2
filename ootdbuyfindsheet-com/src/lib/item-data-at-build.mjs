@@ -30,6 +30,7 @@ export function itemData(id) {
   return product ? {product, photos:productPhotoUrls(product, galleries[product.id])} : null;
 }
 
+export const productIds = [...entries.keys()];
 export const featuredIds = [...new Set([
   '7866623967', '7321418559',
   ...categoryCards.flatMap(({key, productId}) => [

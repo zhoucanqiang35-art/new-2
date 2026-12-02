@@ -1,7 +1,11 @@
 ---
 import Layout from '../components/Layout.astro';
+import Card from '../components/Card.astro';
 import ProductSearch from '../components/ProductSearch.astro';
 import {categories} from '../lib/catalog.mjs';
+import {storeCatalog} from '../lib/store-catalog.mjs';
+
+const initialProducts = storeCatalog.slice(0, 24);
 ---
 <Layout title="EastMallBuy Product Spreadsheet | Browse and Search" page="sheet">
   <section class="wrap page">
@@ -13,8 +17,10 @@ import {categories} from '../lib/catalog.mjs';
       <label class="visually-hidden" for="sort">Sort</label><select id="sort" name="sort"><option value="latest">Latest in snapshot</option><option value="oldest">Oldest in snapshot</option><option value="price-low">Price low to high</option><option value="price-high">Price high to low</option></select>
       <button class="button dark" type="submit">Search</button>
     </form>
-    <p class="result-status" id="catalog-status" role="status">Loading the saved directory…</p>
-    <div id="catalog-results" class="product-grid"></div>
+    <p class="result-status" id="catalog-status" role="status">{storeCatalog.length.toLocaleString('en')} listings</p>
+    <div id="catalog-results" class="product-grid">
+      {initialProducts.map((product) => <Card {product} />)}
+    </div>
     <nav class="pagination" aria-label="Product pages" id="pagination" hidden>
       <button type="button" id="prev" class="button outline">Previous</button><span id="page-label"></span><button type="button" id="next" class="button outline">Next</button>
     </nav>

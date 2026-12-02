@@ -16,7 +16,7 @@ export function productCategory(product) {
   return product.category;
 }
 
-export const itemUrl = (id) => '/item/?id=' + encodeURIComponent(id);
+export const itemUrl = (id) => '/products/' + encodeURIComponent(id) + '/';
 export const itemShard = id => id.slice(-3);
 export const categoryUrl = (category) => '/spreadsheet/?' + new URLSearchParams({ category });
 export const buyUrl = (id) => 'https://ootdbuy.com/goods/details?' + new URLSearchParams({

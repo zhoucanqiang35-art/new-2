@@ -24,7 +24,7 @@ export const orderSteps = [
     title: 'Review the Findsheet detail and choose an agent',
     text: 'Review the seller gallery, reference price and any saved QC on the product page. Buy on Ootdbuy opens the same Weidian ID on Ootdbuy. Use Other shopping agents if you intend to place the order elsewhere.',
     image: 'step-1.jpg', caption: 'Live Findsheet product page, showing photos and the Ootdbuy button.',
-    href: '/item/?id=7866623967', action: 'Open the example listing',
+    href: '/products/7866623967/', action: 'Open the example listing',
   },
   {
     title: 'Confirm the variant on Ootdbuy',
