@@ -15,7 +15,15 @@ export function productDocument(html, path, indexable = false) {
   const name = escapeHtml(product.name);
   const canonical = new URL('/product/', 'https://fansbuyfindsheet.com');
   canonical.searchParams.set('path', path);
-  const metadata = `<link rel="canonical" href="${escapeHtml(canonical.href)}"><meta name="robots" content="${indexable ? 'index,follow' : 'noindex,follow'}">`;
+  const breadcrumb = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Spreadsheet', item: new URL('/spreadsheet/', canonical).href},
+      {'@type': 'ListItem', position: 2, name: product.name, item: canonical.href},
+    ],
+  };
+  const schema = indexable ? `<script type="application/ld+json">${JSON.stringify(breadcrumb).replaceAll('<', '\\u003c')}</script>` : '';
+  const metadata = `<link rel="canonical" href="${escapeHtml(canonical.href)}"><meta name="robots" content="${indexable ? 'index,follow' : 'noindex,follow'}">${schema}`;
   return html
     .replace(/<title>[^<]*<\/title>/, () => `<title>${name} | Fansbuy Findsheet</title>`)
     .replace('<meta name="robots" content="noindex,follow">', () => metadata)

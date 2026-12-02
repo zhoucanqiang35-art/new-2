@@ -80,11 +80,20 @@ function currencyPicker() {
 function page({path,title,description,body,active='',kind='',indexable=false}) {
   const canonical = indexable ? siteOrigin + '/' + path.replace(/index\.html$/, '') : '';
   if (canonical) sitemapUrls.push(canonical);
+  const schema = !canonical ? null : kind === 'home' ? {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'Superbuy Spreadsheet', url: canonical,
+  } : {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Home', item: siteOrigin + '/'},
+      {'@type': 'ListItem', position: 2, name: title, item: canonical},
+    ],
+  };
   write(path,`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${analyticsTag}
 ${kind === 'home' ? `<meta name="msvalidate.01" content="${bingVerification}">` : ''}
-${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : '<meta name="robots" content="noindex, follow">'}
+${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : '<meta name="robots" content="noindex, follow">'}${schema ? `\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : ''}
 <meta name="description" content="${escape(description)}">
 <meta name="theme-color" content="#f2f8fe">
 <title>${escape(title)} | Superbuy Findsheet</title>

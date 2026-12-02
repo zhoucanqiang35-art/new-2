@@ -11,10 +11,23 @@ const nav = [
   ['/guides/how-to-buy/', 'Buying Guide', 'guide'],
   ['/faq/', 'FAQ', 'faq'],
 ];
+const schemaUrl = !noindex ? new URL(canonical) : null;
+const schemaName = title.split(/ \| | — /)[0];
+const siteSchema = schemaUrl?.pathname === '/' ? {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'VigorBuy Spreadsheet', url: schemaUrl.href,
+} : schemaUrl && !/^\/404(?:\.html|\/)?$/.test(schemaUrl.pathname) ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'Home', item: schemaUrl.origin + '/'},
+    {'@type': 'ListItem', position: 2, name: schemaName, item: schemaUrl.href},
+  ],
+} : null;
 ---
 <!doctype html>
 <html lang="en">
 <head>
+  {siteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema).replaceAll('<', '\\u003c')} />}
+
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />

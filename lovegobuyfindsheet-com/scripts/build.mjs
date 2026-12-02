@@ -18,7 +18,7 @@ if (refreshCatalog) {
 }
 if (refreshCatalog || !["visual-coverage.json", "visual-photos.json", "visual-index.bin"]
   .every(file => existsSync(join(root, "public/data", file)))) {
-  const sourceData = join(upstream, "litbuysheetlab-com/public/data");
+  const sourceData = join(root, "scripts");
   run("python3", ["scripts/build-visual-index.py",
     join(sourceData, "image-index-1.json"),
     join(sourceData, "image-index-2.json"),

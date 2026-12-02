@@ -1,6 +1,8 @@
 ---
 import Site from '../layouts/Site.astro';
 import { categoryKeys } from '../lib/locale-controls.js';
+import { catalogProducts } from '../lib/catalog-product.js';
+const initialProducts = catalogProducts.slice(0, 24);
 const categories = Object.entries({
   shoes: 'Shoes', 'hoodies-sweaters': 'Hoodies & sweaters', 't-shirts': 'T-shirts',
   jackets: 'Jackets', 'pants-shorts': 'Pants & shorts', headwear: 'Headwear',
@@ -32,7 +34,16 @@ const categories = Object.entries({
     </form>
     <p id="status" role="status" data-copy>Loading products from FindSpreadsheet…</p>
     <noscript><p><a href="https://findspreadsheet.com/AllProducts/">Browse the source catalog on FindSpreadsheet.</a></p></noscript>
-    <div class="grid" id="products"></div>
+    <div class="grid" id="products">
+      {initialProducts.map((product) => (
+        <article class="card">
+          <a href={'/product/?' + new URLSearchParams({path: product.path})}>
+            <img src={product.image} alt="" loading="lazy" />
+            <div class="card-info"><strong>{product.name}</strong></div>
+          </a>
+        </article>
+      ))}
+    </div>
     <div class="pager" id="pager"></div>
   </section>
 </Site>
@@ -67,6 +78,7 @@ const categories = Object.entries({
     else if (query) setCopy(status, 'Results for “[V0]” · [V1] products · Page [V2]', query, total, page);
     else setCopy(status, 'FindSpreadsheet catalog · [V0] products · Page [V1]', total, page);
     const grid = document.getElementById('products');
+    grid.replaceChildren();
     for (const product of products) {
       const link = element('a');
       link.href = '/product/?' + new URLSearchParams({ path: product.path });

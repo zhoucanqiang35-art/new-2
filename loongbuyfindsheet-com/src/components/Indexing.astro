@@ -3,7 +3,18 @@ import SiteTracking from './SiteTracking.astro';
 import { isIndexableSite } from '../lib/seo.js';
 
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const { name } = Astro.props;
+const schema = canonical.pathname === '/' ? {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'LoongBuy Spreadsheet', url: canonical.href,
+} : name ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'Spreadsheet', item: new URL('/spreadsheet/', canonical).href},
+    {'@type': 'ListItem', position: 2, name, item: canonical.href},
+  ],
+} : null;
 ---
 {!isIndexableSite(Astro.site) && <meta name="robots" content="noindex,nofollow" />}
 <link rel="canonical" href={canonical.href} />
+{isIndexableSite(Astro.site) && schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
 <SiteTracking />

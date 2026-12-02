@@ -6,11 +6,15 @@ import catalog from '../all-categories.json';
 import guides from '../category-guides.json';
 import FaqItem from '../components/FaqItem.astro';
 import faqGroups from '../faq-content.json';
+import snapshot from '../../data/catalog-snapshot.json';
 export function getStaticPaths() {
  return ['spreadsheet','categories','seo','guides/how-to-buy','faq','about','search','image-search','qc','product',...catalog.map(c=>'categories/'+c.slug)].map(slug=>({params:{slug}}));
 }
 const slug=Astro.params.slug;
 const category=catalog.find(c=>slug==='categories/'+c.slug);
+const directoryPicks = slug === 'spreadsheet'
+  ? catalog.flatMap(c => snapshot.pages[c.slug + ':1']?.products.slice(0, 2) ?? [])
+  : [];
 const categoryGuide = guides.find(guide => guide.slug === category?.slug);
 const pages={
  spreadsheet:['THE DISCOVERY DIRECTORY','USFans spreadsheet','Explore the category edit, learn the buying process, and find the right next step for your USFans research.'],
@@ -31,7 +35,7 @@ const cards=[['USFans spreadsheet','Explore the discovery directory and category
 <Layout title={title} description={description}>
 <main><section class:list={["page-intro", {"product-intro":slug==='product'}]}><div class="breadcrumb"><a href="/">Home</a> / {category?category.name:slug==='seo'?'SEO':heading.replace(/\.$/,'')}</div><div class="eyebrow">{eyebrow}</div><h1>{heading}</h1><p>{description}</p></section>
 <section class="page-content">
-{slug==='spreadsheet'&&<><div class="catalog-toolbar"><strong>All products</strong><span>11 categories · one shared main-site catalog</span></div><div class="all-category-grid">{catalog.map(c=><a class="category-tile" href={'/categories/'+c.slug+'/'}><span>{c.name}</span><small>{c.count.toLocaleString()} products in source catalog</small><b>Browse products →</b></a>)}</div><p class="source-note">All product cards show USD estimates. Official quotes are used where available; other catalog reference prices use the USFans conversion rate ({usdRate.cnyToUsd} USD per CNY, checked {usdRate.checkedAt.slice(0,10)}). Shipping is excluded. Choose a category to browse its products.</p></>}
+{slug==='spreadsheet'&&<><div class="catalog-toolbar"><strong>All products</strong><span>11 categories · one shared main-site catalog</span></div><div class="all-category-grid">{catalog.map(c=><a class="category-tile" href={'/categories/'+c.slug+'/'}><span>{c.name}</span><small>{c.count.toLocaleString()} products in source catalog</small><b>Browse products →</b></a>)}</div><p class="source-note">All product cards show USD estimates. Official quotes are used where available; other catalog reference prices use the USFans conversion rate ({usdRate.cnyToUsd} USD per CNY, checked {usdRate.checkedAt.slice(0,10)}). Shipping is excluded. Choose a category to browse its products.</p><section aria-labelledby="directory-picks"><h2 id="directory-picks">Browse sample listings</h2><div class="products-grid">{directoryPicks.map(item => <article class="listing-card"><a href={'/product/?source='+encodeURIComponent(item.source)}><div class="listing-image"><img loading="lazy" src={new URL(item.image,'https://findspreadsheet.com').href} alt="" /></div><h3>{item.title}</h3></a></article>)}</div></section></>}
 {slug==='categories'&&<><div class="notice">Looking for products? Open <a href="/spreadsheet/">the spreadsheet →</a>. This page explains how to research each category before buying.</div><div class="guide-cards">{guides.map(g=><article class="guide-card"><h2>{g.name}</h2><p>{g.intro}</p><ul>{g.checks.map(check=><li>{check}</li>)}</ul><a href={'/categories/'+g.slug+'/'}>Browse {g.name.toLowerCase()} products →</a></article>)}</div><div class="preview-tools"><a class="register" href="/faq/">QC, shipping & returns FAQ →</a><a class="register" href="/guides/how-to-buy/">How to buy on USFans →</a></div></>}
 {category&&<>{categoryGuide && <section class="notice" aria-label="Before you order"><h2>Before you order</h2><ul>{categoryGuide.checks.map(check => <li>{check}</li>)}</ul><a href="/qc/">Check warehouse photos</a></section>}<nav class="category-tabs" aria-label="Product categories"><a href="/spreadsheet/">All products</a>{catalog.map(c=><a aria-current={c.slug===category.slug?'page':undefined} href={'/categories/'+c.slug+'/'}>{c.name}</a>)}</nav><div set:html={'<!--CATALOG:'+category.slug+'-->'}/></>}
 {slug==='product'&&<div set:html={'<!--PRODUCT-->'}/>}

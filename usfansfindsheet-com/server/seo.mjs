@@ -25,8 +25,22 @@ function productSeoPath(source) {
 }
 
 function withCanonical(html, canonical) {
+  const url = new URL(canonical);
+  const name = html.match(/<title>([^<]+)<\/title>/)?.[1]
+    ?.replace(/ \| USFans Findsheet$/, '')
+    .replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+  const schema = url.pathname === '/' ? {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'USFans Spreadsheet', url: canonical,
+  } : name ? {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Home', item: siteOrigin + '/'},
+      {'@type': 'ListItem', position: 2, name, item: canonical},
+    ],
+  } : null;
   return html.replace(/<meta name="robots" content="noindex,nofollow"\s*\/?>/,
-    '<link rel="canonical" href="' + esc(canonical) + '">');
+    '<link rel="canonical" href="' + esc(canonical) + '">' +
+    (schema ? '<script type="application/ld+json">' + JSON.stringify(schema).replaceAll('<', '\\u003c') + '</script>' : ''));
 }
 
 function pageCanonical(url) {

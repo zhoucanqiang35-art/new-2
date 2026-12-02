@@ -582,6 +582,10 @@ def head_meta(doc,page,code,production, indexable):
             metadata=head.xpath('./meta[@name="description"]')
             for meta in metadata:
                 meta.set('content',phrase(summary.text_content())[:210])
+    if page == '/' and code == 'en':
+        title_target = head.find('title')
+        if title_target is not None:
+            title_target.text = 'PikoBuy China Spreadsheet | Weidian Finds, QC Photos & Image Search'
     title_text = head.findtext('title') or 'PikobuyChina'
     description = head.xpath('string(./meta[@name="description"]/@content)')
     for key,value in {'og:title': title_text, 'og:description': description,
@@ -607,6 +611,22 @@ def head_meta(doc,page,code,production, indexable):
             schema.pop('datePublished',None)
             schema.pop('dateModified',None)
         tag.text=json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
+    if production and indexable:
+        if page == '/' and code == 'en':
+            structured = {'@context': 'https://schema.org', '@type': 'WebSite',
+                          'name': 'PikoBuy China Spreadsheet', 'url': canonical}
+        elif page != '/':
+            structured = {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+                          'itemListElement': [
+                              {'@type': 'ListItem', 'position': 1, 'name': 'PikoBuy China',
+                               'item': DOMAIN + route('/', code)},
+                              {'@type': 'ListItem', 'position': 2, 'name': title_text, 'item': canonical},
+                          ]}
+        else:
+            structured = None
+        if structured:
+            add(head, 'script', json.dumps(structured, ensure_ascii=False).replace('<', '\\u003c'),
+                type='application/ld+json')
     for tag in doc.xpath('//script[contains(@src,"googletagmanager") or contains(text(),"window.dataLayer")]'):
         remove(tag)
     if production:

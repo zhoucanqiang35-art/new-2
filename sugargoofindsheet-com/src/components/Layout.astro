@@ -14,10 +14,23 @@ const { title = 'Sugargoo Spreadsheet | Sugargoo Finds List', description = 'Bro
 const home = Astro.url.pathname === '/';
 const canonical = new URL(Astro.url.pathname, 'https://sugargoofindsheet.com');
 const links = [['/', 'Home'], ['/browse/', 'Spreadsheet'], ['/qc/', 'QC Finder'], ['/image-search/', 'Image search'], ['/guide/', 'Buying guide'], ['/faq/', 'FAQ'], ['/seo/', 'SEO']];
+const schemaUrl = indexable ? canonical : null;
+const schemaName = title.split(/ \| | — /)[0];
+const siteSchema = schemaUrl?.pathname === '/' ? {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sugargoo Spreadsheet', url: schemaUrl.href,
+} : schemaUrl && !/^\/404(?:\.html|\/)?$/.test(schemaUrl.pathname) ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'Home', item: schemaUrl.origin + '/'},
+    {'@type': 'ListItem', position: 2, name: schemaName, item: schemaUrl.href},
+  ],
+} : null;
 ---
 <!doctype html>
 <html lang="en">
 <head>
+  {siteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema).replaceAll('<', '\\u003c')} />}
+
   <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
   <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-RXSH4DSEFN"></script>
   <script is:inline>

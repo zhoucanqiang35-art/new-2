@@ -10,10 +10,23 @@ import '../styles/festival.css';
 const { title, description, page = '', showShopping = false } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname);
 const links = [['home','/',''],['spreadsheet','/spreadsheet/','spreadsheet'],['imageSearch','/image-search/','image-search'],['buyingGuide','/how-to-buy/','how-to-buy'],['faq','/faq/','faq']];
+const schemaUrl = canonical ? new URL(canonical) : null;
+const schemaName = title.split(/ \| | — /)[0];
+const siteSchema = schemaUrl?.pathname === '/' ? {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Hipobuy Spreadsheet', url: schemaUrl.href,
+} : schemaUrl && !/^\/404(?:\.html|\/)?$/.test(schemaUrl.pathname) ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    {'@type': 'ListItem', position: 1, name: 'Home', item: schemaUrl.origin + '/'},
+    {'@type': 'ListItem', position: 2, name: schemaName, item: schemaUrl.href},
+  ],
+} : null;
 ---
 <!doctype html>
 <html lang="en">
 <head>
+  {siteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema).replaceAll('<', '\\u003c')} />}
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, follow" />}
