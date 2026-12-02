@@ -40,6 +40,23 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     <meta name="theme-color" content="#f7f9fc" />
     <link rel="icon" type="image/png" href="/media/favicon.png" />
     <title>{title}</title>
+    {indexable && <script is:inline>
+      if (location.hostname === 'ponybuyfindsheet.com' || location.hostname === 'www.ponybuyfindsheet.com') {
+        const analyticsId = 'G-H1KL7TQ17H';
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', analyticsId, {
+          page_location: location.origin + location.pathname,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        const loader = document.createElement('script');
+        loader.async = true;
+        loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+        document.head.append(loader);
+      }
+    </script>}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
