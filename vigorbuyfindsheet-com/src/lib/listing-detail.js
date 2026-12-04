@@ -195,6 +195,10 @@ export function initListing() {
 
     arrangePhotos(combined.slice(1), combined);
     const sku = await skuRequest;
+    if (sku.referencePrice != null) {
+      paintPrice(get('amount'), sku.referencePrice);
+      get('price').hidden = false;
+    }
     showVariants(sku.groups);
     const variantPhotos = sku.groups.flatMap(({ options }) => options.map(({ image }) => image)).filter(Boolean);
     const sellerDetails = [...sku.images, ...combined.slice(1)];

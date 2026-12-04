@@ -1,5 +1,6 @@
 import {element, external, getQcRecord, photoGrid, readJson, referencePrice} from './browser.mjs';
 import {categoryLabel, originalUrl, parseId, productImage, sourceOrigin} from './catalog.mjs';
+import { mainReferencePrice } from './main-reference-price.mjs';
 import {agents, priceFor, purchaseFor, savedItems, shoppingOptions, toggleSaved} from './shopping.mjs';
 import {loadProductOptions, showProductOptions} from './product-options.mjs';
 
@@ -174,6 +175,18 @@ function render(product, photos) {
   window.addEventListener('pageshow', updateSaved);
   updateSaved();
   const estimate = referencePrice(product.price);
+  let basePrice = product.price;
+  let optionHasPrice = false;
+  const setEstimate = amount => {
+    if (!estimate) return;
+    estimate.dataset.referencePrice = amount;
+    estimate.textContent = priceFor(amount, shoppingOptions().currency);
+  };
+  void mainReferencePrice(product.weidianId).then(yuan => {
+    if (yuan === null) return;
+    basePrice = yuan;
+    if (!optionHasPrice && estimate?.isConnected) setEstimate(basePrice);
+  });
   const options = element('div', {className: 'listing-options', textContent: 'Loading listing options…'});
   const galleryPanel = detailPhotos(product);
   const media = gallery(product, photos, galleryPanel.showListing);
@@ -208,9 +221,8 @@ function render(product, photos) {
     showProductOptions(options, data, id, (image, amount) => {
       media.selectStyle(image);
       if (!estimate) return;
-      const nextAmount = Number.isFinite(amount) ? amount : product.price;
-      estimate.dataset.referencePrice = nextAmount;
-      estimate.textContent = priceFor(nextAmount, shoppingOptions().currency);
+      optionHasPrice = Number.isFinite(amount);
+      setEstimate(optionHasPrice ? amount : basePrice);
     });
   });
 }

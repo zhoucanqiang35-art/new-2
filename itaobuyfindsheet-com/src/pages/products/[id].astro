@@ -112,11 +112,17 @@ const findspreadsheet = 'https://findspreadsheet.com' + product.mainPath;
   </div>
 </Shell>
 <script>
+  import { refreshReferencePrice } from "../../lib/main-reference-price.mjs";
+  import { formatMoney } from "../../lib/currency.js";
   import { alternativeAgents } from '../../lib/agents.js';
   import { translate } from '../../lib/languages.js';
   import { fetchSellerProduct, variantTitle } from '../../lib/variants.js';
 
   const page = document.querySelector<HTMLElement>('[data-product]')!;
+  void refreshReferencePrice(page.querySelector('.detail-price [data-cny-price]'), page.dataset.product, (node: HTMLElement, yuan: number) => {
+    node.dataset.cnyPrice = String(yuan);
+    node.textContent = formatMoney(yuan);
+  });
   const gallery = page.querySelector<HTMLElement>('[data-gallery]')!;
   const strip = gallery.querySelector<HTMLElement>('[data-gallery-strip]')!;
   const image = gallery.querySelector<HTMLImageElement>('[data-current]')!;

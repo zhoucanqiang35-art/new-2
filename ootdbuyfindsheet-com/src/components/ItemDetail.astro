@@ -50,6 +50,7 @@ const description = product && 'Browse photos, price and seller information for 
   </section>
 </Layout>
 <script>
+  import { refreshReferencePrice } from "../lib/main-reference-price.mjs";
   import { buyUrl, categories, coverUrl, mainSite, findItemId, itemShard, priceLabel, productCategory } from '../lib/settings.mjs';
   import { element, readJson } from '../lib/dom.mjs';
   import { agents, agentUrl, defaultAgent } from '../lib/agents.mjs';
@@ -86,6 +87,10 @@ const description = product && 'Browse photos, price and seller information for 
     byId('item-name').textContent = product.name;
     byId('item-price').textContent = priceLabel(product.price);
     byId('item-price').dataset.priceCny = product.price ?? '';
+    void refreshReferencePrice(byId('item-price'), product.weidianId, (node: HTMLElement, yuan: number) => {
+      node.dataset.priceCny = String(yuan);
+      node.textContent = priceLabel(String(yuan));
+    });
     byId('item-id').textContent = 'Weidian item ' + id;
     byId('item-buy').href = buyUrl(id);
     byId('item-save').dataset.saveProduct = id;
