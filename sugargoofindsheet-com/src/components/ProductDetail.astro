@@ -43,6 +43,7 @@ const payload=JSON.stringify({product,pictures,sellerSnapshot:Boolean(sellerSnap
 <script id="sugar-product-payload" type="application/json" set:html={payload}/>
 </Layout>
 <script>
+  import { refreshReferencePrice } from "../lib/main-reference-price.mjs";
  import {buyUrl,categoryLabel,galleryPhotos,getData,priceLabel,sourceUrl,type Product} from '../lib/catalog';
  import {otherAgentLinks} from '../lib/agents';
  import {describeProduct} from '../lib/product-description';
@@ -59,6 +60,10 @@ const payload=JSON.stringify({product,pictures,sellerSnapshot:Boolean(sellerSnap
   document.title=p.name+' | Sugargoo Spreadsheet';document.querySelector('#description-product-name')!.textContent=p.name;
   document.querySelector('#product-category')!.textContent=categoryLabel(p.category);document.querySelector('#product-id')!.textContent='Weidian item #'+id;
   const price=document.querySelector<HTMLElement>('#product-price')!;price.dataset.priceCny=p.price;price.textContent=priceLabel(p.price);
+    void refreshReferencePrice(price, p.weidianId, (node: HTMLElement, yuan: number) => {
+      node.dataset.priceCny = String(yuan);
+      node.textContent = priceLabel(String(yuan));
+    });
   const buy=document.querySelector<HTMLAnchorElement>('#buy-product')!;buy.href=buyUrl(id);buy.dataset.agentPurchaseId=id;buy.dataset.sourceUrl=sourceUrl(p);
   const source=document.querySelector<HTMLAnchorElement>('#source-product')!;source.href=sourceUrl(p);describeProduct(p);
   const agents=document.querySelector('#other-agent-links')!;agents.replaceChildren(...otherAgentLinks(p).map(a=>{const link=document.createElement('a');link.href=a.url;link.target='_blank';link.rel='noopener sponsored';link.setAttribute('data-i18n-ignore','');const img=new Image(20,20);img.src=a.logo;img.alt='';const label=document.createElement('span');label.textContent=a.label;link.append(img,label);return link}));

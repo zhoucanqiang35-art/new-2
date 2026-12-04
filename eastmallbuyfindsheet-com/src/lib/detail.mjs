@@ -1,3 +1,5 @@
+import { refreshReferencePrice } from './main-reference-price.mjs';
+import {priceFor, shoppingOptions} from './shopping.mjs';
 import {element, external, readJson, referencePrice} from './browser.mjs';
 import {categoryLabel, officialFavicon, originalUrl, parseId, productImage, productThumbnail, productUrl, purchaseUrl, sourceOrigin} from './catalog.mjs';
 import {isShopItem} from './landing-paths.mjs';
@@ -249,6 +251,10 @@ function render(product, photos, purchaseMedia) {
   buy.rel = 'sponsored noopener';
   const [otherAgents, agentDialog] = shoppingDialog(product);
   const estimate = referencePrice(product.price);
+  void refreshReferencePrice(estimate, product.weidianId, (node, yuan) => {
+    node.dataset.referencePrice = String(yuan);
+    node.textContent = priceFor(yuan, shoppingOptions().currency);
+  });
   const {options, detailPhotos} = gallery(product, photos, purchaseMedia);
   const copy = element('button', {type: 'button', className: 'button outline', textContent: 'Copy Weidian link'});
   const copyStatus = element('div', {className: 'copy-link-status'});

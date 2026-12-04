@@ -22,7 +22,7 @@ const schema={'@context':'https://schema.org','@type':'WebPage',name:p.name,desc
   </div>
   <div class="detail-copy"><p class="eyebrow" data-home-category={p.category}>{categoryNames[p.category]}</p><h1 data-product-title={p.id}>{p.name}</h1>
    <p class="detail-product-id"><span data-home-i18n="product_id_label">Product ID</span> {p.weidianId||'Unavailable'} · #{p.id}</p>
-   <p class="price-label" data-home-i18n="reference_item_price">Reference item price</p><p class="detail-price"><span class="money" data-cny={p.price} data-usd={(Number(p.price)/7.26).toFixed(6)}>¥{Number(p.price).toFixed(2)} CNY</span></p>
+   <p class="price-label" data-home-i18n="reference_item_price">Reference item price</p><p class="detail-price"><span class="money" data-main-weidian-id={p.weidianId} data-cny={p.price} data-usd={(Number(p.price)/7.26).toFixed(6)}>¥{Number(p.price).toFixed(2)} CNY</span></p>
    <details class="price-explainer"><summary>Reference only · shipping and fees excluded</summary>   <p class="original-price"><span data-home-i18n="original_cny">Original catalog price</span>: ¥{Number(p.price).toFixed(2)} CNY</p>
    <p class="price-warning" data-home-i18n="price_warning">Archived reference, not a live Litbuy quote. Excludes domestic delivery, service fees, international shipping and taxes. Litbuy may use a different conversion rate.</p>
    <p class="price-date"><span data-home-i18n="catalog_date">Catalog snapshot</span>: <time datetime={snapshotDate}>{snapshotDate}</time>. <span class="rate-status" aria-live="polite"></span></p>
@@ -38,3 +38,15 @@ const schema={'@context':'https://schema.org','@type':'WebPage',name:p.name,desc
 
 </main><script src={asset('/product-page.js')} is:inline></script><script type="module" src={asset('/product-options.js')} is:inline></script>
 </Base>
+
+<script>
+  import { refreshReferencePrice } from '../../lib/main-reference-price.mjs';
+  const node = document.querySelector<HTMLElement>('.detail-price [data-main-weidian-id]');
+  void refreshReferencePrice(node, node?.dataset.mainWeidianId, (amount: HTMLElement, yuan: number) => {
+    amount.dataset.cny = String(yuan);
+    amount.dataset.usd = (yuan / 7.26).toFixed(6);
+    amount.dataset.mainPriceCurrent = '';
+    amount.textContent = '¥' + yuan.toFixed(2) + ' CNY';
+    window.dispatchEvent(new Event('litbuy:pricechange'));
+  });
+</script>

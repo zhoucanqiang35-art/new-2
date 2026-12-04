@@ -63,7 +63,7 @@ const description = product.name + ' on the EastMallBuy spreadsheet. Compare sel
           <p class="eyebrow">{category}</p>
           <h1 translate="no">{product.name}</h1>
           <p>Weidian item {id}</p>
-          {price && <p class="detail-estimate"><strong class="reference-price" data-reference-price={product.price}>{price}</strong> estimated item price</p>}
+          {price && <p class="detail-estimate"><strong class="reference-price" data-reference-price={product.price} data-main-weidian-id={product.weidianId}>{price}</strong> estimated item price</p>}
           <div class="detail-buy">
             <a class="button dark" href={purchaseUrl(id)} rel="sponsored noopener" target="_blank">Buy on EastMallBuy</a>
           </div>
@@ -90,4 +90,11 @@ const description = product.name + ' on the EastMallBuy spreadsheet. Compare sel
 </Layout>
 <script>
   import '../../lib/detail.mjs';
+  import { refreshReferencePrice } from '../../lib/main-reference-price.mjs';
+  import { priceFor, shoppingOptions } from '../../lib/shopping.mjs';
+  const price = document.querySelector<HTMLElement>('.detail-estimate [data-main-weidian-id]');
+  void refreshReferencePrice(price, price?.dataset.mainWeidianId, (node: HTMLElement, yuan: number) => {
+    node.dataset.referencePrice = String(yuan);
+    node.textContent = priceFor(yuan, shoppingOptions().currency);
+  });
 </script>

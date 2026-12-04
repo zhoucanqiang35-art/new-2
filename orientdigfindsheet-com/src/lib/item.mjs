@@ -1,8 +1,15 @@
+import { refreshReferencePrice } from './main-reference-price.mjs';
+import { priceLabel } from './currency.mjs';
 import { element } from './dom.mjs';
 import { showQc } from './qc.mjs';
 
 const product = document.querySelector('#product[data-weidian-id]');
 if (product) {
+  const amount = product.querySelector("#item-price");
+  void refreshReferencePrice(amount, product.dataset.weidianId, (node, yuan) => {
+    node.dataset.priceCny = String(yuan);
+    node.textContent = priceLabel(String(yuan));
+  });
   const main = product.querySelector('#main-image');
   const mainLink = product.querySelector('#main-photo-link');
   const mainStatus = product.querySelector('#main-photo-status');

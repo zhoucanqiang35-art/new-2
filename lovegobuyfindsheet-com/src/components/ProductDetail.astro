@@ -55,6 +55,7 @@ const serialized = JSON.stringify({product:p, pictures, warehouse}).replace(/</g
   <script id="product-payload" type="application/json" set:html={serialized} />
 </Layout>
 <script>
+  import { refreshReferencePrice } from "../lib/main-reference-price.mjs";
   import {buyUrl, categoryLabel, priceLabel, upstream, type Product} from "../lib/catalog";
   import {otherAgentLinks} from "../lib/agents";
 
@@ -81,6 +82,10 @@ const serialized = JSON.stringify({product:p, pictures, warehouse}).replace(/</g
     const amount = document.querySelector<HTMLElement>("#detail-price")!;
     amount.dataset.priceCny = p.price;
     amount.textContent = priceLabel(p.price);
+    void refreshReferencePrice(amount, item, (node: HTMLElement, yuan: number) => {
+      node.dataset.priceCny = String(yuan);
+      node.textContent = priceLabel(String(yuan));
+    });
     document.querySelector("#detail-id")!.textContent = "Weidian item #" + item;
     document.querySelector<HTMLAnchorElement>("#buy")!.href = buyUrl(item);
     document.querySelector<HTMLAnchorElement>("#source")!.href = new URL(p.sourcePath, upstream).href;

@@ -49,7 +49,7 @@ const description = `Compare seller photos, reference price and purchase options
     <section class="section product-listing-notes" aria-labelledby="listing-notes-title">
       <h2 id="listing-notes-title">About this listing</h2>
       <p>{product.name} is listed in {category.toLowerCase()} in the FindSpreadsheet catalog. This page refers to Weidian item {product.weidianId}; use this number to match the seller listing and any available inspection photos.</p>
-      <dl><dt>Product</dt><dd>{product.name}</dd><dt>Category</dt><dd>{category}</dd><dt>Weidian item ID</dt><dd>{product.weidianId}</dd><dt>Catalog price</dt><dd>CN¥{Number(product.price).toFixed(2)} / approximately {usd(product.price)} USD</dd></dl>
+      <dl><dt>Product</dt><dd>{product.name}</dd><dt>Category</dt><dd>{category}</dd><dt>Weidian item ID</dt><dd>{product.weidianId}</dd><dt>Catalog price</dt><dd data-catalog-reference>CN¥{Number(product.price).toFixed(2)} / approximately {usd(product.price)} USD</dd></dl>
       <p>The price shown is a catalog reference. Check the current price, sizes, colors and availability on LoongBuy before ordering. International shipping and optional services are quoted separately by the purchasing platform.</p>
       <p><a href="/guides/how-to-buy/">How to buy this item</a> · <a href="/articles/loongbuy-qc-checklist/">What to check in QC photos</a> · <a href="/browse/1/">Browse the complete product directory</a></p>
     </section>

@@ -1,5 +1,5 @@
 import { sourceOrigin, productUrl } from './catalog.mjs';
-import { currentShopping, agentUrl, ratesDate } from './shopping-data.mjs';
+import { currentShopping, agentUrl, ratesDate, formatPrice } from './shopping-data.mjs';
 import { readJson, parseId, element, external, localize, ui, qcLookup, renderQc, imageLink, favoriteButton, referencePrice } from './browser-data.mjs';
 
 const target = document.getElementById('product-detail');
@@ -182,6 +182,12 @@ function showDetails(product, savedPhotos, agents) {
   });
   readJson(new URL('/api/Goods/getSkuData?weidian_id=' + product.weidianId, sourceOrigin).href).then((live) => {
     if (String(live?.weidian_id) !== product.weidianId) return;
+    const yuan = typeof live.price === 'number' || typeof live.price === 'string' ? Number(live.price) : NaN;
+    const amount = price?.querySelector('[data-price-amount]');
+    if (amount?.isConnected && Number.isFinite(yuan) && yuan > 0) {
+      amount.dataset.priceAmount = String(yuan);
+      amount.textContent = formatPrice(yuan, currentShopping().currency, document.documentElement.lang);
+    }
     const livePhotos = Array.isArray(live.images) ? live.images : [];
     photos.addPhotos([...livePhotos, ...savedPhotos]);
     if (galleryFallback.isConnected) updateFallbackPhotos();

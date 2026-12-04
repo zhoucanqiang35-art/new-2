@@ -56,6 +56,7 @@ import Layout from "../components/Layout.astro";
   </div>
 </Layout>
 <script>
+  import { refreshReferencePrice } from "../lib/main-reference-price.mjs";
   import {buyUrl, categoryLabel, galleryPhotos, getData, priceLabel, sellerUrl, sourceUrl, type Product} from "../lib/catalog";
   import {showListingPhotos, showQc} from "../lib/qc";
   import {otherAgentLinks} from "../lib/agents";
@@ -94,7 +95,11 @@ import Layout from "../components/Layout.astro";
     heading.textContent = p.name;
     photo.dataset.productPhoto = p.weidianId;
     document.querySelector("#detail-category")!.textContent = categoryLabel(p.category);
-    document.querySelector("#detail-price")!.textContent = priceLabel(p.price);
+    const amount = document.querySelector<HTMLElement>("#detail-price")!;
+    amount.textContent = priceLabel(p.price);
+    void refreshReferencePrice(amount, p.weidianId, (node: HTMLElement, yuan: number) => {
+      node.textContent = priceLabel(String(yuan));
+    });
     document.querySelector("#detail-id")!.textContent = "Weidian item #" + item;
     document.querySelector<HTMLAnchorElement>("#buy")!.href = buyUrl(item);
     document.querySelector<HTMLAnchorElement>("#source")!.href = sourceUrl(p);

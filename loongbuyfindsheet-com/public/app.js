@@ -536,6 +536,13 @@ async function loadProductVariants(product, carouselReady, skuData) {
  const status=$('#variant-status');
  try {
   const data=await skuData;
+  const yuan = typeof data.price === 'number' || typeof data.price === 'string' ? Number(data.price) : NaN;
+  if (Number.isFinite(yuan) && yuan > 0) {
+   const price = $('#detail-price');
+   const catalogReference = $('[data-catalog-reference]');
+   price.textContent = usd(yuan) + ' USD';
+   if (catalogReference) catalogReference.textContent = 'CN¥' + yuan.toFixed(2) + ' / approximately ' + price.textContent;
+  }
   const attrs=data.specifications?.attrs?.filter(attr=>Array.isArray(attr.attr_values)&&attr.attr_values.length);
   if(!attrs?.length) {status.textContent='No style or size options are listed. Check availability on LoongBuy.';return;}
   const groups=$('#variant-groups');

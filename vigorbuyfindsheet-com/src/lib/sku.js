@@ -23,7 +23,9 @@ export function parseSku(payload, id) {
     return name && options.length ? [{ name, options }] : [];
   }) : [];
   const rawImages = Array.isArray(payload.images) ? payload.images : [];
-  return { groups, images: [...new Set(rawImages.map(photoUrl).filter(Boolean))] };
+  const yuan = typeof payload.price === 'number' || typeof payload.price === 'string' ? Number(payload.price) : NaN;
+  const referencePrice = Number.isFinite(yuan) && yuan > 0 ? yuan : null;
+  return { groups, images: [...new Set(rawImages.map(photoUrl).filter(Boolean))], referencePrice };
 }
 
 export async function loadSku(id) {
