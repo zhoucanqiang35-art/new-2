@@ -1,0 +1,16 @@
+---
+import { guide, messages as m } from '../lib/messages.mjs';
+const { standalone = false } = Astro.props;
+---
+<div class:list={['guide-grid', standalone && 'standalone-guide']}
+  role={standalone ? undefined : 'region'}
+  aria-label={standalone ? undefined : m.guideTitle}
+  data-aria={standalone ? undefined : 'guideTitle'}>
+  {guide.map(([heading,body,photo],i) => <article>
+    <h2><span class="step-number">{i+1}</span> <span data-i={'guideHeading-'+i}>{heading}</span></h2>
+    <p data-i={'guideBody-'+i}>{body}</p>
+    <a class="guide-photo" href={'/guide/'+photo} target="_blank" rel="noopener" aria-label={m.guidePhoto} data-aria="guidePhoto">
+      <img src={'/guide/'+photo} alt={heading} data-alt={'guideHeading-'+i} loading="lazy" decoding="async"/>
+    </a>
+  </article>)}
+</div>

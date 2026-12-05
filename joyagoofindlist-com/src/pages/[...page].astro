@@ -1,0 +1,135 @@
+---
+import { categories, currencies, languages, register } from '../lib/site.mjs';
+import { faqTopics, sources } from '../lib/faq.mjs';
+import { messages as m } from '../lib/messages.mjs';
+import CatalogCard from '../components/CatalogCard.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
+import { pageSize } from '../lib/catalog.mjs';
+import catalog from '../../public/catalog.json';
+import GuideSteps from '../components/GuideSteps.astro';
+import featured from '../lib/featured.json';
+import '../style.css';
+export function getStaticPaths() {
+  return [undefined, 'catalog', 'product', 'image-search', 'how-to-buy', 'faq', ...categories.map(([slug]) => 'categories/' + slug)]
+    .map(page => ({ params: { page } }));
+}
+const page = Astro.params.page ?? '';
+const category = categories.find(([slug]) => page === 'categories/' + slug);
+const mode = category ? 'catalog' : page || 'home';
+const titles = { home:'home', catalog:'browse', product:'product', 'image-search':'imageTitle', 'how-to-buy':'guideTitle', faq:'faqTitle' };
+const titleKey = category ? 'category-' + category[2] : titles[mode];
+const title = mode === 'home' ? 'Joyagoo Spreadsheet' : m[titleKey];
+const listing = mode === 'catalog'
+  ? category ? catalog.products.filter(product => product.category === category[2]) : catalog.products
+  : [];
+const listingCount = listing.length.toLocaleString('en');
+const preview = process.env.CF_PAGES_BRANCH !== 'main';
+
+---
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"/>
+<meta name="google" content="notranslate"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content={preview ? 'noindex,nofollow' : 'index,follow'}/>
+<meta name="description" content={mode === 'faq' ? m.faqIntro : "Explore the Joyagoo Spreadsheet with Findspreadsheet products, item photos, estimated prices and available warehouse QC."}/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<title>{title} | Joyagoo Findlist</title>
+</head>
+<body data-mode={mode} data-title-key={mode === 'home' ? '' : titleKey} data-section={category?.[0] ?? 'all'}>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="/" aria-label="Joyagoo Findlist home"><span><img src="/joyagoo.svg" width="90" height="27" alt="Joyagoo"/></span><b>Findlist</b></a>
+    <nav aria-label={m.navigation} data-aria="navigation">
+      <a href="/catalog/" data-i="catalog" aria-current={mode === 'catalog' ? 'page' : undefined}>Browse</a>
+      <a href="/image-search/" data-i="image" aria-current={mode === 'image-search' ? 'page' : undefined}>Image Search</a>
+      <a href="/how-to-buy/" data-i="guide" aria-current={mode === 'how-to-buy' ? 'page' : undefined}>How to Buy</a>
+      <a href="/faq/" data-i="faqNav" aria-current={mode === 'faq' ? 'page' : undefined}>FAQ</a>
+    </nav>
+    <div class="preferences">
+      <details class="picker"><summary aria-label={m.language} data-aria="language"><span aria-hidden="true">◎</span> <strong id="language-label">EN</strong></summary>
+        <div class="picker-panel"><p data-i="language">Language</p><div class="tile-grid">{languages.map(([code,label]) => <button type="button" data-lang={code} aria-pressed={code === 'en'}>{label}</button>)}</div></div>
+      </details>
+      <details class="picker"><summary aria-label={m.currency} data-aria="currency"><span aria-hidden="true">$</span> <strong id="currency-label">USD</strong></summary>
+        <div class="picker-panel"><p data-i="currency">Currency</p><div class="tile-grid">{currencies.map(code => <button type="button" data-currency={code} aria-pressed={code === 'USD'}>{code}</button>)}</div><small id="fx-note">Estimated conversions</small></div>
+      </details>
+      <a class="button button-dark join" href={register} target="_blank" rel="noopener sponsored" data-i="join">Join Joyagoo</a>
+    </div>
+  </div>
+</header>
+<main class="shell">
+{mode === 'home' && <>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> <b data-i="eyebrow">{m.eyebrow}</b></p>
+      <h1>Joyagoo <em data-i="spreadsheet">{m.spreadsheet}</em></h1>
+      <p class="hero-deck" data-i="hero">Find shoes, clothing and accessories. Check prices and available QC photos before opening the item on Joyagoo.</p>
+      <form class="search" action="/catalog/">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input name="q" type="search" required aria-label={m.searchLabel} data-aria="searchLabel" data-placeholder="placeholder" placeholder="Try sneakers, hoodies or a Weidian ID"/>
+        <button class="button button-dark" data-i="search">Search</button>
+      </form>
+      <div class="popular"><span data-i="popular">Popular</span>{categories.slice(0, 4).map(([slug,name,key]) => <a data-i={'category-'+key} href={'/categories/' + slug + '/'}>{name}</a>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2 data-i="categories">Shop by category</h2><a href="/catalog/" data-i="all">View all products</a></div>
+    <div class="category-grid">
+      {categories.map(([slug,name,key]) => (
+        <a href={'/categories/' + slug + '/'}><CategoryIcon name={slug} /><span data-i={'category-'+key}>{name}</span></a>
+      ))}
+      <a href="/catalog/"><CategoryIcon name="all" /><span data-i="all">{m.all}</span></a>
+    </div>
+  </section>
+  <section class="section" id="featured">
+    <div class="section-head"><h2 data-i="featured">Featured finds</h2><a href="/catalog/" data-i="all">View all products</a></div>
+    <div class="products featured-products" role="region" aria-label={m.featured} data-aria="featured">{featured.map(product => <CatalogCard product={product} />)}</div>
+  </section>
+  <section class="section quick-links" aria-label={m.shoppingTools} data-aria="shoppingTools">
+    <a href="/image-search/"><h2 data-i="image">Image Search</h2><p data-i="imageLink">{m.imageLink}</p></a>
+    <a href="/how-to-buy/"><h2 data-i="guide">How to Buy</h2><p data-i="guideLink">{m.guideLink}</p></a>
+  </section>
+  <section class="section home-guide">
+    <div class="section-head"><h2 data-i="guideTitle">{m.guideTitle}</h2><a href="/how-to-buy/" data-i="guide">{m.guide}</a></div>
+    <GuideSteps />
+  </section>
+</>}
+{mode === 'catalog' && <>
+  <div class="page-heading"><a href="/" data-i="home">Home</a><h1 data-i={titleKey}>{title}</h1><p data-i="catalogDeck">Browse Findspreadsheet products and open each find on Joyagoo.</p></div>
+  <form id="catalog-search" class="search catalog-search" action={category ? "/categories/" + category[0] + "/" : "/catalog/"}><input name="q" type="search" aria-label={m.searchLabel} data-aria="searchLabel" data-placeholder="placeholder" placeholder="Try sneakers, hoodies or a Weidian ID"/><button class="button button-dark" data-i="search">Search</button></form>
+  <nav class="category-strip" aria-label={m.catalogCategories} data-aria="catalogCategories"><a href="/catalog/" aria-current={!category ? 'page' : undefined} data-i="allShort">All categories</a>{categories.map(([slug,name,key]) => <a data-i={'category-'+key} href={'/categories/' + slug + '/'} aria-current={slug === category?.[0] ? 'page' : undefined}>{name}</a>)}</nav>
+  <div class="catalog-bar"><p id="count" role="status" data-i="listings" data-count={listing.length}>{listingCount} {m.listings}</p><label><span data-i="sort">Sort by</span> <select id="sort"><option value="recent" data-i="recent">Latest</option><option value="low" data-i="low">Price: low to high</option><option value="high" data-i="high">Price: high to low</option><option value="name" data-i="name">Name A–Z</option></select></label></div>
+  <div id="results" class="products">{listing.slice(0,pageSize).map(product => <CatalogCard product={product} />)}</div><div id="pagination" class="pagination" hidden><button class="button" id="previous" data-i="previous">Previous</button><span id="page-number"></span><button class="button" id="next" data-i="next">Next</button></div>
+</>}
+{mode === 'product' && <div id="detail" class="detail-root"><div class="page-heading"><a href="/catalog/" data-i="catalog">Browse</a><h1 data-i="product">Product details</h1><p role="status" data-i="productLoading">{m.productLoading}</p></div></div>}
+{mode === 'image-search' && <>
+  <div class="page-heading"><a href="/" data-i="home">Home</a><h1 data-i="imageTitle">Search by image</h1><p data-i="imageIntro">{m.imageIntro}</p></div>
+  <label id="dropzone" class="dropzone"><span class="photo-icon" aria-hidden="true">▧</span><strong data-i="upload">Choose a photo or drag it here</strong><span data-i="imageFormats">{m.imageFormats}</span><input id="query-photo" type="file" accept="image/jpeg,image/png,image/webp"/></label>
+  <p class="image-coverage" id="image-coverage" hidden></p>
+  <div class="image-status"><img id="query-preview" alt={m.imagePreview} data-alt="imagePreview" hidden/><div><p id="image-status" role="status"></p><button id="cancel-scan" class="button" data-i="stopScan" hidden>{m.stopScan}</button></div></div>
+  <div id="image-results" class="products"></div>
+</>}
+{mode === 'how-to-buy' && <>
+  <div class="page-heading"><a href="/" data-i="home">Home</a><h1 data-i="guideTitle">{title}</h1><p data-i="guideIntro">{m.guideIntro}</p></div>
+  <GuideSteps standalone />
+  <a class="button button-dark guide-link" href="https://mgt.joyagoo.com/help-center/shopping-assistant-guidance/" target="_blank" rel="noopener" data-i="guideOfficial">{m.guideOfficial}</a>
+</>}
+{(mode === 'faq' || mode === 'home') && <section class={mode === 'faq' ? 'page-heading faq-page' : 'section faq-section'}>
+  {mode === 'faq' ? <><a href="/" data-i="home">Home</a><h1 data-i="faqTitle">{title}</h1><p data-i="faqIntro">{m.faqIntro}</p></> : <div class="section-head"><h2 data-i="faqHome">{m.faqHome}</h2><a href="/faq/" data-i="faqAll">{m.faqAll}</a></div>}
+  <nav class="faq-topics">{faqTopics.map(topic => <a data-i={'faqTopic-'+topic.id} href={(mode === 'home' ? '/faq/' : '')+'#'+topic.id}>{topic.title}</a>)}</nav>
+  {mode === 'home' && faqTopics.map(topic => <details class="faq"><summary data-i={'faqQ-'+topic.id+'-0'}>{topic.entries[0][0]}</summary><p data-i={'faqA-'+topic.id+'-0'}>{topic.entries[0][1]}</p></details>)}
+  {mode === 'faq' && faqTopics.map(topic => <section class="faq-topic" id={topic.id}>
+    <h2 data-i={'faqTopic-'+topic.id}>{topic.title}</h2>
+    {topic.entries.map(([question,answer,source],i) => <details class="faq" id={topic.id+'-'+(i+1)}>
+      <summary data-i={'faqQ-'+topic.id+'-'+i}>{question}</summary>
+      <p data-i={'faqA-'+topic.id+'-'+i}>{answer}</p>
+      {source && <a class="faq-source" href={sources[source]} target="_blank" rel="noopener" data-i="officialSource">{m.officialSource}</a>}
+    </details>)}
+  </section>)}
+</section>}
+</main>
+<footer><div class="shell footer-content"><a class="brand" href="/"><span><img src="/joyagoo.svg" width="90" height="27" alt="Joyagoo"/></span><b>Findlist</b></a><p data-i="independent">{m.independent}</p><a href="https://findspreadsheet.com/" target="_blank" rel="noopener">Findspreadsheet.com</a></div></footer>
+<script src="../client.js"></script>
+</body>
+</html>
