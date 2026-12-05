@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import BuyingSteps from '../components/BuyingSteps.astro';
+import { brand } from '../lib/platform.mjs';
+---
+<Layout title="How to Buy on USFans | USFans Sheet Lab">
+  <article class="shell page">
+    <p class="eyebrow">Buying guide</p>
+    <h1>How to buy on USFans</h1>
+    <p class="intro">Use this guide to find an item on USFans Sheet Lab, then order, review QC and track delivery on USFans.</p>
+    <BuyingSteps />
+    <div class="hero-actions">
+      <a class="button" href="/catalog/">Browse spreadsheet</a>
+      <a href={brand.join} rel="sponsored noopener" target="_blank">Join USFans</a>
+    </div>
+  </article>
+</Layout>

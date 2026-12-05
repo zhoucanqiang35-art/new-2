@@ -1,0 +1,19 @@
+{
+  "name": "usfanssheetlab-com",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/package-worker.mjs",
+    "preview": "wrangler pages dev dist"
+  },
+  "type": "module",
+  "dependencies": {
+    "astro": "7.4.14",
+    "cheerio": "1.2.0",
+    "wrangler": "4.171.0"
+  },
+  "private": "true",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

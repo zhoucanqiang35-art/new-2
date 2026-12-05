@@ -1,0 +1,957 @@
+{
+  "products": [
+    {
+      "id": "6250",
+      "path": "/shoes/dream-batch-sneakers-6250.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20260919/1-2609191FU3114.jpg",
+      "productId": "7857789312",
+      "title": "Dream Batch Sneakers",
+      "price": "830"
+    },
+    {
+      "id": "8648",
+      "path": "/hoodies-sweaters/embroidered-pullover-hoodie-yhh01-8648.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261009/1-261009230912223.webp",
+      "productId": "7872202082",
+      "title": "Embroidered Pullover Hoodie - ",
+      "price": "138"
+    },
+    {
+      "id": "8944",
+      "path": "/headwear/check-pattern-baseball-cap-8944.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P602644.jpg",
+      "productId": "7869731725",
+      "title": "Check Pattern Baseball Cap",
+      "price": "128"
+    },
+    {
+      "id": "8381",
+      "path": "/jersey/football-training-top-and-trousers-set-01-8381.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261007/1-26100G2314SJ.webp",
+      "productId": "7871719564",
+      "title": "Football Training Top and Trou",
+      "price": "316"
+    },
+    {
+      "id": "8779",
+      "path": "/t-shirts/contrast-seam-athletic-t-shirt-8779.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-261010152553G9.jpg",
+      "productId": "7869664333",
+      "title": "Contrast-Seam Athletic T-Shirt",
+      "price": "90"
+    },
+    {
+      "id": "9017",
+      "path": "/accessories/monogram-sock-gift-set-9017.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R305160.jpg",
+      "productId": "7869686129",
+      "title": "Monogram Sock Gift Set",
+      "price": "168"
+    },
+    {
+      "id": "8573",
+      "path": "/jackets/cotton-wreath-print-denim-jacket-and-jeans-collection-8573.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261009/1-261009114A1119.webp",
+      "productId": "7869128363",
+      "title": "Cotton-Wreath Print Denim Jack",
+      "price": "330"
+    },
+    {
+      "id": "8710",
+      "path": "/electronics/wireless-earbuds-with-charging-case-8710.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610100I502S3.webp",
+      "productId": "7869170181",
+      "title": "Wireless Earbuds with Charging",
+      "price": "252"
+    },
+    {
+      "id": "8395",
+      "path": "/ShortSets/floral-shirt-and-shorts-set-04-70-8395.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261007/1-26100G23630202.webp",
+      "productId": "7871731842",
+      "title": "Floral Shirt and Shorts Set - ",
+      "price": "168"
+    },
+    {
+      "id": "8941",
+      "path": "/headwear/monogram-bucket-hat-collection-8941.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P5223Q.jpg",
+      "productId": "7872759660",
+      "title": "Monogram Bucket Hat Collection",
+      "price": "142"
+    },
+    {
+      "id": "5985",
+      "path": "/shoes/mind001-outdoor-massage-clogs-5985.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20260918/1-26091Q15123426.jpg",
+      "productId": "7854168601",
+      "title": "MIND001 Outdoor Massage Clogs",
+      "price": "494.4"
+    },
+    {
+      "id": "8656",
+      "path": "/hoodies-sweaters/floral-graphic-hoodie-and-pants-collection-8656.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-261010002015S6.webp",
+      "productId": "7869064927",
+      "title": "Floral-Graphic Hoodie and Pant",
+      "price": "180"
+    },
+    {
+      "id": "8264",
+      "path": "/t-shirts/embroidered-crewneck-t-shirt-8264.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261006/1-2610061R042558.webp",
+      "productId": "7868323273",
+      "title": "Embroidered Crewneck T-Shirt",
+      "price": "166"
+    },
+    {
+      "id": "8177",
+      "path": "/other-stuff/fragrance-collection-mf-2025-8177.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261006/1-26100615433Y08.jpg",
+      "productId": "7868220067",
+      "title": "Fragrance Collection - MF-2025",
+      "price": "240"
+    },
+    {
+      "id": "8338",
+      "path": "/jackets/label-patch-jacket-and-trousers-set-8338.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261007/1-26100G2152VD.webp",
+      "productId": "7868675993",
+      "title": "Label-Patch Jacket and Trouser",
+      "price": "340"
+    },
+    {
+      "id": "9016",
+      "path": "/accessories/no-show-sport-socks-9016.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R252E2.jpg",
+      "productId": "7869711957",
+      "title": "No-Show Sport Socks",
+      "price": "72"
+    }
+  ],
+  "initial": [
+    {
+      "id": "9018",
+      "path": "/accessories/orb-graphic-crew-socks-9018.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R312B6.jpg",
+      "productId": "7869696051",
+      "title": "Orb Graphic Crew Socks",
+      "price": "126",
+      "pricePage": 1
+    },
+    {
+      "id": "9017",
+      "path": "/accessories/monogram-sock-gift-set-9017.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R305160.jpg",
+      "productId": "7869686129",
+      "title": "Monogram Sock Gift Set",
+      "price": "168",
+      "pricePage": 1
+    },
+    {
+      "id": "9016",
+      "path": "/accessories/no-show-sport-socks-9016.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R252E2.jpg",
+      "productId": "7869711957",
+      "title": "No-Show Sport Socks",
+      "price": "72",
+      "pricePage": 1
+    },
+    {
+      "id": "9015",
+      "path": "/accessories/three-pair-low-cut-sport-socks-9015.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R245445.jpg",
+      "productId": "7872654808",
+      "title": "Three-Pair Low-Cut Sport Socks",
+      "price": "43.8",
+      "pricePage": 1
+    },
+    {
+      "id": "9014",
+      "path": "/accessories/five-color-boxed-ankle-sock-set-9014.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R23GH.jpg",
+      "productId": "7869640565",
+      "title": "Five-Color Boxed Ankle Sock Se",
+      "price": "50",
+      "pricePage": 1
+    },
+    {
+      "id": "9013",
+      "path": "/accessories/ape-emblem-crew-socks-9013.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R214J1.jpg",
+      "productId": "7869497169",
+      "title": "Ape Emblem Crew Socks",
+      "price": "162",
+      "pricePage": 1
+    },
+    {
+      "id": "9012",
+      "path": "/accessories/emblem-crew-sock-color-collection-9012.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R205256.jpg",
+      "productId": "7872739880",
+      "title": "Emblem Crew Sock Color Collect",
+      "price": "60",
+      "pricePage": 1
+    },
+    {
+      "id": "9011",
+      "path": "/accessories/low-cut-training-socks-9011.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R1514R.jpg",
+      "productId": "7869733649",
+      "title": "Low-Cut Training Socks",
+      "price": "43.8",
+      "pricePage": 1
+    },
+    {
+      "id": "9010",
+      "path": "/accessories/white-low-cut-sport-socks-9010.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R145c1.jpg",
+      "productId": "7869729731",
+      "title": "White Low-Cut Sport Socks",
+      "price": "43.8",
+      "pricePage": 1
+    },
+    {
+      "id": "9009",
+      "path": "/accessories/polo-player-crew-socks-9009.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R11b29.jpg",
+      "productId": "7869609381",
+      "title": "Polo Player Crew Socks",
+      "price": "102",
+      "pricePage": 1
+    },
+    {
+      "id": "9008",
+      "path": "/accessories/three-stripe-ankle-sock-collection-9008.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R111O3.jpg",
+      "productId": "7869650469",
+      "title": "Three-Stripe Ankle Sock Collec",
+      "price": "88",
+      "pricePage": 1
+    },
+    {
+      "id": "9007",
+      "path": "/accessories/striped-emblem-crew-socks-9007.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R1035b.jpg",
+      "productId": "7872680414",
+      "title": "Striped Emblem Crew Socks",
+      "price": "100",
+      "pricePage": 1
+    },
+    {
+      "id": "9006",
+      "path": "/accessories/gothic-letter-crew-socks-9006.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R054448.jpg",
+      "productId": "7869693919",
+      "title": "Gothic Letter Crew Socks",
+      "price": "140",
+      "pricePage": 1
+    },
+    {
+      "id": "9005",
+      "path": "/accessories/ribbed-ankle-sport-socks-9005.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R022c5.jpg",
+      "productId": "7869680281",
+      "title": "Ribbed Ankle Sport Socks",
+      "price": "67",
+      "pricePage": 1
+    },
+    {
+      "id": "9004",
+      "path": "/accessories/gray-ribbed-crew-socks-9004.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R0164A.jpg",
+      "productId": "7869610899",
+      "title": "Gray Ribbed Crew Socks",
+      "price": "63.2",
+      "pricePage": 1
+    },
+    {
+      "id": "9003",
+      "path": "/accessories/emblem-crew-sock-color-collection-9003.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R00R40.jpg",
+      "productId": "7869729735",
+      "title": "Emblem Crew Sock Color Collect",
+      "price": "168",
+      "pricePage": 1
+    },
+    {
+      "id": "9002",
+      "path": "/accessories/embroidered-crew-sock-gift-set-9002.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R001540.jpg",
+      "productId": "7869628511",
+      "title": "Embroidered Crew Sock Gift Set",
+      "price": "168",
+      "pricePage": 1
+    },
+    {
+      "id": "9001",
+      "path": "/accessories/boxed-crew-sport-sock-collection-9001.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q941237.jpg",
+      "productId": "7869721801",
+      "title": "Boxed Crew Sport Sock Collecti",
+      "price": "162",
+      "pricePage": 1
+    },
+    {
+      "id": "9000",
+      "path": "/accessories/striped-logo-crew-socks-9000.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q932534.jpg",
+      "productId": "7869702015",
+      "title": "Striped Logo Crew Socks",
+      "price": "55.6",
+      "pricePage": 1
+    },
+    {
+      "id": "8999",
+      "path": "/accessories/boxed-low-cut-sport-sock-collection-8999.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q920V8.jpg",
+      "productId": "7872718058",
+      "title": "Boxed Low-Cut Sport Sock Colle",
+      "price": "162",
+      "pricePage": 1
+    },
+    {
+      "id": "8998",
+      "path": "/accessories/palm-tree-crew-socks-8998.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q911920.jpg",
+      "productId": "7872739884",
+      "title": "Palm Tree Crew Socks",
+      "price": "60",
+      "pricePage": 1
+    },
+    {
+      "id": "8997",
+      "path": "/accessories/three-pair-crew-sport-socks-8997.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QT2544.jpg",
+      "productId": "7869634781",
+      "title": "Three-Pair Crew Sport Socks",
+      "price": "87",
+      "pricePage": 1
+    },
+    {
+      "id": "8996",
+      "path": "/accessories/color-accent-basketball-crew-socks-8996.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QS2505.jpg",
+      "productId": "7872757684",
+      "title": "Color Accent Basketball Crew S",
+      "price": "64",
+      "pricePage": 1
+    },
+    {
+      "id": "8995",
+      "path": "/accessories/white-crew-sport-socks-8995.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QR15C.jpg",
+      "productId": "7872666544",
+      "title": "White Crew Sport Socks",
+      "price": "55.2",
+      "pricePage": 1
+    },
+    {
+      "id": "8994",
+      "path": "/accessories/lettered-crew-sock-color-collection-8994.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QQ5C7.jpg",
+      "productId": "7869634785",
+      "title": "Lettered Crew Sock Color Colle",
+      "price": "168",
+      "pricePage": 1
+    },
+    {
+      "id": "8993",
+      "path": "/accessories/three-pair-logo-crew-socks-8993.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QJB10.jpg",
+      "productId": "7869692133",
+      "title": "Three-Pair Logo Crew Socks",
+      "price": "130",
+      "pricePage": 1
+    },
+    {
+      "id": "8992",
+      "path": "/accessories/athletic-crew-socks-8992.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QIE17.jpg",
+      "productId": "7872708136",
+      "title": "Athletic Crew Socks",
+      "price": "55.2",
+      "pricePage": 1
+    },
+    {
+      "id": "8991",
+      "path": "/accessories/basketball-crew-socks-8991.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QHM09.jpg",
+      "productId": "7869636737",
+      "title": "Basketball Crew Socks",
+      "price": "60",
+      "pricePage": 1
+    },
+    {
+      "id": "8990",
+      "path": "/accessories/low-cut-sport-socks-8990.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101QG4J2.jpg",
+      "productId": "7872670522",
+      "title": "Low-Cut Sport Socks",
+      "price": "43.8",
+      "pricePage": 1
+    },
+    {
+      "id": "8989",
+      "path": "/accessories/boxed-ankle-sock-color-collection-8989.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q63X07.jpg",
+      "productId": "7872530950",
+      "title": "Boxed Ankle Sock Color Collect",
+      "price": "60",
+      "pricePage": 1
+    },
+    {
+      "id": "8988",
+      "path": "/accessories/no-show-sport-sock-set-8988.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q624534.jpg",
+      "productId": "7869630593",
+      "title": "No-Show Sport Sock Set",
+      "price": "66",
+      "pricePage": 1
+    },
+    {
+      "id": "8987",
+      "path": "/accessories/boxed-emblem-ankle-socks-8987.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q61B36.jpg",
+      "productId": "7872676414",
+      "title": "Boxed Emblem Ankle Socks",
+      "price": "90",
+      "pricePage": 1
+    },
+    {
+      "id": "8986",
+      "path": "/accessories/embroidered-crew-sock-bundle-8986.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q60O44.jpg",
+      "productId": "7872722054",
+      "title": "Embroidered Crew Sock Bundle",
+      "price": "116.4",
+      "pricePage": 1
+    },
+    {
+      "id": "8985",
+      "path": "/accessories/boxed-ankle-sport-sock-set-8985.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q5411G.jpg",
+      "productId": "7872700258",
+      "title": "Boxed Ankle Sport Sock Set",
+      "price": "106",
+      "pricePage": 1
+    },
+    {
+      "id": "8984",
+      "path": "/accessories/polo-player-ribbed-sock-set-8984.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q52VU.jpg",
+      "productId": "7872745692",
+      "title": "Polo Player Ribbed Sock Set",
+      "price": "144",
+      "pricePage": 1
+    },
+    {
+      "id": "8983",
+      "path": "/accessories/polo-player-crew-sock-color-collection-8983.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q51T21.jpg",
+      "productId": "7869686139",
+      "title": "Polo Player Crew Sock Color Co",
+      "price": "169.8",
+      "pricePage": 1
+    },
+    {
+      "id": "8982",
+      "path": "/accessories/logo-ribbed-crew-socks-8982.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q50D45.jpg",
+      "productId": "7869698101",
+      "title": "Logo Ribbed Crew Socks",
+      "price": "60",
+      "pricePage": 1
+    },
+    {
+      "id": "8981",
+      "path": "/accessories/five-pair-no-show-sock-gift-set-8981.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q443K0.jpg",
+      "productId": "7872656794",
+      "title": "Five-Pair No-Show Sock Gift Se",
+      "price": "89.8",
+      "pricePage": 1
+    },
+    {
+      "id": "8980",
+      "path": "/accessories/embroidered-ribbed-crew-sock-collection-8980.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q434340.jpg",
+      "productId": "7869696067",
+      "title": "Embroidered Ribbed Crew Sock C",
+      "price": "167.2",
+      "pricePage": 1
+    },
+    {
+      "id": "8979",
+      "path": "/accessories/ape-graphic-crew-socks-8979.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q42WS.jpg",
+      "productId": "7872741922",
+      "title": "Ape Graphic Crew Socks",
+      "price": "74",
+      "pricePage": 1
+    },
+    {
+      "id": "8978",
+      "path": "/accessories/ribbed-sport-sock-color-collection-8978.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q41D48.jpg",
+      "productId": "7869648529",
+      "title": "Ribbed Sport Sock Color Collec",
+      "price": "90",
+      "pricePage": 1
+    },
+    {
+      "id": "8977",
+      "path": "/accessories/graffiti-graphic-crew-socks-8977.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q40a48.jpg",
+      "productId": "7869666341",
+      "title": "Graffiti Graphic Crew Socks",
+      "price": "128",
+      "pricePage": 1
+    },
+    {
+      "id": "8976",
+      "path": "/accessories/white-low-cut-sport-socks-8976.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q340164.jpg",
+      "productId": "7869654417",
+      "title": "White Low-Cut Sport Socks",
+      "price": "162",
+      "pricePage": 1
+    },
+    {
+      "id": "8975",
+      "path": "/accessories/boxed-low-cut-sport-socks-8975.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q326103.jpg",
+      "productId": "7872674524",
+      "title": "Boxed Low-Cut Sport Socks",
+      "price": "88",
+      "pricePage": 1
+    },
+    {
+      "id": "8974",
+      "path": "/accessories/olive-ribbed-crew-socks-8974.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q31SL.jpg",
+      "productId": "7869664419",
+      "title": "Olive Ribbed Crew Socks",
+      "price": "109.8",
+      "pricePage": 1
+    },
+    {
+      "id": "8973",
+      "path": "/accessories/white-embroidered-crew-socks-8973.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q30U62.jpg",
+      "productId": "7872726024",
+      "title": "White Embroidered Crew Socks",
+      "price": "173",
+      "pricePage": 1
+    },
+    {
+      "id": "8972",
+      "path": "/accessories/boxed-ankle-socks-8972.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q301353.jpg",
+      "productId": "7872625564",
+      "title": "Boxed Ankle Socks",
+      "price": "56",
+      "pricePage": 1
+    },
+    {
+      "id": "8971",
+      "path": "/accessories/five-pair-boxed-no-show-socks-8971.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q242c0.jpg",
+      "productId": "7869672301",
+      "title": "Five-Pair Boxed No-Show Socks",
+      "price": "110",
+      "pricePage": 1
+    },
+    {
+      "id": "8970",
+      "path": "/accessories/white-crew-sport-socks-8970.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q231292.jpg",
+      "productId": "7872749762",
+      "title": "White Crew Sport Socks",
+      "price": "114",
+      "pricePage": 1
+    },
+    {
+      "id": "8969",
+      "path": "/accessories/embroidered-ankle-sock-color-collection-8969.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q224324.jpg",
+      "productId": "7869632823",
+      "title": "Embroidered Ankle Sock Color C",
+      "price": "188",
+      "pricePage": 1
+    },
+    {
+      "id": "8968",
+      "path": "/accessories/workwear-ribbed-crew-socks-8968.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q21U06.jpg",
+      "productId": "7872637200",
+      "title": "Workwear Ribbed Crew Socks",
+      "price": "92",
+      "pricePage": 1
+    },
+    {
+      "id": "8967",
+      "path": "/accessories/white-crew-sock-collection-8967.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q210M7.jpg",
+      "productId": "7872632910",
+      "title": "White Crew Sock Collection",
+      "price": "172.8",
+      "pricePage": 1
+    },
+    {
+      "id": "8966",
+      "path": "/accessories/white-ribbed-sport-socks-8966.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q141W6.jpg",
+      "productId": "7869668287",
+      "title": "White Ribbed Sport Socks",
+      "price": "77.6",
+      "pricePage": 1
+    },
+    {
+      "id": "8965",
+      "path": "/accessories/three-pair-low-cut-sport-socks-8965.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q12C17.jpg",
+      "productId": "7869727761",
+      "title": "Three-Pair Low-Cut Sport Socks",
+      "price": "90",
+      "pricePage": 1
+    },
+    {
+      "id": "8964",
+      "path": "/accessories/three-pair-ribbed-sport-socks-8964.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q11NN.jpg",
+      "productId": "7872745700",
+      "title": "Three-Pair Ribbed Sport Socks",
+      "price": "67",
+      "pricePage": 1
+    },
+    {
+      "id": "8963",
+      "path": "/accessories/ribbed-logo-crew-socks-8963.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q109353.jpg",
+      "productId": "7869692145",
+      "title": "Ribbed Logo Crew Socks",
+      "price": "50",
+      "pricePage": 1
+    },
+    {
+      "id": "8962",
+      "path": "/accessories/equestrian-emblem-crew-sock-collection-8962.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q050403.jpg",
+      "productId": "7869680297",
+      "title": "Equestrian Emblem Crew Sock Co",
+      "price": "128",
+      "pricePage": 1
+    },
+    {
+      "id": "8961",
+      "path": "/accessories/embroidered-crew-socks-8961.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q041H5.jpg",
+      "productId": "7872453522",
+      "title": "Embroidered Crew Socks",
+      "price": "126",
+      "pricePage": 1
+    },
+    {
+      "id": "8960",
+      "path": "/accessories/black-emblem-crew-socks-8960.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q035H8.jpg",
+      "productId": "7872724038",
+      "title": "Black Emblem Crew Socks",
+      "price": "120",
+      "pricePage": 1
+    },
+    {
+      "id": "8959",
+      "path": "/accessories/lettered-ribbed-crew-socks-8959.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q02YQ.jpg",
+      "productId": "7869610911",
+      "title": "Lettered Ribbed Crew Socks",
+      "price": "228",
+      "pricePage": 1
+    },
+    {
+      "id": "8958",
+      "path": "/accessories/boxed-no-show-socks-8958.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101Q01bN.jpg",
+      "productId": "7869731717",
+      "title": "Boxed No-Show Socks",
+      "price": "56",
+      "pricePage": 2
+    },
+    {
+      "id": "8957",
+      "path": "/accessories/white-ribbed-crew-socks-8957.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P943118.jpg",
+      "productId": "7869642539",
+      "title": "White Ribbed Crew Socks",
+      "price": "150",
+      "pricePage": 2
+    },
+    {
+      "id": "8956",
+      "path": "/accessories/mixed-graphic-ankle-sock-collection-8956.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P93IN.jpg",
+      "productId": "7872658750",
+      "title": "Mixed Graphic Ankle Sock Colle",
+      "price": "60",
+      "pricePage": 2
+    },
+    {
+      "id": "8955",
+      "path": "/accessories/boxed-ankle-sport-socks-8955.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P92L17.jpg",
+      "productId": "7869650491",
+      "title": "Boxed Ankle Sport Socks",
+      "price": "84",
+      "pricePage": 2
+    },
+    {
+      "id": "8954",
+      "path": "/accessories/polo-player-crew-socks-8954.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P920249.jpg",
+      "productId": "7869413581",
+      "title": "Polo Player Crew Socks",
+      "price": "49.8",
+      "pricePage": 2
+    },
+    {
+      "id": "8953",
+      "path": "/accessories/ribbed-crew-socks-8953.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PU6394.jpg",
+      "productId": "7869692149",
+      "title": "Ribbed Crew Socks",
+      "price": "112",
+      "pricePage": 2
+    },
+    {
+      "id": "8952",
+      "path": "/accessories/three-stripe-ankle-socks-8952.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PT4335.jpg",
+      "productId": "7869628525",
+      "title": "Three-Stripe Ankle Socks",
+      "price": "144",
+      "pricePage": 2
+    },
+    {
+      "id": "8951",
+      "path": "/accessories/emblem-crew-socks-8951.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PS2125.jpg",
+      "productId": "7869690149",
+      "title": "Emblem Crew Socks",
+      "price": "80",
+      "pricePage": 2
+    },
+    {
+      "id": "8950",
+      "path": "/accessories/graphic-crew-sock-color-collection-8950.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PR2231.jpg",
+      "productId": "7872763652",
+      "title": "Graphic Crew Sock Color Collec",
+      "price": "60",
+      "pricePage": 2
+    },
+    {
+      "id": "8949",
+      "path": "/accessories/polo-player-ribbed-crew-socks-8949.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PK05N.jpg",
+      "productId": "7869626567",
+      "title": "Polo Player Ribbed Crew Socks",
+      "price": "102",
+      "pricePage": 2
+    },
+    {
+      "id": "8948",
+      "path": "/accessories/boxed-no-show-sport-socks-8948.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PIV57.jpg",
+      "productId": "7869706001",
+      "title": "Boxed No-Show Sport Socks",
+      "price": "90",
+      "pricePage": 2
+    },
+    {
+      "id": "8947",
+      "path": "/accessories/cross-graphic-crew-socks-8947.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PHb40.jpg",
+      "productId": "7872650530",
+      "title": "Cross Graphic Crew Socks",
+      "price": "92",
+      "pricePage": 2
+    },
+    {
+      "id": "8946",
+      "path": "/accessories/three-pair-ankle-sport-socks-8946.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101PAW24.jpg",
+      "productId": "7869700075",
+      "title": "Three-Pair Ankle Sport Socks",
+      "price": "44",
+      "pricePage": 2
+    },
+    {
+      "id": "8945",
+      "path": "/headwear/polo-player-embroidered-baseball-cap-8945.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P610592.jpg",
+      "productId": "7872674544",
+      "title": "Polo Player Embroidered Baseba",
+      "price": "68",
+      "pricePage": 2
+    },
+    {
+      "id": "8944",
+      "path": "/headwear/check-pattern-baseball-cap-8944.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P602644.jpg",
+      "productId": "7869731725",
+      "title": "Check Pattern Baseball Cap",
+      "price": "128",
+      "pricePage": 2
+    },
+    {
+      "id": "8943",
+      "path": "/headwear/monogram-baseball-cap-collection-8943.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P541Q8.jpg",
+      "productId": "7869615219",
+      "title": "Monogram Baseball Cap Collecti",
+      "price": "206",
+      "pricePage": 2
+    },
+    {
+      "id": "8942",
+      "path": "/headwear/monogram-knit-beanie-8942.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P52Q28.jpg",
+      "productId": "7872646640",
+      "title": "Monogram Knit Beanie",
+      "price": "80",
+      "pricePage": 2
+    },
+    {
+      "id": "8941",
+      "path": "/headwear/monogram-bucket-hat-collection-8941.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P5223Q.jpg",
+      "productId": "7872759660",
+      "title": "Monogram Bucket Hat Collection",
+      "price": "142",
+      "pricePage": 2
+    },
+    {
+      "id": "8940",
+      "path": "/headwear/embroidered-mesh-trucker-cap-8940.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P5033N.jpg",
+      "productId": "7872637222",
+      "title": "Embroidered Mesh Trucker Cap",
+      "price": "154.6",
+      "pricePage": 2
+    },
+    {
+      "id": "8939",
+      "path": "/headwear/emblem-ribbed-beanie-8939.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P454544.jpg",
+      "productId": "7869731727",
+      "title": "Emblem Ribbed Beanie",
+      "price": "131.2",
+      "pricePage": 2
+    },
+    {
+      "id": "8938",
+      "path": "/headwear/lettered-cuff-beanie-8938.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P446423.jpg",
+      "productId": "7872692346",
+      "title": "Lettered Cuff Beanie",
+      "price": "80",
+      "pricePage": 2
+    },
+    {
+      "id": "8937",
+      "path": "/headwear/star-graphic-trucker-cap-8937.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P414262.jpg",
+      "productId": "7872625580",
+      "title": "Star Graphic Trucker Cap",
+      "price": "68.8",
+      "pricePage": 2
+    },
+    {
+      "id": "8936",
+      "path": "/headwear/flame-pattern-knit-beanie-8936.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P40B24.jpg",
+      "productId": "7869619095",
+      "title": "Flame Pattern Knit Beanie",
+      "price": "128",
+      "pricePage": 2
+    },
+    {
+      "id": "8935",
+      "path": "/headwear/monogram-baseball-cap-8935.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P35V47.jpg",
+      "productId": "7872741940",
+      "title": "Monogram Baseball Cap",
+      "price": "72",
+      "pricePage": 2
+    },
+    {
+      "id": "8934",
+      "path": "/headwear/cross-detail-mesh-trucker-cap-8934.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P333925.jpg",
+      "productId": "7869731729",
+      "title": "Cross Detail Mesh Trucker Cap",
+      "price": "104.6",
+      "pricePage": 2
+    },
+    {
+      "id": "8933",
+      "path": "/headwear/cross-patch-ribbed-beanie-8933.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P301596.jpg",
+      "productId": "7869650501",
+      "title": "Cross Patch Ribbed Beanie",
+      "price": "110",
+      "pricePage": 2
+    },
+    {
+      "id": "8932",
+      "path": "/headwear/team-embroidered-baseball-cap-8932.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101P043316.jpg",
+      "productId": "7872726038",
+      "title": "Team Embroidered Baseball Cap",
+      "price": "93",
+      "pricePage": 2
+    },
+    {
+      "id": "8931",
+      "path": "/headwear/cartoon-patch-flat-brim-cap-8931.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101K92X44.jpg",
+      "productId": "7872735994",
+      "title": "Cartoon Patch Flat-Brim Cap",
+      "price": "166",
+      "pricePage": 2
+    },
+    {
+      "id": "8930",
+      "path": "/headwear/equestrian-embroidered-baseball-cap-8930.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101K059220.jpg",
+      "productId": "7872751774",
+      "title": "Equestrian Embroidered Basebal",
+      "price": "80",
+      "pricePage": 2
+    },
+    {
+      "id": "8929",
+      "path": "/headwear/monogram-baseball-cap-collection-e-083-8929.html",
+      "image": "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101JP1114.jpg",
+      "productId": "7869626571",
+      "title": "Monogram Baseball Cap Collecti",
+      "price": "126",
+      "pricePage": 2
+    }
+  ],
+  "example": {
+    "title": "Five-Color Boxed Ankle Sock Set",
+    "productId": "7869640565",
+    "price": "50",
+    "images": [
+      "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R23GH.jpg",
+      "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R23L56.jpg",
+      "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R23Y13.jpg",
+      "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R23V06.jpg",
+      "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R23U37.jpg",
+      "https://findspreadsheet.com/uploads/allimg/20261010/1-2610101R2395O.jpg"
+    ]
+  }
+}

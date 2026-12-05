@@ -1,0 +1,27 @@
+---
+import { buyerSteps, officialGuide } from '../lib/buying-guide.mjs';
+const { home = false } = Astro.props;
+---
+<section class:list={['buying-steps', home && 'buying-steps-home']} id="buying-steps" aria-labelledby={home ? 'homepage-guide' : 'guide-steps'}>
+  <div class="section-heading">
+    <h2 id={home ? 'homepage-guide' : 'guide-steps'}>{home ? 'How to buy on USFans' : 'From product search to delivery'}</h2>
+    <a href={home ? '/guide/' : officialGuide} target={home ? undefined : '_blank'} rel={home ? undefined : 'noopener'}>{home ? 'Open the full buying guide' : 'Official USFans guide'}</a>
+  </div>
+  <ol class="buying-grid">
+    {buyerSteps.map((step,index) => <li class="buying-card">
+      <div class="buying-copy">
+        <h3><span class="guide-step-number">{index+1}</span>{step.title}</h3>
+        <p>{step.text}</p>
+      </div>
+      <figure>
+        <a class="guide-shot" href={'/images/guide/'+step.image} target="_blank" rel="noopener" aria-label={'Enlarge screenshot: '+step.title}>
+          <span class="guide-capture" style={`--capture-ratio:${step.width / step.height}`}>
+            <img src={'/images/guide/'+step.image} alt={step.alt} width={step.width} height={step.height} loading="lazy" decoding="async" />
+            {step.marker && <span class="guide-marker" aria-hidden="true" style={`--marker-x:${step.marker[0]}%;--marker-y:${step.marker[1]}%`}></span>}
+          </span>
+        </a>
+        <figcaption>{step.official ? 'Official USFans guide' : 'USFans Sheet Lab screenshot'}</figcaption>
+      </figure>
+    </li>)}
+  </ol>
+</section>

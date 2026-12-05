@@ -1,0 +1,400 @@
+---
+import Layout from '../components/Layout.astro';
+import preview from '../data/preview.json';
+import { brand } from '../lib/platform.mjs';
+const example = preview.example;
+---
+<Layout title="Product Details & QC | USFans Sheet Lab">
+  <section class="shell page product-page">
+    <a class="back" href="/catalog/">Back to spreadsheet</a>
+    <p id="product-status" class="notice" role="status">Loading FindSpreadsheet product…</p>
+    <div class="detail-grid" id="product-detail" aria-labelledby="product-name" hidden>
+      <div class="product-gallery">
+        <h1 id="product-name" class="product-gallery-title"></h1>
+        <div class="gallery-stage">
+          <div class="photo-frame">
+            <img class="detail-photo" id="detail-photo" width="624" height="520" alt="" />
+            <div class="gallery-arrows" id="gallery-arrows" hidden>
+              <button type="button" id="gallery-prev" aria-label="Previous photo">‹</button>
+              <button type="button" id="gallery-next" aria-label="Next photo">›</button>
+            </div>
+          </div>
+        </div>
+        <div id="thumbs" class="thumbs" role="group" aria-label="Product photos"></div>
+      </div>
+      <div class="purchase-panel">
+        <p class="eyebrow">USFans spreadsheet</p>
+        <p id="detail-id" class="muted"></p>
+        <p id="detail-price" class="price"></p>
+        <p id="source-price" class="muted source-price" hidden>FindSpreadsheet · <span></span></p>
+        <p class="muted">Reference price. Confirm the exact variant and shipping quote on USFans.</p>
+        <a class="button purchase-button" id="buy" href="https://usfans.com/" target="_blank" rel="nofollow noopener">Search on USFans</a>
+        <p id="purchase-note" class="muted purchase-note" hidden>Search by the product name on your chosen platform when a direct item link is unavailable.</p>
+        <div class="purchase-actions">
+          <details id="platforms" class="platform-menu">
+            <summary id="platform-toggle">Other buying platforms</summary>
+            <div class="preference-panel platform-panel">
+              <div id="platform-tiles" class="tile-grid preference-tiles agent-tiles" role="group" aria-labelledby="platform-toggle"></div>
+            </div>
+          </details>
+          <button type="button" id="copy-product" class="secondary-button">Copy product link</button>
+        </div>
+        <p id="copy-status" role="status" class="copy-status"></p>
+        <div id="variants" class="variants"></div>
+        <a id="source" class="back source-link" target="_blank" rel="noopener">View source listing</a>
+      </div>
+    </div>
+    <section class="section product-extra" id="detail-photos" hidden>
+      <h2>Detail photos</h2>
+      <div class="grid detail-photos" id="detail-photo-grid"></div>
+    </section>
+    <section class="section product-extra" id="qc" hidden>
+      <div class="section-heading">
+        <h2 id="qc-heading">FindSpreadsheet QC photos</h2>
+        <a id="qc-source" target="_blank" rel="noopener" hidden>Check QC on FindSpreadsheet</a>
+      </div>
+      <p class="notice" id="qc-status" role="status"></p>
+      <div class="grid qc" id="qc-images"></div>
+    </section>
+    <noscript><p><a href={brand.buy(example.productId)}>Open the sample product on USFans</a></p></noscript>
+  </section>
+</Layout>
+<script>
+  import { brand } from '../lib/platform.mjs';
+  import { fetchJson, element, readSnapshot } from '../lib/client.mjs';
+  import example from '../data/preview.json';
+  import { purchaseOptions, weidianId } from '../lib/purchase-options.mjs';
+  import { normalizeSpecs } from '../lib/specs.mjs';
+  import { origin as sourceOrigin } from '../lib/source-images.mjs';
+  const path = new URLSearchParams(location.search).get('source') || '';
+  const pick = id=>document.getElementById(id)!;
+  const status=pick('product-status');
+  const primary=pick('detail-photo') as HTMLImageElement;
+  const source=pick('source') as HTMLAnchorElement;
+  const buy=pick('buy') as HTMLAnchorElement;
+  const imageChoices: HTMLButtonElement[] = [];
+  let photos: string[] = [];
+  let currentPhoto = 0;
+  let choseVariant = false;
+  function selectPhoto(index:number) {
+    if (!photos.length) return;
+    currentPhoto = (index+photos.length)%photos.length;
+    primary.src=photos[currentPhoto];
+    imageChoices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===currentPhoto)));
+    const selected = imageChoices[currentPhoto];
+    if (selected) {
+      const rail=pick('thumbs');
+      const bounds=rail.getBoundingClientRect();
+      const tile=selected.getBoundingClientRect();
+      if (tile.left<bounds.left) rail.scrollBy({left:tile.left-bounds.left});
+      else if (tile.right>bounds.right) rail.scrollBy({left:tile.right-bounds.right});
+    }
+  }
+  pick('gallery-prev').addEventListener('click',()=>selectPhoto(currentPhoto-1));
+  pick('gallery-next').addEventListener('click',()=>selectPhoto(currentPhoto+1));
+  function previewPhoto(url:string) {
+    const index=photos.indexOf(url);
+    if(index>=0) selectPhoto(index);
+    else {
+      primary.src=url;
+      imageChoices.forEach(button=>button.setAttribute('aria-pressed','false'));
+    }
+  }
+  function renderGallery(urls:string[], title:string, active?: string) {
+    photos=urls;
+    primary.alt=title;
+    const thumbs=pick('thumbs');
+    thumbs.replaceChildren();
+    imageChoices.length=0;
+    pick('gallery-arrows').hidden=urls.length<2;
+    urls.forEach((url,index)=>{
+      const button=element('button');
+      button.type='button';
+      button.setAttribute('aria-label','Show product photo '+(index+1));
+      const img=element('img');
+      img.src=url;img.alt='';
+      button.append(img);
+      button.addEventListener('click',()=>selectPhoto(index));
+      imageChoices.push(button);
+      thumbs.append(button);
+    });
+    selectPhoto(Math.max(0, active ? urls.indexOf(active) : 0));
+  }
+  function renderDetailPhotos(urls:string[]) {
+    const items=urls.map((url,index)=>{
+      const link=element('a');
+      link.href=url;
+      link.target='_blank';
+      link.rel='noopener';
+      const image=element('img');
+      image.src=url;
+      image.loading='lazy';
+      image.alt='Detail photo '+(index+1);
+      link.append(image);
+      return link;
+    });
+    pick('detail-photo-grid').replaceChildren(...items);
+    pick('detail-photos').hidden=!items.length;
+  }
+  function renderPlatforms(offers, productLink:string) {
+    buy.href=offers.href;
+    buy.textContent=offers.direct?'Buy on USFans':'Search on USFans';
+    pick('purchase-note').hidden=offers.agentProducts;
+    const links=offers.links.map(agent=>{
+      const link=element('a');
+      link.href=agent.href;
+      link.target='_blank';
+      link.rel='nofollow sponsored noopener';
+      const icon=element('img');
+      icon.src=agent.logo;icon.alt='';icon.width=24;icon.height=24;
+      link.append(icon,element('span','agent-name',agent.name));
+      return link;
+    });
+    pick('platform-tiles').replaceChildren(...links);
+    pick('copy-product').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(productLink);
+        pick('copy-status').textContent='Product link copied.';
+      } catch {
+        pick('copy-status').textContent='Copy the link from the source listing.';
+      }
+    };
+  }
+  function renderImageOptions(urls:string[]) {
+    const block=element('section','variant-group');
+    const title=element('h2',null,'Detail photos');
+    const tiles=element('div','tile-grid variant-values variant-images');
+    tiles.setAttribute('role','group');
+    tiles.setAttribute('aria-label','Detail photos');
+    urls.forEach((url,index)=>{
+      const button=element('button');
+      button.type='button';
+      button.setAttribute('aria-label','Show detail photo '+(index+1));
+      button.setAttribute('aria-pressed','false');
+      const image=element('img');
+      image.src=url;image.alt='';image.loading='lazy';
+      button.append(image);
+      button.addEventListener('click',()=>{
+        choseVariant = true;
+        tiles.querySelectorAll('button').forEach(thumb=>thumb.setAttribute('aria-pressed',String(thumb===button)));
+        previewPhoto(url);
+      });
+      tiles.append(button);
+    });
+    block.append(title,tiles);
+    return block;
+  }
+  function renderVariants(details, gallery: string[]) {
+    const variants = pick('variants');
+    const detailPhotos=renderImageOptions(gallery);
+    if (!details?.groups?.length) {
+      variants.replaceChildren(detailPhotos);
+      return;
+    }
+    const blocks=[...details.groups].sort((a,b)=>Number(b.values.some(value=>value.image))-Number(a.values.some(value=>value.image))).map(group=>{
+      const block=element('section','variant-group');
+      const name=group.name.replace(/[.。]+$/,'');
+      const heading=element('h2',null,name);
+      const selection=element('span','variant-selection',group.values[0].label);
+      const tiles=element('div','tile-grid variant-values');
+      const hasImages=group.values.some(value=>value.image);
+      if(hasImages) tiles.classList.add('variant-images');
+      tiles.setAttribute('role','group');
+      tiles.setAttribute('aria-label',name);
+      const buttons=group.values.map((value,index)=>{
+        const button=element('button');
+        button.type='button';
+        button.title=value.label;
+        button.setAttribute('aria-pressed',String(index===0));
+        if(value.image) {
+          button.setAttribute('aria-label',value.label);
+          const image=element('img');
+          image.src=value.image;image.alt='';image.loading='lazy';
+          image.addEventListener('error',()=>{button.replaceChildren(document.createTextNode(value.label));},{once:true});
+          button.append(image);
+        } else button.textContent=value.label;
+        button.addEventListener('click',()=>{
+          choseVariant = true;
+          selection.textContent=value.label;
+          tiles.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+          if(value.image) previewPhoto(value.image);
+        });
+        return button;
+      });
+      tiles.append(...buttons);
+      block.append(heading,selection,tiles);
+      return block;
+    });
+    if (!details.groups.some(group=>group.values.some(value=>value.image))) blocks.unshift(detailPhotos);
+    variants.replaceChildren(...blocks);
+  }
+  async function loadVariants(id: string | null, gallery: string[], knownOptions?) {
+    renderVariants(knownOptions, gallery);
+    if (!id) return;
+    try {
+      const bucket=Number(id.slice(-2))%16;
+      const [details, official]=await Promise.all([
+        fetchJson('/api/specs?id='+encodeURIComponent(id)).catch(async ()=>{
+          if (knownOptions) return knownOptions;
+          // The source exposes this public SKU endpoint to browsers through CORS.
+          const endpoint=sourceOrigin+'/api/Goods/getSkuData?weidian_id='+encodeURIComponent(id);
+          try {
+            const response=await fetch(endpoint,{signal:AbortSignal.timeout(6000),credentials:'omit'});
+            if (response.ok) {
+              const live=normalizeSpecs(await response.json(),id);
+              if (live && (live.groups.length || live.photos.length)) return live;
+            }
+          } catch { /* The checked SKU snapshot can still provide options. */ }
+          const snapshot=await fetchJson('/data/specs.json');
+          return snapshot[id];
+        }).catch(()=>null),
+        fetchJson('/data/purchase-gallery/'+bucket+'.json').then(catalog=>catalog[id]).catch(()=>null),
+      ]);
+      const preferred=official?.length ? official : details?.photos;
+      if(preferred?.length) {
+        const active=primary.src;
+        const combined = [...new Set([...preferred, ...photos])];
+        if (combined.some((photo, index) => photo !== photos[index])) {
+          renderGallery(combined, primary.alt, active);
+          renderDetailPhotos(combined);
+        }
+      }
+      if (!choseVariant) renderVariants(details, preferred?.length ? preferred : photos);
+    } catch {
+      if (!choseVariant) renderVariants(knownOptions, photos);
+    }
+  }
+  async function showQC(id: string | null, savedQC?, qcDate?: string) {
+    const qcStatus = pick('qc-status');
+    const images = pick('qc-images');
+    const qcSource = pick('qc-source') as HTMLAnchorElement;
+    pick('qc').hidden = false;
+    qcSource.href = new URL(path + '#qcPhotosStatus', sourceOrigin).href;
+    qcSource.hidden = false;
+    if (!id) {
+      qcStatus.textContent = 'Open the source listing to check for inspection photos.';
+      return;
+    }
+    if (savedQC?.images?.length) {
+      for (const media of images.querySelectorAll('img, video')) {
+        media.addEventListener('error', () => {
+          media.parentElement?.remove();
+          if (!images.childElementCount) qcStatus.textContent = 'Inspection photos could not be loaded. Check the source listing.';
+        }, { once: true });
+      }
+      return;
+    }
+    if (!savedQC) qcStatus.textContent = 'Checking FindSpreadsheet for inspection photos…';
+
+    const snapshot = savedQC ? { items: { [id]: savedQC }, checked: qcDate }
+      : await fetchJson('/data/qc.json').catch(() => null);
+    const saved = snapshot?.items[id];
+    const cachedPhotos = saved?.status === 'ready' && saved.images.length;
+    const live = cachedPhotos ? null : await fetchJson('/api/qc?id=' + encodeURIComponent(id)).catch(() => null);
+    const data = live ?? saved;
+    if (data?.status === 'none') {
+      const checkedAt = data.source === 'live' ? null : data.checkedAt ?? snapshot?.checked;
+      qcStatus.textContent = checkedAt
+        ? 'FindSpreadsheet reported no public inspection photos for this item when checked on ' + checkedAt + '.'
+        : 'FindSpreadsheet reports no public inspection photos for this item.';
+      return;
+    }
+    if (!data?.images?.length) {
+      qcStatus.textContent = data?.status === 'pending'
+        ? 'FindSpreadsheet is preparing this item’s QC photos.'
+        : 'FindSpreadsheet QC could not be checked right now.';
+      return;
+    }
+
+    qcStatus.textContent = 'Public inspection images supplied by FindSpreadsheet.';
+    images.replaceChildren(...data.images.map((image, index) => {
+      const figure = element('div');
+      const media = element(image.video ? 'video' : 'img');
+      media.src = image.url;
+      if (image.video) {
+        media.controls = true;
+        media.preload = 'none';
+        media.playsInline = true;
+      } else {
+        media.alt = image.label || 'QC photo ' + (index + 1);
+        media.loading = 'lazy';
+      }
+      media.addEventListener('error', () => {
+        figure.remove();
+        if (!images.childElementCount) qcStatus.textContent = 'Inspection photos could not be loaded. Check the source listing.';
+      }, { once: true });
+      figure.append(media);
+      if (image.label) figure.append(element('small', null, image.label));
+      return figure;
+    }));
+  }
+  async function load() {
+    if (!/^\/[a-z0-9-]+\/[a-z0-9_-]+-\d+\.html$/i.test(path)) {
+      status.textContent='Select a product from the spreadsheet.';return;
+    }
+    const seed = document.getElementById('product-initial');
+    let item = seed ? JSON.parse(seed.textContent || 'null') : null;
+    let snapshot = false;
+    const liveProduct = () => fetchJson('/api/product?source=' + encodeURIComponent(path));
+    if (!item) try {item = await liveProduct();}
+    catch {
+      snapshot=true;
+      if (path==='/accessories/five-color-boxed-ankle-sock-set-9014.html') item=example.example;
+      else {
+        const data=await readSnapshot().catch(()=>null);
+        const saved=data?.products.find(product=>product.path===path);
+        if (saved) {
+          const gallery=await fetchJson('/data/gallery/'+(Number(saved.id)%32)+'.json').catch(()=>null);
+          const images=(gallery?.[saved.id]||[saved.image]).map(url=>new URL(url,'https://findspreadsheet.com').href);
+          item={...saved,images};
+        }
+      }
+    }
+    const gallery: string[] = [...new Set<string>(item?.images?.length ? item.images : item?.image ? [item.image] : [])];
+    if (!item?.title || !gallery.length) {
+      status.textContent='This product is unavailable in the USFans spreadsheet.';
+      return;
+    }
+    const id = weidianId(item.productId);
+    status.textContent=snapshot?'Showing FindSpreadsheet snapshot data.':'';
+    pick('product-detail').hidden=false;
+    pick('product-name').textContent=item.title;
+    document.title=item.title+' | USFans Sheet Lab';
+    pick('detail-id').textContent=id?'Weidian ID '+id:'FindSpreadsheet listing';
+    function setPrice(amount: string) {
+      const price = pick('detail-price');
+      if (amount) {
+        price.dataset.priceCny = amount;
+        pick('source-price').dataset.sourcePriceCny = amount;
+      } else price.textContent = 'Price unavailable';
+    }
+    setPrice(item.price);
+    source.href='https://findspreadsheet.com'+path;
+    const offers=purchaseOptions(item);
+    renderPlatforms(offers,offers.direct?offers.href:source.href);
+    if (seed) {
+      photos = gallery;
+      currentPhoto = 0;
+      imageChoices.push(...pick('thumbs').querySelectorAll<HTMLButtonElement>('button'));
+      imageChoices.forEach((button, index) => button.addEventListener('click', () => selectPhoto(index)));
+      pick('gallery-arrows').hidden = photos.length < 2;
+      void liveProduct().then(live => {
+        if (weidianId(live.productId) !== id) return;
+        if (live.price) setPrice(live.price);
+        const liveOffers = purchaseOptions(live);
+        if (liveOffers.href !== offers.href) renderPlatforms(liveOffers, liveOffers.href);
+        const merged = [...new Set<string>([...photos, ...(live.images ?? [])])];
+        if (merged.length > photos.length) {
+          renderGallery(merged, item.title, primary.src);
+          renderDetailPhotos(merged);
+        }
+      }).catch(() => {});
+    } else {
+      renderGallery(gallery, item.title);
+      renderDetailPhotos(gallery);
+    }
+    void loadVariants(id, gallery, item.options);
+    void showQC(id, item.savedQC, item.qcDate);
+  }
+  load();
+</script>

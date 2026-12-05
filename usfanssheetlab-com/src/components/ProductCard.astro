@@ -1,0 +1,8 @@
+---
+import { formatPrice } from '../lib/preferences.mjs';
+const { item } = Astro.props;
+---
+<a class="product-card" href={'/product/?source=' + encodeURIComponent(item.path)}>
+  <img src={item.image} alt="" loading="lazy" width="300" height="264" />
+  <div class="card-copy"><strong>{item.title}</strong>{item.price && <span data-price-cny={item.price}>{formatPrice(item.price)}</span>}</div>
+</a>

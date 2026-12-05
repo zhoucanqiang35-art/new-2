@@ -1,0 +1,41 @@
+---
+import FaqQuestions from './FaqQuestions.astro';
+import { faqTopics } from '../lib/faq-data.mjs';
+const { home = false } = Astro.props;
+---
+{home ? (
+  <section class="shell section faq" id="faq" aria-labelledby="home-faq-title">
+    <div class="section-heading">
+      <h2 id="home-faq-title">USFans spreadsheet FAQ</h2>
+      <a href="/faq/">Read the full FAQ</a>
+    </div>
+    <div class="faq-grid">
+      {faqTopics.map(topic => <details class="faq-topic" id={topic.id}>
+        <summary>{topic.title}</summary>
+        <FaqQuestions entries={topic.entries} />
+      </details>)}
+    </div>
+  </section>
+) : (
+  <div class="faq-directory">
+    <nav class="faq-topics" aria-label="FAQ topics">
+      {faqTopics.map(topic => <a href={'#'+topic.id}>{topic.title}</a>)}
+    </nav>
+    {faqTopics.map(topic => <section class="faq-topic-section" id={topic.id}>
+      <h2>{topic.title}</h2>
+      <FaqQuestions entries={topic.entries} />
+    </section>)}
+  </div>
+)}
+<script>
+  function openLinkedQuestion() {
+    const id=location.hash.slice(1);
+    const target=id ? document.getElementById(id) : null;
+    if (!(target instanceof HTMLDetailsElement)) return;
+    const topic=target.closest('.faq-topic');
+    if (topic instanceof HTMLDetailsElement) topic.open=true;
+    target.open=true;
+  }
+  openLinkedQuestion();
+  addEventListener('hashchange',openLinkedQuestion);
+</script>

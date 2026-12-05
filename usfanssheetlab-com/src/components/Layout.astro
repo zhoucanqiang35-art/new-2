@@ -1,0 +1,45 @@
+---
+import { brand } from '../lib/platform.mjs';
+import Preferences from './Preferences.astro';
+import '../styles/site.css';
+const { title, description = 'Browse the USFans spreadsheet, search FindSpreadsheet listings and review available QC photos before opening the matching USFans product.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, brand.origin);
+const nav = [
+  { href: '/catalog/', text: 'Spreadsheet', pages: ['/catalog/', '/product/'] },
+  { href: '/image-search/', text: 'Image Search', pages: ['/image-search/'] },
+  { href: '/guide/', text: 'Buying Guide', pages: ['/guide/'] },
+  { href: '/faq/', text: 'FAQ', pages: ['/faq/'] },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101d30" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/brand/usfans.webp', brand.origin)} />
+</head>
+<body>
+  <header class="header">
+    <div class="shell bar">
+      <a href="/" class="brand"><img src="/brand/usfans.webp" alt="" width="34" height="34" /> <span>USFans <i>Sheet Lab</i></span></a>
+      <nav aria-label="Main navigation">
+        {nav.map(item => <a href={item.href} aria-current={item.pages.includes(Astro.url.pathname) ? 'page' : undefined}>{item.text}</a>)}
+      </nav>
+      <div class="header-actions">
+        <Preferences />
+        <a href={brand.join} class="button join" rel="sponsored noopener" target="_blank">Join USFans</a>
+      </div>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="/">USFans <i>Sheet Lab</i></a><p>Independent FindSpreadsheet directory. Orders and customer support are handled by USFans. Registration uses a referral link.</p><a href="https://findspreadsheet.com/">FindSpreadsheet</a></div></footer>
+</body>
+</html>

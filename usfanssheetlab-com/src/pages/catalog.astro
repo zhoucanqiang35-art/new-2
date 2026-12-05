@@ -1,0 +1,109 @@
+---
+import Layout from '../components/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import preview from '../data/preview.json';
+import { categories } from '../lib/source.mjs';
+---
+<Layout title="Browse the USFans Spreadsheet | USFans Sheet Lab">
+  <section class="shell page">
+    <p class="eyebrow">FindSpreadsheet catalog</p><h1>Browse the spreadsheet<span>.</span></h1>
+    <p class="intro">Search by product name or Weidian ID. Prices are converted from FindSpreadsheet’s CNY reference prices.</p>
+    <div class="catalog-controls">
+    <form class="search" id="catalog-search"><label class="sr" for="catalog-query">Search products</label><input id="catalog-query" name="q" type="search" placeholder="Try “sneakers”, “hoodie” or 7869640565" maxlength="120" /><button class="button">Search</button></form>
+    <div class="categories" id="catalog-categories">{Object.entries(categories).map(([id,label]) => <a data-category={id} href={id==='all'?'/catalog/':'/catalog/?category='+id}>{label}</a>)}</div>
+    <div class="filters"><label for="sort">Sort by</label><select id="sort"><option value="latest">Latest</option><option value="popular">Popular</option><option value="price-low">Price low to high</option><option value="price-high">Price high to low</option></select></div>
+    </div>
+    <p id="catalog-status" class="notice" role="status"></p>
+    <div class="grid catalog-grid" id="catalog-results">{preview.initial.map(item=><ProductCard item={item}/>)}</div>
+    <div class="pagination"><a id="previous" aria-disabled="true">Previous</a><a id="next" aria-disabled="true">Next</a></div>
+    <noscript><p><a href="https://findspreadsheet.com/AllProducts/">Open the full FindSpreadsheet catalog</a></p></noscript>
+  </section>
+</Layout>
+<script>
+  import { catalogFilters, catalogUrl, snapshotPage } from '../lib/paging.mjs';
+  import { fetchJson, makeCard, readSnapshot } from '../lib/client.mjs';
+  const initial = catalogFilters(new URLSearchParams(location.search));
+  const query = document.querySelector<HTMLInputElement>('#catalog-query')!;
+  const sort = document.querySelector<HTMLSelectElement>('#sort')!;
+  const status = document.querySelector('#catalog-status')!;
+  const results = document.querySelector('#catalog-results')!;
+  const next = document.querySelector<HTMLAnchorElement>('#next')!;
+  const previous = document.querySelector<HTMLAnchorElement>('#previous')!;
+  let page = initial.page;
+  let request = 0;
+  query.value = initial.q;
+  sort.value = initial.sort;
+
+  function filters() {
+    return { q: query.value.trim(), category: initial.category, sort: sort.value, page };
+  }
+
+  function syncCategories() {
+    document.querySelectorAll<HTMLAnchorElement>('[data-category]').forEach(link => {
+      const category = link.dataset.category!;
+      if (category === initial.category) link.setAttribute('aria-current', 'true');
+      link.href = catalogUrl({ ...filters(), category, page: 1 });
+    });
+  }
+
+  function setPageLink(link: HTMLAnchorElement, target: number, enabled: boolean) {
+    if (enabled) {
+      link.removeAttribute('aria-disabled');
+      link.href = catalogUrl({ ...filters(), page: target });
+    } else {
+      link.setAttribute('aria-disabled', 'true');
+      link.removeAttribute('href');
+    }
+  }
+
+  function show(products, prev, more, note) {
+    results.replaceChildren(...products.map(makeCard));
+    setPageLink(previous, page - 1, prev);
+    setPageLink(next, page + 1, more);
+    status.textContent = 'Page ' + page + ' · ' + (products.length
+      ? products.length + (products.length === 1 ? ' product' : ' products')
+      : 'No matching products') + (note ? ' · ' + note : '');
+  }
+
+  async function load({ updateUrl = true, keepInitial = false } = {}) {
+    const id = ++request;
+    const current = filters();
+    if (updateUrl) history.replaceState(null, '', catalogUrl(current));
+    syncCategories();
+    if (!keepInitial) {
+      setPageLink(previous, page - 1, false);
+      setPageLink(next, page + 1, false);
+      status.textContent = 'Loading products…';
+    }
+    const search = new URLSearchParams({ ...current, page: String(page) });
+    try {
+      const data = await fetchJson('/api/catalog?' + search.toString());
+      if (id !== request || (keepInitial && data.snapshot)) return;
+      show(data.products, data.hasPrev, data.hasNext, data.snapshot
+        ? 'FindSpreadsheet catalog prices with snapshot fallback' : 'Live FindSpreadsheet data');
+    } catch {
+      if (keepInitial || id !== request) return;
+      try {
+        const snapshot = await readSnapshot();
+        const data = snapshotPage(snapshot.products, current);
+        const note = current.sort === 'popular' && snapshot.viewsCheckedAt
+          ? 'FindSpreadsheet popularity snapshot · ' + snapshot.viewsCheckedAt.slice(0, 10)
+          : 'FindSpreadsheet price snapshot · ' + (snapshot.priceCheckedAt || snapshot.updated).slice(0, 10);
+        if (id === request) show(data.products, data.hasPrev, data.hasNext, note);
+      } catch {
+        if (id === request) status.textContent = 'Products are temporarily unavailable. Please reload or visit FindSpreadsheet.';
+      }
+    }
+  }
+
+  document.querySelector('#catalog-search')!.addEventListener('submit', event => {
+    event.preventDefault();
+    page = 1;
+    void load();
+  });
+  sort.addEventListener('change', () => {
+    page = 1;
+    void load();
+  });
+  void load({ updateUrl: false, keepInitial: results.hasAttribute('data-initial') });
+</script>

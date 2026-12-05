@@ -1,0 +1,116 @@
+---
+import Layout from '../components/Layout.astro';
+import BuyingSteps from '../components/BuyingSteps.astro';
+import FaqTopics from '../components/FaqTopics.astro';
+import ProductCard from '../components/ProductCard.astro';
+import SearchForm from '../components/SearchForm.astro';
+import data from '../data/preview.json';
+import { categories } from '../lib/source.mjs';
+const items = data.products;
+const schema = {'@context':'https://schema.org','@type':'WebSite',name:'USFans Sheet Lab',url:'https://usfanssheetlab.com/'};
+---
+<Layout title="USFans Spreadsheet | Finds, QC Photos & Buying Guide">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="masthead">
+    <div class="shell masthead-inner">
+      <div>
+        <h1>USFans <span>Spreadsheet</span></h1>
+        <p>Find products by name, Weidian ID or photo.</p>
+      </div>
+      <div class="discovery-tools">
+        <SearchForm />
+        <a class="secondary-button" href="/image-search/">Search by image</a>
+      </div>
+    </div>
+  </section>
+  <section class="shell section home-featured" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <h2 id="featured-title">Featured finds</h2>
+      <a href="/catalog/">View all products</a>
+    </div>
+    <div class="featured-carousel" aria-label="Featured finds">
+      <div class="featured-track" id="featured-track" tabindex="0">
+        {items.map(item => <ProductCard item={item}/>)}
+      </div>
+      <div class="carousel-controls" aria-controls="featured-track">
+        <button type="button" data-carousel="previous">Previous</button>
+        <button type="button" data-carousel="pause">Pause</button>
+        <button type="button" data-carousel="next">Next</button>
+      </div>
+    </div>
+  </section>
+  <section class="shell home-categories" aria-labelledby="category-title">
+    <h2 id="category-title">Browse categories</h2>
+    <ul>
+      {Object.entries(categories).map(([key, label]) =>
+        <li><a href={key === 'all' ? '/catalog/' : '/catalog/?category=' + key}>{label}</a></li>
+      )}
+    </ul>
+  </section>
+  <div class="shell home-buying"><BuyingSteps home /></div>
+  <FaqTopics home />
+</Layout>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('.featured-carousel')!;
+  const track = document.querySelector<HTMLElement>('#featured-track')!;
+  const pause = carousel.querySelector<HTMLButtonElement>('[data-carousel="pause"]')!;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const originals = [...track.children];
+  for (const card of originals) {
+    const clone = card.cloneNode(true) as HTMLAnchorElement;
+    clone.tabIndex = -1;
+    clone.setAttribute('aria-hidden','true');
+    track.append(clone);
+  }
+
+  let playing = !motion.matches;
+  let inside = false;
+  let holdUntil = 0;
+  let previousFrame = 0;
+  let position = 0;
+  const hold = (ms:number) => { holdUntil=performance.now()+ms; };
+  const signed = (value:number) => document.documentElement.dir==='rtl' ? -value : value;
+  let cardStep = 0;
+  const resize = new ResizeObserver(() => {
+    cardStep = originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+    previousFrame=0;
+  });
+  resize.observe(track);
+  function slide(direction:number) {
+    hold(1100);
+    const distance = cardStep;
+    const length = distance*originals.length;
+    if(!length) return;
+    const current = Math.abs(track.scrollLeft);
+    const wrapped = (current+length)%length;
+    if(direction===-1 && wrapped<distance) track.scrollLeft=signed(wrapped+length);
+    else if(current>=length) track.scrollLeft=signed(wrapped);
+    const to = Math.abs(track.scrollLeft)+distance*direction;
+    track.scrollTo({left:signed(to),behavior:motion.matches?'instant':'smooth'});
+  }
+  function tick(now:number) {
+    if(!playing || inside || now<holdUntil || document.hidden) previousFrame=0;
+    else {
+      const length = cardStep*originals.length;
+      if(length) {
+        if(!previousFrame) position=Math.abs(track.scrollLeft)%length;
+        else position=(position+Math.min(50,now-previousFrame)*0.042)%length;
+        track.scrollLeft=signed(position);
+      }
+      previousFrame=now;
+    }
+    requestAnimationFrame(tick);
+  }
+  function updatePause() { pause.textContent=playing?'Pause':'Play'; }
+  carousel.querySelector('[data-carousel="previous"]')!.addEventListener('click',()=>slide(-1));
+  carousel.querySelector('[data-carousel="next"]')!.addEventListener('click',()=>slide(1));
+  pause.addEventListener('click',()=>{playing=!playing;previousFrame=0;updatePause();});
+  track.addEventListener('focusin',()=>{inside=true;});
+  track.addEventListener('focusout',event=>{inside=track.contains(event.relatedTarget as Node);});
+  track.addEventListener('pointerdown',()=>hold(2600),{passive:true});
+  track.addEventListener('wheel',()=>hold(2000),{passive:true});
+  motion.addEventListener('change',()=>{playing=!motion.matches;updatePause();});
+  updatePause();
+  requestAnimationFrame(tick);
+</script>

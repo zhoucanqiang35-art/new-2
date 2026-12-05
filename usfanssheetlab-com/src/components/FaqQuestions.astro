@@ -1,0 +1,17 @@
+---
+const { entries } = Astro.props;
+---
+<div class="faq-questions">
+  {entries.map(([id, question, , answer, , ...links]) => <details class="faq-question" id={id}>
+    <summary>{question}</summary>
+    <div class="faq-answer">
+      <p>{answer}</p>
+      {links.length > 0 && <ul class="faq-sources">
+        {links.map(([label, href]) => {
+          const external = href.startsWith('https://');
+          return <li><a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{label}</a></li>;
+        })}
+      </ul>}
+    </div>
+  </details>)}
+</div>
