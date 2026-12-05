@@ -10,6 +10,7 @@ import '../styles/festival.css';
 import '../styles/lab.css';
 const { title, description, page = '' } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname);
+const analyticsId = 'G-ZFCWPBHV30';
 const links = [['home','/',''],['spreadsheet','/spreadsheet/','spreadsheet'],['imageSearch','/image-search/','image-search'],['buyingGuide','/how-to-buy/','how-to-buy'],['faq','/faq/','faq']];
 const schemaUrl = canonical ? new URL(canonical) : null;
 const schemaName = title.split(/ \| | — /)[0];
@@ -30,6 +31,20 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {isProduction && Astro.url.pathname === '/' && <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />}
+  {isProduction && <script is:inline define:vars={{ analyticsId }}>
+    if (window.location.hostname === 'hipobuyspreadsheetlab.com') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', analyticsId, { page_location: window.location.origin + window.location.pathname });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+      document.head.append(tag);
+    }
+  </script>}
   {(!isProduction || !canonical) && <meta name="robots" content="noindex, follow" />}
   {canonical && <link rel="canonical" href={canonical} />}
   <meta name="description" content={description} />
