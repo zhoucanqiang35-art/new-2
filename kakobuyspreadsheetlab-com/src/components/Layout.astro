@@ -10,6 +10,8 @@ import "../styles/lab.css";
 const { compactHome = false, catalogView = false, title = "Kakobuy Spreadsheet | Kakobuy Spreadsheet Lab", description = "Browse FindSpreadsheet product finds, check warehouse reference photos and open Weidian listings on Kakobuy." } = Astro.props;
 const production = process.env.KAKOBUY_LAB_PRODUCTION === "1";
 const canonical = new URL(Astro.url.pathname, "https://kakobuyspreadsheetlab.com").href;
+const analyticsId = "G-0ZWG4G3EXN";
+const bingVerification = "E34A6C20A8A058592D1DC4B20523F6CB";
 const navigation = [
   ["Home", "/"],
   ["Browse finds", "/browse/"],
@@ -38,6 +40,20 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content={production ? "index, follow" : "noindex, nofollow"} />
   {production && <link rel="canonical" href={canonical} />}
+  {production && Astro.url.pathname === "/" && <meta name="msvalidate.01" content={bingVerification} />}
+  {production && <script is:inline define:vars={{ analyticsId }}>
+    if (location.hostname === "kakobuyspreadsheetlab.com") {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", analyticsId);
+
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(analyticsId);
+      document.head.append(tag);
+    }
+  </script>}
   <meta name="description" content={description} />
   <meta name="theme-color" content="#fffafd" />
   <link rel="icon" href="/favicon.ico" />
