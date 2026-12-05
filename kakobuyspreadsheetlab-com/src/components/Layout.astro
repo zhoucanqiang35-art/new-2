@@ -42,7 +42,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
   {production && <link rel="canonical" href={canonical} />}
   {production && Astro.url.pathname === "/" && <meta name="msvalidate.01" content={bingVerification} />}
   {production && <script is:inline define:vars={{ analyticsId }}>
-    if (location.hostname === "kakobuyspreadsheetlab.com") {
+    if (["kakobuyspreadsheetlab.com", "www.kakobuyspreadsheetlab.com"].includes(location.hostname)) {
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       gtag("js", new Date());
