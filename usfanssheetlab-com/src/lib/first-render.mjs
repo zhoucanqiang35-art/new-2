@@ -1,4 +1,6 @@
 import { load } from 'cheerio/slim';
+import { brand } from './platform.mjs';
+import { allowIndexing, productCanonical } from './seo.mjs';
 import { catalogFilters, catalogUrl, snapshotPage } from './paging.mjs';
 import { formatPrice } from './preferences.mjs';
 import { purchaseOptions } from './purchase-options.mjs';
@@ -9,9 +11,16 @@ function htmlResponse($, template, status = template.status) {
   headers.delete('content-length');
   headers.delete('content-encoding');
   headers.delete('etag');
+  if (!$('meta[name="robots"]').length) headers.delete('x-robots-tag');
   headers.set('content-type', 'text/html; charset=utf-8');
   headers.set('cache-control', 'no-cache');
   return new Response($.html(), { status, headers });
+}
+
+export async function renderLandingPage(template, url) {
+  const $ = load(await template.text());
+  allowIndexing($, url, brand.origin + url.pathname);
+  return htmlResponse($, template);
 }
 
 function addProductCard($, item, index) {
@@ -29,6 +38,9 @@ function addProductCard($, item, index) {
 export async function renderCatalogPage(template, url, catalog) {
   const $ = load(await template.text());
   const filters = catalogFilters(url.searchParams);
+  if (!filters.q && filters.category === 'all' && filters.sort === 'latest' && filters.page === 1) {
+    allowIndexing($, url, brand.origin + '/catalog/');
+  }
   const { products, hasPrev, hasNext } = snapshotPage(catalog.values(), filters);
   $('#catalog-query').attr('value', filters.q);
   $('#sort option').filter((_, option) => $(option).val() === filters.sort).attr('selected', 'selected');
@@ -86,6 +98,10 @@ export async function renderProductPage(template, url, catalog, env) {
       : 'Select a product from the spreadsheet.');
     return htmlResponse($, template, url.searchParams.has('source') ? 404 : 200);
   }
+
+  const canonical = productCanonical(path);
+  $('link[rel="canonical"]').attr('href', canonical);
+  allowIndexing($, url, canonical);
 
   const [galleries, purchaseGalleries, specs, qc] = await Promise.all([
     loadJson(env, url, '/data/gallery/' + (Number(item.id) % 32) + '.json'),

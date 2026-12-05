@@ -2,7 +2,9 @@ import { categories, origin, parseList, parseProduct, safeImage, sourcePath } fr
 import { catalogPageSize } from './paging.mjs';
 import { normalizeSpecs } from './specs.mjs';
 import { usfansListing, weidianId } from './purchase-options.mjs';
-import { renderCatalogPage, renderProductPage } from './first-render.mjs';
+import { renderCatalogPage, renderLandingPage, renderProductPage } from './first-render.mjs';
+import { brand } from './platform.mjs';
+import { landingPaths, sitemap } from './seo.mjs';
 const catalogPath = '/AllProducts/';
 const json = (data, status = 200) => Response.json(data, {
   status, headers: { 'cache-control': status === 200 ? 'public, max-age=120' : 'no-store', 'x-robots-tag':'noindex, nofollow' },
@@ -178,22 +180,56 @@ async function qc(url, env) {
   }
 }
 const handlers = {'/api/catalog':browse, '/api/product':detail, '/api/specs':specs, '/api/qc':qc};
+
+async function siteResponse(request, url, env) {
+  const canRead = request.method === 'GET' || request.method === 'HEAD';
+  if (!canRead) return env.ASSETS.fetch(request);
+
+  const primary = url.origin === brand.origin;
+  if (url.hostname === 'www.' + new URL(brand.origin).hostname) {
+    return Response.redirect(brand.origin + url.pathname + url.search, 301);
+  }
+  if (url.pathname === '/robots.txt' && primary) {
+    return new Response('User-agent: *\nAllow: /\n\nSitemap: ' + brand.origin + '/sitemap.xml\n', {
+      headers: { 'content-type': 'text/plain; charset=utf-8' },
+    });
+  }
+  if (url.pathname === '/sitemap.xml') {
+    if (!primary) return new Response('Not found', { status: 404 });
+    const catalog = await readCatalog(env, url);
+    return catalog ? sitemap(catalog) : new Response('Catalog snapshot unavailable', { status: 503 });
+  }
+
+  const page = url.pathname === '/catalog/' ? renderCatalogPage
+    : url.pathname === '/product/' ? renderProductPage : null;
+  const landing = primary && landingPaths.includes(url.pathname);
+  if (!page && !landing) return env.ASSETS.fetch(request);
+
+  const assetRequest = request.method === 'HEAD' ? new Request(url) : request;
+  const [template, catalog] = await Promise.all([
+    env.ASSETS.fetch(assetRequest),
+    page ? readCatalog(env, url) : null,
+  ]);
+  if (template.ok) {
+    try {
+      if (page && catalog) return await page(template.clone(), url, catalog, env);
+      if (landing && !page) return await renderLandingPage(template.clone(), url);
+    } catch (error) {
+      console.warn('Could not render catalog content', String(error));
+    }
+  }
+  return template;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const handler = handlers[url.pathname];
+    const handler = Object.hasOwn(handlers, url.pathname) ? handlers[url.pathname] : null;
     if (!handler) {
-      const page = url.pathname === '/catalog/' ? renderCatalogPage
-        : url.pathname === '/product/' ? renderProductPage : null;
-      if (page && request.method === 'GET') {
-        const [template, catalog] = await Promise.all([env.ASSETS.fetch(request), readCatalog(env, url)]);
-        if (template.ok && catalog) {
-          try { return await page(template.clone(), url, catalog, env); }
-          catch (error) { console.warn('Could not render catalog content', String(error)); }
-        }
-        return template;
-      }
-      return env.ASSETS.fetch(request);
+      const response = await siteResponse(request, url, env);
+      return request.method === 'HEAD'
+        ? new Response(null, { status: response.status, headers: response.headers })
+        : response;
     }
     if (request.method !== 'GET') return json({error:'Method not allowed'},405);
     try { return await handler(url, env); }
