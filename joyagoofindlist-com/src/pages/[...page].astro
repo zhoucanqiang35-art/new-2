@@ -32,6 +32,25 @@ const preview = process.env.CF_PAGES_BRANCH !== 'main';
 <meta charset="utf-8"/>
 <meta name="google" content="notranslate"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+{!preview && (
+  <script is:inline>
+    if (location.hostname === 'joyagoofindlist.com' || location.hostname === 'www.joyagoofindlist.com') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      const measurementId = 'G-Q6B82RRJHR';
+      const pageUrl = new URL(location.href);
+      pageUrl.searchParams.delete('q');
+
+      gtag('js', new Date());
+      gtag('config', measurementId, { page_location: pageUrl.href });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+    }
+  </script>
+)}
 <meta name="robots" content={preview ? 'noindex,nofollow' : 'index,follow'}/>
 <meta name="description" content={mode === 'faq' ? m.faqIntro : "Explore the Joyagoo Spreadsheet with Findspreadsheet products, item photos, estimated prices and available warehouse QC."}/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
