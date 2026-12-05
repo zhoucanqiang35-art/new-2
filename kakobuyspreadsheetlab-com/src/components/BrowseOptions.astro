@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+import { catalogAgents, defaultCatalogAgent } from "../lib/agents";
+---
+<div class="browse-preferences">
+  <button id="saved-only" class="browse-control saved-toggle" type="button" aria-pressed="false" aria-label="Show saved products" title="Show saved products" hidden>
+    <Icon name="heart" size={20} /><span id="saved-count" hidden></span>
+  </button>
+  <details class="market-options" id="market-options">
+    <summary class="browse-control" aria-label="Choose shopping agent">
+      <img id="market-logo" src={defaultCatalogAgent.logo} width="18" height="18" alt="" />
+      <strong id="market-agent">Kakobuy</strong><Icon name="chevron" size={16} />
+    </summary>
+    <div class="market-menu">
+      <fieldset><legend>Shopping agent</legend>
+        <div class="market-agents">
+          {catalogAgents.map(({label, logo}) => (
+            <button type="button" data-agent={label} aria-pressed={label === defaultCatalogAgent.label}>
+              {logo ? <img src={logo} alt="" width="18" height="18" loading="lazy" /> : <Icon name="box" size={18} />}
+              <span>{label}</span><span class="agent-check" aria-hidden="true">✓</span>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </details>
+</div>

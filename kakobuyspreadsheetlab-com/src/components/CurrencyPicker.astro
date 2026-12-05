@@ -1,0 +1,22 @@
+---
+import exchange from "../lib/currency-rates.json";
+---
+<div class="currency-picker picker" data-i18n-ignore>
+  <button id="open-currency" class="button button-small language-button" type="button" aria-expanded="false" aria-controls="currency-dialog" aria-haspopup="dialog" aria-label="Currency: USD">
+    <span id="current-currency">USD</span>
+    <svg class="language-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+  </button>
+  <div id="currency-dialog" class="language-dialog" role="dialog" aria-labelledby="currency-title" hidden>
+    <div class="agent-dialog-header">
+      <h2 id="currency-title">Currency</h2>
+      <button id="close-currency" class="agent-close" type="button" aria-label="Close currency picker">×</button>
+    </div>
+    <div class="language-options option-grid">
+      {Object.keys(exchange.rates).map((code) => <button class="option-tile" type="button" data-currency={code} aria-pressed={code === "USD"}>{code}</button>)}
+    </div>
+    <p class="market-rate-note">Reference rates <time datetime={exchange.date}>{exchange.date}</time></p>
+  </div>
+</div>
+<script>
+  import "../lib/currency-picker";
+</script>

@@ -1,0 +1,214 @@
+---
+import Layout from "../components/Layout.astro";
+---
+<Layout title="Product details | Kakobuy Spreadsheet Lab">
+  <div class="shell section utility">
+    <a class="inline-arrow" href="/browse/">← Back to finds</a>
+    <p id="detail-status" class="notice" role="status">Loading the product…</p>
+    <div id="product" hidden>
+      <div class="detail-grid">
+        <div>
+          <div class="gallery">
+            <img id="main-photo" alt="" width="620" height="620" />
+            <div class="gallery-controls"><button id="gallery-prev" class="button button-outline" type="button" aria-label="Previous photo">←</button><span id="gallery-count" aria-live="polite"></span><button id="gallery-next" class="button button-outline" type="button" aria-label="Next photo">→</button></div>
+          </div>
+          <div id="thumbnails" class="thumbs" aria-label="Product photos"></div>
+          <p id="gallery-note" class="muted"></p>
+        </div>
+        <div class="detail-copy">
+          <p class="kicker"><span class="dot"></span> <span id="detail-category"></span> / WEIDIAN</p>
+          <h1 id="detail-title"></h1>
+          <p id="detail-price"></p>
+          <p id="detail-id" class="muted"></p>
+          <p class="muted">Confirm the latest price, options and availability on Kakobuy.</p>
+          <div class="detail-actions">
+            <a id="buy" class="button" target="_blank" rel="noopener">Buy on Kakobuy ↗</a>
+            <a id="source" class="button button-outline" target="_blank" rel="noopener">FindSpreadsheet listing ↗</a>
+          </div>
+          <details class="agent-panel picker">
+            <summary class="button button-small language-button agent-trigger">Other shopping agents <span id="agent-count"></span><span class="agent-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="agent-menu">
+              <div class="agent-import">
+                <button id="copy-seller-link" class="button button-small button-outline" type="button">Copy Weidian link</button>
+                <input id="manual-seller-link" type="url" readonly hidden aria-labelledby="copy-seller-link" />
+                <p id="copy-seller-status" role="status"></p>
+              </div>
+              <ul id="agent-links" class="agent-links option-grid"></ul>
+            </div>
+          </details>
+          <section class="seller-photo-panel" aria-labelledby="seller-photo-title">
+            <div class="seller-photo-heading">
+              <h2 id="seller-photo-title">Seller options</h2>
+              <a id="seller-listing" class="inline-arrow" target="_blank" rel="noopener">See the original listing ↗</a>
+            </div>
+            <p id="seller-photo-status" class="muted" role="status">Loading seller options…</p>
+            <div id="seller-photos" hidden></div>
+          </section>
+        </div>
+      </div>
+      <section class="qc-panel" aria-labelledby="detail-qc-title">
+        <h2 id="detail-qc-title">Warehouse QC photos</h2>
+        <p id="detail-qc-status" role="status">Checking the preview records…</p>
+        <div id="detail-qc-images" class="qc-photos"></div>
+        <a id="finder" class="inline-arrow" href="/qc/">Open QC Finder →</a>
+      </section>
+      <section class="related-products" id="related-products" aria-labelledby="related-title" hidden>
+        <div class="section-heading">
+          <h2 id="related-title">Related products</h2>
+          <a id="related-category" class="inline-arrow" href="/browse/">Browse category ↗</a>
+        </div>
+        <div id="related-results" class="products"></div>
+      </section>
+    </div>
+  </div>
+</Layout>
+<script>
+  import {buyUrl, categoryLabel, galleryPhotos, getData, priceLabel, sellerUrl, sourceUrl, type Product} from "../lib/catalog";
+  import {showListingPhotos, showQc} from "../lib/qc";
+  import {markPrice} from "../lib/currency-picker";
+  import {otherAgentLinks} from "../lib/agents";
+  import {productCard} from "../lib/product-card";
+  import {clearSellerSelection, showSellerPhotos} from "../lib/seller-photos";
+
+  const status = document.querySelector<HTMLElement>("#detail-status")!;
+  const item = new URLSearchParams(location.search).get("id") ?? "";
+  const photo = document.querySelector<HTMLImageElement>("#main-photo")!;
+  const thumbnails = document.querySelector<HTMLElement>("#thumbnails")!;
+  const previous = document.querySelector<HTMLButtonElement>("#gallery-prev")!;
+  const next = document.querySelector<HTMLButtonElement>("#gallery-next")!;
+  const counter = document.querySelector<HTMLElement>("#gallery-count")!;
+  const agentPanel = document.querySelector<HTMLDetailsElement>(".agent-panel")!;
+  const agentButton = agentPanel.querySelector("summary")!;
+  document.addEventListener("click", event => {
+    if (event.target instanceof Node && !agentPanel.contains(event.target)) agentPanel.open = false;
+  });
+  agentPanel.addEventListener("keydown", event => {
+    if (event.key === "Escape" && agentPanel.open) {
+      agentPanel.open = false;
+      agentButton.focus();
+    }
+  });
+
+  if (!/^\d{5,20}$/.test(item)) status.textContent = "Choose a product from the catalog.";
+  else void getData<Product[]>("catalog.json").then(async products => {
+    const p = products.find(product => product.weidianId === item);
+    if (!p) {
+      status.textContent = "This listing is outside the preview catalog.";
+      return;
+    }
+    document.title = p.name + " | Kakobuy Spreadsheet Lab";
+    const heading = document.querySelector<HTMLElement>("#detail-title")!;
+    heading.dataset.productName = p.weidianId;
+    heading.textContent = p.name;
+    photo.dataset.productPhoto = p.weidianId;
+    document.querySelector("#detail-category")!.textContent = categoryLabel(p.category);
+    const amount = document.querySelector<HTMLElement>("#detail-price")!;
+    amount.textContent = priceLabel(p.price);
+    markPrice(amount, p.price, p.weidianId);
+    document.querySelector("#detail-id")!.textContent = "Weidian item #" + item;
+    document.querySelector<HTMLAnchorElement>("#buy")!.href = buyUrl(item);
+    document.querySelector<HTMLAnchorElement>("#source")!.href = sourceUrl(p);
+    document.querySelector<HTMLAnchorElement>("#finder")!.href = "/qc/?id=" + item;
+    const originalListing = sellerUrl(item);
+    document.querySelector<HTMLAnchorElement>("#seller-listing")!.href = originalListing;
+    const manualLink = document.querySelector<HTMLInputElement>("#manual-seller-link")!;
+    const copyStatus = document.querySelector<HTMLElement>("#copy-seller-status")!;
+    manualLink.value = originalListing;
+    document.querySelector<HTMLButtonElement>("#copy-seller-link")!.addEventListener("click", async () => {
+      copyStatus.textContent = "";
+      try {
+        await navigator.clipboard.writeText(originalListing);
+        manualLink.hidden = true;
+        copyStatus.textContent = "Link copied.";
+      } catch {
+        manualLink.hidden = false;
+        manualLink.focus();
+        manualLink.select();
+      }
+    });
+    const gallery = galleryPhotos(p).catch(() => {
+      document.querySelector("#gallery-note")!.textContent = "Additional listing photos could not load.";
+      return [p.image];
+    });
+    const agents = otherAgentLinks(p);
+    document.querySelector("#agent-count")!.textContent = "(" + agents.length + ")";
+    document.querySelector("#agent-links")!.replaceChildren(...agents.map(agent => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = agent.url;
+      link.target = "_blank";
+      link.className = "option-tile";
+      link.setAttribute("aria-label", agent.label);
+      link.dataset.i18nIgnore = "";
+      link.rel = "noopener";
+      const logo = new Image(20, 20);
+      logo.src = agent.logo;
+      logo.alt = "";
+      logo.loading = "lazy";
+      logo.addEventListener("error", () => logo.remove(), {once: true});
+      const label = document.createElement("span");
+      label.textContent = agent.label;
+      link.append(logo, label);
+      row.append(link);
+      return row;
+    }));
+
+    const price = Number(p.price);
+    const related = products.filter(product => product.weidianId !== item && product.category === p.category);
+    if (price > 0) {
+      const difference = (product: Product) => Number(product.price) > 0
+        ? Math.abs(Number(product.price) - price) : Infinity;
+      related.sort((left, right) => difference(left) - difference(right));
+    }
+    if (related.length) {
+      document.querySelector<HTMLAnchorElement>("#related-category")!.href = "/browse/?category=" + encodeURIComponent(p.category) + "#catalog";
+      document.querySelector("#related-results")!.replaceChildren(...related.slice(0, 8).map(product => productCard(product)));
+      document.querySelector<HTMLElement>("#related-products")!.hidden = false;
+    }
+    let pictures = [p.image];
+    let active = 0;
+    function select(index: number) {
+      clearSellerSelection();
+      active = (pictures.length + index) % pictures.length;
+      photo.src = pictures[active];
+      photo.alt = p!.name + " · product image " + (active + 1);
+      counter.textContent = (active + 1) + " / " + pictures.length;
+      previous.disabled = next.disabled = pictures.length < 2;
+      for (const [i, button] of Array.from(thumbnails.children).entries()) button.setAttribute("aria-pressed", String(i === active));
+    }
+    previous.onclick = () => select(active - 1);
+    next.onclick = () => select(active + 1);
+    photo.addEventListener("error", () => {
+      if (photo.src !== pictures[active]) select(active);
+      else if (photo.src !== p.image) photo.src = p.image;
+    });
+    select(0);
+    status.hidden = true;
+    document.querySelector<HTMLElement>("#product")!.hidden = false;
+    const qcStatus = document.querySelector<HTMLElement>("#detail-qc-status")!;
+    const qcGallery = document.querySelector<HTMLElement>("#detail-qc-images")!;
+    const verifiedQc = showQc(item, qcStatus, qcGallery);
+    pictures = await gallery;
+    thumbnails.replaceChildren(...pictures.map((url, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", "Show product photo " + (index + 1));
+      const image = new Image();
+      image.src = url;
+      image.alt = "";
+      image.loading = "lazy";
+      image.width = image.height = 58;
+      button.append(image);
+      button.onclick = () => select(index);
+      return button;
+    }));
+    select(active);
+    void showSellerPhotos(item, ({url, label}) => {
+      photo.src = url;
+      photo.alt = label ? p.name + " · " + label : p.name;
+      counter.textContent = "Seller option";
+      for (const button of thumbnails.children) button.setAttribute("aria-pressed", "false");
+    });
+    if (!(await verifiedQc)) showListingPhotos(qcStatus, qcGallery, pictures);
+  }).catch(() => { status.textContent = "The product could not load. Reload the page to try again."; });
+</script>

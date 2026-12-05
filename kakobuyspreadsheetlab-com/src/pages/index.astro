@@ -1,0 +1,47 @@
+---
+import Layout from "../components/Layout.astro";
+import Catalog from "../components/Catalog.astro";
+import Icon from "../components/Icon.astro";
+import ProductSearch from "../components/ProductSearch.astro";
+import Faq from "../components/Faq.astro";
+import BuyingGuide from "../components/BuyingGuide.astro";
+---
+
+<Layout compactHome title="Kakobuy Spreadsheet Lab | Image Search & QC Photos">
+  <section class="directory-hero" aria-labelledby="directory-title">
+    <div class="shell directory-hero-inner">
+      <div class="directory-intro">
+        <h1 id="directory-title">Kakobuy Spreadsheet <span data-i18n-ignore>Lab</span></h1>
+        <p class="directory-subtitle">Find products for your next Kakobuy haul.</p>
+      </div>
+      <div class="directory-actions">
+        <ProductSearch home />
+        <a class="lab-tool" href="/image-search/">
+          <span class="lab-tool-icon"><Icon name="image" size={24} /></span>
+          <span><strong>Image search</strong><span>Upload a photo to find similar products.</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Catalog />
+
+  <BuyingGuide home />
+
+  <section class="shell section faq" aria-labelledby="faq-title">
+    <div class="section-heading"><h2 id="faq-title">Kakobuy spreadsheet FAQ</h2><a href="/faq/" class="inline-arrow">See all FAQs</a></div>
+    <Faq home />
+  </section>
+</Layout>
+
+<script>
+  const compactViewport = matchMedia("(max-width: 680px)");
+  const firstGuideStep = document.querySelector<HTMLDetailsElement>("#buying-guide .guide-steps details");
+
+  function setGuideDefault() {
+    if (firstGuideStep) firstGuideStep.open = !compactViewport.matches;
+  }
+
+  compactViewport.addEventListener("change", setGuideDefault);
+  setGuideDefault();
+</script>
