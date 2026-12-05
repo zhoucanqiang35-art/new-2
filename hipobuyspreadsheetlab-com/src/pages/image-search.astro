@@ -1,0 +1,24 @@
+---
+import Layout from '../components/Layout.astro';
+import Text from '../components/Text.astro';
+import Icon from '../components/Icon.astro';
+---
+<Layout title="Hipobuy Image Search | Hipobuy Spreadsheet Lab" description="Search the Findspreadsheet catalog by uploading a reference image." page="image-search">
+  <div class="container inner-hero"><Text id="imageSearch" as="h1"/><Text id="imageLead" as="p"/></div>
+  <section class="container tool-page">
+    <div class="upload-panel image-drop-panel">
+        <input aria-describedby="image-formats" id="image-file" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden" />
+        <label class="upload-target" for="image-file">
+          <Icon name="camera" size={40} />
+          <Text as="strong" id="uploadPhoto" />
+          <span id="image-formats"><Text id="choosePhoto" /></span>
+          <img id="image-preview" width="150" height="150" alt="" hidden />
+        </label>
+    </div>
+    <p id="image-status" class="result-status" role="status"></p>
+    <div id="image-results" class="product-grid"></div>
+  </section>
+</Layout>
+<script>
+  import '../lib/image-search.mjs';
+</script>

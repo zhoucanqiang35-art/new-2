@@ -1,0 +1,91 @@
+---
+import Text from './Text.astro';
+import { copy } from '../lib/messages.mjs';
+import { registrationUrl } from '../lib/catalog.mjs';
+
+const { standalone = false } = Astro.props;
+const guide = 'https://hipobuy.com/notice/1902974843402932226';
+const fees = 'https://hipobuy.com/notice/1740653781924810754';
+const customs = 'https://hipobuy.com/notice/1740663384020455425';
+const insurance = 'https://hipobuy.com/notice/1906603612122468353';
+const support = 'https://hipobuy.com/notice/1901839623362531329';
+const groups = [
+  { id: 'find', label: 'faqFindGroup', questions: [1, 2, 5, 7, 8, 16, 17], home: [2, 5] },
+  { id: 'order', label: 'faqOrderGroup', questions: [4, 6, 14], home: [14] },
+  { id: 'warehouse', label: 'faqQcGroup', questions: [3, 9, 10, 11, 18], home: [3, 10] },
+  { id: 'shipping', label: 'faqShipGroup', questions: [12, 13, 15, 19, 20], home: [12] },
+  { id: 'support', label: 'faqAfterGroup', questions: [21, 22, 23, 24], home: [24] },
+];
+const homeGroupOrder = [groups[0], groups[2], groups[1], groups[3], groups[4]];
+const resources = {
+  2: ['spreadsheet', '/spreadsheet/'],
+  4: ['faqOfficialFees', fees],
+  5: ['imageSearch', '/image-search/'],
+  6: ['guideSignup', registrationUrl],
+  7: ['officialGuide', guide],
+  8: ['buyingGuide', '/how-to-buy/'],
+  9: ['findQc', '/qc/'],
+  10: ['qcExample', '/qc/?id=7405460467'],
+  11: ['faqOfficialSupport', support],
+  12: ['shippingEstimator', 'https://hipobuy.com/estimation'],
+  13: ['shippingEstimator', 'https://hipobuy.com/estimation'],
+  14: ['faqOfficialFees', fees],
+  15: ['officialGuide', guide],
+  16: ['saved', '/saved/'],
+  18: ['officialGuide', guide],
+  19: ['shippingEstimator', 'https://hipobuy.com/estimation'],
+  20: ['faqOfficialCustoms', customs],
+  21: ['officialGuide', guide],
+  22: ['faqOfficialSupport', support],
+  23: ['faqOfficialInsurance', insurance],
+  24: ['faqOfficialSupport', support],
+};
+---
+<section class:list={['container', 'section', 'faq-section', { 'faq-full': standalone, 'faq-home': !standalone }]} aria-labelledby={standalone ? 'faq-page-title' : 'faq-title'}>
+  {!standalone && (
+    <div class="section-head faq-home-head">
+      <h2 id="faq-title"><Text id="faqTitle" /></h2>
+      <Text as="a" id="faq" href="/faq/" class="text-link" />
+    </div>
+  )}
+  {standalone && (
+    <nav class="faq-contents" aria-label={copy('faqTitle')} data-i18n-label="faqTitle">
+      {groups.map(({id, label}) => <Text as="a" href={'#faq-' + id} id={label} />)}
+    </nav>
+  )}
+  <div class="faq-groups">
+    {(standalone ? groups : homeGroupOrder).map(({id, label, questions, home}) => (
+      <section class="faq-group" id={'faq-' + id}>
+        <Text as={standalone ? 'h2' : 'h3'} id={label} />
+        <div class="faq-list">
+          {(standalone ? questions : home).map((number) => {
+            const resource = resources[number];
+            const external = resource?.[1].startsWith('https://');
+            return (
+              <details id={'faq-' + number} class={standalone ? 'faq-answer' : undefined}>
+                <summary><Text id={'faq' + number} /></summary>
+                <Text as="p" id={'faq' + number + 'Body'} />
+                {resource && (
+                  <Text as="a" id={resource[0]} href={resource[1]} class="inline-link"
+                    target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} />
+                )}
+              </details>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</section>
+
+<script>
+  function openLinkedQuestion() {
+    const id = window.location.hash.slice(1);
+    if (!/^faq-\d+$/.test(id)) return;
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+
+  openLinkedQuestion();
+  window.addEventListener('hashchange', openLinkedQuestion);
+</script>

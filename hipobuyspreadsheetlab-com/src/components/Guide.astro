@@ -1,0 +1,124 @@
+---
+import Text from './Text.astro';
+import { productUrl, registrationUrl } from '../lib/catalog.mjs';
+import { copy } from '../lib/messages.mjs';
+
+const official = 'https://hipobuy.com/notice/1902974843402932226';
+const exampleId = '7405460467';
+const exampleProduct = productUrl(exampleId);
+const { standalone = false } = Astro.props;
+const GuideStep = standalone ? 'div' : 'details';
+
+const steps = [
+  {
+    key: 'stepFind',
+    action: ['search', '/spreadsheet/?q=' + exampleId],
+    shots: [
+      { file: 'lab-current-catalog.webp', width: 1260, height: 370, label: 'catalogScreen', pointer: 'search' },
+    ],
+  },
+  {
+    key: 'findByPhoto',
+    body: 'imageLead',
+    action: ['imageSearch', '/image-search/'],
+    shots: [
+      { file: 'lab-current-image.webp', width: 1260, height: 354, label: 'catalogScreen', pointer: 'upload' },
+      { file: 'lab-current-matches.webp', width: 1260, height: 330, label: 'catalogScreen' },
+    ],
+  },
+  {
+    key: 'stepOpen',
+    action: ['openProduct', exampleProduct],
+    shots: [
+      { file: 'lab-current-product.webp', width: 1260, height: 420, label: 'catalogScreen', pointer: 'product' },
+      { file: '02-open-link.webp', width: 1460, height: 523, label: 'officialScreen' },
+      { file: '03-options.webp', width: 1259, height: 759, label: 'officialScreen' },
+    ],
+  },
+  {
+    key: 'stepOrder',
+    action: ['guideSignup', registrationUrl],
+    shots: [
+      { file: '04-confirm.webp', width: 1460, height: 725, label: 'officialScreen' },
+      { file: '05-payment.webp', width: 1460, height: 742, label: 'officialScreen' },
+    ],
+  },
+  {
+    key: 'stepWarehouse',
+    action: ['qcExample', '/qc/?id=' + exampleId],
+    shots: [
+      { file: 'lab-current-qc.webp', width: 1260, height: 446, label: 'catalogScreen', pointer: 'qc' },
+      { file: '06-warehouse.webp', width: 1460, height: 454, label: 'officialScreen' },
+    ],
+  },
+  {
+    key: 'stepShip',
+    action: ['shippingEstimator', 'https://hipobuy.com/estimation'],
+    shots: [
+      { file: '07-submit-parcel.webp', width: 945, height: 1100, label: 'officialScreen' },
+      { file: '08-tracking.webp', width: 1460, height: 450, label: 'officialScreen' },
+    ],
+  },
+];
+---
+<section id="buying-guide" class:list={['container section guide-section', { 'guide-standalone': standalone }]} aria-labelledby="guide-steps-title">
+  <div class="section-head">
+    <h2 id="guide-steps-title"><Text id={standalone ? 'guideSteps' : 'guideTitle'} /></h2>
+    {!standalone && <Text as="a" id="buyingGuide" href="/how-to-buy/" class="text-link" />}
+  </div>
+  {standalone && (
+    <nav class="guide-contents" aria-label={copy('guideSteps')} data-i18n-label="guideSteps">
+      {steps.map(({key}) => <Text as="a" id={key} href={'#guide-' + key} />)}
+    </nav>
+  )}
+  <ol class="illustrated-steps">
+    {steps.map(({ key, body = key + 'Body', action: [actionLabel, href], shots }) => {
+      const external = href.startsWith('https://');
+      return (
+        <li id={'guide-' + key}>
+          <GuideStep class:list={{'home-guide-step': !standalone}} open={!standalone ? true : undefined}>
+            {!standalone && <summary><Text as="h3" id={key} /></summary>}
+            <div class="guide-step-text">
+              {standalone && <Text as="h3" id={key} />}
+              <div class="guide-instructions">
+                <Text as="p" id={body} />
+                <Text as="a" id={actionLabel} href={href} target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined} class="inline-link" />
+              </div>
+              <div class="step-images">
+                {(standalone ? shots : shots.slice(0, 1)).map(({ file, width, height, label, pointer }) => (
+                  <figure class:list={{ 'guide-site-shot': pointer }}>
+                    <a href={'/guide-images/' + file} target="_blank" rel="noopener noreferrer">
+                      <img src={'/guide-images/' + file} width={width} height={height} alt={copy(key)} data-i18n-alt={key} loading="lazy" decoding="async" />
+                      {pointer && <span aria-hidden="true" class:list={['guide-pointer', 'guide-pointer-' + pointer]} />}
+                    </a>
+                    <Text as="figcaption" id={label} />
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </GuideStep>
+        </li>
+      );
+    })}
+  </ol>
+  <div class="tool-samples guide-links">
+    <Text as="a" id="officialGuide" href={official} target="_blank" rel="noopener noreferrer" />
+    {!standalone && <Text as="a" id="shippingEstimator" href="https://hipobuy.com/estimation" target="_blank" rel="noopener noreferrer" />}
+    {!standalone && <Text as="a" id="guideSignup" href={registrationUrl} target="_blank" rel="noopener noreferrer" />}
+  </div>
+</section>
+
+<script>
+  const steps = [...document.querySelectorAll<HTMLDetailsElement>('.home-guide-step')];
+  if (steps.length) {
+    const compact = window.matchMedia('(max-width: 770px)');
+
+    function resetSteps(event: MediaQueryList | MediaQueryListEvent) {
+      for (const [index, step] of steps.entries()) step.open = !event.matches || index === 0;
+    }
+
+    resetSteps(compact);
+    compact.addEventListener('change', resetSteps);
+  }
+</script>

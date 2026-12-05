@@ -1,0 +1,57 @@
+---
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Guide from '../components/Guide.astro';
+import HeroTools from '../components/HeroTools.astro';
+import Text from '../components/Text.astro';
+import Faq from '../components/Faq.astro';
+import catalog from '../../public/data/catalog.json';
+import { copy } from '../lib/messages.mjs';
+const selected = [
+  '4515','7352','7354','8352','8649','8932',
+  '8366','7653','8344','8700','4499','8324',
+  '7365','6446','8624','8934','8363','7637',
+]
+  .map((id) => catalog.find((row) => row.id === id)).filter(Boolean);
+const shortcuts = [
+  ['shoes','shoe'],['t-shirts','shirt'],['hoodies-sweaters','layers'],
+  ['pants-shorts','layers'],['accessories','box'],['jersey','shirt'],
+  ['jackets','shirt'],['headwear','cap'],['ShortSets','layers'],
+  ['electronics','device'],['other-stuff','box'],[null,'grid'],
+];
+---
+<Layout title="Hipobuy Spreadsheet | Product Finds & QC Photos" description="Find Weidian products by name, item ID, link or photo. Check Findspreadsheet reference prices and available warehouse QC before opening the same item on Hipobuy.">
+  <section class="hero-wrap">
+    <div class="container hero">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> <Text id="directoryKicker" /></p>
+        <h1><Text id="spreadsheetTitle" class="hero-title-accent" /></h1>
+      </div>
+      <Text as="p" id="heroLead" class="lede hero-lede" />
+      <form class="search-box hero-search" action="/spreadsheet/">
+        <Icon name="search" />
+        <input type="search" name="q" aria-label={copy('search')} data-i18n-label="search" placeholder={copy('searchPlaceholder')} data-i18n-placeholder="searchPlaceholder" />
+        <Text as="button" id="search" class="button button-orange" type="submit" />
+      </form>
+      <HeroTools />
+    </div>
+  </section>
+  <section class="container section categories" aria-labelledby="category-title">
+    <div class="section-head"><h2 id="category-title"><Text id="browseCategory" /></h2></div>
+    <div class="category-grid">
+      {shortcuts.map(([category, icon]) => (
+        <a href={category ? '/spreadsheet/?category=' + category : '/spreadsheet/'}>
+          <span><Icon name={icon} size={24} /></span>
+          <Text as="strong" id={category ? 'category.' + category : 'allProducts'} />
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="container section" aria-labelledby="featured-title">
+    <div class="section-head"><h2 id="featured-title"><Text id="featured" /></h2><Text as="a" id="openSpreadsheet" class="text-link" href="/spreadsheet/" /></div>
+    <div class="product-grid featured-grid">{selected.map((product) => <ProductCard product={product} image={'/images/' + product.id + '.webp'} />)}</div>
+  </section>
+  <Guide />
+  <Faq />
+</Layout>

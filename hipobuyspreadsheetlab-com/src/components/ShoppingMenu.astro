@@ -1,0 +1,19 @@
+---
+import Text from './Text.astro';
+import Icon from './Icon.astro';
+import { copy, message } from '../lib/messages.mjs';
+import { defaultCurrency, currencies, ratesDate } from '../lib/shopping-data.mjs';
+---
+<details class="disclosure currency-menu" data-shopping-menu>
+  <summary class="button small" aria-label={copy('currency')} data-i18n-label="currency">
+    <span id="shopping-currency">{defaultCurrency}</span><Icon name="chevron" size={13} />
+  </summary>
+  <div class="disclosure-panel currency-panel">
+    <Text as="p" id="currency" class="disclosure-heading" />
+    <div class="currency-options">
+      <button type="button" class="shopping-choice" data-shop-auto aria-pressed="true"><Text id="currencyByLanguage" /></button>
+      {currencies.map((currency) => <button type="button" class="shopping-choice" data-shop-currency={currency} aria-pressed="false">{currency}</button>)}
+    </div>
+    <p class="reference-rate" {...message('referenceRate', ratesDate)}>{copy('referenceRate', ratesDate)}</p>
+  </div>
+</details>
