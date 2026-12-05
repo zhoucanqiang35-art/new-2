@@ -6,6 +6,34 @@ import { formatPrice } from './preferences.mjs';
 import { purchaseOptions } from './purchase-options.mjs';
 import { origin, safeImage, sourcePath } from './source.mjs';
 
+const measurementId = 'G-3BVSDTYR9G';
+const bingVerification = 'E34A6C20A8A058592D1DC4B20523F6CB';
+
+function addProductionTags($, url, pageLocation = brand.origin + url.pathname) {
+  if (url.origin !== brand.origin) return;
+
+  const head = $('head');
+  if (url.pathname === '/') {
+    head.append($('<meta>').attr({ name: 'msvalidate.01', content: bingVerification }));
+  }
+  const location = JSON.stringify(pageLocation).replace(/</g, '\\u003c');
+  head.append(
+    $('<script async></script>').attr('src', 'https://www.googletagmanager.com/gtag/js?id=' + measurementId),
+    $('<script></script>').text(`
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      const analyticsReferrer = document.referrer ? new URL(document.referrer) : null;
+      gtag('js', new Date());
+      gtag('config', '${measurementId}', {
+        page_location: ${location},
+        page_referrer: analyticsReferrer ? analyticsReferrer.origin + analyticsReferrer.pathname : '',
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+    `),
+  );
+}
+
 function htmlResponse($, template, status = template.status) {
   const headers = new Headers(template.headers);
   headers.delete('content-length');
@@ -20,6 +48,7 @@ function htmlResponse($, template, status = template.status) {
 export async function renderLandingPage(template, url) {
   const $ = load(await template.text());
   allowIndexing($, url, brand.origin + url.pathname);
+  addProductionTags($, url);
   return htmlResponse($, template);
 }
 
@@ -37,6 +66,7 @@ function addProductCard($, item, index) {
 
 export async function renderCatalogPage(template, url, catalog) {
   const $ = load(await template.text());
+  addProductionTags($, url);
   const filters = catalogFilters(url.searchParams);
   if (!filters.q && filters.category === 'all' && filters.sort === 'latest' && filters.page === 1) {
     allowIndexing($, url, brand.origin + '/catalog/');
@@ -102,6 +132,7 @@ export async function renderProductPage(template, url, catalog, env) {
   const canonical = productCanonical(path);
   $('link[rel="canonical"]').attr('href', canonical);
   allowIndexing($, url, canonical);
+  addProductionTags($, url, canonical);
 
   const [galleries, purchaseGalleries, specs, qc] = await Promise.all([
     loadJson(env, url, '/data/gallery/' + (Number(item.id) % 32) + '.json'),
