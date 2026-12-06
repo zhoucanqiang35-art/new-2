@@ -15,7 +15,7 @@ const nav = [['/spreadsheet/', 'Spreadsheet'], ['/image-search/', 'Image Search'
   {isProductionBuild && <>
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-XKR3NPEB1Q"></script>
     <script is:inline>
-      if (window.location.hostname === 'rizzitgospreadsheetlab.com') {
+      if (['rizzitgospreadsheetlab.com', 'www.rizzitgospreadsheetlab.com'].includes(window.location.hostname)) {
         window.dataLayer = window.dataLayer || [];
         function gtag() { window.dataLayer.push(arguments); }
         gtag('js', new Date());
