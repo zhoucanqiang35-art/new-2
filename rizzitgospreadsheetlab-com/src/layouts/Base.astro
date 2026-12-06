@@ -12,6 +12,18 @@ const nav = [['/spreadsheet/', 'Spreadsheet'], ['/image-search/', 'Image Search'
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  {isProductionBuild && <>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-XKR3NPEB1Q"></script>
+    <script is:inline>
+      if (window.location.hostname === 'rizzitgospreadsheetlab.com') {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XKR3NPEB1Q');
+      }
+    </script>
+    <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
+  </>}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
