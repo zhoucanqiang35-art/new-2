@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Guide from '../components/Guide.astro';
+import Faq from '../components/Faq.astro';
+import { catalog } from '../lib/data.js';
+
+const listings = new Map(catalog.map((item) => [item.id, item]));
+const featured = [
+  '7843332735', '7872148512', '7857789312', '7872674544', '7871821866', '7869128363',
+  '7869170181', '7321418559', '7846224559', '7869092169', '7873275234', '7852377842',
+].map((id) => listings.get(id)).filter(Boolean);
+const description = 'Search the RizzitGO spreadsheet by product name, Weidian ID, or image. Compare Findspreadsheet prices and inspect available warehouse QC photos before you buy.';
+---
+<Base title="RizzitGO Spreadsheet Lab | Weidian Finds, Image Search & QC" description={description} structured={{'@context':'https://schema.org','@type':'WebSite',name:'RizzitGO Spreadsheet Lab',url:String(Astro.site),description}}>
+  <div class="home-page">
+    <section class="lab-hero" aria-labelledby="homepage-title">
+      <div class="wrap lab-hero-inner">
+        <h1 id="homepage-title"><span data-catalog-copy>RizzitGO</span> Spreadsheet</h1>
+        <p>Search {catalog.length.toLocaleString('en-US')} Weidian listings. Compare prices and check available warehouse photos before you buy.</p>
+        <Search />
+        <div class="browse-shortcuts">
+          <a href="/image-search/">Search by image</a>
+          <a href="/qc-photos/">Check QC photos</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap home-discovery">
+      <section class="home-categories" aria-labelledby="home-categories-title" data-moving-categories>
+        <h2 id="home-categories-title">Browse by category</h2>
+        <Categories id="home-category-strip" showAll />
+        <button class="category-motion" type="button" aria-controls="home-category-strip" aria-label="Pause automatic category scrolling" aria-pressed="false" data-motion-toggle hidden>Pause</button>
+      </section>
+      <section class="home-featured" aria-labelledby="home-featured-title">
+        <div class="section-head">
+          <h2 id="home-featured-title">Featured finds</h2>
+          <a class="button outline" href="/spreadsheet/">View full spreadsheet</a>
+        </div>
+        <div class="cards featured-grid">{featured.map((item, index) => <Card item={item} eager={index < 6} />)}</div>
+      </section>
+    </div>
+
+    <div class="home-help">
+      <div class="wrap home-help-content">
+        <section class="home-block" id="buying-guide">
+          <div class="section-head"><h2>RizzitGO buying guide</h2><a class="button outline" href="/how-to-buy/">Full buying guide</a></div>
+          <Guide compact />
+        </section>
+        <section class="home-block" id="frequently-asked-questions">
+          <div class="section-head"><h2>Frequently asked questions</h2><a class="button outline" href="/faq/">All FAQs</a></div>
+          <Faq compact />
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../lib/category-motion.js';
+</script>
