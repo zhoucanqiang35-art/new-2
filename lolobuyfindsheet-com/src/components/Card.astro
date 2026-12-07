@@ -1,0 +1,9 @@
+---
+import { itemPath } from '../catalog.js';
+const { product, previewPhoto } = Astro.props;
+const href = itemPath(product.id) + (previewPhoto ? '?' + new URLSearchParams({ match: previewPhoto }) : '');
+---
+<a class="card" href={href} data-card data-id={product.id} data-title={product.title.toLowerCase()} data-search-keywords={product.searchKeywords?.join(' ')} data-category={product.category} data-date={product.date} data-views={product.views} data-price={product.usd} data-cover={product.cover} data-has-qc={Boolean(product.qc.photos.length) ? 'yes' : 'no'}>
+ <div class="card-photo"><img src={previewPhoto ?? product.cover} alt={product.title} data-product-alt={product.id} loading="lazy" decoding="async"/>{product.qc.photos.length > 0 && <span class="photo-tag">QC</span>}</div>
+ <div class="card-info"><h3 data-product-title={product.id}>{product.title}</h3><span class="amount" data-usd={product.usd} data-cny={product.cny ?? undefined}>USD {product.usd.toFixed(2)}</span></div>
+</a>

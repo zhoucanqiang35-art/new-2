@@ -1,0 +1,12 @@
+---
+const { imageLink = false } = Astro.props;
+---
+<form class="search" action="/search/" method="get">
+ <span aria-hidden="true" class="search-mark"></span>
+ <input name="q" type="search" enterkeyhint="search" aria-label="Search products" data-i-aria="searchProducts" data-i-placeholder="placeholder" placeholder="Try sneakers, a Weidian link, or item 7857789312" />
+ <input type="hidden" name="lang" data-search-language disabled />
+ {imageLink && <a href="/image-search/" class="search-image" aria-label="Image search" data-i-aria="image">
+  <span aria-hidden="true" class="search-image-icon"></span><span data-i="image">Image search</span>
+ </a>}
+ <button type="submit" class="button" data-i="search">Search</button>
+</form>

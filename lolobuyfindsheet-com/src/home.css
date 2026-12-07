@@ -1,0 +1,144 @@
+.store-hero {
+  color: #fff8f3;
+  background: #28170f;
+  background-image: linear-gradient(90deg, #211715 0%, #231815e8 31%, #24191794 59%, #21171326 100%), url('/brand/warehouse-packing.webp');
+  background-size: cover;
+  background-position: center, center 48%;
+}
+.store-hero-inner {
+  display: flex;
+  align-items: center;
+  min-height: clamp(350px, 33vw, 530px);
+  padding-block: 45px 38px;
+}
+.store-hero-copy { width: min(645px, 100%); }
+.store-hero-copy h1 {
+  max-width: 650px;
+  margin: 0 0 16px;
+  font-size: clamp(2.8rem, 6vw, 6.2rem);
+  line-height: .96;
+  font-weight: 800;
+  letter-spacing: -.072em;
+}
+.store-hero-copy h1 span { display: block; color: var(--brand-gold); }
+.store-hero-copy > p { max-width: 500px; margin-bottom: 25px; color: #f7e4db; font-size: 1.02rem; }
+.store-hero .search { color: var(--ink); border-color: #fff; padding: 5px 5px 5px 16px; min-height: 59px; }
+.store-hero .search input { min-height: 40px; }
+.store-hero .search .button { min-height: 47px; padding-inline: 20px; }
+.search-image {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  flex-shrink: 0;
+  color: var(--brand-dark);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.search-image:hover { background: var(--soft); border-radius: 7px; }
+.search-image-icon {
+  flex: none;
+  position: relative;
+  width: 16px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.search-image-icon::before {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  inset: 2px auto auto 2px;
+  background: currentColor;
+}
+.search-image-icon::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  inset: 7px auto auto 4px;
+  transform: rotate(45deg);
+  border: 1.5px solid currentColor;
+}
+.search-examples { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 12px; font-size: .82rem; }
+.search-examples > span { color: #f3d9cb; margin-inline-end: 2px; }
+.search-examples a {
+  border: 1px solid #eecebb79;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-weight: 650;
+  background: #251a1790;
+}
+.search-examples a:hover { color: var(--brand-gold); border-color: var(--brand-gold); }
+.store-flow { border-top: 1px solid #e7cbbb48; background: #301a10e8; }
+.store-flow ol {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  list-style: none;
+  padding: 0;
+}
+.store-flow li { border-inline-end: 1px solid #e7cbbb40; }
+.store-flow li:last-child { border-inline-end: 0; }
+.store-flow a { display: flex; align-items: center; gap: 12px; min-height: 86px; padding: 11px clamp(8px, 2vw, 24px); }
+.store-flow li:first-child a { padding-inline-start: 0; }
+.store-flow a:hover { color: var(--brand-gold); }
+.store-flow strong { display: block; font-size: .95rem; }
+.store-flow small { display: block; margin-top: 3px; color: #f0d9ce; line-height: 1.4; font-size: .8rem; }
+.flow-position {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--brand-gold);
+  border-radius: 50%;
+  color: var(--brand-gold);
+  font-size: .83rem;
+  font-weight: 800;
+}
+.store-category-grid { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 9px; }
+.store-category-grid a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--soft);
+  padding: 7px;
+  font-weight: 700;
+  font-size: .81rem;
+}
+.store-category-grid a:hover { border-color: var(--brand-border); color: var(--brand-dark); }
+.store-category-grid img { width: clamp(30px,3.5vw,44px); height: clamp(30px,3.5vw,44px); object-fit: cover; border-radius: 7px; }
+.store-category-grid span { overflow-wrap: anywhere; }
+.store-featured { padding-top: 21px; border-top: 1px solid var(--line); }
+.qc-preview > a { align-self: stretch; display: flex; }
+.qc-preview img { object-position: center; }
+@media (max-width: 1050px) {
+  .store-category-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+  .store-hero {
+    background-position: center, 68% center;
+    background-image: linear-gradient(90deg, #251916f0 0%, #251916ce 57%, #2519167a 100%), url('/brand/warehouse-packing.webp');
+  }
+  .store-hero-inner { min-height: 295px; padding-block: 28px 22px; }
+  .store-hero-copy h1 { font-size: clamp(2.75rem, 10vw, 3.75rem); line-height: 1; margin-bottom: 12px; }
+  .store-hero-copy > p { max-width: 335px; font-size: .91rem; margin-bottom: 16px; }
+  .store-hero .search { padding-inline-start: 11px; gap: 7px; min-height: 46px; }
+  .store-hero .search input { font-size: .78rem; min-height: 35px; }
+  .store-hero .search .button { padding-inline: 9px; min-height: 38px; }
+  .search-image { padding-inline: 5px; }
+  .search-image > [data-i] { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .store-flow a { min-height: 62px; padding: 8px 5px; gap: 5px; align-items: center; }
+  .store-flow strong { font-size: .74rem; line-height: 1.19; }
+  .store-flow small { display: none; }
+  .flow-position { width: 21px; height: 21px; font-size: .7rem; }
+  .store-category-grid { gap: 6px; }
+  .store-category-grid a { flex-direction: column; justify-content: center; text-align: center; gap: 4px; padding: 5px 2px; font-size: .71rem; }
+  .store-category-grid img { width: 30px; height: 30px; }
+}

@@ -1,0 +1,169 @@
+---
+import Layout from '../../components/Layout.astro';
+import Card from '../../components/Card.astro';
+import { products } from '../../catalog.js';
+
+const coverSample = products.find(product => product.cover.startsWith('/'));
+const qcSample = products.find(product => product.qc.photos.length);
+---
+<Layout title="LoloBuy Image Search | LoloBuy Findsheet">
+ <section class="wrap page">
+  <h1 data-i="image">Image search</h1>
+  <p data-i="imageScope">Search across product covers, detail photos, variant images and warehouse QC photos.</p>
+  <div class="upload" id="drop-area">
+   <div class="upload-icon" aria-hidden="true">＋</div>
+   <label class="button" for="upload-input" data-i="choosePhoto">Choose a photo</label>
+   <input class="sr" id="upload-input" type="file" accept="image/*"/>
+   <p data-i="uploadHint">Drop a photo here or choose a file. Processing runs in your browser.</p>
+   <div class="image-examples">
+    {coverSample && <button type="button" class="outline" data-i="samplePhoto" data-sample-item={coverSample.id} data-sample-kind="cover">Try a sample photo</button>}
+    {qcSample && <button type="button" class="outline" data-i="sampleQc" data-sample-item={qcSample.id} data-sample-kind="qc">Try a QC photo</button>}
+   </div>
+  </div>
+  <p id="image-coverage" class="muted"></p>
+  <p aria-live="polite" id="image-status" class="muted"></p>
+  <div id="matches" class="product-grid" hidden>{products.map(product=><Card product={product}/>)}</div>
+ </section>
+</Layout>
+<style>
+ .image-examples { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+ label[for='upload-input']:has(+ input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px; }
+</style>
+<script>
+ import { resultLabels } from '../../../public/result-labels.js';
+
+ const input = document.querySelector<HTMLInputElement>('#upload-input')!;
+ const drop = document.querySelector('#drop-area')!;
+ const status = document.querySelector('#image-status')!;
+ const coverage = document.querySelector('#image-coverage')!;
+ const matches = document.querySelector('#matches')!;
+ const cards = [...matches.querySelectorAll<HTMLAnchorElement>('[data-card]')];
+ type Entry = [string, string, string, string];
+ type Index = { size: number; total: number; items: Entry[] };
+ let currentIndex: Index | undefined;
+ let pendingIndex: Promise<Index> | undefined;
+ let generation = 0;
+ let message = '';
+ let count = 0;
+
+ function renderText() {
+   const locale = document.documentElement.lang;
+   const words = resultLabels(locale);
+   const format = new Intl.NumberFormat(locale);
+   if (currentIndex) {
+     coverage.textContent = words.coverage + ' ' + format.format(currentIndex.items.length) + ' / ' + format.format(currentIndex.total);
+   }
+   status.textContent = message === 'results' ? format.format(count) + ' · ' + words.results : (words[message] || '');
+ }
+ function localizeResultLinks() {
+   if (matches.hidden) return;
+   const language = document.documentElement.lang;
+   for (const card of matches.querySelectorAll<HTMLAnchorElement>('[data-card]:not([hidden])')) {
+     const detail = new URL(card.href);
+     if (language === 'en') detail.searchParams.delete('lang');
+     else detail.searchParams.set('lang', language);
+     card.href = detail.href;
+   }
+ }
+ document.addEventListener('lf:language', () => {
+   renderText();
+   localizeResultLinks();
+ });
+
+ function loadIndex() {
+   pendingIndex ??= fetch('/product-image-index.json').then(async response => {
+     if (!response.ok) throw new Error('indexError');
+     currentIndex = await response.json() as Index;
+     renderText();
+     return currentIndex;
+   }).catch(error => { pendingIndex = undefined; throw error; });
+   return pendingIndex;
+ }
+
+ function pixels(image: HTMLImageElement, size: number) {
+   const canvas = document.createElement('canvas');
+   canvas.width = canvas.height = size;
+   const context = canvas.getContext('2d', { willReadFrequently: true })!;
+   context.fillStyle = '#fff';
+   context.fillRect(0, 0, size, size);
+   context.drawImage(image, 0, 0, size, size);
+   return context.getImageData(0, 0, size, size).data;
+ }
+
+ function rank(index: Index, target: Uint8ClampedArray) {
+   const scores = new Map<string, { score: number; url: string; kind: string }>();
+   for (const [id, url, kind, encoded] of index.items) {
+     const signature = atob(encoded);
+     let score = 0;
+     for (let i = 0; i < signature.length; i++) {
+       const pixel = target[4 * Math.floor(i / 3) + i % 3];
+       score += (signature.charCodeAt(i) - pixel) ** 2;
+     }
+     if (score < (scores.get(id)?.score ?? Infinity)) scores.set(id, { score, url, kind });
+   }
+   return cards.filter(card => scores.has(card.dataset.id!))
+     .sort((a, b) => scores.get(a.dataset.id!)!.score - scores.get(b.dataset.id!)!.score)
+     .slice(0, 18)
+     .map(card => ({ card, ...scores.get(card.dataset.id!)! }));
+ }
+
+ async function run(source: File | { item: string; kind: string }) {
+   const job = ++generation;
+   matches.hidden = true;
+   message = 'comparing';
+   renderText();
+   let objectUrl: string | undefined;
+   try {
+     if (source instanceof File && source.size > 10 * 1024 * 1024) throw new Error('tooLarge');
+     const index = await loadIndex();
+     const image = new Image();
+     if (source instanceof File) {
+       objectUrl = URL.createObjectURL(source);
+       image.src = objectUrl;
+     } else {
+       const entry = index.items.find(([id,url,kind]) => id === source.item && kind === source.kind && url.startsWith('/'));
+       const fallback = index.items.find(([id,url]) => id === source.item && url.startsWith('/'));
+       if (!entry && !fallback) throw new Error('imageError');
+       image.src = (entry ?? fallback)![1];
+     }
+     await image.decode();
+     if (job !== generation) return;
+     const ranked = rank(index, pixels(image, index.size));
+     const selected = new Set(ranked.map(result => result.card));
+     cards.forEach(card => { card.hidden = !selected.has(card); });
+     for (const {card, url, kind} of ranked) {
+       const detail = new URL('/product/' + card.dataset.id + '/', location.origin);
+       if (kind !== 'cover') detail.searchParams.set('match', url);
+       if (kind === 'qc') detail.hash = 'warehouse-qc';
+       card.href = detail.href;
+       const thumbnail = card.querySelector('img')!;
+       thumbnail.onerror = () => { thumbnail.onerror = null; thumbnail.src = card.dataset.cover!; };
+       thumbnail.src = url;
+     }
+     matches.append(...ranked.map(result => result.card));
+     matches.hidden = !ranked.length;
+     localizeResultLinks();
+     count = ranked.length;
+     message = count ? 'results' : 'noResults';
+     renderText();
+   } catch(error) {
+     if (job !== generation) return;
+     const key = error instanceof Error ? error.message : '';
+     message = key === 'tooLarge' || key === 'indexError' ? key : 'imageError';
+     renderText();
+   } finally { if (objectUrl) URL.revokeObjectURL(objectUrl); }
+ }
+
+ input.addEventListener('change', () => { if (input.files?.[0]) void run(input.files[0]); input.value = ''; });
+ drop.addEventListener('dragover', event => { event.preventDefault(); drop.classList.add('dragging'); });
+ drop.addEventListener('dragleave', () => drop.classList.remove('dragging'));
+ drop.addEventListener('drop', event => {
+   event.preventDefault();
+   drop.classList.remove('dragging');
+   if (event.dataTransfer?.files[0]) void run(event.dataTransfer.files[0]);
+ });
+ document.querySelectorAll<HTMLButtonElement>('[data-sample-item]').forEach(button => {
+   button.addEventListener('click', () => void run({ item: button.dataset.sampleItem!, kind: button.dataset.sampleKind! }));
+ });
+ void loadIndex().catch(() => { if (!generation) { message = 'indexError'; renderText(); } });
+</script>

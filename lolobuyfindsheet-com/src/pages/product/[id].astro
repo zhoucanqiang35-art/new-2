@@ -1,0 +1,172 @@
+---
+import Layout from '../../components/Layout.astro';
+import { products, agents, buy, manualOrder, weidian, categories } from '../../catalog.js';
+import variants from '../../variants.json';
+import '../../product.css';
+
+export function getStaticPaths() {
+  return products.map(product => ({ params:{ id:product.id }, props:{ product } }));
+}
+const { product: p } = Astro.props;
+const gallery = [...new Set([p.cover, ...p.photos].filter(Boolean))];
+const groups = variants[p.id] || [];
+const category = categories.find(([id]) => id === p.category)?.[1] ?? 'Products';
+const categoryLink = '/spreadsheet/?category=' + p.category;
+const original = weidian(p.id);
+const groupNames = {color:'productColor', colour:'productColor', size:'productSize', style:'productStyle'};
+const colorNames = {
+ black:'colorBlack',white:'colorWhite',grey:'colorGrey',gray:'colorGrey',blue:'colorBlue',red:'colorRed',
+ green:'colorGreen',orange:'colorOrange',pink:'colorPink',silver:'colorSilver',beige:'colorBeige',
+ brown:'colorBrown',purple:'colorPurple',yellow:'colorYellow',
+};
+---
+<Layout title={p.title+' | LoloBuy Findsheet'}>
+ <section class="wrap page item-page">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/spreadsheet/" data-i="catalog">Spreadsheet</a><span aria-hidden="true">/</span><a href={categoryLink} data-i={p.category}>{category}</a></nav>
+  <div class="item-layout">
+   <div class="item-gallery" id="item-gallery">
+    <div class="item-frame">
+     <h1 data-product-title={p.id}>{p.title}</h1>
+     <div class="item-main"><img src={gallery[0]} alt={p.title} data-product-alt={p.id} id="main-photo" fetchpriority="high"/></div>
+    </div>
+    <div class="item-film">
+     {gallery.length > 1 && <button class="film-arrow" type="button" id="photo-prev" aria-label="Previous photo" data-i-aria="previousPhoto">‹</button>}
+     <div class="item-thumbs" aria-label="Product thumbnails" data-i-aria="productThumbnails">{gallery.map((url, i) => <button type="button" data-thumb={i} data-source={url} aria-label={'View product photo '+(i+1)} aria-pressed={i === 0}><img src={url} alt="" loading="lazy" /></button>)}</div>
+     {gallery.length > 1 && <button class="film-arrow" type="button" id="photo-next" aria-label="Next photo" data-i-aria="nextPhoto">›</button>}
+    </div>
+    <p id="photo-position" class="photo-position" aria-live="polite">1 / {gallery.length}</p>
+   </div>
+   <aside class="item-order">
+    <a class="item-category" href={categoryLink} data-i={p.category}>{category}</a>
+    <p class="item-id"><span data-i="itemReference">Weidian item</span> <strong>{p.id}</strong></p>
+    <p class="item-price" data-usd={p.usd} data-cny={p.cny ?? undefined}>USD {p.usd.toFixed(2)}</p>
+    <a class="button item-buy" href={buy(p.id)} target="_blank" rel="sponsored noopener" data-i="buy">Buy on LoloBuy</a>
+    <div class="item-actions">
+     <details class="picker agents"><summary><span data-i="agents">Other shopping agents</span></summary>
+      <div class="option-list">{agents.map(agent => <a href={agent.url.replaceAll('{id}',p.id)} target="_blank" rel="sponsored noopener"><img src={agent.logo} loading="lazy" alt=""/><span>{agent.name}</span></a>)}</div>
+     </details>
+     <button class="outline" type="button" id="copy-item" data-i="copyProductLink" data-link={original}>Copy product link</button>
+    </div>
+    <span id="copy-status" class="copy-status" role="status"></span>
+    <details class="order-help">
+     <summary data-i="manualOrderHelp">Manual order help</summary>
+     <p data-i="manualOrderHint">If LoloBuy opens a manual order form, check the original Weidian link and enter the product name, variant and quantity. Use Copy product link if needed.</p>
+     <a href={manualOrder(p.id)} target="_blank" rel="sponsored noopener" data-i="manualOrderLink">Open LoloBuy manual order</a>
+    </details>
+
+    {groups.length > 0 ? <div class="item-variants">{groups.map(group => (
+     <fieldset class="variant-group">
+      <legend data-i={groupNames[group.label.toLowerCase()]}>{group.label}</legend>
+      <div class="variant-options">{group.entries.map(option => (
+       <button type="button" class:list={{'variant-tile':true,'variant-photo':Boolean(option.photo)}} data-variant={option.label} data-option-label={colorNames[option.label.toLowerCase()]} data-source={option.photo} aria-pressed="false" aria-label={option.label} title={option.label}>
+        {option.photo ? <img src={option.photo} alt="" loading="lazy"/> : <span data-i={colorNames[option.label.toLowerCase()]}>{option.label}</span>}
+       </button>
+      ))}</div>
+      <p class="variant-value" aria-live="polite" hidden></p>
+     </fieldset>
+    ))}</div> : <p class="muted item-options-note" data-i="optionFallback">Check the available styles and sizes on LoloBuy.</p>}
+    <p class="muted item-price-note" data-i="itemPriceNote">Reference price from FindSpreadsheet. Confirm the variant, availability and final total on LoloBuy.</p>
+    <div class="item-sources"><a href={p.source} target="_blank" rel="noopener" data-i="sourceListing">Original FindSpreadsheet listing</a><a href={original} target="_blank" rel="noopener" data-i="weidianListing">Open Weidian listing</a></div>
+   </aside>
+  </div>
+ </section>
+ <section class="wrap item-photo-section" aria-labelledby="product-photos-heading">
+  <h2 id="product-photos-heading" data-i="details">Detail photos</h2>
+  <div class="item-photo-grid">{gallery.map((url,i) => <a href={url} data-photo-index={i} aria-label={'Enlarge product photo '+(i+1)}><img src={url} alt={p.title+' product photo '+(i+1)} loading="lazy" decoding="async"/></a>)}</div>
+ </section>
+ {p.qc.photos.length > 0 && <section class="wrap item-photo-section" id="warehouse-qc" aria-labelledby="warehouse-heading">
+  <h2 id="warehouse-heading" data-i="qc">Warehouse QC</h2>
+  <div class="item-photo-grid">{p.qc.photos.map((url,i) => <a href={url} data-enlarge aria-label={'Enlarge warehouse QC photo '+(i+1)}><img src={url} alt={'Warehouse QC photo '+(i+1)} loading="lazy" decoding="async"/></a>)}</div>
+ </section>}
+ <dialog id="photo-dialog" class="item-dialog" aria-label="Enlarged photo" data-i-aria="photoDialog"><form method="dialog"><button class="outline" aria-label="Close enlarged photo" data-i-aria="closePhoto">×</button></form><img alt=""/></dialog>
+</Layout>
+<script>
+ import { productLocales } from '../../../public/product-locales.js';
+ const label = (key: string) => productLocales[document.documentElement.lang]?.labels[key] || productLocales.en.labels[key] || key;
+ const thumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-thumb]')];
+ const main = document.querySelector<HTMLImageElement>('#main-photo')!;
+ const photoPosition = document.querySelector('#photo-position')!;
+ const film = document.querySelector('.item-thumbs')!;
+ const variantGroups = document.querySelectorAll<HTMLFieldSetElement>('.variant-group');
+ const photoDialog = document.querySelector<HTMLDialogElement>('#photo-dialog')!;
+ const dialogImage = photoDialog.querySelector('img')!;
+ let active = 0;
+ function show(index: number) {
+   active = (index + thumbs.length) % thumbs.length;
+   activeVariant = undefined;
+   const selected = thumbs[active];
+   main.src = selected.dataset.source!;
+   thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed', String(i === active)));
+   photoPosition.textContent = (active+1) + ' / ' + thumbs.length;
+   film.scrollLeft += selected.getBoundingClientRect().left - film.getBoundingClientRect().left - (film.clientWidth-selected.offsetWidth)/2;
+ }
+ let activeVariant: HTMLButtonElement | undefined;
+ let copyState = '';
+ function optionText(option: HTMLButtonElement) {
+   return option.dataset.optionLabel ? label(option.dataset.optionLabel) : (option.dataset.variant || '');
+ }
+ function translateSelections() {
+   variantGroups.forEach(group => {
+     const chosen = group.querySelector<HTMLButtonElement>('button[aria-pressed=true]');
+     const output = group.querySelector<HTMLParagraphElement>('.variant-value')!;
+     if (chosen) output.textContent = label('selectedOption') + ': ' + optionText(chosen);
+   });
+   if (activeVariant) photoPosition.textContent = optionText(activeVariant);
+   if (copyState) document.querySelector('#copy-status')!.textContent = label(copyState);
+ }
+ document.addEventListener('lf:language', translateSelections);
+ thumbs.forEach((thumb,i) => thumb.addEventListener('click', () => show(i)));
+ document.querySelector('#photo-prev')?.addEventListener('click', () => show(active-1));
+ document.querySelector('#photo-next')?.addEventListener('click', () => show(active+1));
+ variantGroups.forEach(group => {
+   const options = group.querySelectorAll<HTMLButtonElement>('button');
+   const value = group.querySelector<HTMLParagraphElement>('.variant-value')!;
+   options.forEach(option => option.addEventListener('click', () => {
+     options.forEach(peer => peer.setAttribute('aria-pressed', String(peer === option)));
+     value.textContent = label('selectedOption') + ': ' + optionText(option);
+     value.hidden = false;
+     if (option.dataset.source) {
+       activeVariant = option;
+       main.src = option.dataset.source;
+       thumbs.forEach(thumb => thumb.setAttribute('aria-pressed','false'));
+       photoPosition.textContent = optionText(option);
+     }
+   }));
+ });
+ document.querySelectorAll<HTMLAnchorElement>('[data-photo-index],[data-enlarge]').forEach(link => {
+   link.addEventListener('click', event => {
+     event.preventDefault();
+     dialogImage.src = link.href;
+     dialogImage.alt = link.querySelector('img')?.alt || '';
+     photoDialog.showModal();
+   });
+ });
+ const copy = document.querySelector<HTMLButtonElement>('#copy-item')!;
+ const message = document.querySelector('#copy-status')!;
+ copy.addEventListener('click', async () => {
+   try {
+     await navigator.clipboard.writeText(copy.dataset.link!);
+     copyState = 'linkCopied';
+   } catch {
+     copyState = 'copyLinkFailure';
+   }
+   message.textContent = label(copyState);
+ });
+
+ const matchedPhoto = new URLSearchParams(location.search).get('match');
+ if (matchedPhoto) {
+   const qcPhoto = [...document.querySelectorAll<HTMLAnchorElement>('[data-enlarge]')]
+     .find(link => link.getAttribute('href') === matchedPhoto);
+   const exactThumb = thumbs.findIndex(thumb => thumb.dataset.source === matchedPhoto);
+   const exactVariant = [...variantGroups].flatMap(group => [...group.querySelectorAll<HTMLButtonElement>('button[data-source]')])
+     .find(option => option.dataset.source === matchedPhoto);
+   if (qcPhoto) {
+     qcPhoto.setAttribute('aria-current', 'true');
+     qcPhoto.scrollIntoView({block:'center'});
+   } else if (exactThumb >= 0) {
+     show(exactThumb);
+   } else {
+     exactVariant?.click();
+   }
+ }
+</script>

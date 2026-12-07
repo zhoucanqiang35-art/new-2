@@ -1,0 +1,29 @@
+---
+import Layout from '../../components/Layout.astro';
+import { officialGuide, steps } from '../../buyer-content.js';
+import '../../buyer-guide.css';
+---
+<Layout title="How to Buy with LoloBuy | Weidian Ordering, QC & Shipping Guide" description="A screenshot guide to buying a Weidian item through LoloBuy. Find the product, check styles and size, review warehouse QC, estimate shipping and track the parcel.">
+ <section class="wrap page guide-page">
+  <h1 data-i="guide">Buying guide</h1>
+  <p>How to shop with the LoloBuy Spreadsheet, from finding a Weidian item to tracking your parcel.</p>
+  <div class="guide-source"><a class="quiet-link" href={officialGuide} target="_blank" rel="noopener">Official LoloBuy buying and parcel guide</a></div>
+  <ol class="guide-walkthrough">
+   {steps.map(({title,text,shot,alt,caption,marks,href,link}, index) => <li id={'step-'+(index+1)}>
+    <div class="guide-step-copy">
+     <p class="guide-step-number">Step {index+1}</p>
+     <h2>{title}</h2>
+     <p>{text}</p>
+     <a class="quiet-link" href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined}>{link}</a>
+    </div>
+    <figure>
+     <a href={'/guide-shots/'+shot+'.webp'} target="_blank" aria-label={'Open screenshot: '+alt} rel="noopener" class="guide-shot">
+      <img src={'/guide-shots/'+shot+'.webp'} alt={alt} loading={index===0 ? 'eager' : 'lazy'} decoding="async" />
+      {marks.map(([left,top]) => <span aria-hidden="true" class="guide-arrow" style={'left:'+left+'%;top:'+top+'%'}></span>)}
+     </a>
+     <figcaption>{caption}</figcaption>
+    </figure>
+   </li>)}
+  </ol>
+ </section>
+</Layout>

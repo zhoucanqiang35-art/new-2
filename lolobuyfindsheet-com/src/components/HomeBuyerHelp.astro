@@ -1,0 +1,107 @@
+---
+import { faqTopics, steps } from '../buyer-content.js';
+const buyingGuide = '/buying-guide/';
+const faq = '/faq/';
+const questions = [...faqTopics[0].items.slice(0, 3), faqTopics[2].items[0], faqTopics[3].items[0]];
+---
+<section class="wrap section home-buying" aria-labelledby="home-buying-title">
+ <div class="section-head">
+  <h2 id="home-buying-title" data-i="guide">Buying guide</h2>
+  <a class="quiet-link" href={buyingGuide} data-i="readGuide">Read the guide</a>
+ </div>
+ <ol class="home-guide-steps">
+  {steps.map(({ title }, index) => (
+   <li><a href={buyingGuide+'#step-'+(index+1)}>
+    <span class="home-guide-number" aria-hidden="true">{index+1}</span>
+    <span lang="en">{title}</span>
+   </a></li>
+  ))}
+ </ol>
+</section>
+
+<section class="wrap section home-faq" aria-labelledby="home-faq-title">
+ <div class="section-head">
+  <h2 id="home-faq-title" data-i="faq">FAQ</h2>
+  <a href={faq} class="quiet-link" data-i="allQuestions">See all questions</a>
+ </div>
+ <div class="home-faq-layout">
+  <nav class="home-faq-topics" aria-label="FAQ topics" lang="en">
+   {faqTopics.map(({id,title}) => <a href={faq+'#'+id}>{title}</a>)}
+  </nav>
+  <div class="home-faq-questions" lang="en">
+   {questions.map(([question,answer])=><details class="answer"><summary>{question}</summary><p>{answer}</p></details>)}
+  </div>
+ </div>
+</section>
+<style>
+ .home-buying,.home-faq {
+   padding-top: 20px;
+   border-top: 1px solid var(--line);
+ }
+ .home-guide-steps {
+   list-style: none;
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 10px;
+   margin: 0;
+   padding: 0;
+ }
+ .home-guide-steps a {
+   height: 100%;
+   min-height: 57px;
+   display: flex;
+   align-items: center;
+   gap: 11px;
+   padding: 11px 13px;
+   border: 1px solid var(--line);
+   border-radius: 11px;
+   background: var(--soft);
+   font-weight: 650;
+   font-size: .89rem;
+   line-height: 1.35;
+ }
+ .home-guide-steps a:hover,.home-faq-topics a:hover {
+   border-color: var(--brand-border);
+   color: var(--brand-dark);
+ }
+ .home-guide-number {
+   flex: none;
+   display: grid;
+   place-items: center;
+   width: 27px;
+   height: 27px;
+   border-radius: 50%;
+   background: var(--brand-tint);
+   color: var(--brand-dark);
+   font-weight: 750;
+ }
+ .home-faq-layout {
+   display: grid;
+   grid-template-columns: minmax(170px, .85fr) minmax(0, 2fr);
+   align-items: start;
+   gap: 17px;
+ }
+ .home-faq-topics {
+   display: grid;
+   gap: 6px;
+   min-width: 0;
+ }
+ .home-faq-topics a {
+   background: var(--soft);
+   border: 1px solid var(--line);
+   border-radius: 9px;
+   padding: 9px 10px;
+   font-size: .88rem;
+   font-weight: 650;
+ }
+ .home-faq-questions .answer {
+   margin-bottom: 7px;
+ }
+ @media(max-width: 700px) {
+   .home-guide-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+   .home-guide-steps a { padding: 8px; gap: 7px; }
+   .home-faq-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+   .home-faq-topics { display: flex; flex-wrap: wrap; }
+   .home-faq-topics a { padding: 6px 8px; font-size: .8rem; }
+ }
+</style>

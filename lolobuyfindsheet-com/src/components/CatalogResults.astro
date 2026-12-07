@@ -1,0 +1,152 @@
+---
+import Card from './Card.astro';
+import Search from './Search.astro';
+import { products, categories } from '../catalog.js';
+const { searchPage = false } = Astro.props;
+---
+<section class="wrap page" data-catalog-mode={searchPage ? 'search' : 'browse'}>
+ <h1 data-i={searchPage ? 'searchResults' : 'catalog'}>{searchPage ? 'Search results' : 'Spreadsheet'}</h1>
+ <p data-i="catalogHint">Search all products in this catalog by name, Weidian link or item ID.</p>
+ <div id="filters" class="filters">
+  <Search />
+  <div class="filter-controls">
+   <label><span class="sr" data-i="categoryFilter">Category</span><select name="category"><option value="" data-i="categories">All categories</option>{categories.map(([id,label])=><option value={id} data-i={id}>{label}</option>)}</select></label>
+   <label><span class="sr" data-i="sort">Sort</span><select name="sort"><option value="latest" data-i="latest">Latest</option><option value="popular" data-i="popular">Popular</option><option value="low" data-i="priceLow">Price: low to high</option><option value="high" data-i="priceHigh">Price: high to low</option></select></label>
+   <label class="check"><input name="qc" type="checkbox" value="1"/> <span data-i="withQc">With warehouse QC</span></label>
+  </div>
+ </div>
+ <p id="product-status" class="muted" aria-live="polite"></p>
+ <div class="product-grid" id="results" hidden={searchPage}>{products.map(product=><Card product={product}/>)}</div>
+ <div id="pages" class="pagination" hidden><button class="outline" type="button" id="back" data-i="previous">Previous</button><span id="page-number"></span><button class="outline" type="button" id="next" data-i="next">Next</button></div>
+</section>
+<script>
+ import { searchLabels, searchLocaleCodes } from '../../public/search-locales.js';
+ import { resultLabels } from '../../public/result-labels.js';
+ import { productLocales } from '../../public/product-locales.js';
+
+ const normalize = (text: string) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+ const filters = document.querySelector('#filters')!;
+ const input = filters.querySelector<HTMLInputElement>('input[name=q]')!;
+ const category = filters.querySelector<HTMLSelectElement>('select[name=category]')!;
+ const sort = filters.querySelector<HTMLSelectElement>('select[name=sort]')!;
+ const qc = filters.querySelector<HTMLInputElement>('input[name=qc]')!;
+ const grid = document.querySelector<HTMLElement>('#results')!;
+ const cards = [...grid.querySelectorAll<HTMLAnchorElement>('[data-card]')];
+ const status = document.querySelector('#product-status')!;
+ const paginator = document.querySelector<HTMLElement>('#pages')!;
+ const previous = document.querySelector<HTMLButtonElement>('#back')!;
+ const next = document.querySelector<HTMLButtonElement>('#next')!;
+ const pageNumber = document.querySelector('#page-number')!;
+ const resultsMode = document.querySelector('[data-catalog-mode=search]') !== null;
+ const aliases = [
+   [/headphone|earbud|earphone|headset/, '耳机 头戴式耳机 入耳式耳机 耳麦 kopfhörer écouteurs casque auriculares auricolari hörlurar słuchawki наушники навушники سماعات ヘッドホン イヤホン 헤드폰 이어폰 tai nghe'],
+   [/sock/, '袜子 短袜 长袜 chaussettes calcetines socken calzini zokni skarpety носки шкарпетки جوارب 靴下 양말 tất'],
+   [/earbud|wireless/, '蓝牙 无线 bluetooth wireless sans fil inalámbrico kabellos ワイヤレス 무선 không dây'],
+ ] as const;
+ const categoryTerms = Object.fromEntries([...category.options].filter(option => option.value).map(({value}) => [
+   value, normalize([value, ...searchLocaleCodes.map(locale => searchLabels(locale)[value])].join(' '))
+ ]));
+ const records = cards.map(card => {
+   const title = normalize(card.dataset.title || '');
+   const translatedTitles = Object.values(productLocales).map(locale => locale.titles?.[card.dataset.id!] || '').join(' ');
+   const extra = aliases.filter(([pattern]) => pattern.test(title)).map(([, terms]) => terms).join(' ');
+   return {card, searchable: [title, normalize(translatedTitles), categoryTerms[card.dataset.category!] || '', normalize(extra), normalize(card.dataset.searchKeywords || '')].join(' ')};
+ });
+ const orders: Record<string, (a: HTMLElement,b: HTMLElement) => number> = {
+   latest: (a,b) => Number(b.dataset.date)-Number(a.dataset.date),
+   popular: (a,b) => Number(b.dataset.views)-Number(a.dataset.views),
+   low: (a,b) => Number(a.dataset.price)-Number(b.dataset.price),
+   high: (a,b) => Number(b.dataset.price)-Number(a.dataset.price),
+ };
+ let query = '';
+ let page = 1;
+ let resultCount = 0;
+ function renderCount() {
+   const locale = document.documentElement.lang;
+   const messages = resultLabels(locale);
+   status.textContent = resultCount ? new Intl.NumberFormat(locale).format(resultCount) + ' · ' + messages.results : messages.noResults;
+ }
+
+ function restore() {
+   const params = new URLSearchParams(location.search);
+   query = (params.get('q') || '').trim();
+   input.value = query;
+   category.value = params.get('category') || '';
+   sort.value = params.get('sort') || 'latest';
+   qc.checked = params.get('qc') === '1';
+   page = Math.max(1, Number.parseInt(params.get('page') || '', 10) || 1);
+ }
+
+ function exactItemId(phrase: string) {
+   const normalized = normalize(phrase);
+   const id = normalized.match(/^(\d+)$/)?.[1]
+     || normalized.match(/^itemid=(\d+)$/)?.[1];
+   if (id) return id;
+   try {
+     const link = new URL(/^(?:www\.)?weidian\.com\//.test(normalized) ? "https://" + normalized : normalized);
+     if (link.origin === location.origin) return link.pathname.match(/^\/product\/(\d+)\/?$/)?.[1];
+     if ((link.protocol === 'https:' || link.protocol === 'http:') && (link.hostname === 'weidian.com' || link.hostname.endsWith('.weidian.com'))) {
+       return [...link.searchParams].find(([key,value]) => key === 'itemid' && /^\d+$/.test(value))?.[1];
+     }
+   } catch {
+     // Ordinary text searches are handled by the catalog.
+   }
+   return undefined;
+ }
+
+ function update(write = false, scroll = false) {
+   const phrase = normalize(query);
+   const itemId = exactItemId(query);
+   const terms = phrase.split(/\s+/).filter(Boolean);
+   const found = records.filter(({card, searchable}) => {
+     const data = card.dataset;
+     if ((category.value && data.category !== category.value) || (qc.checked && data.hasQc !== 'yes')) return false;
+     return itemId ? data.id === itemId : terms.every(word => searchable.includes(word));
+   }).map(({card}) => card);
+   found.sort(orders[sort.value] || orders.latest);
+   const limit = resultsMode || phrase ? Math.max(1, found.length) : 24;
+   const total = Math.max(1, Math.ceil(found.length / limit));
+   page = Math.min(page, total);
+   const visible = new Set(found.slice((page-1)*limit,page*limit));
+   cards.forEach(card => { card.hidden = !visible.has(card); });
+   grid.append(...visible);
+   resultCount = found.length;
+   renderCount();
+   grid.hidden = false;
+   paginator.hidden = total < 2;
+   previous.disabled = page === 1;
+   next.disabled = page === total;
+   pageNumber.textContent = page + ' / ' + total;
+   if (write) {
+     const url = new URL(location.href);
+     for (const [key,value] of Object.entries({
+       category: category.value,
+       sort: sort.value === 'latest' ? '' : sort.value,
+       qc: qc.checked ? '1' : '',
+       page: page > 1 ? String(page) : '',
+     })) {
+       if (value) url.searchParams.set(key,value);
+       else url.searchParams.delete(key);
+     }
+     if (url.href !== location.href) history.pushState(null,'',url);
+   }
+   if (scroll) filters.scrollIntoView({block:'start'});
+ }
+
+ document.addEventListener('lf:language', renderCount);
+ for (const filter of [category,sort,qc]) filter.addEventListener('change', () => { page=1; update(true); });
+ previous.addEventListener('click', () => { page--; update(true,true); });
+ next.addEventListener('click', () => { page++; update(true,true); });
+ window.addEventListener('popstate', () => { restore(); update(); });
+ restore();
+ const itemId = exactItemId(query);
+ const exactCard = resultsMode && itemId ? cards.find(card => card.dataset.id === itemId) : undefined;
+ if (exactCard && !category.value && !qc.checked) {
+   const url = new URL(exactCard.href);
+   const language = new URLSearchParams(location.search).get('lang');
+   if (language && searchLocaleCodes.includes(language) && language !== 'en') url.searchParams.set('lang', language);
+   location.replace(url);
+ } else {
+   update();
+ }
+</script>

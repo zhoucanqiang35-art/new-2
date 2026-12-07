@@ -1,0 +1,19 @@
+---
+import Layout from '../../components/Layout.astro';
+import { faqTopics } from '../../buyer-content.js';
+import '../../buyer-guide.css';
+---
+<Layout title="LoloBuy Spreadsheet FAQ | Weidian Search, QC, Shipping & Returns" description="Answers for LoloBuy buyers about Weidian links, image search, ordering and payment, warehouse QC, shipping estimates, tracking, consolidation and refunds.">
+ <section class="wrap page faq-page">
+  <h1>LoloBuy Spreadsheet <span data-i="faq">FAQ</span></h1>
+  <p>How to find Weidian products, choose sizes, check warehouse QC and ship with LoloBuy.</p>
+  <nav class="faq-topics" aria-label="FAQ topics">{faqTopics.map(({id,title})=><a href={'#'+id}>{title}</a>)}</nav>
+  {faqTopics.map(({id,title,items}) => <section class="faq-topic" id={id}>
+   <h2>{title}</h2>
+   {items.map(([question,answer,source]) => <details class="answer">
+    <summary>{question}</summary><p>{answer}</p>
+    {source && <a class="quiet-link faq-source" href={source} target="_blank" rel="noopener">Official LoloBuy information</a>}
+   </details>)}
+  </section>)}
+ </section>
+</Layout>

@@ -1,0 +1,77 @@
+---
+import Layout from '../components/Layout.astro';
+import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
+import HomeBuyerHelp from '../components/HomeBuyerHelp.astro';
+import { products, categories, itemPath } from '../catalog.js';
+import variants from '../variants.json';
+import '../home.css';
+
+const categoryCovers = {
+  shoes: '7850758732', hoodies: '7711472588', 't-shirts': '7706440969',
+  jackets: '7691472533', pants: '7681477605', bags: '7694507300',
+  jerseys: '7868331109', electronics: '7872174274',
+};
+const byId = new Map(products.map(product => [product.id, product]));
+const electronicsCover = byId.get(categoryCovers.electronics)?.photos[1];
+const featured = [
+  '7846162867', '7700226771', '7872061152', '7705007509', '7704275217', '7869160229',
+  '7850745074', '7851019943', '7711182782', '7673657322', '7872654808', '7690500186',
+  '7846187089', '7847713449', '7710513775', '7681565212', '7707388737', '7689312118',
+].map(id => byId.get(id)).filter(Boolean);
+const featuredPhoto = variants['7869160229'].flatMap(group => group.entries)
+  .find(option => option.label.startsWith('Blue'))?.photo;
+const qcExample = byId.get('7321418559') ?? products.find(product => product.qc.photos.length > 0);
+const qcPhoto = qcExample?.qc.photos[4] ?? qcExample?.qc.photos[0];
+const qcLink = qcExample && qcPhoto ? itemPath(qcExample.id) + '?' + new URLSearchParams({ match: qcPhoto }) + '#warehouse-qc' : undefined;
+const shortcutLinks = [
+  ['/search/?q=sneakers', 'Sneakers', 'shoes'], ['/search/?q=hoodie', 'Hoodies', 'hoodies'],
+  ['/search/?q=nike', 'Nike'],
+];
+const flow = [
+  ['Find the listing', 'Search by name, Weidian link or item ID.', '/spreadsheet/'],
+  ['Check the photos', 'Compare seller images and available warehouse QC.', '/spreadsheet/?qc=1'],
+  ['Shop with LoloBuy', 'Confirm the item and choose your shipping option.', '/buying-guide/'],
+];
+---
+<Layout title="LoloBuy Spreadsheet | Weidian Finds, Prices & QC Photos">
+ <link slot="head" rel="preload" as="image" href="/brand/warehouse-packing.webp" />
+ <section class="store-hero" aria-labelledby="home-heading">
+  <div class="wrap store-hero-inner">
+   <div class="store-hero-copy">
+    <h1 id="home-heading">LoloBuy <span>Spreadsheet</span></h1>
+    <p data-i="heroIntro">Find Weidian products, compare photos and reference prices, then open the matching listing on LoloBuy.</p>
+    <Search imageLink={true} />
+    <div class="search-examples" aria-label="Example searches">
+     <span data-i="try">Try</span>{shortcutLinks.map(([href, label, key]) => <a href={href} data-i={key}>{label}</a>)}
+    </div>
+   </div>
+  </div>
+  <div class="store-flow">
+   <ol class="wrap">{flow.map(([title, description, href], index) => (
+    <li><a href={href}><span class="flow-position" aria-hidden="true">{index + 1}</span><span><strong>{title}</strong><small>{description}</small></span></a></li>
+   ))}</ol>
+  </div>
+ </section>
+
+ <section class="wrap section store-categories" aria-labelledby="categories-heading">
+  <div class="section-head"><h2 id="categories-heading" data-i="browseCategories">Shop by category</h2><a href="/spreadsheet/" class="quiet-link" data-i="categories">All categories</a></div>
+  <div class="store-category-grid">{categories.map(([id,label]) => (
+   <a href={'/spreadsheet/?category='+id}><img alt="" width="54" height="54" loading="lazy" decoding="async" src={(id === 'electronics' && electronicsCover) || byId.get(categoryCovers[id])?.cover}/><span data-i={id}>{label}</span></a>
+  ))}</div>
+ </section>
+
+ <section class="wrap section store-featured" aria-labelledby="picks-heading">
+  <div class="section-head"><h2 id="picks-heading" data-i="featured">Featured finds</h2><a href="/spreadsheet/" class="quiet-link" data-i="catalog">Spreadsheet</a></div>
+  <div class="product-grid">{featured.map(product => <Card product={product} previewPhoto={product.id === '7869160229' ? featuredPhoto : undefined}/>)}</div>
+ </section>
+
+ <section class="wrap section store-help" aria-label="Warehouse inspection">
+  {qcExample && qcPhoto && qcLink && <article class="inset qc-preview">
+   <div><h2 data-i="qc">Warehouse QC</h2><p data-product-title={qcExample.id}>{qcExample.title}</p><a class="quiet-link" href={qcLink} data-i="viewInspection">View inspection photos</a></div>
+   <a href={qcLink}><img src={qcPhoto} loading="lazy" decoding="async" data-product-alt={qcExample.id} alt={qcExample.title}/></a>
+  </article>}
+ </section>
+
+ <HomeBuyerHelp />
+</Layout>

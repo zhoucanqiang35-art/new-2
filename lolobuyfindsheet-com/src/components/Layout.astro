@@ -1,0 +1,45 @@
+---
+import { languages } from '../../public/ui.js';
+import rateSource from '../rates.json';
+import { join } from '../catalog.js';
+import '../styles.css';
+const { title, description = 'Explore LoloBuy spreadsheet finds from FindSpreadsheet with product prices, photos and Weidian purchase links.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const noIndex = Astro.url.pathname === '/search/';
+const nav = [['/','home','Home'],['/spreadsheet/','catalog','Spreadsheet'],['/image-search/','image','Image search'],['/buying-guide/','guide','Buying guide'],['/faq/','faq','FAQ']];
+const codes = 'USD EUR GBP CAD AUD CNY JPY KRW CHF SEK NOK DKK PLN CZK RON TRY BRL MXN NZD SGD HKD AED'.split(' ');
+const rates = Object.fromEntries(codes.map(code => [code, rateSource.rates[code] / rateSource.rates.USD]));
+---
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ {noIndex && <meta name="robots" content="noindex, follow" />}
+ <link rel="canonical" href={canonical.href} />
+ <meta name="description" content={description} />
+ <link rel="icon" href="/brand/lolobuy.png" />
+ <title>{title}</title>
+ <slot name="head" />
+ <script type="module" src="/ui.js" is:inline></script>
+</head>
+<body>
+<header class="header">
+ <div class="wrap head">
+  <a href="/" class="brand" aria-label="LoloBuy Findsheet home"><img src="/brand/lolobuy.svg" alt="LoloBuy" width="128" height="30" /><span>FINDSHEET</span></a>
+  <nav class="nav" aria-label="Main navigation" data-i-aria="navigation">{nav.map(([href,key,label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined} data-i={key}>{label}</a>)}</nav>
+  <div class="tools">
+   <details class="picker"><summary aria-label="Language" data-i-aria="language"><span aria-hidden="true" class="icon">&#9678;</span><span data-lang-label>English</span></summary>
+    <div class="option-list" aria-label="Language options">{languages.map(([code,label]) => <button type="button" data-lang={code} aria-pressed={code === 'en'}>{label}</button>)}</div>
+   </details>
+   <details class="picker" data-currency-menu data-rates={JSON.stringify(rates)}><summary aria-label="Currency" data-i-aria="currency"><span data-money-label>USD</span></summary>
+    <div class="option-list" aria-label="Currency options">{codes.map(code => <button type="button" data-money={code} aria-pressed={code === 'USD'}>{code}</button>)}</div>
+   </details>
+   <a href={join} class="button join" target="_blank" rel="sponsored noopener" data-i="join">Join LoloBuy</a>
+  </div>
+ </div>
+</header>
+<main><slot /></main>
+<footer><div class="wrap foot"><div><strong>LoloBuy Findsheet</strong><p>Independent shopping guide by FindSpreadsheet. Orders are handled on the agent’s website.</p></div><a href="https://findspreadsheet.com/AllProducts/">FindSpreadsheet catalog</a></div></footer>
+</body>
+</html>
