@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+const { id } = Astro.props;
+---
+<label class="upload" data-drop for={id}>
+  <Icon name="camera" size={38}/>
+  <strong data-i="upload">Choose a photo or drop it here</strong>
+  <span>JPG, PNG, WebP · 10 MB max</span>
+  <input id={id} type="file" accept="image/jpeg,image/png,image/webp" />
+</label>
+<div class="image-input-preview" data-image-preview hidden><img alt="Selected photo" /></div>

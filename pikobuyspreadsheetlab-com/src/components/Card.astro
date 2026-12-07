@@ -1,0 +1,20 @@
+---
+import { categories } from '../catalog.js';
+const { product: p, eager = false, photoSearch = false } = Astro.props;
+const category = categories.find(([key])=>key === p.category)?.[1] ?? p.category;
+---
+<article class="product-card" data-product data-id={p.id} data-title={p.title} data-item={p.item} data-category={p.category} data-price={p.price} data-qc={p.qc.length}>
+  <a class="product-link" href={'/product/' + p.id + '/'}>
+    <div class="product-media"><img src={p.image} alt={p.title} width="400" height="400" loading={eager ? 'eager' : 'lazy'} /></div>
+    <div class="product-copy">
+      <h3 data-product-title={p.id} data-source-title={p.title}>{p.title}</h3>
+      <div class="card-meta"><span class="product-category" data-i={p.category}>{category}</span>
+      <span class="price" data-money={p.price} hidden={p.price === null}>{p.price === null ? '' : new Intl.NumberFormat('en', { style:'currency', currency:'USD' }).format(p.price)}</span></div>
+      {photoSearch && <p class="photo-match-label" data-photo-labels>
+        <span data-photo-kind="qc" data-i="qc" hidden>QC photos</span>
+        <span data-photo-kind="product" data-i="productPhotos" hidden>Product photos</span>
+        <span data-photo-kind="variant" data-i="matchedVariant" hidden>Variant photo</span>
+      </p>}
+    </div>
+  </a>
+</article>

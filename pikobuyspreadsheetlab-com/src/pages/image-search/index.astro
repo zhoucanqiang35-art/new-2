@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import Card from '../../components/Card.astro';
+import CatalogResultTemplate from '../../components/CatalogResultTemplate.astro';
+import PhotoUpload from '../../components/PhotoUpload.astro';
+import { products } from '../../catalog.js';
+---
+<Site title="Image Search">
+<section class="shell page-section" data-photo-search>
+  <div class="page-heading"><h1 data-i="image">Image Search</h1><p data-i="fullImageIntro">Upload a photo to find visually similar catalog, product, variant, and warehouse QC images.</p></div>
+  <PhotoUpload id="image-file" />
+  <p class="catalog-bar" role="status" data-photo-status></p>
+  <div class="product-grid" data-photo-results hidden>{products.map(p => <Card product={p} photoSearch />)}</div>
+  <CatalogResultTemplate photoSearch />
+</section>
+</Site>

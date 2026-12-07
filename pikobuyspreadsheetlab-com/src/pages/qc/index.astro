@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import Card from '../../components/Card.astro';
+import CatalogResultTemplate from '../../components/CatalogResultTemplate.astro';
+import PhotoUpload from '../../components/PhotoUpload.astro';
+import { products } from '../../catalog.js';
+---
+<Site title="QC Photos">
+<section class="shell page-section" data-photo-search data-qc-page>
+  <div class="page-heading"><h1 data-i="qc">QC photos</h1><p data-i="fullQCIntro">Look up a product by its Weidian link or item ID, or upload a photo to search the full catalog.</p></div>
+  <form data-qc-form class="search-form">
+    <label class="search-field"><input name="q" type="search" placeholder="Weidian link or ID" aria-label="Weidian link or ID" data-placeholder="qcPlaceholder" required /></label>
+    <button class="button primary" data-i="search">Search</button>
+  </form>
+  <div class="qc-upload"><PhotoUpload id="qc-image-file" /></div>
+  <p class="catalog-bar" role="status" data-photo-status></p>
+  <div class="product-grid" data-photo-results hidden>{products.map(p => <Card product={p} photoSearch />)}</div>
+  <div data-qc-gallery></div>
+  <CatalogResultTemplate photoSearch />
+</section>
+</Site>
+
+<style>
+  .qc-upload { margin-top: 16px; }
+</style>

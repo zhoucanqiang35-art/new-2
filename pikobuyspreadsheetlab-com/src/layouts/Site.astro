@@ -1,0 +1,43 @@
+---
+import Icon from '../components/Icon.astro';
+import { join } from '../catalog.js';
+import '../styles.css';
+const { title = 'Pikobuy Spreadsheet & Finds', description = 'Browse FindSpreadsheet finds, compare product details and research purchases on Pikobuy.' } = Astro.props;
+const links = [['/','home','Home'],['/spreadsheet/','browse','Spreadsheet'],['/image-search/','image','Image Search'],['/faq/','faq','FAQ'],['/how-to-buy/','guide','Buying Guide']];
+const current = Astro.url.pathname;
+const indexable = current !== '/spreadsheet/item/' && (!process.env.CF_PAGES_BRANCH || process.env.CF_PAGES_BRANCH === 'main');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {indexable && Astro.site ? <link rel="canonical" href={new URL(current, Astro.site)} /> : <meta name="robots" content="noindex, follow" />}
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.ico" />
+  <title>{title} | Pikobuy Spreadsheet Lab</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-row">
+    <a class="brand" href="/" aria-label="Pikobuy Spreadsheet Lab home"><img src="/pikobuy-logo.png" alt="Pikobuy" width="204" height="48"/><span>Spreadsheet Lab</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      {links.map(([href,key,label]) => <a aria-current={href === current ? 'page' : undefined} href={href} data-i={key}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <details class="picker" data-picker="language"><summary aria-label="Language"><Icon name="globe" size={17}/><span data-language-current>EN</span><Icon name="chevron" size={13}/></summary><div class="picker-panel"><strong data-i="language">Language</strong><div class="tiles" data-language-options></div></div></details>
+      <details class="picker" data-picker="currency"><summary aria-label="Currency"><span data-currency-current>USD</span><Icon name="chevron" size={13}/></summary><div class="picker-panel"><strong data-i="currency">Currency</strong><div class="tiles" data-currency-options></div></div></details>
+      <a class="button primary join" href={join} rel="sponsored noopener noreferrer" target="_blank" data-i="join">Join Pikobuy</a>
+    </div>
+  </div>
+</header>
+<main><slot /></main>
+<footer class="site-footer">
+  <div class="shell footer-row">
+    <div><strong>Pikobuy Spreadsheet Lab</strong><p data-i="independent">Independent product directory powered by FindSpreadsheet.</p></div>
+    <div class="footer-links"><a href="https://findspreadsheet.com/" target="_blank" rel="noopener">FindSpreadsheet</a><a href="/faq/" data-i="faq">FAQ</a></div>
+  </div>
+</footer>
+<script src="../client.js"></script>
+</body>
+</html>

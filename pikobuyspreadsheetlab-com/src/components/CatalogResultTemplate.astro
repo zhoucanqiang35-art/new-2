@@ -1,0 +1,19 @@
+---
+const { photoSearch = false } = Astro.props;
+---
+<template data-catalog-card-template>
+  <article class="product-card" data-product>
+    <a class="product-link">
+      <div class="product-media"><img referrerpolicy="no-referrer" width="400" height="400" loading="lazy" alt="" /></div>
+      <div class="product-copy">
+        <h3></h3>
+        <div class="card-meta"><span class="product-category"></span><span class="price" data-money></span></div>
+        {photoSearch && <p class="photo-match-label">
+          <span data-photo-kind="qc" hidden>QC photos</span>
+          <span data-photo-kind="product" hidden>Product photos</span>
+          <span data-photo-kind="variant" hidden>Variant photo</span>
+        </p>}
+      </div>
+    </a>
+  </article>
+</template>

@@ -1,0 +1,29 @@
+---
+import Card from './Card.astro';
+import Categories from './Categories.astro';
+const { products } = Astro.props;
+---
+<div class="photo-directory">
+  <div class="inventory-toolbar">
+    <Categories filters />
+    <div class="directory-controls">
+      <span><strong data-count>{products.length}</strong> <span data-i="results">products</span></span>
+      <label><span data-i="sort">Sort by</span>
+        <select data-sort>
+          <option value="default" data-i="featured">Featured finds</option>
+          <option value="low" data-i="low">Price: low to high</option>
+          <option value="high" data-i="high">Price: high to low</option>
+          <option value="name" data-i="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <span data-count-status role="status" class="sr-only"></span>
+  </div>
+  <p class="empty" data-empty hidden data-i="empty">No products match this search.</p>
+  <div class="product-grid photo-grid" data-results>{products.map(product => <Card product={product} />)}</div>
+  <nav class="catalog-pagination" aria-label="Result pages" data-catalog-pagination hidden>
+    <button class="button light" type="button" data-page-step="-1" data-i="previousPage">Previous</button>
+    <span data-page-indicator></span>
+    <button class="button light" type="button" data-page-step="1" data-i="nextPage">Next</button>
+  </nav>
+</div>

@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import Search from '../../components/Search.astro';
+import CatalogResultTemplate from '../../components/CatalogResultTemplate.astro';
+import Inventory from '../../components/Inventory.astro';
+import { products } from '../../catalog.js';
+---
+<Site title="Browse the Spreadsheet">
+  <section class="shell page-section" data-catalog>
+    <div class="page-heading catalog-header">
+      <div><h1 data-i="browseAll">Browse finds</h1><p data-i="catalogIntro">Search and compare products from the public FindSpreadsheet catalog.</p></div>
+      <Search id="catalog-search" />
+    </div>
+    <p class="subtle" data-index-status role="status" hidden></p>
+    <Inventory products={products} />
+    <CatalogResultTemplate />
+  </section>
+</Site>

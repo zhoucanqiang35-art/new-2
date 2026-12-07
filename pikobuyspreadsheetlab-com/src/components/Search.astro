@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+const { id = 'search', value = '' } = Astro.props;
+---
+<form class="search-form" action="/spreadsheet/" role="search">
+  <label class="search-field" for={id}>
+    <Icon name="search" size={21}/>
+    <input id={id} type="search" name="q" value={value} aria-label="Search products" data-placeholder="placeholder" placeholder="Try hoodie or a Weidian ID"/>
+  </label>
+  <button class="button primary" type="submit" data-i="search">Search</button>
+</form>

@@ -1,0 +1,147 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import listingVariants from '../../variants.json';
+import { products, agents, categories, purchase } from '../../catalog.js';
+
+export function getStaticPaths() {
+  return products.map(product => ({ params: { id: product.id }, props: { product } }));
+}
+
+const { product: p } = Astro.props;
+const links = agents.filter(agent => agent.name !== 'Pikobuy' && p.agentLinks?.[agent.name]);
+const cat = categories.find(([key]) => key === p.category)?.[1] ?? p.category;
+const gallery = [...new Set([p.image, ...p.gallery].filter(Boolean))];
+const variants = listingVariants[p.item] ?? [];
+const variantHeadings = {
+  size: 'variantSize', 'shoe size': 'variantShoeSize', 'asian size': 'variantAsianSize',
+  color: 'variantColor', colors: 'variantColor', 'color classification': 'variantColor',
+  style: 'variantStyle', 'style-color': 'variantStyleColor',
+  model: 'variantModel', batch: 'variantBatch', specifications: 'variantSpecifications',
+};
+const buyUrl = purchase(p.item);
+const weidianUrl = new URL('https://weidian.com/item.html');
+weidianUrl.searchParams.set('itemID', p.item);
+---
+<Site title={p.title}>
+  <section class="shell page-section item-page">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/spreadsheet/" data-i="browse">Spreadsheet</a><span>/</span>
+      <a href={'/spreadsheet/?category=' + p.category} data-i={p.category}>{cat}</a>
+    </nav>
+    <div class="detail">
+      <div class="detail-gallery">
+        <div class="photo-story">
+          <h1 data-product-title={p.id} data-source-title={p.title}>{p.title}</h1>
+          <a class="detail-main-photo" data-main-photo-link href={gallery[0]} target="_blank" rel="noopener noreferrer" aria-label="Open product photo" data-i-aria="openProductPhoto">
+            <img width="580" height="580" data-main-photo src={gallery[0]} alt={p.title}/>
+          </a>
+        </div>
+        {gallery.length > 1 && <div class="gallery-controls">
+          <button type="button" class="button light gallery-arrow" data-gallery-step="-1" aria-label="Previous photo" data-i-aria="previousPhoto">‹</button>
+          <div class="detail-gallery-nav">
+            {gallery.map((img, index) => <button type="button" data-gallery-photo={img} aria-label={'Show photo ' + (index + 1)} data-i-aria="showPhoto" data-aria-number={index + 1} aria-pressed={String(index === 0)}>
+              <img src={img} alt="" width="64" height="64" loading="lazy"/>
+            </button>)}
+          </div>
+          <button type="button" class="button light gallery-arrow" data-gallery-step="1" aria-label="Next photo" data-i-aria="nextPhoto">›</button>
+          <output class="gallery-count" data-gallery-count aria-live="polite">1 / {gallery.length}</output>
+        </div>}
+      </div>
+      <div class="details-panel">
+        <span class="eyebrow" data-i={p.category}>{cat}</span>
+        <dl class="item-id"><dt data-i="weidianItem">Weidian item</dt><dd>{p.item}</dd></dl>
+        <p class="detail-price price" data-money={p.price} hidden={p.price === null}>{p.price === null ? '' : new Intl.NumberFormat('en',{style:'currency',currency:'USD'}).format(p.price)}</p>
+        <a class="button primary buy" href={buyUrl} target="_blank" rel="noopener noreferrer" data-i="buy">Buy on Pikobuy</a>
+        <div class="buy-actions">
+          {links.length > 0 && <details class="agent-picker">
+            <summary class="button light"><span data-i="agents">Other shopping agents</span><Icon name="chevron" size={15}/></summary>
+            <div class="tiles agent-tiles">{links.map(agent => <a class="tile" href={p.agentLinks[agent.name]} target="_blank" rel="sponsored noopener noreferrer">{agent.logo && <img src={agent.logo} alt="" width="22" height="22" loading="lazy"/>}<span>{agent.name}</span></a>)}</div>
+          </details>}
+          <button class="button light" type="button" data-copy-product data-i="copyProduct">Copy product link</button>
+        </div>
+        <p class="copy-status" data-copy-status aria-live="polite"></p>
+        <p class="subtle" data-i="reference">Catalog price from FindSpreadsheet.</p>
+        <div class="detail-sources">
+          <a class="source-link" href={p.source} target="_blank" rel="noopener noreferrer" data-i="source">View on FindSpreadsheet</a>
+          <a class="source-link" href={weidianUrl} target="_blank" rel="noopener noreferrer" data-i="openWeidian">Open Weidian listing</a>
+        </div>
+        <section class="listing-variants" aria-label="Pikobuy product options" data-i-aria="productOptions">
+          {variants.map(group => {
+            const heading = variantHeadings[group.name.toLowerCase()];
+            const pictured = group.options.some(option => option.img);
+            return <div class="variant-group">
+              <h2 data-i={heading}>{group.name}</h2>
+              <ul class:list={['variant-options', { 'with-images': pictured }]}>
+                {group.options.map(option => <li>
+                  {option.img ? <a href={option.img} target="_blank" rel="noopener noreferrer" class="variant-option">
+                    <img src={option.thumb ?? option.img} width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" />
+                    <span data-variant-label data-variant-original={option.original}>{option.label}</span>
+                  </a> : <span class="variant-option" data-variant-label data-variant-original={option.original}>{option.label}</span>}
+                </li>)}
+              </ul>
+            </div>;
+          })}
+          <p class="subtle" data-i="checkVariants">Open the Pikobuy listing to check the available styles and sizes before ordering.</p>
+        </section>
+      </div>
+    </div>
+    <section class="detail-photos" aria-labelledby="product-photos-title">
+      <div class="section-head"><h2 id="product-photos-title" data-i="productPhotos">Product photos</h2></div>
+      <div class="product-photo-grid">
+        {gallery.map(src => <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={p.title} loading="lazy" width="400" height="400"/></a>)}
+      </div>
+    </section>
+    <section class="qc-section" id="qc">
+      <div class="section-head"><h2 data-i="qc">QC photos</h2><a href="/qc/" data-i="openQC">Open QC lookup</a></div>
+      {p.qc.length ? <div class="product-photo-grid">{p.qc.map(src => <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={'Warehouse QC · ' + p.title} loading="lazy" width="280" height="280"/></a>)}</div> : <p data-i="noQc">No warehouse QC photos are included for this item in the preview.</p>}
+    </section>
+  </section>
+</Site>
+
+<style>
+  .detail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.35vw, 30px); }
+  .detail-gallery { min-width: 0; }
+  .photo-story { padding: clamp(10px, 1.55vw, 21px); }
+  .photo-story h1 { margin: 0 0 10px; font-size: clamp(25px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -.04em; overflow-wrap: anywhere; }
+  .detail-main-photo img { height: clamp(240px, 27vw, 410px); }
+  .gallery-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 6px; margin-top: 8px; }
+  .detail-gallery-nav { margin: 0; }
+  .detail-gallery-nav img { width: 58px; height: 54px; }
+  .detail-gallery-nav button[aria-pressed="true"] { border-color: #176b66; box-shadow: inset 0 0 0 1px #176b66; }
+  .gallery-arrow { align-self: center; min-height: 36px; padding-inline: 12px; font-size: 20px; }
+  .gallery-count { grid-column: 1 / -1; text-align: center; font-size: 14px; color: var(--muted); }
+  .details-panel { background: none; border: 0; padding: 0; min-width: 0; }
+  .details-panel .eyebrow { display: inline-block; padding: 6px 9px; border-radius: 999px; background: #e7f4ee; }
+  .item-id { margin-block: 12px 0; }
+  .detail-price { font-size: clamp(34px, 4vw, 51px); margin: 8px 0 12px; line-height: 1; color: var(--ink); }
+  .buy { width: 100%; min-height: 48px; background: #12665f; }
+  .buy:hover { background: #164e51; }
+  .buy-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; align-items: start; }
+  .buy-actions .button { width: 100%; white-space: normal; text-align: center; padding: 7px; line-height: 1.2; }
+  .agent-picker { position: relative; padding: 0; border: 0; background: transparent; }
+  .agent-picker summary { justify-content: center; }
+  .agent-tiles { position: absolute; z-index: 2; top: 100%; inset-inline-start: 0; width: min(320px, 83vw); margin-top: 6px; max-height: 190px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: white; box-shadow: 0 12px 28px #163e3826; }
+  .copy-status { margin: 5px 0 0; font-size: 14px; color: var(--muted); }
+  .copy-status:empty { display: none; }
+  .detail-sources { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+  .detail-sources a { text-decoration: underline; text-underline-offset: 3px; }
+  .listing-variants { display: grid; gap: 12px; margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .variant-group { min-width: 0; }
+  .variant-group h2 { margin: 0 0 6px; font-size: 16px; overflow-wrap: anywhere; }
+  .variant-options { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 2px; margin: 0; }
+  .variant-options.with-images { max-height: 170px; overflow: auto; padding: 4px; }
+  .variant-options li { max-width: 100%; }
+  .variant-option { display: flex; align-items: center; gap: 7px; min-height: 39px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 7px; background: #f8fbfa; font-size: 14px; overflow-wrap: anywhere; }
+  a.variant-option:hover { border-color: var(--accent); color: var(--accent); }
+  .variant-option img { flex: none; width: 42px; height: 42px; object-fit: contain; background: #fff; border-radius: 4px; }
+  .listing-variants .subtle { margin: 0; font-size: 14px; }
+  .detail-photos { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 15px; }
+  .product-photo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .product-photo-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #f0f5f3; border: 1px solid var(--line); border-radius: 7px; }
+  .qc-section { margin-top: 18px; }
+  @media (max-width: 760px) {
+    .detail { grid-template-columns: 1fr; }
+    .product-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

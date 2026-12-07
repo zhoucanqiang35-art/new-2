@@ -1,0 +1,104 @@
+---
+import Site from '../../layouts/Site.astro';
+
+const officialGuide = 'https://www.pikobuy.com/guide';
+const example = '/product/8573/';
+const steps = [
+  {
+    title: 'Start with a product name or link',
+    body: 'On the homepage, enter a keyword such as Cotton-Wreath, paste a Weidian link or enter the item ID. Select Search. You can also open any category to browse its products.',
+    zhTitle: '用商品名或链接查找',
+    zhBody: '在首页输入 Cotton-Wreath 等关键词，或粘贴微店链接、输入商品编号，再点搜索。也可以点任意分类直接浏览。',
+    href: '/', action: 'Open homepage', zhAction: '打开首页',
+    shot: 'home', x: 41, y: 35.5,
+  },
+  {
+    title: 'Narrow the catalog results',
+    body: 'Select a category or change Sort by to order results by price. Check the photo and reference price, then open a matching product card.',
+    zhTitle: '筛选目录结果',
+    zhBody: '选择分类，或用排序控件按价格排序。核对照片与参考价格后，点击匹配的商品卡。',
+    href: '/spreadsheet/', action: 'Open the spreadsheet', zhAction: '打开商品目录',
+    shot: 'results', x: 13, y: 36,
+  },
+  {
+    title: 'Find similar products from a photo',
+    body: 'If you only have a photo, open Image Search and choose a clear JPG, PNG or WebP up to 10 MB. Open a matching result and compare details before continuing. Matches use the preview catalog.',
+    zhTitle: '有图片时，用图片搜索',
+    zhBody: '打开图片搜索，上传不超过 10 MB 的清晰 JPG、PNG 或 WebP。点开相似商品对比细节。预览版在现有样本商品中查找。',
+    href: '/image-search/', action: 'Open Image Search', zhAction: '打开图片搜索',
+    shot: 'image-search', x: 32, y: 30,
+  },
+  {
+    title: 'Check the listing and open Pikobuy',
+    body: 'Use the thumbnails or arrows to review the product photos, and check the Weidian item number. Review the listing’s option names and thumbnails, then select Buy on Pikobuy. Confirm the exact style, size and quantity on Pikobuy before submitting an order.',
+    zhTitle: '核对商品后打开 Pikobuy',
+    zhBody: '用缩略图或左右按钮查看商品图片，并核对微店编号。对照右侧规格名称和小图，再点前往 Pikobuy 购买。提交订单前在平台核实具体款式、尺码和数量。',
+    href: example, action: 'Open the example product', zhAction: '打开示例商品',
+    shot: 'detail', x: 73, y: 27,
+  },
+  {
+    title: 'Compare other agents or save the product',
+    body: 'Open Other shopping agents to scroll through the available purchase links. Use Copy product link to share or reopen this exact product page.',
+    zhTitle: '对比其他代购或保存链接',
+    zhBody: '展开其他代购平台，可滚动查看对应的购买链接。点击复制商品链接，即可分享或重新打开此商品详情页。',
+    href: example, action: 'Open purchase options', zhAction: '打开购买选项',
+    shot: 'platforms', x: 62, y: 33.5,
+  },
+  {
+    title: 'Look up warehouse photos',
+    body: 'Open QC photos and enter the item number, for example 7869128363. Open the result to check its QC section. If the section is empty, use the separately labeled product photos for reference and check the warehouse photos in your Pikobuy account once available.',
+    zhTitle: '按商品编号查询仓库照片',
+    zhBody: '打开仓库验货图，输入微店编号，例如 7869128363。点开结果查看详情页的验货区。如果暂无验货图，可先参考单独标注的商品图片，入库后到 Pikobuy 账户查看仓库照片。',
+    href: '/qc/', action: 'Open QC lookup', zhAction: '打开验货图查询',
+    shot: 'qc', x: 51, y: 22,
+  },
+  {
+    title: 'Submit the order and inspect the parcel',
+    body: 'On Pikobuy, review the selected options, the item amount and any fees before paying for the order. When it reaches the warehouse, review the inspection photos and confirm the items before submitting a parcel.',
+    zhTitle: '提交订单并核对入库商品',
+    zhBody: '在 Pikobuy 确认订单选项、商品金额和相关费用后再付款。入库后查看验货照片，确认商品后再提交包裹。',
+    href: officialGuide, action: 'Official ordering and QC instructions', zhAction: '查看官方下单与验货说明',
+  },
+  {
+    title: 'Choose shipping and track the parcel',
+    body: 'Compare shipping routes and their estimated costs in Pikobuy. Confirm the address and pay the international shipping charge. After dispatch, use the tracking information in your account.',
+    zhTitle: '选择运输线路并跟踪包裹',
+    zhBody: '在 Pikobuy 对比运输路线与预估费用，核对收货地址后支付国际运费。发货后在账户里查看物流信息。',
+    href: officialGuide, action: 'Official shipping and tracking instructions', zhAction: '查看官方运输与物流说明',
+  },
+];
+---
+<Site title="How to Buy on Pikobuy">
+  <section class="shell page-section">
+    <div class="page-heading">
+      <h1 data-i="guideTitle">How to buy on Pikobuy</h1>
+      <p data-i="illustratedGuideIntro">Follow the screenshots to search this spreadsheet, check a listing and continue your order on Pikobuy.</p>
+    </div>
+    <ol class="walkthrough">
+      {steps.map((step, i) => <li>
+        <div class="guide-instruction">
+          <h2><span class="step" aria-hidden="true">{i + 1}</span><span data-zh={step.zhTitle}>{step.title}</span></h2>
+          <p data-zh={step.zhBody}>{step.body}</p>
+          <a class="source-link" href={step.href} target={step.shot ? undefined : '_blank'} rel={step.shot ? undefined : 'noopener noreferrer'} data-zh={step.zhAction}>{step.action}</a>
+        </div>
+        {step.shot && <a class="guide-screenshot" href={'/guide/' + step.shot + '.jpg'} target="_blank" rel="noopener noreferrer" aria-label={'Open screenshot: ' + step.title}>
+          <img src={'/guide/' + step.shot + '.jpg'} alt={step.title} width="1348" height="926" loading="lazy" />
+          <span class="guide-pointer" aria-hidden="true" style={`--x:${step.x}%;--y:${step.y}%`}>↓</span>
+        </a>}
+      </li>)}
+    </ol>
+  </section>
+</Site>
+
+<style>
+  .walkthrough { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; }
+  .walkthrough li { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(12px, 2vw, 28px); background: white; border: 1px solid var(--line); border-radius: 13px; padding: clamp(12px, 2vw, 23px); }
+  .walkthrough li:not(:has(.guide-screenshot)) { grid-template-columns: minmax(0, 1fr); }
+  .guide-instruction h2 { display: flex; gap: 9px; align-items: flex-start; margin: 0; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.25; }
+  .guide-instruction .step { flex: none; }
+  .guide-instruction p { line-height: 1.6; color: var(--muted); margin: 8px 0 12px; }
+  .guide-screenshot { position: relative; display: block; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .guide-screenshot img { width: 100%; height: auto; }
+  .guide-pointer { position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%); display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #ab2430; box-shadow: 0 0 0 2px #fff; color: white; font-size: clamp(11px, 2vw, 21px); font-weight: 900; }
+  @media (max-width: 750px) { .walkthrough li { grid-template-columns: minmax(0, 1fr); } }
+</style>

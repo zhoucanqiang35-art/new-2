@@ -1,0 +1,129 @@
+---
+import copy from '../home-support-copy.json';
+
+const { compact = false } = Astro.props;
+const highlights = ['homeFaqItem', 'homeFaqImage', 'homeFaqPrice', 'homeFaqQc', 'homeFaqShipping', 'homeFaqReturns'];
+const items = [
+  {
+    title: 'What is a Pikobuy spreadsheet?',
+    body: 'Pikobuy Spreadsheet Lab is an independent, searchable directory of FindSpreadsheet product records. Browse the ten categories or look up a listing to compare photos, seller links and reference prices. Your purchase, payment and parcel are handled on Pikobuy after you open the corresponding listing.',
+    zhTitle: '什么是 Pikobuy 商品表格？',
+    zhBody: 'Pikobuy Spreadsheet Lab 是独立商品目录，使用 FindSpreadsheet 的商品记录。你可以按十个分类浏览，查询具体商品，对照图片、卖家链接和参考价格。打开商品对应的 Pikobuy 页面后，采购、付款和寄送都在平台完成。',
+    link: ['/spreadsheet/', 'Browse Pikobuy finds', '浏览 Pikobuy 商品'],
+  },
+  {
+    title: 'How do I find a Weidian product on Pikobuy?',
+    body: 'Paste the Weidian item link or its item ID into the spreadsheet search. Open the matching result and cross-check the number shown beside Weidian item. Buy on Pikobuy opens the corresponding listing. If the preview catalog has no match, Pikobuy’s guide also explains how to submit the original product link on its platform.',
+    zhTitle: '如何用微店链接或商品编号在 Pikobuy 找到商品？',
+    zhBody: '在本站搜索框粘贴微店商品链接或输入商品编号，点开匹配结果，核对详情页上的微店编号，再点击前往 Pikobuy 购买。若预览目录里没有对应商品，可以按照 Pikobuy 官方指南，直接在平台提交原始商品链接。',
+    link: ['/how-to-buy/', 'See the illustrated buying guide', '查看带截图的购物指南'],
+  },
+  {
+    title: 'Where do Pikobuy size and color photos come from?',
+    body: 'The size, color, style and model labels in the product’s option panel come from the corresponding Pikobuy listing. Click an illustrated option to view the same original image. Check the current options on Pikobuy before ordering, especially when a listing combines a top and pants as separately sold variants.',
+    zhTitle: '详情页的 Pikobuy 尺码、颜色和款式图来自哪里？',
+    zhBody: '商品右侧的尺码、颜色、款式和型号来自对应的 Pikobuy 商品页。点开带小图的选项可查看同一张原图。下单前请在平台核对当前选项。遇到上衣和裤子分开售卖的商品，要确认选择的是哪一件。',
+  },
+  {
+    title: 'How do I check Pikobuy QC photos?',
+    body: 'Search the Weidian item ID on the QC page or scroll to the QC section of its details. Warehouse QC photos appear there when the catalog includes them. Product and option photos show the listing. After your purchase reaches the warehouse, check the inspection photos attached to your Pikobuy order for the specific item you received.',
+    zhTitle: '如何查看 Pikobuy 仓库验货图？',
+    zhBody: '在 QC 查询页输入微店编号，或在商品详情中找到仓库验货区。目录收录了对应仓库图时，会在该区域展示。详情图与规格小图用于查看卖家商品。你的订单入库后，可以到 Pikobuy 订单里查看本次买到的商品的验货照片。',
+    link: ['/qc/', 'Open QC lookup', '打开验货图查询'],
+  },
+  {
+    title: 'Why can the Pikobuy price differ from the spreadsheet price?',
+    body: 'The spreadsheet shows a reference price from FindSpreadsheet. The selected option, seller price, exchange rate and fees can affect the amount shown on Pikobuy. Review the current product charge, any domestic delivery charge, and the later international shipping estimate before deciding whether to order.',
+    zhTitle: '为什么 Pikobuy 价格和商品表格不同？',
+    zhBody: '本站展示 FindSpreadsheet 的参考价。所选款式、卖家售价、汇率和费用都会影响 Pikobuy 显示的金额。下单前请核对商品实价、可能产生的中国境内运费，以及后续的国际运费估算。',
+  },
+  {
+    title: 'How does the Pikobuy buying process work?',
+    body: 'Open the listing, choose the exact option and quantity, then submit and pay for the item order on Pikobuy. After the item arrives at the warehouse, review the inspection. When ready, submit the parcel and pay for the route you choose. Pikobuy provides the shipment’s tracking information after dispatch.',
+    zhTitle: 'Pikobuy 如何下单，商品什么时候寄出？',
+    zhBody: '在 Pikobuy 商品页确认款式、尺码和数量，提交商品订单并付款。商品入库后查看验货信息，再选好运输路线、提交包裹并支付国际运费。平台发货后可查看物流信息。',
+    link: ['https://www.pikobuy.com/guide', 'Pikobuy official shopping guide', 'Pikobuy 官方购物指南'],
+  },
+  {
+    title: 'How do I estimate Pikobuy international shipping?',
+    body: 'Use Pikobuy’s shipping estimator with the destination region, product type and expected packed weight. Add package length, width and height when available. Compare the routes and then review the charge shown for your actual packed parcel before paying.',
+    zhTitle: 'Pikobuy 国际运费怎么估算？',
+    zhBody: '在 Pikobuy 运费估算页选择收货国家或地区、商品类型，填写预计包裹重量；知道包裹尺寸时，也可填入长、宽、高。对比可用线路，并在付款前核对实际打包后的运费。',
+    link: ['https://www.pikobuy.com/shipping-cost', 'Pikobuy shipping estimator', 'Pikobuy 运费估算'],
+  },
+  {
+    title: 'How does Pikobuy image search work on this spreadsheet?',
+    body: 'Open Image Search and upload a clear JPG, PNG or WebP photo up to 10 MB. This preview compares visual similarity against its sample catalog. Open a matching item and compare its source link, style and measurements before ordering. You can also search by the Weidian item ID if you know it.',
+    zhTitle: '如何在本站使用 Pikobuy 图片搜索？',
+    zhBody: '打开图片搜索，上传不超过 10 MB 的清晰 JPG、PNG 或 WebP。预览版会在现有样本商品中查找相似图片。打开匹配结果后核对来源链接、款式和尺寸。已知微店编号时，也可以直接用编号搜索。',
+    link: ['/image-search/', 'Open Image Search', '打开图片搜索'],
+  },
+  {
+    title: 'Can I return or exchange a Pikobuy order after QC?',
+    body: 'Check the order’s return eligibility as soon as it arrives at the warehouse. Pikobuy’s published policy describes conditions and deadlines for eligible items. Seller rules, the item’s condition and fees can affect what is available. Use the after-sales option in your Pikobuy account and have the order number and inspection photos ready.',
+    zhTitle: 'Pikobuy 商品入库验货后可以退换吗？',
+    zhBody: '入库后尽快查看订单是否符合退换条件。Pikobuy 官方政策说明了适用条件与申请时限，具体还要看卖家条款、商品状态和相关费用。在 Pikobuy 账户内发起售后时，可准备订单编号和验货照片。',
+    link: ['https://www.pikobuy.com/protocol/returns', 'Pikobuy returns and exchanges policy', 'Pikobuy 退换货政策'],
+  },
+  {
+    title: 'Where do I track a Pikobuy parcel or ask about an order?',
+    body: 'After dispatch, open the parcel in your Pikobuy account for its carrier and tracking details. If you need help with an order, payment or shipment, use Pikobuy’s support channels and include the order or parcel number so the platform can locate it.',
+    zhTitle: 'Pikobuy 包裹怎么查物流？订单问题找谁？',
+    zhBody: '包裹发出后，在 Pikobuy 账户的包裹页面查看承运商和物流单号。若有订单、付款或运输问题，可通过 Pikobuy 官方渠道联系支持，并附上订单号或包裹编号，方便平台查询。',
+    link: ['https://www.pikobuy.com/contact', 'Pikobuy support', 'Pikobuy 官方客服'],
+  },
+];
+---
+{compact ? (
+  <div class="faq-overview">
+    {highlights.map(key => (
+      <article>
+        <h3 data-i={key + 'Title'}>{copy.en[key + 'Title']}</h3>
+        <p data-i={key + 'Body'}>{copy.en[key + 'Body']}</p>
+      </article>
+    ))}
+  </div>
+) : (
+  <div class="faq-list">
+    {items.map(item => <details>
+      <summary><span data-zh={item.zhTitle}>{item.title}</span><span aria-hidden="true">+</span></summary>
+      <p data-zh={item.zhBody}>{item.body}</p>
+      {item.link && <p><a class="source-link" href={item.link[0]} data-zh={item.link[2]}>{item.link[1]}</a></p>}
+    </details>)}
+  </div>
+)}
+
+<style>
+  .faq-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .faq-overview article {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: clamp(12px, 1.5vw, 18px);
+  }
+  .faq-overview h3 {
+    color: #164e46;
+    font-size: clamp(15px, 1.4vw, 18px);
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .faq-overview p {
+    color: var(--muted);
+    font-size: clamp(14px, 1.15vw, 15px);
+    line-height: 1.45;
+    margin: 7px 0 0;
+  }
+  @media (max-width: 890px) {
+    .faq-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 590px) {
+    .faq-overview { gap: 8px; }
+    .faq-overview article { padding: 10px; }
+    .faq-overview p { margin-top: 5px; }
+  }
+</style>

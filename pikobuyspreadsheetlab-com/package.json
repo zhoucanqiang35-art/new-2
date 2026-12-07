@@ -1,0 +1,17 @@
+{
+  "name": "pikobuyspreadsheetlab-com",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "astro build",
+    "prebuild": "sh scripts/unpack-assets.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "astro": "7.4.14",
+    "sharp": "0.35.4"
+  }
+}

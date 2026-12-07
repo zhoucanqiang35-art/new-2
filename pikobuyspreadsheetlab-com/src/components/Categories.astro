@@ -1,0 +1,10 @@
+---
+import { categories } from '../catalog.js';
+const { filters = false } = Astro.props;
+---
+<div class="categories">
+  {filters && <button type="button" class="category-pill active" data-filter="all" data-i="all">All finds</button>}
+  {categories.map(([key, name]) => filters
+    ? <button type="button" class="category-pill" data-filter={key} data-i={key}>{name}</button>
+    : <a class="category-pill" href={'/spreadsheet/?category=' + key} data-i={key}>{name}</a>)}
+</div>

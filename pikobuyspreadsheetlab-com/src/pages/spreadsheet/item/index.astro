@@ -1,0 +1,21 @@
+---
+import Site from '../../../layouts/Site.astro';
+---
+<Site title="Catalog Item">
+  <section class="shell page-section" data-catalog-item>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/spreadsheet/" data-i="browse">Spreadsheet</a></nav>
+    <p role="status" data-item-status data-i="loadingItem">Loading product…</p>
+    <div class="detail" data-record hidden>
+      <div class="photo-story"><div class="detail-main-photo"><img referrerpolicy="no-referrer" width="400" height="400" alt="" /></div></div>
+      <div class="details-panel">
+        <h1></h1>
+        <p class="subtle" data-item-number></p>
+        <p class="detail-price price" data-money hidden></p>
+        <div class="buy-actions">
+          <a class="button primary buy" data-item-buy data-i="buy" rel="noopener noreferrer" target="_blank" hidden>Buy on Pikobuy</a>
+          <a class="source-link" data-item-source data-i="source" rel="noopener noreferrer" target="_blank">View on FindSpreadsheet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Site>
