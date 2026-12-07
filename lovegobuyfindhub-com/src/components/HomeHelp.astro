@@ -1,0 +1,26 @@
+---
+import { guides, faqs, faqTitle } from '../data/help.js';
+const steps = [guides[0], guides[2], guides[4], guides[5]];
+const homeTopics = new Set(['spreadsheet', 'warehouse-qc', 'price-payment']);
+const homeFaqs = faqs.filter(([id]) => homeTopics.has(id));
+---
+<div class="wrap hub-help">
+  <section class="home-block" aria-labelledby="home-guide">
+    <div class="section-head">
+      <h2 id="home-guide">How to buy on LoveGoBuy</h2>
+      <a href="/how-to-buy/">Full buying guide</a>
+    </div>
+    <ol class="home-guide-steps">
+      {steps.map(([id, title]) => <li><a href={'/how-to-buy/#step-' + id}>{title}</a></li>)}
+    </ol>
+  </section>
+  <section class="home-block" aria-labelledby="home-faq">
+    <div class="section-head">
+      <h2 id="home-faq">{faqTitle}</h2>
+      <a href="/faq/">All FAQs</a>
+    </div>
+    {homeFaqs.map(([, , [[question, answer]]]) => (
+      <details><summary>{question}</summary><p>{answer}</p></details>
+    ))}
+  </section>
+</div>

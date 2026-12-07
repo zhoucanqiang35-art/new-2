@@ -1,0 +1,78 @@
+---
+import Categories from './Categories.astro';
+---
+<div class="home-category-band" data-moving-categories>
+  <div class="wrap home-category-inner" role="region" aria-label="Browse by category">
+    <Categories showAll />
+    <button class="category-motion" type="button" aria-label="Pause automatic category scrolling" aria-pressed="false" hidden></button>
+  </div>
+</div>
+<script>
+  const band = document.querySelector('[data-moving-categories]');
+  const rail = band.querySelector('.categories');
+  const button = band.querySelector('button');
+  const originals = [...rail.querySelectorAll('a')];
+
+  const repeats = Array.from({ length: 2 }, () => originals.map((link, index) => {
+    const copy = link.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.setAttribute('tabindex', '-1');
+    if (index === 0) copy.dataset.repeatStart = '';
+    rail.append(copy);
+    return copy;
+  }));
+  const repeatStart = repeats[0][0];
+
+  const mirrorLabels = new MutationObserver(() => {
+    originals.forEach((link, index) => {
+      const label = link.querySelector('span').textContent;
+      for (const group of repeats) group[index].querySelector('span').textContent = label;
+    });
+  });
+  originals.forEach((link) => mirrorLabels.observe(link, { subtree: true, childList: true, characterData: true }));
+
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motionPreference.matches;
+  let pointerInside = false;
+  let focused = false;
+  let lastTouch = -Infinity;
+  let previousTime;
+  let position = 0;
+  let lastScroll = 0;
+
+  function paintButton() {
+    button.setAttribute('aria-pressed', String(paused));
+  }
+  button.hidden = false;
+  paintButton();
+  button.addEventListener('click', () => {
+    paused = !paused;
+    paintButton();
+  });
+  motionPreference.addEventListener('change', (event) => {
+    paused = event.matches;
+    paintButton();
+  });
+  rail.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') pointerInside = true; });
+  rail.addEventListener('pointerleave', () => { pointerInside = false; });
+  rail.addEventListener('touchstart', () => { lastTouch = performance.now(); }, { passive: true });
+  rail.addEventListener('touchend', () => { lastTouch = performance.now(); }, { passive: true });
+  rail.addEventListener('focusin', () => { focused = true; });
+  rail.addEventListener('focusout', (event) => { focused = rail.contains(event.relatedTarget); });
+
+  function scrollCategories(time) {
+    const elapsed = previousTime === undefined ? 0 : Math.min(time - previousTime, 32);
+    previousTime = time;
+    if (!paused && !pointerInside && !focused && time - lastTouch > 1300) {
+      const cycle = repeatStart.offsetLeft - originals[0].offsetLeft;
+      if (cycle > 0) {
+        if (rail.scrollLeft !== lastScroll) position = rail.scrollLeft;
+        position = (position + elapsed * .027) % cycle;
+        rail.scrollLeft = Math.round(position);
+        lastScroll = rail.scrollLeft;
+      }
+    }
+    requestAnimationFrame(scrollCategories);
+  }
+  requestAnimationFrame(scrollCategories);
+</script>

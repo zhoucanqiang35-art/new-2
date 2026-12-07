@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
+import MovingCategories from '../components/MovingCategories.astro';
+import HomeHelp from '../components/HomeHelp.astro';
+import { catalog } from '../lib/data.js';
+
+const items = new Map(catalog.map((item) => [item.id, item]));
+const featured = [
+  '7851410916', '7872202082', '7852860504', '7870719468', '7870356119', '7869184121',
+  '7855680533', '7705492134', '7872198146', '7852362070', '7851316738', '7870776410',
+].map((id) => items.get(id));
+const shortcuts = [
+  ['Buying Guide', '/how-to-buy/', 'guide'],
+  ['Image Search', '/image-search/', 'image'],
+  ['QC Photos', '/qc-photos/', 'qc'],
+];
+const sampleQueries = [
+  ['Shoes', 'sneakers'], ['Jackets', 'jacket'], ['Hoodies & sweaters', 'hoodie'],
+];
+const description = 'Browse Findspreadsheet products, find similar items from a photo, and check available warehouse QC before you buy through LoveGoBuy.';
+---
+<Base title="LoveGoBuy Spreadsheet | FindHub" description={description}>
+  <section class="shopping-hero" aria-labelledby="home-title">
+    <div class="wrap shopping-hero-layout">
+      <div class="shopping-hero-copy">
+        <h1 id="home-title"><span data-catalog-copy>LoveGoBuy</span> <span>Spreadsheet</span></h1>
+        <p>{description}</p>
+        <div class="shopping-hero-search">
+          <Search />
+          <a class="shopping-image-link" href="/image-search/">Image Search</a>
+        </div>
+        <div class="search-suggestions" aria-label="Popular search">
+          {sampleQueries.map(([label, query]) => <a href={'/spreadsheet/?q=' + query}>{label}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <MovingCategories />
+
+  <div class="wrap shopping-home">
+    <nav class="shopping-shortcuts" aria-label="Shopping tools">
+      {shortcuts.map(([label, href, icon]) => (
+        <a href={href} class="shopping-shortcut">
+          <span class="shortcut-icon" data-icon={icon} aria-hidden="true"></span>
+          <span class="shortcut-name">{label}</span>
+        </a>
+      ))}
+    </nav>
+
+    <section class="shopping-collection" aria-labelledby="product-finds">
+      <div class="section-head">
+        <h2 id="product-finds">Product finds</h2>
+        <a class="button outline" href="/spreadsheet/">View spreadsheet</a>
+      </div>
+      <div class="cards shopping-grid">
+        {featured.map((item, index) => (
+          <Card item={item} image={'/featured/' + item.id + '.webp'} eager={index < 3} />
+        ))}
+      </div>
+    </section>
+  </div>
+  <HomeHelp />
+</Base>
