@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import Card from '../components/Card.astro';
+import data from '../data.json';
+const withQc = data.filter(item => item.qc.length);
+const index = Object.fromEntries(data.map(item=>[item.id,{title:item.title,qc:item.qc,status:item.qcStatus}]));
+---
+<Layout title="QC Finder | LitBuy QC Finds"><div class="shell inside simple"><h1 data-ui="qc">QC photos</h1><p class="intro" data-ui="qcIntro">Find warehouse inspection photos for items in the preview catalog.</p><form class="search compact" id="qc-form"><label class="sr" for="qc-item" data-ui="qcSearch">Weidian ID or link</label><input id="qc-item" required placeholder="Weidian item ID or product link" data-placeholder="qcSearch"><button class="button" data-ui="search">Search</button></form><div id="qc-result" aria-live="polite"></div><script type="application/json" id="qc-data" set:html={JSON.stringify(index).replaceAll('<','\\u003c')}></script></div>
+{withQc.length > 0 && (
+  <section class="shell" aria-labelledby="available-qc">
+    <div class="section">
+      <div class="section-head"><h2 id="available-qc" data-ui="availableQc">Products with QC photos</h2></div>
+      <div class="product-grid">{withQc.map(item => <Card item={item} />)}</div>
+    </div>
+  </section>
+)}
+</Layout>

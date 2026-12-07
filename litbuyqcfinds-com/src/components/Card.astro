@@ -1,0 +1,11 @@
+---
+import { formatCatalogPrice } from '../price.js';
+const { item, eager = false, photo = item.image } = Astro.props;
+---
+<article class="card" data-product data-item-id={item.id} data-title={item.title.toLowerCase()} data-category={item.category} data-value={item.price} data-date={item.date} data-qc={String(Boolean(item.qc.length))}>
+  <a href={`/product/weidian/${item.id}/`} class="card-photo">
+    <img src={photo || undefined} alt={item.title} data-product-alt={item.id} data-product-original={item.title} loading={eager?'eager':'lazy'} width="310" height="280">
+    {item.qc.length>0 && <span class="qc-sticker">QC</span>}
+  </a>
+  <div class="card-body"><span class="category" data-category-label={item.category}>{item.category}</span><a class="product-name" data-product-name={item.id} data-product-original={item.title} href={`/product/weidian/${item.id}/`}>{item.title}</a><div class="card-bottom"><strong>{formatCatalogPrice(item.price)}</strong><a aria-label={`View ${item.title}`} data-product-aria={item.id} data-product-original={item.title} href={`/product/weidian/${item.id}/`} class="card-link" data-ui="details">Details</a></div></div>
+</article>

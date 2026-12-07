@@ -1,0 +1,22 @@
+---
+import '../site.css';
+const { title = 'LitBuy Spreadsheet | QC Finds', description = 'Browse the LitBuy spreadsheet, compare product prices, and check warehouse QC photos from Findspreadsheet.', page = '' } = Astro.props;
+const nav = [['/', 'home', 'Home'], ['/spreadsheet/', 'browse', 'Spreadsheet'], ['/image-search/', 'image', 'Image Search'], ['/how-to-buy/', 'guide', 'How to Buy'], ['/faq/', 'faq', 'FAQ']];
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}><meta name="description" content={description}><link rel="icon" href="/img/litbuy.png" type="image/png"><title>{title}</title></head>
+<body>
+<header class="top"><div class="shell top-inner">
+  <a href="/" class="brand"><img src="/img/litbuy.png" width="36" height="36" alt=""><span>LitBuy<span> QC Finds</span></span></a>
+  <nav aria-label="Main navigation">{nav.map(([url,key,label])=><a href={url} class:list={[page===key && 'now']} aria-current={page===key?'page':undefined} data-ui={key}>{label}</a>)}</nav>
+  <div class="controls">
+    <details class="picker"><summary aria-label="Language" data-ui-aria="language"><span class="control-icon" aria-hidden="true">◎</span><span id="lang-current">EN</span></summary><div class="popover"><strong data-ui="language">Language</strong><div class="tiles" id="languages"></div></div></details>
+    <span class="currency-badge" title="Currency" data-ui-title="currency">USD</span>
+    <a class="button join" data-ui="join" href="https://litbuy.com/register?inviteCode=E32JME4UQ" target="_blank" rel="sponsored noopener">Join LitBuy</a>
+  </div>
+</div></header>
+<main><slot /></main>
+<footer><div class="shell foot"><a class="brand" href="/"><img src="/img/litbuy.png" width="32" height="32" alt=""><span>LitBuy<span> QC Finds</span></span></a><small data-ui="independent">Independent shopping guide by Findspreadsheet.</small><a href="/faq/" data-ui="faq">FAQ</a></div></footer>
+<script src="../interactions.js"></script>
+</body></html>

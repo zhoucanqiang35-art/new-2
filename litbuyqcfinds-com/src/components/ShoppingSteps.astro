@@ -1,0 +1,29 @@
+---
+import { steps, helpUrl } from '../content.js';
+const { headingLevel = 'h3', compact = false } = Astro.props;
+const Heading = headingLevel;
+const Step = compact ? 'details' : 'div';
+---
+<ol class:list={['shopping-steps', compact && 'shopping-steps-compact']}>
+  {steps.map(([title, copy, file, alt, href, label], index) => (
+    <li>
+      <Step class="shopping-step">
+        {compact && <summary><span data-ui={`shoppingStepTitle${index}`}>{title}</span></summary>}
+        <figure class="step-figure">
+          <a href={`/img/guide/${file}`}>
+            <img src={`/img/guide/${file}`} alt={alt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption data-ui={index < 3 ? 'guideSiteScreenshot' : 'guideOfficialScreenshot'}>
+            {index < 3 ? 'LitBuy QC Finds screenshot' : 'LitBuy official tutorial screenshot'}
+          </figcaption>
+        </figure>
+        <div class="step-copy">
+          {!compact && <Heading data-ui={`shoppingStepTitle${index}`}>{title}</Heading>}
+          <p data-ui={`shoppingStepBody${index}`}>{copy}</p>
+          <a class="text-link" href={href} data-ui={`shoppingStepLink${index}`}>{label}</a>
+        </div>
+      </Step>
+    </li>
+  ))}
+</ol>
+<a class="text-link guide-source" href={helpUrl} data-ui="guideOfficialSource">LitBuy Help Center and official tutorial</a>

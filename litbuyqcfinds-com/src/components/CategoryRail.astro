@@ -1,0 +1,89 @@
+---
+const { items, categories } = Astro.props;
+const covers = {
+  Shoes: '7673417232',
+  Hoodies: '7521051764',
+  'T-shirts': '7770650193',
+  Jackets: '7857789312',
+  Pants: '7599789779',
+  Accessories: '7869696051',
+  Electronics: '7501101265',
+};
+const cards = categories.flatMap(category => {
+  const coverId = covers[category];
+  const product = items.find(item => item.category === category && item.id === coverId)
+    ?? items.find(item => item.category === category);
+  return product ? [{ category, image: product.image }] : [];
+});
+---
+<section class="category-showcase">
+  <div class="shell category-rail" data-category-rail>
+    <div class="category-heading">
+      <h2 data-ui="byCategory">Shop by category</h2>
+      <button type="button" class="category-play" data-category-play data-ui="pauseRail" hidden>Pause</button>
+    </div>
+    <div class="category-window" data-category-window>
+      {[false, true].map(duplicate => (
+        <div class="category-group" data-category-group aria-hidden={duplicate ? 'true' : undefined} hidden={duplicate}>
+          {cards.map(({ category, image }) => (
+            <a class="category-tile" href={`/spreadsheet/?category=${encodeURIComponent(category)}`} tabindex={duplicate ? '-1' : undefined}>
+              <img src={image} alt="" width="290" height="126" draggable="false" />
+              <span data-category-label={category}>{category}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-category-rail]');
+  const viewport = rail?.querySelector<HTMLElement>('[data-category-window]');
+  const groups = rail?.querySelectorAll<HTMLElement>('[data-category-group]');
+  const button = rail?.querySelector<HTMLButtonElement>('[data-category-play]');
+  if (rail && viewport && groups?.length === 2 && button) {
+    const [original, duplicate] = groups;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = motion.matches;
+    let hovered = false;
+    let animation = 0;
+    let previousTime = 0;
+    let position = 0;
+
+    function setLabel() {
+      button.dataset.ui = paused ? 'playRail' : 'pauseRail';
+      button.dispatchEvent(new Event('litbuy-translate',{ bubbles: true }));
+    }
+
+    function frame(time: number) {
+      const length = original.offsetWidth;
+      if (previousTime && length > viewport.clientWidth) {
+        position = (position + Math.min(time - previousTime, 40) * 0.036) % length;
+        viewport.scrollLeft = position;
+      }
+      previousTime = time;
+      animation = requestAnimationFrame(frame);
+    }
+
+    function sync() {
+      cancelAnimationFrame(animation);
+      previousTime = 0;
+      if (paused || hovered || viewport.contains(document.activeElement) || document.hidden) return;
+      position = viewport.scrollLeft;
+      animation = requestAnimationFrame(frame);
+    }
+
+    duplicate.hidden = false;
+    button.hidden = false;
+    setLabel();
+    button.addEventListener('click', () => { paused = !paused; setLabel(); sync(); });
+    viewport.addEventListener('mouseenter', () => { hovered = true; sync(); });
+    viewport.addEventListener('mouseleave', () => { hovered = false; sync(); });
+    viewport.addEventListener('focusin', sync);
+    viewport.addEventListener('focusout', () => requestAnimationFrame(sync));
+    viewport.addEventListener('touchstart', () => { paused = true; setLabel(); sync(); }, { passive: true });
+    motion.addEventListener('change', () => { paused = motion.matches; setLabel(); sync(); });
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  }
+</script>

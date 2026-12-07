@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro';
+import Card from '../components/Card.astro';
+---
+<Layout title="Image Search | LitBuy QC Finds" page="image">
+  <div class="shell inside">
+    <h1 data-ui="image">Image Search</h1>
+    <p class="intro" data-ui="imageIntro">Upload a photo to search product covers, gallery photos, styles, and QC images across the catalog.</p>
+    <label class="upload">
+      <span aria-hidden="true">◎</span>
+      <strong data-ui="chooseImage">Choose an image</strong>
+      <span data-ui="imageFormats">JPG, PNG or WebP</span>
+      <input type="file" class="sr" id="image-file" aria-label="Choose an image" data-ui-aria="chooseImage" accept="image/jpeg,image/png,image/webp">
+    </label>
+    <p id="image-status" role="status"></p>
+    <div class="product-grid" id="image-results" hidden></div>
+    <template id="image-result-card"><Card item={{ id: "", title: "", category: "", price: null, image: "", date: "", qc: [] }} /></template>
+  </div>
+</Layout>

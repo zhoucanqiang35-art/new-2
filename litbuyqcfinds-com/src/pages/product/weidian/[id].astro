@@ -1,0 +1,126 @@
+---
+import Layout from '../../../components/Layout.astro';
+import data from '../../../data.json';
+import agents from '../../../agents.json';
+import variants from '../../../variants.json';
+import { formatCatalogPrice } from '../../../price.js';
+
+export function getStaticPaths() {
+  return data.map(item => ({ params: { id: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const weidianId = item.weidianId;
+const { styles = [], sizes = [] } = variants[weidianId] || {};
+const qcGallery = [...new Set(item.qc)];
+const hasQc = qcGallery.length > 0;
+const listingPhotos = [item.image, ...item.gallery];
+const fileName = (url) => url.split('/').at(-1);
+const listingGallery = listingPhotos.filter((url, index) =>
+  listingPhotos.findIndex(other => fileName(other) === fileName(url)) === index);
+const gallery = hasQc ? qcGallery : listingGallery;
+const photoLabel = hasQc ? 'QC photo' : 'Product photo';
+const buyUrl = weidianId && `https://litbuy.com/product/weidian/${weidianId}`;
+const originalUrl = weidianId && `https://weidian.com/item.html?itemID=${weidianId}`;
+---
+<Layout title={`${item.title} | LitBuy QC Finds`}>
+  <div class="shell inside product-page">
+    <div class="crumb">
+      <a href="/spreadsheet/" data-ui="browse">Spreadsheet</a><span> / </span>
+      <a href={`/spreadsheet/?category=${encodeURIComponent(item.category)}`} data-category-label={item.category}>{item.category}</a>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-left" data-detail-gallery>
+        <section class="detail-gallery">
+          <h1 data-product-name={item.id} data-product-original={item.title}>{item.title}</h1>
+          <figure class="detail-qc-figure">
+            {gallery.length > 0 && <a id="detail-image-link" href={gallery[0]} target="_blank" rel="noopener">
+              <img id="detail-image" class="detail-image" src={gallery[0]} alt={`${photoLabel} for ${item.title}`} data-product-alt={item.id} data-product-original={item.title} fetchpriority="high">
+            </a>}
+            <figcaption data-gallery-caption data-ui={hasQc ? 'qc' : 'photos'}>{hasQc ? 'QC photos' : 'Product photos'}</figcaption>
+          </figure>
+        </section>
+        {gallery.length > 1 && (
+          <div class="gallery-controls">
+            <button type="button" class="gallery-nav" data-gallery-step="-1" aria-label="Previous photo" data-ui-aria="previousPhoto">‹</button>
+            <div class="thumbs">
+              {gallery.map((url, index) => (
+                <button type="button" data-gallery-image={url} aria-label={`${photoLabel} ${index + 1}`} data-ui-aria={hasQc ? 'qc' : 'photos'} data-photo-number={index + 1} aria-pressed={index === 0}>
+                  <img src={url} alt="" loading="lazy">
+                </button>
+              ))}
+            </div>
+            <button type="button" class="gallery-nav" data-gallery-step="1" aria-label="Next photo" data-ui-aria="nextPhoto">›</button>
+            <div class="gallery-count" data-gallery-count aria-live="polite">1 / {gallery.length}</div>
+          </div>
+        )}
+      </div>
+
+      <section class="detail-info">
+        <span class="category category-tag" data-category-label={item.category}>{item.category}</span>
+        {weidianId && <p class="detail-id"><span data-ui="weidianItem">Weidian item</span> <strong>{weidianId}</strong></p>}
+        <strong class="detail-price">{formatCatalogPrice(item.price)} <small>USD</small></strong>
+        {buyUrl && <>
+        <a class="button buy" data-ui="buy" href={buyUrl} target="_blank" rel="sponsored noopener">Buy on LitBuy</a>
+        <div class="detail-actions">
+          <details class="agent-section">
+            <summary class="outlined" data-ui="agents">Other shopping agents</summary>
+            <div class="tiles agent-tiles" aria-label="Other shopping agents" data-ui-aria="agents" tabindex="0">
+              {agents.map(agent => (
+                <a class="tile" href={agent.href.replace('{id}', weidianId)} target="_blank" rel="nofollow noopener">
+                  <img src={agent.image} alt="" width="22" height="22" loading="lazy">
+                  <span class="agent-name">
+                    {agent.name}
+                    {agent.unverified && <small data-ui="agentUnverified">Unverified</small>}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </details>
+          <button class="outlined copy-link" type="button" data-copy-product={buyUrl} data-ui="copyLink">Copy product link</button>
+        </div>
+        </>}
+
+        {weidianId && (
+          <div class="variant-options" data-weidian-options={weidianId} hidden={!styles.length && !sizes.length}>
+            <fieldset data-weidian-group="style" hidden={!styles.length}>
+              <legend><span data-ui="style">Style</span> <span class="variant-selected" data-selected-style aria-live="polite"></span></legend>
+              <div class="variant-list variant-grid" data-option-list>
+                {styles.map(({ name, image }) => (
+                  <button class:list={['variant-tile', image && 'has-image']} type="button" data-variant="style" data-variant-image={image || undefined} aria-label={name} title={name} aria-pressed="false">
+                    {image ? <img src={image} alt="" width="52" height="52" loading="lazy"> : name}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset data-weidian-group="size" hidden={!sizes.length}>
+              <legend data-ui="size">Size</legend>
+              <div class="variant-list" data-option-list>
+                {sizes.map(size => <button class="variant-tile" type="button" data-variant="size" aria-pressed="false">{size}</button>)}
+              </div>
+            </fieldset>
+          </div>
+        )}
+        {buyUrl && <p class="detail-note" data-ui="priceNote">Findspreadsheet catalog price in USD. Confirm your options, availability and final price on LitBuy.</p>}
+        <div class="original-links">
+          <a href={item.source} target="_blank" rel="noopener" data-ui="sourceListing">Original Findspreadsheet listing</a>
+          {originalUrl && <>
+          <a href={originalUrl} target="_blank" rel="noopener" data-ui="weidianListing">Open Weidian listing</a>
+          <button class="text-link source-copy" type="button" data-copy-product={originalUrl} data-ui="copyWeidianLink">Copy Weidian link</button>
+          </>}
+        </div>
+      </section>
+    </div>
+
+    <section class="detail-photos" aria-labelledby="product-photos-heading">
+      <h2 id="product-photos-heading" data-ui="photos">Product photos</h2>
+      <div class="qc-grid product-photo-grid">
+        {listingGallery.map((url, index) => (
+          <a href={url} target="_blank" rel="noopener">
+            <img src={url} alt={`${item.title} · Product photo ${index + 1}`} data-product-alt={item.id} data-product-original={item.title} loading="lazy" decoding="async">
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>

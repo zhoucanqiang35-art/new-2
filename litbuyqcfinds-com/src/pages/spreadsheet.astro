@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import Card from '../components/Card.astro';
+import data from '../data.json';
+import { categories } from '../content.js';
+const ordered = [...data].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
+---
+<Layout title="Browse Finds | LitBuy QC Finds" page="browse">
+<div class="shell inside">
+  <h1 data-ui="browse">Spreadsheet</h1><p class="intro" data-ui="catalogIntro">Browse the preview selection from Findspreadsheet. Search, choose a category or compare prices.</p>
+  <div class="filters"><label class="search compact"><span class="sr" data-ui="productSearch">Search products</span><input id="catalog-query" type="search" placeholder="Product name, Weidian link or ID…" data-placeholder="productSearch"></label><label class="sort"><span data-ui="sort">Sort by</span><select id="catalog-sort"><option value="latest" data-ui="latest">Latest</option><option value="low" data-ui="priceLow">Price · low to high</option><option value="high" data-ui="priceHigh">Price · high to low</option></select></label></div>
+  <div class="chips" aria-label="Product categories" data-ui-aria="byCategory"><button type="button" data-filter="" class="active" data-ui="all">Browse all finds</button>{categories.map(category=><button type="button" data-filter={category} data-category-label={category}>{category}</button>)}</div>
+  <p id="catalog-count" role="status">{data.length} finds</p>
+  <div class="product-grid" id="catalog">{ordered.map(item=><Card item={item}/>)}</div>
+  <button class="outlined" id="catalog-more" type="button" data-ui="loadMore" hidden>Show more</button>
+</div>
+</Layout>

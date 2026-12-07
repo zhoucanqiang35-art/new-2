@@ -1,0 +1,91 @@
+[
+  {
+    "name": "Joyagoo",
+    "href": "https://joyagoo.com/product?id={id}&platform=WEIDIAN&productUrl=&productPwd=",
+    "image": "/img/agents/joyagoo.png"
+  },
+  {
+    "name": "Oopbuy",
+    "href": "https://oopbuy.com/product/weidian/{id}?inviteCode=U68CWQBN5",
+    "image": "/img/agents/oopbuy.png"
+  },
+  {
+    "name": "Lovegobuy",
+    "href": "https://www.lovegobuy.com/product?id={id}&shop_type=weidian&invite_code=161CPG",
+    "image": "/img/agents/lovegobuy.png"
+  },
+  {
+    "name": "Hipobuy",
+    "href": "https://hipobuy.com/product/weidian/{id}",
+    "image": "/img/agents/hipobuy.png"
+  },
+  {
+    "name": "Sugargoo",
+    "href": "https://www.sugargoo.com/#/home/productDetail?productLink=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}&memberId=1771881989097259278",
+    "image": "/img/agents/sugargoo.png"
+  },
+  {
+    "name": "Kakobuy",
+    "href": "https://kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}",
+    "image": "/img/agents/kakobuy.ico"
+  },
+  {
+    "name": "Loongbuy",
+    "href": "https://loongbuy.com/product-details?url=https://weidian.com/item.html?itemID={id}",
+    "image": "/img/agents/loongbuy.png"
+  },
+  {
+    "name": "USFans",
+    "href": "https://usfans.com/product/3/{id}",
+    "image": "/img/agents/usfans.png"
+  },
+  {
+    "name": "Ootdbuy",
+    "href": "https://www.ootdbuy.com/goods/details?id={id}&channel=weidian&inviteCode=179LQ1SVA",
+    "image": "/img/agents/ootdbuy.png"
+  },
+  {
+    "name": "Orientdig",
+    "href": "https://orientdig.com/product/?shop_type=weidian&id={id}&ref=100114240",
+    "image": "/img/agents/orientdig.jpg"
+  },
+  {
+    "name": "Eastmallbuy",
+    "href": "https://eastmallbuy.com/index/weidian/itemID={id}&inviter=lianglook520",
+    "image": "/img/agents/eastmallbuy.jpg"
+  },
+  {
+    "name": "Ponybuy",
+    "href": "https://www.ponybuy.com/en-gb/goods?tracking=e6cd1dcf21&product_id={id}&platform=weidian",
+    "image": "/img/agents/ponybuy.png"
+  },
+  {
+    "name": "Pikobuy",
+    "href": "https://www.pikobuy.com/product/detail?productUrl=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}",
+    "image": "/img/agents/pikobuy.png"
+  },
+  {
+    "name": "Superbuy",
+    "href": "https://www.superbuy.com/en/page/buy/?nTag=Home-search&from=search-input&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}&partnercode=ES7pVI",
+    "image": "/img/agents/superbuy.png",
+    "unverified": true
+  },
+  {
+    "name": "Mulebuy",
+    "href": "https://mulebuy.com/zh/product/?shop_type=weidian&id={id}&ref=200232406",
+    "image": "/img/agents/mulebuy.jpg",
+    "unverified": true
+  },
+  {
+    "name": "Hoobuy",
+    "href": "https://hoobuy.com/product/2/{id}?utm_source=share&utm_medium=product_details&inviteCode=vXpLpmrX",
+    "image": "/img/agents/hoobuy.jpg",
+    "unverified": true
+  },
+  {
+    "name": "Panglobalbuy",
+    "href": "https://panglobalbuy.com/#/details?type=3&offerId={id}&share_id=14918",
+    "image": "/img/agents/panglobalbuy.png",
+    "unverified": true
+  }
+]

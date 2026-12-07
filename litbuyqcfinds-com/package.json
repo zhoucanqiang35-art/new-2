@@ -1,0 +1,1 @@
+{"name":"litbuyqcfinds","private":true,"type":"module","scripts":{"prebuild":"node scripts/build-product-names.mjs","build":"astro build","index:images":"python3 scripts/build-image-index.py"},"dependencies":{"astro":"7.4.14"}}
