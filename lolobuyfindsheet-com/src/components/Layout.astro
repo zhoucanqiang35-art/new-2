@@ -14,6 +14,20 @@ const rates = Object.fromEntries(codes.map(code => [code, rateSource.rates[code]
 <html lang="en">
 <head>
  <meta charset="utf-8" />
+ <script is:inline>
+   if (['lolobuyfindsheet.com', 'www.lolobuyfindsheet.com'].includes(window.location.hostname)) {
+     const measurementId = 'G-1DPSL1CQMB';
+     window.dataLayer = window.dataLayer || [];
+     window.gtag = function () { window.dataLayer.push(arguments); };
+     window.gtag('js', new Date());
+     window.gtag('config', measurementId);
+
+     const tag = document.createElement('script');
+     tag.async = true;
+     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+     document.head.append(tag);
+   }
+ </script>
  <meta name="viewport" content="width=device-width, initial-scale=1" />
  {noIndex && <meta name="robots" content="noindex, follow" />}
  <link rel="canonical" href={canonical.href} />
