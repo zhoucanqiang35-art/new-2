@@ -1,0 +1,64 @@
+---
+import fs from 'node:fs';
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+import BuyingGuide from '../components/BuyingGuide.astro';
+import Faq from '../components/Faq.astro';
+import { categories, detailsUrl, priceLabel, categoryLabel, type Product } from '../lib/catalog';
+
+const products = JSON.parse(fs.readFileSync('public/data/catalog.json','utf8')) as Product[];
+const showcaseIds = [
+  '4511', '8627', '8315', '8944', '7352', '8708',
+  '4513', '8326', '8624', '8372', '8264', '8308',
+  '4512', '8621', '8338', '8602', '8940', '8707',
+  '5922', '8639', '8300', '7078', '8395', '8939',
+];
+const productsById = new Map(products.map(product => [product.id, product]));
+const featured = showcaseIds.map(id => {
+  const product = productsById.get(id);
+  const cover = '/featured/' + id + '.webp';
+  if (!product || !fs.existsSync('public' + cover)) throw new Error('Missing featured product or cover: ' + id);
+  return { product, cover };
+});
+const tools = [
+  { href: '/browse/', icon: 'search', title: 'Browse finds', description: '8,087 Weidian listings from FindSpreadsheet' },
+  { href: '/image-search/', icon: 'camera', title: 'Search by photo', description: 'Upload a reference photo' },
+  { href: '/qc/', icon: 'check', title: 'QC Finder', description: 'Check available reference QC photos' },
+  { href: '/guide/', icon: 'box', title: 'Buying guide', description: 'Follow the illustrated guide' },
+];
+---
+<Layout title="Sugargoo Spreadsheet | Product Finds & QC Photos">
+  <section class="lab-hero">
+    <div class="lab-wrap lab-hero-inner">
+      <div class="lab-hero-copy">
+        <h1>Sugargoo <em>Spreadsheet</em></h1>
+        <p>Browse Weidian finds from FindSpreadsheet, compare available warehouse photos, and open the same listing with your preferred shopping agent.</p>
+        <form class="search-bar lab-search" action="/browse/" method="get" role="search">
+          <Icon name="search" size={24} />
+          <input type="search" name="q" aria-label="Search by product name or Weidian ID" placeholder="Try hoodie, running shoes or a Weidian ID" />
+          <a href="/image-search/" class="lab-camera" aria-label="Search by photo"><Icon name="camera" size={22}/></a>
+          <button type="submit">Search</button>
+        </form>
+        <nav class="lab-hints" aria-label="Popular searches"><span>Try:</span>{['Running shoes', 'Hoodie', 'Jacket', 'T-shirt'].map(term => <a href={'/browse/?q=' + encodeURIComponent(term)}>{term}</a>)}</nav>
+      </div>
+    </div>
+  </section>
+  <section class="lab-wrap lab-discovery" aria-labelledby="category-title">
+    <div class="lab-section-head"><h2 id="category-title">Categories</h2><a href="/browse/" class="lab-text-link">All finds</a></div>
+    <nav class="lab-category-rail" aria-label="Product categories">{categories.map(([key,label]) => <a href={'/browse/?category=' + encodeURIComponent(key)}>{label}</a>)}</nav>
+    <div class="lab-tool-grid" aria-label="Shopping tools">
+      {tools.map(tool => <a class="lab-tool" href={tool.href}><span class="lab-tool-icon"><Icon name={tool.icon} size={22}/></span><span><strong>{tool.title}</strong><small>{tool.description}</small></span></a>)}
+    </div>
+  </section>
+  <section class="lab-wrap lab-finds" aria-labelledby="featured-title">
+    <div class="lab-section-head"><h2 id="featured-title">Featured finds</h2><a class="lab-text-link" href="/browse/">Browse all</a></div>
+    <div class="lab-product-grid">
+      {featured.map(({product, cover}) => <article class="lab-product">
+        <a class="lab-product-image" href={detailsUrl(product.weidianId)}><img referrerpolicy="no-referrer" src={cover} alt={product.name} width="320" height="320" loading="lazy" decoding="async" /></a>
+        <div class="lab-product-info"><span class="product-category">{categoryLabel(product.category)}</span><h3><a href={detailsUrl(product.weidianId)} data-product-name={product.weidianId}>{product.name}</a></h3><strong data-price-cny={product.price} data-i18n-ignore>{priceLabel(product.price)}</strong></div>
+      </article>)}
+    </div>
+  </section>
+  <BuyingGuide home />
+  <section class="wrap section home-faq"><header class="section-heading"><h2>Sugargoo Spreadsheet FAQ</h2><a class="lab-text-link" href="/faq/">FAQ</a></header><Faq home /></section>
+</Layout>

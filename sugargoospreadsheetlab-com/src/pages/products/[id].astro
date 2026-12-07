@@ -1,0 +1,11 @@
+---
+import { readFileSync } from 'node:fs';
+import ProductDetail from '../../components/ProductDetail.astro';
+import type { Product } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  const products = JSON.parse(readFileSync('public/data/catalog.json', 'utf8')) as Product[];
+  return products.map(product => ({ params: { id: product.weidianId }, props: { product } }));
+}
+---
+<ProductDetail product={Astro.props.product} />

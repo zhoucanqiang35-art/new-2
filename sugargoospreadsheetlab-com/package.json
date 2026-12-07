@@ -1,0 +1,19 @@
+{
+  "name": "sugargoo-spreadsheetlab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --ignore-lock",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync:prices": "python3 scripts/sync-catalog-prices.py"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "astro": "7.4.14"
+  }
+}

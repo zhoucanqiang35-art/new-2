@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import currency from '../../public/data/rates.json';
+---
+<details class="lab-picker lab-currency">
+  <summary class="button button-small language-button" aria-label="Currency"><span class="currency-symbol" aria-hidden="true">¤</span><span data-active-currency data-i18n-ignore>USD</span><Icon name="chevron" size={14}/></summary>
+  <div class="lab-picker-panel">
+    <strong class="lab-picker-title">Currency</strong>
+    <div class="lab-picker-grid">
+      {Object.keys(currency.rates).map(code => <button type="button" data-header-currency={code} data-i18n-ignore aria-pressed={code === 'USD'}>{code}</button>)}
+    </div>
+    <small>Reference rates <time datetime={currency.date} data-i18n-ignore>{currency.date}</time></small>
+  </div>
+</details>
+<script>
+  import {selectedCurrency} from '../lib/catalog';
+  const picker = document.querySelector<HTMLDetailsElement>('.lab-currency')!;
+  const options = picker.querySelectorAll<HTMLButtonElement>('[data-header-currency]');
+  const summary = picker.querySelector('summary')!;
+  let currentCurrency = selectedCurrency();
+  function syncCurrency(currency = selectedCurrency()) {
+    currentCurrency = currency;
+    picker.querySelector('[data-active-currency]')!.textContent = currentCurrency;
+    for (const option of options) option.setAttribute('aria-pressed', String(option.dataset.headerCurrency === currentCurrency));
+  }
+  for (const option of options) option.addEventListener('click', () => {
+    const currency = option.dataset.headerCurrency!;
+    try { localStorage.setItem('sugargoo-browse-currency', currency); } catch {}
+    syncCurrency(currency);
+    document.dispatchEvent(new Event('catalog-currency-changed'));
+    picker.open = false;
+    summary.focus();
+  });
+  document.addEventListener('catalog-currency-changed', () => syncCurrency());
+  window.addEventListener('storage', event => {
+    if (event.key === 'sugargoo-browse-currency') syncCurrency();
+  });
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && picker.open) {
+      picker.open = false;
+      summary.focus();
+    }
+  });
+  syncCurrency();
+</script>

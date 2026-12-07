@@ -1,0 +1,16 @@
+---
+const { name, caption, title, target } = Astro.props as {
+  name: string;
+  caption: string;
+  title: string;
+  target: { x: number; y: number; angle: number };
+};
+const src = '/tutorial/sugargoo-' + name + '.webp';
+---
+<figure class="guide-screenshot">
+  <a href={src} class="guide-screenshot-frame" aria-label={`Enlarge screenshot: ${title}`}>
+    <img loading="lazy" decoding="async" src={src} alt={caption} />
+    <span class="guide-screenshot-marker" aria-hidden="true" style={`--marker-x:${target.x}%;--marker-y:${target.y}%;--marker-angle:${target.angle}deg`}></span>
+  </a>
+  <figcaption>{caption}</figcaption>
+</figure>
