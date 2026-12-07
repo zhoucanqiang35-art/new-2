@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import HomeHelp from '../components/HomeHelp.astro';
+import { catalog, productPath, sampleId } from '../lib/data.js';
+
+const featuredIds = [
+  '7848410801', '7855684479', '7869634108', '7870481120',
+  '7869172019', '7872637222', '7866512819', '7872172352',
+];
+const listings = new Map(catalog.map((item) => [item.id, item]));
+const featured = featuredIds.map((id) => listings.get(id)).filter(Boolean);
+const description = 'Browse Findspreadsheet products, find similar items from a photo, and check available warehouse QC before you buy through RizzitGo.';
+---
+<Base title="RizzitGO Spreadsheet | Weidian Finds, Image Search & QC" description={description}
+  structured={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'RizzitGO FindHub', url: String(Astro.site), description }}>
+  <div class="findhub-home">
+    <section class="market-intro" aria-labelledby="homepage-title">
+      <div class="wrap market-intro-content">
+        <h1 id="homepage-title"><span data-catalog-copy>RizzitGO</span> <span>Spreadsheet</span></h1>
+        <p>{description}</p>
+        <Search />
+        <div class="market-tools">
+          <a href="/image-search/">Image Search</a>
+          <a href="/qc-photos/">QC Photos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap market-categories" aria-labelledby="market-category-title">
+      <h2 class="sr-only" id="market-category-title">Browse by category</h2>
+      <Categories showAll icons />
+    </section>
+
+    <section class="wrap market-section" aria-labelledby="market-finds-title">
+      <div class="section-head">
+        <h2 id="market-finds-title">Product finds</h2>
+        <a class="button outline" href="/spreadsheet/">View spreadsheet</a>
+      </div>
+      <div class="market-grid">
+        {featured.map((item, index) => <Card item={item} eager={index < 4} image={'/featured/' + item.id + '.webp'} />)}
+      </div>
+    </section>
+
+    <section class="wrap market-section">
+      <div class="market-check">
+        <div>
+          <h2>How do I search by Weidian item ID?</h2>
+          <p>Copy the digits after itemID in a Weidian link. Enter the number in the spreadsheet search or the public QC form. The ID is also visible on each product detail page.</p>
+        </div>
+        <a class="button outline" href={productPath(sampleId)}>Open sample product</a>
+      </div>
+    </section>
+
+    <HomeHelp />
+  </div>
+</Base>

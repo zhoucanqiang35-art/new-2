@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgentMenu from '../../components/AgentMenu.astro';
+import qcRecords from '../../../public/data/qc-preview.json';
+import { listingPhotos } from '../../lib/listing-photos.js';
+import { catalog, buy, categoryNames, categorySlug, price, rateDate, source } from '../../lib/data.js';
+export function getStaticPaths() {
+  return catalog.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const photos = listingPhotos(item);
+const amount = item.detailPrice ?? item.price;
+const archived = qcRecords[item.id];
+const qcPhotos = archived?.status === 'ready' ? archived.images : [];
+const qcStatus = qcPhotos.length
+  ? qcPhotos.length + ' warehouse QC records from Findspreadsheet. Showing archived photos.'
+  : archived?.status === 'pending'
+    ? 'Warehouse QC for this item is still being checked. Try again later.'
+    : 'Findspreadsheet has no warehouse QC photos for this item in the preview snapshot.';
+const categoryUrl = '/categories/' + categorySlug(item.category) + '/';
+const seller = 'https://weidian.com/item.html?itemID=' + item.id;
+---
+<Base productCategory={item.category} title={item.name + ' | RizzitGo Spreadsheet'} description={'View listing photos, the Findspreadsheet reference price and warehouse QC availability for ' + item.name + ' (Weidian ' + item.id + ').'}>
+  <article class="wrap section product-page" data-product={item.id}>
+    <p class="breadcrumb"><a href="/spreadsheet/">Spreadsheet</a> / <a href={categoryUrl}>{categoryNames[item.category]}</a></p>
+    <div class="detail">
+      <section data-gallery data-path={item.path} aria-label="Seller photo gallery">
+        <div class="product-photo-frame">
+          <h1 data-product-name={item.category}>{item.name}</h1>
+          <p class="original-product-title" data-catalog-copy lang="en">{item.name}</p>
+          <a class="main-photo" href={photos[0]} target="_blank" rel="noopener">
+            <img src={photos[0]} width="650" height="540" alt={item.name} fetchpriority="high" loading="eager" data-product-name={item.category} data-listing-photo />
+          </a>
+        </div>
+        <div class="gallery-carousel" data-gallery-carousel>
+          <button class="gallery-arrow" type="button" data-gallery-previous aria-label="Previous" hidden>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="thumbnails" data-thumbnails aria-label="Product photos">
+            {photos.map((photo, index) => <button type="button" aria-pressed={String(index === 0)} aria-label={'Show product photo ' + (index + 1)} data-photo={photo}>
+              <img src={photo} width="78" height="70" alt="" loading={index < 6 ? 'eager' : 'lazy'} data-listing-photo />
+            </button>)}
+          </div>
+          <button class="gallery-arrow" type="button" data-gallery-next aria-label="Next" hidden>
+            <span aria-hidden="true">›</span>
+          </button>
+          <span class="gallery-count" data-gallery-count aria-live="polite" hidden></span>
+        </div>
+      </section>
+      <section class="detail-copy">
+        <span class="tag">{categoryNames[item.category]}</span>
+        <p class="detail-id"><span>Weidian item</span> <strong>{item.id}</strong></p>
+        <div class="detail-price" data-price-cny={amount}>{price(amount)}</div>
+        <a class="button detail-buy" href={buy(item.id)} target="_blank" rel="noopener">Buy on RizzitGO</a>
+        <div class="detail-actions">
+          <AgentMenu id={item.id} seller={seller} />
+          <button class="button outline" type="button" data-copy-seller>Copy product link</button>
+        </div>
+        <p class="copy-status" data-main-copy-status role="status"></p>
+        <div data-options class="detail-options" hidden></div>
+        <p class="muted"><span>Catalog price from Findspreadsheet. Currency conversions use reference rates from</span> <time data-catalog-copy>{rateDate}</time>. <span>Confirm the selected variant, availability and total on RizzitGO.</span></p>
+        <div class="detail-sources">
+          <a class="subtle" href="https://rizzitgo.com/" target="_blank" rel="noopener"><span data-catalog-copy>RizzitGO</span> · <span>Home</span></a>
+          <a class="subtle" href={source + item.path}>Original Findspreadsheet listing</a>
+          <a class="subtle" href={seller} data-seller>Open Weidian listing</a>
+        </div>
+      </section>
+    </div>
+    <section class="photo-shelf" aria-label="Product photos and warehouse QC">
+      <h2>Product photos</h2>
+      <div class="detail-photo-grid" data-seller-photos aria-label="Product photos">
+        {photos.map((photo, index) => <a href={photo} target="_blank" rel="noopener">
+          <img src={photo} width="220" height="200" loading="lazy" decoding="async" data-listing-photo alt={'Product detail photo ' + (index + 1)} />
+        </a>)}
+      </div>
+      <h2 class="qc-heading">QC photos</h2>
+      <div class="qc-panel" data-qc data-item={item.id} data-qc-archived={archived ? '' : undefined}>
+        <p role="status" data-qc-status>{qcStatus}</p>
+        <div class="qc-grid" data-qc-results>
+          {qcPhotos.map((photo, index) => <a href={photo.display} target="_blank" rel="noopener">
+            {photo.video ? 'Open warehouse video ' + (index + 1) :
+              <img src={photo.thumbnail} width="220" height="200" alt={'Warehouse inspection photo ' + (index + 1)} loading="lazy" decoding="async" />}
+          </a>)}
+        </div>
+        <button class="button outline" type="button" data-qc-retry hidden>Retry QC lookup</button>
+      </div>
+    </section>
+  </article>
+</Base>
+<script>
+  import '../../lib/gallery.js';
+  import '../../lib/qc-ui.js';
+</script>

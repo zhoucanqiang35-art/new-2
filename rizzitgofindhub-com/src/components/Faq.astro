@@ -1,0 +1,31 @@
+---
+import { faqs, officialGuide, freight, platformTerms, support } from '../data/help.js';
+const { compact = false } = Astro.props;
+const Topic = compact ? 'details' : 'section';
+const TopicHeading = compact ? 'summary' : 'h2';
+const Question = compact ? 'details' : 'article';
+const QuestionHeading = compact ? 'summary' : 'h3';
+---
+{!compact && <nav class="help-jumps" aria-label="FAQ topics">
+  {faqs.map(([id, heading]) => <a href={'#' + id}>{heading}</a>)}
+</nav>}
+<div class:list={['faq-list', compact ? 'faq-preview' : 'faq-full']}>
+  {faqs.map(([id, heading, items]) => (
+    <Topic class="faq-topic" id={compact ? undefined : id}>
+      <TopicHeading>{heading}</TopicHeading>
+      {items.map(([question, answer, reference]) => (
+        <Question class="faq-question">
+          <QuestionHeading>{question}</QuestionHeading>
+          <p>{answer}</p>
+          {reference && <p><a href={reference[1]}>{reference[0]}</a></p>}
+        </Question>
+      ))}
+    </Topic>
+  ))}
+</div>
+{!compact && <p class="guide-sources">
+  <a href={officialGuide}>Official RizzitGO walkthrough</a>
+  <a href={freight}>Official Freight Calculator</a>
+  <a href={platformTerms}>RizzitGO platform terms</a>
+  <a href={support}>Contact RizzitGO support</a>
+</p>}

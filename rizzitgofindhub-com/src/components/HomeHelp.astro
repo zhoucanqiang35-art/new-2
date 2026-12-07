@@ -1,0 +1,54 @@
+---
+import { guides } from '../data/help.js';
+import { productPath, sampleId } from '../lib/shared.js';
+
+const stages = ['Find and order', 'Pay and inspect', 'Shipping and delivery'];
+const topics = [
+  ['RizzitGO Weidian spreadsheet', 'How do I search by Weidian item ID?', 'Copy the digits after itemID in a Weidian link. Enter the number in the spreadsheet search or the public QC form. The ID is also visible on each product detail page.', '/spreadsheet/', 'RizzitGO Weidian links'],
+  ['RizzitGO finds', 'RizzitGO sneaker finds', 'Search this spreadsheet by product name or Weidian item ID. Open a result and compare its seller photos, reference price, and item number. Use Image Search when you have a photo and no useful keywords.', '/categories/hoodies-sweaters/', 'RizzitGO hoodie finds'],
+  ['RizzitGO image search', 'Find RizzitGO products by image', 'Open Image Search and upload, paste, or drop a reference picture. Similar products appear by visual match. Use the listing and its options to confirm the exact item. Your query photo is processed in your browser.', '/image-search/', 'Image Search'],
+  ['RizzitGO QC photos', 'Weidian QC photos', 'Seller photos show the listing. Warehouse QC photos record an actual inspection, sometimes for another order of the same product. Review your own warehouse record for the exact item that arrived.', '/qc-photos/', 'QC Photos'],
+  ['Orders and payment', 'Which payment methods are available?', 'Review the item total, applicable delivery within China, and available payment methods at checkout. Save the order number. International shipping is quoted when you prepare a parcel.', '/faq/#price-payment', 'FAQ'],
+  ['RizzitGO shipping', 'How do I check shipping before ordering?', 'Check the destination, actual weight, package dimensions, and product restrictions in the Freight Calculator. In Warehouse, select the items you want to consolidate, enter your address, choose an available route, and review the estimated deposit.', '/how-to-buy/#shipping-and-delivery', 'Shipping and delivery'],
+];
+---
+<div class="wrap market-section market-help">
+  <section class="home-block" aria-labelledby="home-guide-title">
+    <div class="section-head">
+      <h2 id="home-guide-title">How to buy on RizzitGO</h2>
+      <a class="button outline" href="/how-to-buy/">Full buying guide</a>
+    </div>
+    <div class="home-guide-grid">
+      {stages.map((stage, i) => (
+        <section class="home-guide-stage">
+          <h3>{stage}</h3>
+          <ol start={i * 3 + 1}>
+            {guides.slice(i * 3, i * 3 + 3).map(([id, title]) =>
+              <li><a href={'/how-to-buy/#step-' + id}>{title}</a></li>
+            )}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+  <section class="home-block" aria-labelledby="home-faq-title">
+    <div class="section-head">
+      <h2 id="home-faq-title">Frequently asked questions</h2>
+      <a class="button outline" href="/faq/">All FAQs</a>
+    </div>
+    <div class="home-faq-grid">
+      {topics.map(([heading, question, answer, href, link]) => (
+        <article class="home-faq-card">
+          <h3>{heading}</h3>
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+          {heading === 'RizzitGO finds' && <a href="/categories/shoes/">Shoes</a>}
+          <a href={href}>{link}</a>
+          {heading === 'RizzitGO Weidian spreadsheet' && <a href={productPath(sampleId)}>Open sample product</a>}
+        </article>
+      ))}
+    </div>
+  </section>
+</div>
