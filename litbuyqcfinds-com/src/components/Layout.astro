@@ -5,7 +5,31 @@ const nav = [['/', 'home', 'Home'], ['/spreadsheet/', 'browse', 'Spreadsheet'], 
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}><meta name="description" content={description}><link rel="icon" href="/img/litbuy.png" type="image/png"><title>{title}</title></head>
+<head>
+  <meta charset="utf-8">
+  <script is:inline>
+    if (location.hostname === 'litbuyqcfinds.com' || location.hostname === 'www.litbuyqcfinds.com') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-TYSK9N3DTH', {
+        page_location: location.origin + location.pathname,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-TYSK9N3DTH';
+      document.head.appendChild(tag);
+    }
+  </script>
+  {Astro.url.pathname === '/' && <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB">}
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}>
+  <meta name="description" content={description}>
+  <link rel="icon" href="/img/litbuy.png" type="image/png">
+  <title>{title}</title>
+</head>
 <body>
 <header class="top"><div class="shell top-inner">
   <a href="/" class="brand"><img src="/img/litbuy.png" width="36" height="36" alt=""><span>LitBuy<span> QC Finds</span></span></a>
