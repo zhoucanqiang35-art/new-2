@@ -7,6 +7,7 @@ import './order-help.css';
 const { title, description, canonical, noindex = false } = Astro.props;
 const production = process.env.SITE_INDEXABLE === '1';
 const productionOrigin = 'https://fansbuyspreadsheetlab.com';
+const analyticsOrigins = [productionOrigin, 'https://www.fansbuyspreadsheetlab.com'];
 const analyticsId = 'G-9GC0953HNJ';
 const pageCanonical = production && !noindex && new URL(canonical ?? Astro.url.pathname, productionOrigin).href;
 const schemaUrl = production && pageCanonical ? new URL(pageCanonical) : null;
@@ -27,8 +28,8 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
   {siteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema).replaceAll('<', '\\u003c')} />}
 
   <meta charset="utf-8" />
-  {production && <script define:vars={{ analyticsId, productionOrigin }}>
-    if (location.origin === productionOrigin) {
+  {production && <script define:vars={{ analyticsId, analyticsOrigins, productionOrigin }}>
+    if (analyticsOrigins.includes(location.origin)) {
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
@@ -37,7 +38,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       gtag('config', analyticsId, {
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
-        page_location: location.origin + location.pathname,
+        page_location: productionOrigin + location.pathname,
       });
       const tag = document.createElement('script');
       tag.async = true;
