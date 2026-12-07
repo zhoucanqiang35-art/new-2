@@ -1,0 +1,109 @@
+.shell.home-width {
+  width: min(1440px, calc(100% - 52px));
+}
+
+.home-width .edition-card > a {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.home-width .edition-card .card-info {
+  align-content: stretch;
+  grid-template-rows: 1fr auto;
+}
+
+@media (min-width: 1024px) {
+  .edition-masthead .edition-hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(35px, 5vw, 80px);
+  }
+  .edition-hero .edition-lead {
+    width: min(100%, 548px);
+  }
+  .home-width .edition-card-grid {
+    gap: clamp(11px, 1vw, 16px);
+  }
+  .home-width .edition-card .card-info {
+    padding: 10px 11px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell.home-width {
+    width: calc(100% - 24px);
+  }
+  .edition-finds.home-width {
+    padding-block: 16px;
+  }
+  .home-width .edition-card img {
+    aspect-ratio: 1.45;
+  }
+  .home-width.home-order-help {
+    gap: 10px;
+  }
+  .home-width .home-help-heading {
+    padding: 9px 11px;
+  }
+  .home-width .home-order-stages {
+    gap: 6px;
+    padding: 8px;
+  }
+  .home-width .home-stage {
+    gap: 7px;
+    padding: 7px 8px;
+  }
+  .home-width .home-stage p {
+    font-size: .86rem;
+    line-height: 1.36;
+  }
+  .home-width .home-order-questions {
+    padding: 2px 10px 4px;
+  }
+  .home-width .home-order-questions .case-answer {
+    padding: 0;
+  }
+  .home-width .home-order-questions .case-answer > summary {
+    min-height: 44px;
+    padding-block: 6px;
+    line-height: 1.24;
+  }
+}
+
+@media (max-width: 490px) {
+  .edition-masthead .edition-hero {
+    gap: 8px;
+    padding-block: 17px 24px;
+  }
+  .edition-hero .edition-hero-copy h1 {
+    font-size: clamp(2.15rem, 8vw, 3.1rem);
+    margin-bottom: 7px;
+  }
+  .edition-hero .edition-hero-copy p {
+    margin-bottom: 7px;
+    font-size: .92rem;
+    line-height: 1.4;
+  }
+  .edition-hero .edition-hero-actions {
+    margin-top: 3px;
+    gap: 2px 13px;
+  }
+  .edition-hero .edition-hero-actions a {
+    font-size: .88rem;
+  }
+  .edition-hero .edition-lead img {
+    height: 61px;
+  }
+  .shopping-tools.home-width {
+    margin-top: -10px;
+  }
+  .shopping-tools.home-width a {
+    padding: 6px;
+  }
+  .edition-category-strip.home-width .category-tile {
+    min-height: 49px;
+    gap: 3px;
+  }
+  .home-width .edition-card .card-info {
+    gap: 2px;
+    padding: 5px 6px 6px;
+  }
+}

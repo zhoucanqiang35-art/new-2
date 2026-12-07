@@ -1,0 +1,87 @@
+---
+import Site from '../layouts/Site.astro';
+import GuideCapture from '../components/GuideCapture.astro';
+import { register } from '../lib/fansbuy.js';
+
+const stages = [
+  ['find', 'Match an exact listing', 'If you have a seller link, search the number after itemID in the spreadsheet. If you only have a photo, use Image Search and open a candidate. Compare the seller photos and requested option on the detail page. Save the original link so you can find the same listing again.', 'spreadsheet', '/spreadsheet/', 'search', 'Findsheet catalog · Search by keyword or item ID.', 'Findsheet catalog showing the hoodie search control', [[1000,205,904,260]]],
+  ['order', 'Build the order line on FansBuy', 'Select Buy on Fansbuy from the product page and sign in. Match the seller’s size chart to the option you choose, check the color and quantity, then review the goods price and seller-to-warehouse fee in your cart. Save the order number after checkout.', 'join', register, 'product', 'Findsheet detail · Open the original listing with Buy on Fansbuy.', 'Findsheet product detail showing the Fansbuy buying button', [[1518,338,1443,401]]],
+  ['diy', 'Use a manual order when import fails', 'Use Copy product link on the detail page. Paste that URL into the Item URL field in FansBuy DIY Order. Fill in the item name and the exact option, size and quantity. Review the seller URL and the order line before submitting.', 'DIY Order', 'https://fansbuy.com/fillbuy', 'diy', 'Fansbuy official guide · DIY Order item URL and title fields.', 'Official Fansbuy DIY Order interface showing the Item URL field', [[1120,121,1000,173]], [1510,755]],
+  ['review', 'Use reference photos while deciding', 'Open Warehouse QC photos on the product page or enter the Weidian ID in the QC lookup. Look at the details you care about and check whether the photo shows the same color or size. Keep those reference photos handy for comparison when your own item arrives.', 'qc', '/qc-photos/', 'inspection', 'Findsheet QC lookup · Enter a product ID and search.', 'Findsheet QC lookup showing the Weidian item ID field', [[1110,286,1000,337]]],
+  ['warehouse', 'Decide whether your item is ready to ship', 'In Packing Centre, match the photos to your own order and count the items. Check the size label, color and visible condition. If something is wrong or hard to see, ask FansBuy for the specific close-up, exchange or return before adding the item to a parcel.', 'Fansbuy Help Center', 'https://fansbuy.com/helpCenter', 'warehouse', 'Fansbuy official guide · Packing Centre and the photo option.', 'Official Fansbuy Packing Centre showing an item and the Take photos option', [[495,347,396,401]], [1512,603]],
+  ['shipping', 'Check routes using packed measurements', 'In Shipping Cost Estimate, enter your destination, item type, packed weight and dimensions. Compare eligible routes and see how each one calculates billable weight. Recheck the amount once the warehouse measures the actual parcel.', 'Shipping Cost Estimate', 'https://fansbuy.com/estimates', 'shipping', 'Fansbuy estimator · Destination, weight and Estimate controls.', 'Official Fansbuy shipping cost estimator showing destination, weight and Estimate', [[706,430,650,492],[707,544,666,592],[1160,650,1060,697]]],
+  ['parcel', 'Submit only the items you have approved', 'Select the items you want to send in Packing Centre, then select Submit Shipping. Verify the recipient details, route, declaration, packaging choices and amount due. Check the storage deadline of anything you leave behind.', 'Official Fansbuy instructions', 'https://fansbuy.com/beginnerGuide', 'parcel', 'Fansbuy official guide · Submit Shipping in Packing Centre.', 'Official Fansbuy Packing Centre with an arrow marking Submit Shipping', [], [1486,586]],
+  ['track', 'Follow the package after dispatch', 'In My Packages, select Track shipping and save both the parcel ID and carrier number. If the package arrives damaged or short, keep the box and label and show official support what arrived with photos or video.', 'Fansbuy Help Center', 'https://fansbuy.com/helpCenter', 'tracking', 'Fansbuy official guide · Track shipping in My Packages.', 'Official Fansbuy My Packages interface showing the Track shipping button', [[1680,466,1631,530]], [1860,583]],
+];
+
+const chapters = [
+  {
+    id: 'before-payment',
+    title: 'Before you pay',
+    summary: 'Match the listing, then check the order line on FansBuy.',
+    checkpoint: 'Keep the seller URL, exact option, quantity and FansBuy order number together.',
+    steps: stages.slice(0, 3),
+  },
+  {
+    id: 'at-the-warehouse',
+    title: 'When the item reaches the warehouse',
+    summary: 'Compare the photos for your own order before deciding what to ship.',
+    checkpoint: 'Resolve the wrong color, size, quantity or visible damage while the item is still in the warehouse.',
+    steps: [stages[4], stages[3]],
+  },
+  {
+    id: 'send-the-parcel',
+    title: 'When you are ready to ship',
+    summary: 'Use the packed measurements to choose a route, then track the parcel.',
+    checkpoint: 'Keep the final quote, parcel ID and carrier tracking number for this shipment.',
+    steps: stages.slice(5),
+  },
+];
+---
+<Site title="How to Buy on FansBuy | From Listing to Delivery" description="A FansBuy shopping guide with annotated screenshots for the order form, warehouse inspection, shipping estimate and tracking.">
+  <section class="shell section buying-journal">
+    <header class="help-masthead">
+      <div>
+        <h1 data-copy>How to Buy on FansBuy</h1>
+        <p data-copy>Start at the stage you are in. Each chapter shows what to verify, where to click and what to keep for the next step.</p>
+      </div>
+      <a href="https://fansbuy.com/beginnerGuide" data-copy>Official FansBuy guide</a>
+    </header>
+    <div class="journal-layout">
+      <nav class="journal-nav" data-copy-attrs aria-label="Guide chapters">
+        {chapters.map(({id,title,summary}) => (
+          <a href={'#' + id}>
+            <strong data-copy>{title}</strong>
+            <span data-copy>{summary}</span>
+          </a>
+        ))}
+      </nav>
+      <div class="journal-content">
+        {chapters.map(({id,title,checkpoint,steps}) => (
+          <section id={id} class="journal-chapter">
+            <header class="journal-chapter-title">
+              <h2 data-copy>{title}</h2>
+              <aside class="journal-check">
+                <strong data-copy>Before you move on</strong>
+                <p data-copy>{checkpoint}</p>
+              </aside>
+            </header>
+            <div class="journal-cards">
+              {steps.map(([step, heading, copy, action, href, name, source, alt, arrows, size]) => (
+                <section id={step} class="journal-step">
+                  <GuideCapture name={name} source={source} alt={alt} arrows={arrows} width={size?.[0]} height={size?.[1]} />
+                  <div class="journal-instruction">
+                    <h3 data-copy>{heading}</h3>
+                    <p data-copy>{copy}</p>
+                    <a href={href} data-t={['spreadsheet','join','qc'].includes(action) ? action : undefined} data-copy={['spreadsheet','join','qc'].includes(action) ? undefined : ''} rel={href === register ? 'sponsored' : undefined}>{action}</a>
+                  </div>
+                </section>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <a class="help-text-link" href="/faq/" data-copy>Troubleshoot a problem</a>
+    </div>
+  </section>
+</Site>

@@ -1,0 +1,23 @@
+---
+import { languages, euroRates } from '../lib/locale.js';
+const entries = Object.entries(languages);
+const currencies = Object.keys(euroRates);
+const currencyNames = new Intl.DisplayNames(['en'], { type: 'currency' });
+---
+<div class="preferences">
+  <details>
+    <summary data-active-language aria-label="Language: English">English</summary>
+    <div data-copy-attrs class="option-grid" role="group" aria-label="Languages">
+      {entries.map(([code,[label]]) => <button type="button" data-language={code} lang={code} aria-pressed={String(code === 'en')}>{label}</button>)}
+    </div>
+  </details>
+  <details>
+    <summary data-active-currency aria-label="Currency: USD">USD</summary>
+    <div data-copy-attrs class="option-grid" role="group" aria-label="Currencies">
+      {currencies.map(currency => <button type="button" data-currency={currency} aria-pressed={String(currency === 'USD')}><strong>{currency}</strong><small>{currencyNames.of(currency)}</small></button>)}
+    </div>
+  </details>
+</div>
+<script>
+  import '../lib/preferences.js';
+</script>

@@ -1,0 +1,148 @@
+---
+import Site from '../layouts/Site.astro';
+import Categories from '../components/Categories.astro';
+import { money } from '../lib/locale.js';
+import { catalogProducts } from '../lib/catalog-index.js';
+const initialProducts = catalogProducts.slice(0, 24);
+---
+<Site title="Browse the Fansbuy Spreadsheet | FansBuy Spreadsheet Lab" description="Browse FindSpreadsheet products and find matching Weidian items on Fansbuy.">
+  <section class="shell section catalog-page">
+    <h1 data-t="spreadsheet">Browse the spreadsheet</h1>
+    <div class="catalog-layout">
+      <aside class="edition-directory" aria-labelledby="catalog-categories">
+        <h2 id="catalog-categories" data-t="categories">Shop by category</h2>
+        <Categories />
+      </aside>
+      <div class="catalog-results">
+        <div class="catalog-toolbar">
+          <form class="edition-search" action="/spreadsheet/" role="search">
+            <input type="search" name="q" data-t-placeholder="searchHint" data-copy-attrs="aria-label" aria-label="Search products" placeholder="Try sneakers, hoodies, jerseys, or a Weidian ID" maxlength="512" />
+            <button class="button" data-t="search">Search</button>
+          </form>
+          <form class="search" id="sort" action="/spreadsheet/">
+            <label for="order" data-t="sort">Sort products</label>
+            <select id="order" name="sort" disabled>
+              <option value="" data-t="defaultSort">Default order</option>
+              <option value="latest" data-t="latest">Latest</option>
+              <option value="popular" data-t="popular">Popular</option>
+              <option value="price-low" data-t="lowHigh">Price: low to high</option>
+              <option value="price-high" data-t="highLow">Price: high to low</option>
+            </select>
+            <button class="button secondary" data-t="applySort" disabled>Apply sort</button>
+          </form>
+        </div>
+        <p id="status" role="status" data-copy>Loading products from FindSpreadsheet…</p>
+        <noscript><p><a href="https://findspreadsheet.com/AllProducts/">Browse the source catalog on FindSpreadsheet.</a></p></noscript>
+        <div class="grid" id="products">
+          {initialProducts.map((product) => (
+            <article class="card">
+              <a href={'/product/?' + new URLSearchParams({path: product.path})}>
+                <img src={product.image} alt="" loading="lazy" />
+                <div class="card-info"><strong data-product-name={product.name} data-product-path={product.path}>{product.name}</strong><span data-cny={product.price}>{money(product.price)}</span></div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </section>
+</Site>
+<script>
+  import { paintPrice, setLabel, setProductName } from '../lib/preferences.js';
+  import { setCopy } from '../lib/page-copy.js';
+  import { element, getData } from '../lib/client.js';
+  const parameters = new URLSearchParams(location.search);
+  const query = parameters.get('q')?.trim() || '';
+  if (query) document.querySelector('input[name=q]').value = query;
+  const category = parameters.get('category') ?? '';
+  const selectedSort = parameters.get('sort') ?? '';
+  const searchForm = document.querySelector('.catalog-toolbar .edition-search');
+  for (const link of document.querySelectorAll('.catalog-layout [data-category]')) {
+    if ((link.dataset.category ?? '') === category) link.setAttribute('aria-current', 'page');
+    const url = new URL(link.href);
+    if (query) url.searchParams.set('q', query);
+    if (selectedSort) url.searchParams.set('sort', selectedSort);
+    link.href = url.href;
+  }
+  const sortForm = document.getElementById('sort');
+  const order = document.getElementById('order');
+  if (Array.from(order.options).some(option => option.value === selectedSort)) order.value = selectedSort;
+  for (const [form, values] of [
+    [sortForm, { q: query, category }],
+    [searchForm, { category, sort: selectedSort }],
+  ]) {
+    for (const [name, value] of Object.entries(values)) {
+      if (!value) continue;
+      const field = element('input');
+      field.type = 'hidden';
+      field.name = name;
+      field.value = value;
+      form.append(field);
+    }
+  }
+  order.disabled = false;
+  sortForm.querySelector('button').disabled = false;
+  const status = document.getElementById('status');
+  const grid = document.getElementById('products');
+  const pager = document.getElementById('pager');
+  let searchSequence = 0;
+  let settledLanguage = document.documentElement.lang;
+  async function loadCatalog() {
+    const sequence = ++searchSequence;
+    settledLanguage = document.documentElement.lang;
+    const options = new URLSearchParams(parameters);
+    options.set('lang', settledLanguage);
+    try {
+      const { products, page, hasNext, total } = await getData('/api/catalog', options);
+      if (sequence !== searchSequence) return;
+      if (!products.length) setCopy(status, 'No matching products on this page.');
+      else if (query) setCopy(status, 'Results for “[V0]” · [V1] products · Page [V2]', query, total, page);
+      else setCopy(status, 'FindSpreadsheet catalog · [V0] products · Page [V1]', total, page);
+      grid.replaceChildren();
+      for (const product of products) {
+        const link = element('a');
+        link.href = '/product/?' + new URLSearchParams({ path: product.path });
+        if (product.image) {
+          const picture = element('img');
+          picture.src = product.image;
+          picture.alt = '';
+          picture.loading = 'lazy';
+          link.append(picture);
+        } else link.append(element('div', '', 'placeholder'));
+        const info = element('div', '', 'card-info');
+        const name = element('strong');
+        setProductName(name, product.name, product.path);
+        info.append(name);
+        if (String(product.price ?? '').trim()) {
+          const cost = element('span');
+          paintPrice(cost,product.price);
+          info.append(cost);
+        }
+        link.append(info);
+        const card = element('article', '', 'card');
+        card.append(link);
+        grid.append(card);
+      }
+      pager.replaceChildren();
+      for (const [caption, number] of [['previous', page - 1], ['next', page + 1]]) {
+        if (number < 1 || (number > page && !hasNext)) continue;
+        const target = new URLSearchParams(parameters);
+        target.set('page', number);
+        const link = element('a', '', 'button secondary');
+        setLabel(link, caption);
+        link.href = '?' + target;
+        pager.append(link);
+      }
+    } catch (error) {
+      if (sequence !== searchSequence) return;
+      grid.replaceChildren();
+      pager.replaceChildren();
+      setCopy(status, error.message);
+    }
+  }
+  document.addEventListener('fansbuy-copychange', () => {
+    if (query && settledLanguage !== document.documentElement.lang) void loadCatalog();
+  });
+  void loadCatalog();
+</script>

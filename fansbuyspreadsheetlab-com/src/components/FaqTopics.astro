@@ -1,0 +1,88 @@
+---
+import { faq, faqSources } from '../data/faq.js';
+---
+<div class="case-directory" data-case-directory>
+  <aside class="case-filters">
+    <div class="case-tools" hidden data-case-tools>
+      <label for="case-query" data-t="faqSearch">Search FAQ</label>
+      <input id="case-query" type="search" data-case-query data-copy-attrs placeholder="Try wrong color, DIY order or shipping cost" />
+      <div class="case-buttons" role="group" data-copy-attrs aria-label="Filter by topic">
+        <button type="button" data-case-filter="" aria-pressed="true" data-copy>All topics</button>
+        {faq.map(([id, title]) => <button type="button" data-case-filter={id} aria-pressed="false" data-copy>{title}</button>)}
+      </div>
+    </div>
+    <a href="/how-to-buy/" data-copy>Read the illustrated buying guide</a>
+    <a href="https://fansbuy.com/helpCenter" data-copy>FansBuy Help Center</a>
+  </aside>
+  <p data-case-empty data-t="faqEmpty" role="status" hidden>No FAQ results. Try a different term.</p>
+  <div class="case-groups">
+    {faq.map(([id,title,cases]) => (
+      <section class="case-group" id={id}>
+        <h2 data-copy>{title}</h2>
+        {cases.map(([key, question, answer, source]) => (
+          <details class="case-answer" id={key}>
+            <summary><span data-copy>{question}</span></summary>
+            <div class="case-response">
+              <p data-copy>{answer}</p>
+              {source && <a href={faqSources[source][1]} data-copy>{faqSources[source][0]}</a>}
+            </div>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+</div>
+<script>
+  const root = document.querySelector('[data-case-directory]');
+  if (root) {
+    const field = root.querySelector('[data-case-query]');
+    const empty = root.querySelector('[data-case-empty]');
+    const filters = [...root.querySelectorAll('[data-case-filter]')];
+    const groups = [...root.querySelectorAll('.case-group')].map(group => ({
+      group,
+      title: group.querySelector('h2'),
+      englishTitle: group.querySelector('h2').textContent.toLowerCase(),
+      entries: [...group.querySelectorAll('.case-answer')].map(entry => ({entry, english: entry.textContent.toLowerCase()})),
+    }));
+    let active = '';
+
+    function update() {
+      const terms = field.value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+      for (const {group, title, englishTitle, entries} of groups) {
+        for (const {entry, english} of entries) {
+          const current = (title.textContent + ' ' + entry.textContent).toLowerCase();
+          entry.hidden = !terms.every(term => current.includes(term) || english.includes(term) || englishTitle.includes(term));
+        }
+        group.hidden = (active !== '' && group.id !== active) || entries.every(({entry}) => entry.hidden);
+      }
+      for (const filter of filters) {
+        filter.setAttribute('aria-pressed', String(filter.dataset.caseFilter === active));
+      }
+      empty.hidden = groups.some(({group}) => !group.hidden);
+    }
+
+    function revealLinkedCase() {
+      const id = location.hash.slice(1);
+      const target = document.getElementById(id);
+      if (!target || !root.contains(target) || !target.matches('.case-group, .case-answer')) return;
+      field.value = '';
+      active = '';
+      update();
+      if (target.matches('details')) target.open = true;
+      target.scrollIntoView({block: 'start'});
+    }
+
+    for (const filter of filters) {
+      filter.addEventListener('click', () => {
+        active = filter.dataset.caseFilter;
+        update();
+      });
+    }
+    field.addEventListener('input', update);
+    document.addEventListener('fansbuy-copychange', update);
+    window.addEventListener('hashchange', revealLinkedCase);
+    root.querySelector('[data-case-tools]').hidden = false;
+    update();
+    revealLinkedCase();
+  }
+</script>

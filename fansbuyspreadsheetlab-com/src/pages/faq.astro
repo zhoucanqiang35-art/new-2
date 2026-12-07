@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import { faq, homeQuestionIds } from '../data/faq.js';
+import FaqTopics from '../components/FaqTopics.astro';
+const { canonical } = Astro.props;
+const shortcuts = homeQuestionIds.map(id => faq.flatMap(([, , entries]) => entries).find(([key]) => key === id));
+---
+<Site canonical={canonical} title="FansBuy FAQ | Fix Order, QC and Shipping Problems" description="Find the next step when a FansBuy item link fails, your warehouse photos show the wrong option, or a parcel quote changes.">
+  <section class="shell section case-page">
+    <header class="help-masthead">
+      <div>
+        <h1 data-copy>FansBuy FAQ</h1>
+        <p data-copy>Find a fix for the issue in front of you, from a product link that will not import to a parcel that has stopped moving.</p>
+      </div>
+      <nav class="case-shortcuts" data-copy-attrs aria-label="Common issues">
+        {shortcuts.map(([id, question]) => <a href={'#' + id} data-copy>{question}</a>)}
+      </nav>
+    </header>
+    <FaqTopics />
+  </section>
+</Site>
