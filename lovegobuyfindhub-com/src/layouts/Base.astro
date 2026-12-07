@@ -7,12 +7,29 @@ import '../findhub.css';
 const { title, description, path = Astro.url.pathname, noindex = false, structured, productCategory } = Astro.props;
 const canonical = new URL(path, Astro.site);
 const isProductionBuild = process.env.SITE_PREVIEW === '0';
+const analyticsId = 'G-LLB6L6Q5KM';
 const nav = [['/', 'Home'], ['/spreadsheet/', 'Spreadsheet'], ['/image-search/', 'Image Search'], ['/qc-photos/', 'QC Photos'], ['/how-to-buy/', 'Buying Guide'], ['/faq/', 'FAQ']];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  {isProductionBuild && <script define:vars={{ analyticsId, productionHost: Astro.site.hostname }}>
+    if (window.location.hostname === productionHost) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', analyticsId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+      document.head.append(tag);
+    }
+  </script>}
+  {isProductionBuild && Astro.url.pathname === '/' && <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-product-name={productCategory}>{title}</title>
   <meta name="description" content={description} />
