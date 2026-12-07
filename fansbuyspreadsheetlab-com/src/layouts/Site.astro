@@ -6,7 +6,9 @@ import './edition.css';
 import './order-help.css';
 const { title, description, canonical, noindex = false } = Astro.props;
 const production = process.env.SITE_INDEXABLE === '1';
-const pageCanonical = production && !noindex && new URL(canonical ?? Astro.url.pathname, 'https://fansbuyspreadsheetlab.com').href;
+const productionOrigin = 'https://fansbuyspreadsheetlab.com';
+const analyticsId = 'G-9GC0953HNJ';
+const pageCanonical = production && !noindex && new URL(canonical ?? Astro.url.pathname, productionOrigin).href;
 const schemaUrl = production && pageCanonical ? new URL(pageCanonical) : null;
 const schemaName = title.split(/ \| | — /)[0];
 const siteSchema = schemaUrl?.pathname === '/' ? {
@@ -25,6 +27,24 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
   {siteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema).replaceAll('<', '\\u003c')} />}
 
   <meta charset="utf-8" />
+  {production && <script define:vars={{ analyticsId, productionOrigin }}>
+    if (location.origin === productionOrigin) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', analyticsId, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        page_location: location.origin + location.pathname,
+      });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+      document.head.append(tag);
+    }
+  </script>}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   {pageCanonical && <link rel="canonical" href={pageCanonical} />}
