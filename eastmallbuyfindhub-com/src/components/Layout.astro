@@ -44,19 +44,10 @@ const navigation = [
     </div>
   </footer>
   <script>
-    import {priceFor, shoppingOptions} from '../lib/shopping.mjs';
+    import {setupPriceDisplay} from '../lib/price-display.mjs';
     import '../lib/picker.mjs';
 
-    function updateDisplayedPrices() {
-      const {currency} = shoppingOptions();
-      for (const node of document.querySelectorAll<HTMLElement>('[data-reference-price]')) {
-        node.textContent = priceFor(node.dataset.referencePrice, currency);
-      }
-    }
-
-    window.addEventListener('shopping-change', updateDisplayedPrices);
-    window.addEventListener('pageshow', updateDisplayedPrices);
-    updateDisplayedPrices();
+    setupPriceDisplay();
   </script>
 </body>
 </html>

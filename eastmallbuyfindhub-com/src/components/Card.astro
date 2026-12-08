@@ -9,5 +9,5 @@ const estimate = priceFor(product.price);
     <img src={image} alt={product.name} data-product-name={product.weidianId} loading="lazy" width="350" height="280" />
     {hasQc && <span class="qc-card-label">QC photos</span>}
   </div>
-  <div class="product-info"><small>{categoryLabel(product.category)}</small><strong data-product-name={product.weidianId}>{product.name}</strong>{estimate && <strong class="reference-price" data-reference-price={product.price}>{estimate}</strong>}</div>
+  <div class="product-info"><small>{categoryLabel(product.category)}</small><strong data-product-name={product.weidianId}>{product.name}</strong>{estimate && <strong class="reference-price" data-reference-price={product.price} data-main-weidian-id={product.weidianId}>{estimate}</strong>}</div>
 </a>

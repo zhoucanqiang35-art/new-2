@@ -23,17 +23,18 @@ export function element(tag, properties = {}, children = []) {
   return node;
 }
 
-export function referencePrice(amount) {
+export function referencePrice(amount, id) {
   const text = priceFor(amount, shoppingOptions().currency);
   if (!text) return null;
   const price = element('strong', {textContent: text, className: 'reference-price'});
   price.dataset.referencePrice = amount;
+  price.dataset.mainWeidianId = id;
   return price;
 }
 
 export function card(product, matchedPhoto) {
   const primary = productImage(product);
-  const price = referencePrice(product.price);
+  const price = referencePrice(product.price, product.weidianId);
   const image = element('img', {src: matchedPhoto || primary, alt: product.name, loading: 'lazy', width: 350, height: 280});
   image.dataset.productName = product.weidianId;
   const name = element('strong', {textContent: product.name});

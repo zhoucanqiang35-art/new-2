@@ -10,6 +10,8 @@ const defaultOptions = {agent: 'eastmallbuy', currency: 'USD'};
 const optionsKey = 'eastmallbuyfindhub-shopping';
 const savedKey = 'eastmallbuyfindhub-saved';
 const formats = new Map();
+// Findspreadsheet storefront converts CNY to USD at 7.26 and rounds to two decimals.
+const mainCnyPerUsd = 7.26;
 
 function stored(key, fallback) {
   try {
@@ -41,7 +43,9 @@ export function priceFor(amount, currency = 'USD') {
   if (!formats.has(currency)) {
     formats.set(currency, new Intl.NumberFormat('en-US', {style: 'currency', currency, currencyDisplay: 'symbol'}));
   }
-  return formats.get(currency).format(Number(amount) * exchange.rates[currency]);
+  const value = Number(amount);
+  const converted = currency === 'USD' ? Number((value / mainCnyPerUsd).toFixed(2)) : value * exchange.rates[currency];
+  return formats.get(currency).format(converted);
 }
 
 export function purchaseFor(agentId, itemId, sourcePath) {

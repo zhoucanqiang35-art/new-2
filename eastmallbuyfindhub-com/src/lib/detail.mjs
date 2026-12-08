@@ -1,6 +1,5 @@
-import { mainProductData, refreshReferencePrice } from './main-reference-price.mjs';
+import {mainProductData} from './purchase-media.mjs';
 import { listingMedia } from './weidian-media.mjs';
-import {priceFor, shoppingOptions} from './shopping.mjs';
 import {element, external, referencePrice} from './browser.mjs';
 import {categoryLabel, originalUrl, parseId, productImage, productThumbnail, productUrl, purchaseUrl, sourceOrigin} from './catalog.mjs';
 import {isShopItem} from './landing-paths.mjs';
@@ -205,11 +204,7 @@ function render(product, photos, purchaseMedia) {
   const buy = external('Buy on EastMallBuy', purchaseUrl(id), 'button dark');
   buy.rel = 'sponsored noopener';
   const otherAgents = target.querySelector('.agent-picker');
-  const estimate = referencePrice(product.price);
-  void refreshReferencePrice(estimate, product.weidianId, (node, yuan) => {
-    node.dataset.referencePrice = String(yuan);
-    node.textContent = priceFor(yuan, shoppingOptions().currency);
-  });
+  const estimate = referencePrice(product.price, product.weidianId);
   const {options, detailPhotos} = gallery(product, photos, purchaseMedia);
   const copy = element('button', {type: 'button', className: 'button outline', textContent: 'Copy Weidian link'});
   const copyStatus = element('div', {className: 'copy-link-status'});

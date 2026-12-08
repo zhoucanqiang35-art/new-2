@@ -38,15 +38,3 @@ export function mainProductData(id) {
   void releaseRequests();
   return item;
 }
-
-export async function mainReferencePrice(id) {
-  const item = await mainProductData(id);
-  const value = typeof item?.price === 'number' || typeof item?.price === 'string' ? Number(item.price) : NaN;
-  return Number.isFinite(value) && value > 0 ? value : null;
-}
-
-export async function refreshReferencePrice(node, sellerId, update) {
-  if (!node) return;
-  const yuan = await mainReferencePrice(sellerId);
-  if (yuan !== null && node.isConnected) update(node, yuan);
-}
