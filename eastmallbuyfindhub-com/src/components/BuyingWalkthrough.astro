@@ -1,0 +1,111 @@
+---
+import {buyingSteps, officialOrder} from '../lib/buying-help.mjs';
+const {home = false} = Astro.props;
+---
+<section class:list={['buying-walkthrough', {'wrap home-section walkthrough-squares': home}]} aria-labelledby="walkthrough-heading">
+  {home ? <h2 id="walkthrough-heading">How to buy on EastMallBuy</h2> : <h2 id="walkthrough-heading">From listing to shipment</h2>}
+  <p class="walkthrough-lead">Follow the purchasing process using examples from our store and the official EastMallBuy shipping calculator.</p>
+  <ol class="walkthrough-grid">
+    {buyingSteps.map(({title, text, image, width, height, caption, arrows, label, href}, index) => (
+      <li class="walkthrough-step">
+        <figure>
+          <a class="walkthrough-screen" href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined} aria-label={label}>
+            <img src={image} alt={caption} loading="lazy" width={width} height={height} />
+            <svg class="walkthrough-arrows" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+              <defs>
+                <marker id={'guide-arrow-' + index} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+                  <path d="M 0 0 L 10 5 L 0 10 Z" fill="#0b63d1" stroke="white" stroke-width=".6" />
+                </marker>
+              </defs>
+              {arrows.map(([x1, y1, x2, y2]) => (
+                <>
+                  <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="white" stroke-width="15" stroke-linecap="round" />
+                  <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#0b63d1" stroke-width="9" stroke-linecap="round" marker-end={`url(#guide-arrow-${index})`} />
+                </>
+              ))}
+            </svg>
+          </a>
+          {!home && <figcaption>{caption}</figcaption>}
+        </figure>
+        <div class="walkthrough-step-copy" tabindex={home ? 0 : undefined} role={home ? 'group' : undefined} aria-labelledby={home ? 'guide-step-' + index : undefined}>
+          <h3 id={'guide-step-' + index}>{title}</h3>
+          <p>{text}</p>
+          <a class="section-link" href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined}>{label}</a>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="actions">
+    {home && <a class="button dark" href="/guides/how-to-buy/">Open the full buying guide</a>}
+    <a class="button outline" href={officialOrder} target="_blank" rel="noopener">Official EastMallBuy ordering guide</a>
+  </div>
+</section>
+
+<style>
+  .walkthrough-squares .walkthrough-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(10px, 1.6vw, 18px);
+  }
+
+  .walkthrough-squares .walkthrough-step {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 37%;
+    aspect-ratio: 1;
+    padding: clamp(9px, 1.2vw, 16px);
+    gap: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+  }
+
+  .walkthrough-step figure { margin: 0; }
+  .walkthrough-screen { position: relative; display: block; background: var(--tint); }
+  .walkthrough-screen img { display: block; width: 100%; height: auto; aspect-ratio: auto; }
+  .walkthrough-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .walkthrough-squares .walkthrough-step-copy {
+    grid-row: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 2px 4px;
+    scrollbar-width: thin;
+  }
+
+  .walkthrough-squares .walkthrough-step-copy:focus-visible,
+  .walkthrough-squares .walkthrough-screen:focus-visible { outline-offset: -2px; }
+
+  .walkthrough-squares .walkthrough-step h3 { line-height: 1.22; }
+  .walkthrough-squares .walkthrough-step p { font-size: .91rem; line-height: 1.4; }
+  .walkthrough-squares figure {
+    min-height: 0;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .walkthrough-squares .walkthrough-screen { height: 100%; background: var(--surface); }
+  .walkthrough-squares .walkthrough-screen img { height: 100%; object-fit: contain; }
+
+  @media (max-width: 920px) {
+    .walkthrough-squares .walkthrough-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 620px) {
+    .walkthrough-squares .walkthrough-grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(88%, 340px);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: inline proximity;
+      scrollbar-width: thin;
+      padding-block: 3px 8px;
+    }
+
+    .walkthrough-squares .walkthrough-step { scroll-snap-align: start; }
+    .walkthrough-squares .walkthrough-step h3 { font-size: .98rem; }
+    .walkthrough-squares .walkthrough-step p { font-size: .88rem; }
+  }
+</style>

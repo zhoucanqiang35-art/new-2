@@ -1,0 +1,1 @@
+{"name":"eastmallbuyfindhub","private":true,"type":"module","scripts":{"build":"astro build && node scripts/prune-store-output.mjs"},"dependencies":{"astro":"7.4.14"}}

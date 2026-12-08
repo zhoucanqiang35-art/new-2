@@ -1,0 +1,40 @@
+---
+import {currencies, rateDate} from '../lib/shopping.mjs';
+---
+<details class="findhub-picker" id="shopping-menu">
+  <summary aria-label="Currency"><span id="shopping-currency" translate="no">USD</span><span class="picker-chevron" aria-hidden="true"></span></summary>
+  <div class="picker-options" role="group" aria-label="Choose a currency">
+    {currencies.map((currency) => (
+      <button type="button" data-currency={currency} aria-pressed={currency === 'USD'} translate="no">{currency}</button>
+    ))}
+    <small class="picker-note">Reference exchange rates from {rateDate}.</small>
+  </div>
+</details>
+<script>
+  import {shoppingOptions, updateShopping} from '../lib/shopping.mjs';
+
+  const menu = document.querySelector<HTMLDetailsElement>('#shopping-menu')!;
+  const trigger = menu.querySelector('summary')!;
+  const buttons = menu.querySelectorAll<HTMLButtonElement>('[data-currency]');
+  const current = menu.querySelector('#shopping-currency')!;
+
+  function refresh() {
+    const {currency} = shoppingOptions();
+    current.textContent = currency;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.currency === currency));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      updateShopping({currency: button.dataset.currency});
+      menu.open = false;
+      trigger.focus();
+    });
+  }
+
+  window.addEventListener('shopping-change', refresh);
+  window.addEventListener('pageshow', refresh);
+  refresh();
+</script>

@@ -1,0 +1,163 @@
+---
+import {languages} from '../lib/languages.mjs';
+---
+<details class="findhub-picker" id="site-language">
+  <summary aria-label="Website language">
+    <span data-current-language translate="no">English</span>
+    <span class="picker-chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="picker-options" role="group" aria-label="Choose a language">
+    {languages.map(([code, label]) => (
+      <button type="button" data-language={code} aria-pressed={code === 'en'} lang={code} translate="no">{label}</button>
+    ))}
+  </div>
+</details>
+<p id="language-status" class="visually-hidden" role="status"></p>
+<script>
+  import {languages} from '../lib/languages.mjs';
+  import {navigationLabels} from '../lib/language-labels.mjs';
+  import {languageStorageKey, loadProductTitles, preferredLanguage} from '../lib/product-language.mjs';
+
+  const picker = document.querySelector<HTMLDetailsElement>('#site-language')!;
+  const toggle = picker.querySelector('summary')!;
+  const currentLabel = picker.querySelector('[data-current-language]')!;
+  const buttons = [...picker.querySelectorAll<HTMLButtonElement>('[data-language]')];
+  const status = document.querySelector('#language-status')!;
+  const agentPickerLabels: Record<string, string> = {
+    de: 'Andere Einkaufsagenten', fr: 'Autres agents d’achat', es: 'Otros agentes de compra',
+    it: 'Altri agenti di acquisto', nl: 'Andere aankoopagenten', pt: 'Outros agentes de compras',
+    pl: 'Inni agenci zakupowi', ro: 'Alți agenți de cumpărături', sv: 'Andra inköpsagenter',
+    'zh-Hans': '其他代购平台', da: 'Andre indkøbsagenter', fi: 'Muut ostoagentit',
+    no: 'Andre innkjøpsagenter', cs: 'Další nákupní zprostředkovatelé', hu: 'Más vásárlási ügynökök',
+    ja: 'その他の購入代行', ko: '다른 구매 대행사', ru: 'Другие посредники',
+    uk: 'Інші посередники', ar: 'وكلاء شراء آخرون', tr: 'Diğer alışveriş aracıları',
+  };
+  const attributes = ['placeholder', 'aria-label', 'alt', 'title'];
+  const ignored = 'script, style, noscript, [translate="no"], [data-reference-price], [data-product-name]';
+  const textOriginals = new WeakMap<Text, string>();
+  const productOriginals = new WeakMap<Element, string>();
+  type Dictionary = Record<string, string>;
+  let dictionary: Dictionary = {};
+  let productTitles: Dictionary = {};
+  let active = 'en';
+  let requestId = 0;
+
+  function translated(source: string) {
+    if (source === 'Other shopping agents') {
+      return agentPickerLabels[active] ?? source;
+    }
+    const exact = dictionary[source] ?? (source === 'Upload image' ? dictionary['Choose a reference image'] : undefined);
+    if (exact) return exact;
+    if (source.startsWith('Buy on ') && dictionary['Buy on ZZ1ZZ']) {
+      return dictionary['Buy on ZZ1ZZ'].replace('ZZ1ZZ', source.slice(7));
+    }
+    const parts: string[] = [];
+    const template = source.replace(/\d+(?:,\d{3})*/g, (part) => {
+      parts.push(part);
+      return 'ZZ' + parts.length + 'ZZ';
+    });
+    if (!parts.length || !dictionary[template]) return source;
+    return dictionary[template].replace(/ZZ(\d+)ZZ/g, (_, i) => parts[Number(i) - 1] ?? '');
+  }
+
+  function apply(root: Node) {
+    if (root instanceof Element) {
+      const product = root.getAttribute('data-product-name');
+      if (product) {
+        const isImage = root instanceof HTMLImageElement;
+        const original = productOriginals.get(root) ?? (isImage ? root.alt : root.textContent ?? '');
+        productOriginals.set(root, original);
+        const translatedTitle = productTitles[product];
+        const next = translatedTitle ? translatedTitle + (root.getAttribute('data-product-title-suffix') ?? '') : original;
+        if (isImage && root.alt !== next) root.alt = next;
+        if (!isImage && root.textContent !== next) root.textContent = next;
+        return;
+      }
+      if (root.closest(ignored)) return;
+      if (root instanceof HTMLOptionElement && root.dataset.searchExample) {
+        root.value = translated(root.dataset.searchExample);
+      }
+      for (const name of attributes) {
+        const value = root.getAttribute(name);
+        if (!value?.trim()) continue;
+        // Remember the visible English label alongside the translated attribute.
+        const originalName = 'data-source-' + name;
+        const original = root.getAttribute(originalName) ?? value;
+        const replacement = translated(original.trim());
+        if (replacement !== value) {
+          root.setAttribute(originalName, original);
+          root.setAttribute(name, replacement);
+        }
+      }
+    }
+    if (root instanceof Text) {
+      if (root.parentElement?.closest(ignored)) return;
+      const original = textOriginals.get(root) ?? root.data;
+      if (!original.trim()) return;
+      const next = original.replace(/\S(?:[\s\S]*\S)?/, (trimmed) => translated(trimmed.replace(/\s+/g, ' ')));
+      if (next !== root.data) {
+        textOriginals.set(root, original);
+        root.data = next;
+      }
+    }
+    for (const child of root.childNodes) apply(child);
+  }
+
+  async function setLanguage(code: string) {
+    const id = ++requestId;
+    try {
+      const [next, titles] = await Promise.all([
+        code === 'en' ? {} : fetch('/data/languages/' + encodeURIComponent(code) + '.json').then((response) => {
+          if (!response.ok) throw new Error('Translation unavailable');
+          return response.json();
+        }),
+        loadProductTitles(code),
+      ]);
+      if (id !== requestId) return;
+      dictionary = {...next, ...navigationLabels(code)};
+      productTitles = titles;
+      active = code;
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+      for (const button of buttons) {
+        const selected = button.dataset.language === code;
+        button.setAttribute('aria-pressed', String(selected));
+        if (selected) currentLabel.textContent = button.textContent;
+      }
+      status.textContent = '';
+      apply(document.querySelector('title')!);
+      apply(document.body);
+      try { localStorage.setItem(languageStorageKey, code); } catch {}
+      window.dispatchEvent(new Event('eastmallbuy-language-change'));
+    } catch {
+      if (id === requestId) {
+        status.textContent = 'Could not load that language. Please try again.';
+      }
+    }
+  }
+
+  new MutationObserver((changes) => {
+    if (active === 'en') return;
+    for (const change of changes) {
+      for (const node of change.addedNodes) apply(node);
+    }
+  }).observe(document.body, {childList: true, subtree: true});
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      picker.open = false;
+      toggle.focus();
+      void setLanguage(button.dataset.language!);
+    });
+  }
+  picker.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !picker.open) return;
+    picker.open = false;
+    toggle.focus();
+  });
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+  });
+  const stored = preferredLanguage();
+  if (stored !== 'en') void setLanguage(stored);
+</script>

@@ -1,0 +1,123 @@
+---
+import {readFileSync} from 'node:fs';
+import savedMedia from '../../../public/data/product-media-saved.json';
+import qcRecords from '../../../public/data/qc.json';
+import Layout from '../../components/Layout.astro';
+import AgentPicker from '../../components/AgentPicker.astro';
+import qcPhotos from '../../lib/qc-preview.json';
+import {storeCatalog as catalog} from '../../lib/store-catalog.mjs';
+import {categoryLabel, productImage, productThumbnail, purchaseUrl, sourceOrigin} from '../../lib/catalog.mjs';
+import {categoryFinds, categoryLanding, indexedProductIds} from '../../lib/landing-paths.mjs';
+import {priceFor} from '../../lib/shopping.mjs';
+
+export function getStaticPaths() {
+  const byId = new Map(catalog.map((product) => [product.weidianId, product]));
+  const galleries = new Map();
+  return indexedProductIds.map((id) => {
+    const product = byId.get(id);
+    if (!product) throw new Error('Missing indexed listing: ' + id);
+    const prefix = id.slice(0, 4);
+    if (!galleries.has(prefix)) {
+      try {
+        galleries.set(prefix, JSON.parse(readFileSync('public/data/gallery-' + prefix + '.json', 'utf8')));
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        galleries.set(prefix, {});
+      }
+    }
+    const photos = galleries.get(prefix)[id] ?? [];
+    return {params: {id}, props: {product, photos}};
+  });
+}
+const {product, photos} = Astro.props;
+const id = product.weidianId;
+const category = categoryLabel(product.category);
+const categoryUrl = categoryLanding(product.category) || categoryFinds(product.category);
+const price = priceFor(product.price);
+const purchaseMedia = savedMedia[id];
+const purchasePhotos = purchaseMedia?.photos ?? [];
+const styles = purchaseMedia?.styles ?? [];
+const catalogPhotos = [...new Set([productImage(product), ...photos])];
+const galleryPreview = purchasePhotos.length ? [...new Set(purchasePhotos)] : catalogPhotos;
+const galleryLabel = purchasePhotos.length ? 'Purchase listing' : 'Catalog';
+const inspectionPhotos = qcPhotos[id] ?? [];
+const referencePhotos = galleryPreview.slice(0, 4);
+const sourceUrl = new URL(product.sourcePath, sourceOrigin).href;
+const description = product.name + ' on the EastMallBuy spreadsheet. Compare seller photos, reference price and ordering options for Weidian item ' + id + '.';
+---
+<Layout title={product.name + ' | EastMallBuy Spreadsheet'} description={description} productId={id}>
+  <section class="wrap page">
+    <a href={categoryUrl}>Browse {category}</a>
+    <div id="product-detail" data-item={id} data-listing={JSON.stringify({product, photos, purchaseMedia})}>
+      <div class="detail-grid">
+        <div class="detail-gallery">
+          <h1 class="detail-title" data-product-name={id}>{product.name}</h1>
+          <div class="gallery-stage">
+            <img src={galleryPreview[0]} alt={product.name} class="detail-image" fetchpriority="high" decoding="async" data-product-name={id} />
+            <button type="button" class="gallery-arrow gallery-previous" aria-label="Previous seller photo" hidden>‹</button>
+            <button type="button" class="gallery-arrow gallery-next" aria-label="Next seller photo" hidden>›</button>
+            <span class="gallery-count">{'1 / ' + galleryPreview.length}</span>
+          </div>
+          <div class="seller-photo-filmstrip" aria-label={galleryLabel + ' photos'}>
+            {galleryPreview.map((photo, index) => (
+              <a href={photo} aria-label={'View ' + galleryLabel.toLowerCase() + ' photo ' + (index + 1)} aria-current={index === 0 ? 'true' : undefined} target="_blank" rel="noopener">
+                <img src={productThumbnail(photo)} width="74" height="74" alt="" loading={index < 4 ? 'eager' : 'lazy'} fetchpriority="low" decoding="async" />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="detail-copy">
+          <p class="eyebrow">{category}</p>
+          <p>Weidian item {id}</p>
+          {price && <p class="detail-estimate"><strong class="reference-price" data-reference-price={product.price} data-main-weidian-id={product.weidianId}>{price}</strong> estimated item price</p>}
+          <div class="detail-buy">
+            <a class="button dark" href={purchaseUrl(id)} rel="sponsored noopener" target="_blank">Buy on EastMallBuy</a>
+          </div>
+          <AgentPicker {product} />
+          <section class="detail-options" aria-labelledby="listing-photo-options" data-variant-photos>
+            <div class="media-heading">
+              <h2 id="listing-photo-options">Color and style</h2>
+              <span class="detail-photo-count" translate="no"></span>
+            </div>
+            <p class="variant-status" role="status" hidden={styles.length > 0}>Open the purchase listing to check available colors and styles.</p>
+            <div class="detail-photo-options" role="group" aria-labelledby="listing-photo-options" hidden={styles.length === 0}>
+              {styles.map(({photo, label}) => (
+                <a href={photo} aria-label={label} title={label} target="_blank" rel="noopener" translate="no">
+                  <img src={productThumbnail(photo)} width="74" height="74" alt="" loading="lazy" fetchpriority="low" decoding="async" />
+                </a>
+              ))}
+            </div>
+          </section>
+          <div class="detail-listing-links">
+            <a href={sourceUrl}>View on Findspreadsheet</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="qc-detail subsection">
+      <h2>Warehouse QC photos</h2>
+      {inspectionPhotos.length ? (
+        <>
+          <p class="result-status">Archived warehouse QC photos from the Findspreadsheet collection.</p>
+          <div class="qc-grid">{inspectionPhotos.map((photo, index) => (
+            <a href={photo} target="_blank" rel="noopener"><img src={photo} loading="lazy" decoding="async" width="240" height="240" alt={'Warehouse QC photo ' + (index + 1)} /></a>
+          ))}</div>
+        </>
+      ) : (
+        <>
+          <p class="result-status">{qcRecords[id]?.status === 'pending'
+            ? 'QC check pending in the saved record.'
+            : 'No warehouse QC photos in the saved record for this product.'}</p>
+          <h3>Seller reference photos</h3>
+          <div class="qc-grid">{referencePhotos.map((photo, index) => (
+            <a href={photo} target="_blank" rel="noopener"><img src={productThumbnail(photo, 480)} loading="lazy" decoding="async" width="240" height="240" alt={'Seller reference photo ' + (index + 1)} /></a>
+          ))}</div>
+        </>
+      )}
+      <a href={'/qc/?id=' + id}>Check QC by ID</a>
+    </section>
+  </section>
+</Layout>
+<script>
+  import '../../lib/detail.mjs';
+</script>

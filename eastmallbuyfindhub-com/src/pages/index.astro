@@ -1,0 +1,74 @@
+---
+import Layout from '../components/Layout.astro';
+import ProductSearch from '../components/ProductSearch.astro';
+import Card from '../components/Card.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
+import {categoryEntries} from '../lib/categories.mjs';
+import {categoryFinds} from '../lib/landing-paths.mjs';
+import {storeCatalog as catalog} from '../lib/store-catalog.mjs';
+import {shippingEstimate} from '../lib/buying-help.mjs';
+import BuyingWalkthrough from '../components/BuyingWalkthrough.astro';
+import BuyingFaq from '../components/BuyingFaq.astro';
+import '../home.css';
+
+const picksById = new Map(catalog.map((item) => [item.id, item]));
+const featuredIds = [
+  '5922', '8661', '8380', '8944', '8367', '8660',
+  '4515', '8396', '8324', '8136', '8710', '8338',
+  '4512', '8644', '8654', '8939', '7640', '8709',
+  '5983', '8391', '8389', '8133', '8177', '8334',
+  '4503', '8643', '8640', '8940', '8207', '8379',
+];
+const featured = featuredIds.map((id) => picksById.get(id)).filter(Boolean);
+const shortcuts = [
+  {href: '/spreadsheet/', title: 'Browse spreadsheet', detail: 'Explore the Weidian catalog', icon: 'catalog'},
+  {href: '/image-search/', title: 'Image Search', detail: 'Find matching items by photo', icon: 'image'},
+  {href: '/qc/', title: 'QC Finder', detail: 'Look up available warehouse QC', icon: 'qc'},
+  {href: shippingEstimate, title: 'Shipping calculator', detail: 'Estimate parcel costs on EastMallBuy', icon: 'shipping', external: true},
+];
+---
+<Layout title="EastMallBuy Spreadsheet | Weidian Finds & QC Photos" description="Browse the EastMallBuy spreadsheet from Findspreadsheet. Search Weidian product names and links, find matches by photo, and check available warehouse QC." page="home">
+  <section class="hub-search-banner" aria-labelledby="home-title">
+    <div class="wrap hub-search-panel">
+      <h1 id="home-title">EastMallBuy <span>Spreadsheet</span></h1>
+      <p class="hub-lead">Browse sneakers, streetwear and accessories from our Weidian catalog. Compare listing photos and find the item you want to open on EastMallBuy.</p>
+      <form class="search-form hub-search" action="/spreadsheet/">
+        <ProductSearch id="home-search" />
+        <button class="button dark" type="submit">Search</button>
+      </form>
+    </div>
+    <nav class="wrap hub-shortcuts" aria-label="Shopping tools">
+      {shortcuts.map(({href, title, detail, icon, external}) => (
+        <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+          <span class:list={['hub-shortcut-icon', 'hub-shortcut-' + icon]} aria-hidden="true"></span>
+          <span><strong>{title}</strong><small>{detail}</small></span>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  <div class="hub-market">
+    <section class="wrap home-section hub-picks" aria-labelledby="featured-finds">
+      <div class="hub-section-head">
+        <h2 id="featured-finds">Featured finds</h2>
+        <a href="/spreadsheet/">View {catalog.length.toLocaleString('en-US')} listings</a>
+      </div>
+      <nav class="hub-categories" aria-label="Shop by category">
+        <div class="hub-category-track">
+          <a class="hub-all-categories" href="/spreadsheet/">All categories</a>
+          {categoryEntries.map(({key, name}) => (
+            <a href={categoryFinds(key)}><CategoryIcon category={key} /><span>{name}</span></a>
+          ))}
+        </div>
+      </nav>
+      <div class="product-grid home-products" tabindex="0" role="region" aria-labelledby="featured-finds">{featured.map((product) => (
+        <Card {product} />
+      ))}
+      </div>
+      <p class="hub-source-note">Preview catalog and image matches use a saved Findspreadsheet dataset.</p>
+    </section>
+  </div>
+
+  <BuyingWalkthrough home />
+  <BuyingFaq home />
+</Layout>

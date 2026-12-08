@@ -1,0 +1,20 @@
+---
+import {agents, purchaseFor} from '../lib/shopping.mjs';
+
+const {product} = Astro.props;
+const otherAgents = agents.filter(({id}) => id !== 'findspreadsheet' && id !== 'eastmallbuy');
+---
+<details class="findhub-picker agent-picker">
+  <summary><span>Other shopping agents</span><span class="picker-chevron" aria-hidden="true"></span></summary>
+  <div class="picker-options" role="group" aria-label="Other shopping agents">
+    {otherAgents.map((agent) => {
+      const destination = purchaseFor(agent.id, product.weidianId, product.sourcePath);
+      return (
+        <a href={destination.url} rel="sponsored noopener" target="_blank" translate="no">
+          <img src={agent.logo} alt="" width="20" height="20" loading="lazy" />
+          <span>{agent.name}</span>
+        </a>
+      );
+    })}
+  </div>
+</details>

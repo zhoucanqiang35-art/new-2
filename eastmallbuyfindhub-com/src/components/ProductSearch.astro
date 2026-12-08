@@ -1,0 +1,48 @@
+---
+const {id} = Astro.props;
+---
+<label class="visually-hidden" for={id}>Search by product name, Weidian link or ID</label>
+<input id={id} name="q" type="search" placeholder="Try sneakers, hoodie or a Weidian ID" list={id + '-suggestions'} data-product-search autocomplete="off" />
+<datalist id={id + '-suggestions'}>
+  {['Sneakers', 'Hoodie', 'Jacket', 'Football jersey', 'Cargo pants'].map((term) => (
+    <option value={term} data-search-example={term} />
+  ))}
+</datalist>
+<script>
+  import {readCatalog} from '../lib/browser.mjs';
+  import {catalogTitle, loadProductTitles, preferredLanguage} from '../lib/product-language.mjs';
+
+  for (const input of document.querySelectorAll<HTMLInputElement>('[data-product-search]')) {
+    const list = input.list!;
+    const examples = [...list.querySelectorAll<HTMLOptionElement>('[data-search-example]')];
+    let requestId = 0;
+    const refreshSuggestions = async () => {
+      const request = ++requestId;
+      const term = input.value.trim().toLowerCase();
+      for (const option of list.querySelectorAll('option:not([data-search-example])')) option.remove();
+      if (term.length < 2 || /^(?:\d|https?:)/.test(term)) return;
+      try {
+        const code = preferredLanguage();
+        const [catalog] = await Promise.all([readCatalog(), loadProductTitles(code).catch(() => ({}))]);
+        if (request !== requestId || code !== preferredLanguage()) return;
+        const category = input.form?.querySelector<HTMLSelectElement>('#category')?.value;
+        const names = new Set(examples.map((option) => option.value.toLowerCase()));
+        let matchingCount = [...names].filter((name) => name.includes(term)).length;
+        for (const item of catalog) {
+          if (matchingCount >= 8) break;
+          if (category && item.category !== category) continue;
+          const localized = catalogTitle(item, code).trim();
+          const name = localized.toLowerCase();
+          if (names.has(name) || (!name.includes(term) && !item.name.toLowerCase().includes(term))) continue;
+          names.add(name);
+          matchingCount++;
+          const option = document.createElement('option');
+          option.value = localized;
+          list.append(option);
+        }
+      } catch {}
+    };
+    input.addEventListener('input', refreshSuggestions);
+    window.addEventListener('eastmallbuy-language-change', refreshSuggestions);
+  }
+</script>
