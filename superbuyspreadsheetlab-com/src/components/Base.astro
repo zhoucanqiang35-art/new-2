@@ -1,0 +1,56 @@
+---
+import '../styles/site.css';
+import '../styles/preferences.css';
+import Preferences from './Preferences.astro';
+import { joinUrl, origin } from '../lib/catalog.js';
+const { title, itemName, description = 'Search Findspreadsheet product listings and review warehouse QC before shopping through Superbuy.' } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const nav = [
+  ['/', 'Home'], ['/spreadsheet/', 'Spreadsheet'], ['/image-search/', 'Image Search'],
+  ['/qc/', 'QC Finder'], ['/guide/', 'Buying Guide'], ['/faq/', 'FAQ'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {Astro.response.status < 400 && <link rel="canonical" href={canonical.href} />}
+    {Astro.response.status >= 400 && <meta name="robots" content="noindex" />}
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#edf7ff" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <title data-item-name={itemName}>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap head-row">
+        <a class="brand" href="/" aria-label="Superbuy Spreadsheet Lab home">
+          <img src="/brand/superbuy.svg" alt="Superbuy" width="99" height="31" />
+          <span>Spreadsheet<br />Lab</span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          {nav.map(([href, label]) => (
+            <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <div class="header-actions"><Preferences /><a class="button primary join" href={joinUrl} rel="sponsored noopener" target="_blank">Join Superbuy</a></div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div><strong>Superbuy Spreadsheet Lab</strong><p>Independent shopping guide by Findspreadsheet. Some links may earn a referral reward.</p></div>
+        <nav aria-label="Footer navigation"><a href="/guide/">Buying guide</a><a href="/faq/">FAQ</a><a href={origin}>Findspreadsheet</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  import '../lib/live-prices.js';
+</script>

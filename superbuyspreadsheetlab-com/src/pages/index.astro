@@ -1,0 +1,63 @@
+---
+import Base from '../components/Base.astro';
+import Search from '../components/Search.astro';
+import Card from '../components/Card.astro';
+import Questions from '../components/Questions.astro';
+import Icon from '../components/Icon.astro';
+import { catalog } from '../lib/data.js';
+import featuredImages from '../data/home-featured.json';
+import { categories, categoryPath } from '../lib/catalog.js';
+import { steps } from '../lib/content.js';
+import '../styles/home.css';
+
+const productsById = new Map(catalog.map((item) => [item.id, item]));
+const featured = Object.entries(featuredImages).map(([id, image]) => ({ ...productsById.get(id), image }));
+const categoryCounts = new Map([['', catalog.length]]);
+for (const item of catalog) {
+  categoryCounts.set(item.category, (categoryCounts.get(item.category) ?? 0) + 1);
+}
+
+---
+<Base title="Superbuy Spreadsheet – Weidian Finds & QC Photos" description="Explore the Superbuy spreadsheet with product finds, USD prices and warehouse QC photos from Findspreadsheet. Search by name, Weidian link or photo.">
+  <section class="wrap hero-shell" aria-labelledby="home-title">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1 id="home-title">Superbuy<br /><em>Spreadsheet</em></h1>
+        <p>Find Weidian products, compare USD prices and check warehouse photos before you order through Superbuy.</p>
+        <Search />
+        <nav class="hero-links" aria-label="Shopping tools">
+          <a href="/image-search/"><Icon name="camera" size={17} /> Image Search</a>
+          <a href="/qc/"><Icon name="box" size={17} /> QC Finder</a>
+          <a href="/guide/"><Icon name="book" size={17} /> Buying Guide</a>
+        </nav>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="wrap home-section" aria-labelledby="categories-title">
+    <div class="section-heading">
+      <div><h2 id="categories-title">Browse product categories</h2><p>Open a category to search and sort its Findspreadsheet listings.</p></div>
+    </div>
+    <nav class="category-grid" aria-label="Product categories">
+      {[['', 'All products'], ...Object.entries(categories)].map(([key, label]) => <a href={categoryPath(key)}>
+        <strong>{label}</strong><small>{(categoryCounts.get(key) ?? 0).toLocaleString('en-US')} listings</small>
+      </a>)}
+    </nav>
+  </section>
+
+  <section class="wrap home-section" aria-labelledby="featured">
+    <div class="section-heading"><div><h2 id="featured">Featured finds</h2><p>Browse a selection from the Findspreadsheet catalog.</p></div><a class="button outline" href="/spreadsheet/">View all products</a></div>
+    <div class="cards home-featured-grid">{featured.map((item) => <Card item={item} />)}</div>
+  </section>
+
+  <section class="wrap home-section" aria-labelledby="buying">
+    <div class="section-heading"><div><h2 id="buying">How to buy through Superbuy</h2><p>From the original listing to your international parcel.</p></div><a class="button outline" href="/guide/">Full buying guide</a></div>
+    <div class="guide-grid compact">{steps.map((step) => <article><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
+  </section>
+
+  <section class="wrap home-section faq-section" aria-labelledby="faq">
+    <div class="section-heading"><div><h2 id="faq">Frequently asked questions</h2></div><a class="button outline" href="/faq/">View all FAQs</a></div>
+    <Questions limit={4} />
+  </section>
+</Base>

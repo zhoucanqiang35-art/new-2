@@ -1,0 +1,9 @@
+---
+import { categories, categoryPath } from '../lib/catalog.js';
+const { current = '' } = Astro.props;
+---
+<nav class="category-row" aria-label="Product categories">
+  {[['', 'All finds'], ...Object.entries(categories)].map(([key, name]) => (
+    <a href={categoryPath(key)} aria-current={current === key ? 'page' : undefined}>{name}</a>
+  ))}
+</nav>

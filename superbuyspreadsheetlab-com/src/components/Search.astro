@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+const { action = '/spreadsheet/', value = '', label = 'Search the spreadsheet', showImage = true, productSuggestions = false, suggestions = ['Sneakers', 'Hoodies', 'Jackets', 'Jerseys'] } = Astro.props;
+---
+<form class="search-bar" method="get" action={action} role="search" aria-label={label}>
+  <Icon name="search" size={21} />
+  <input type="search" name="q" value={value} maxlength="200" aria-label={label} placeholder="Try sneakers, hoodies, or a Weidian link" />
+  {showImage && <a class="photo-button" href="/image-search/" aria-label="Search by photo" title="Search by photo"><Icon name="camera" /></a>}
+  <button class="button primary" type="submit">Search</button>
+</form>
+{suggestions.length > 0 && <nav class="search-suggestions" aria-label="Suggested searches">
+  <span>Try</span>
+  {suggestions.map((term) => <a data-item-name={productSuggestions ? term : undefined} href={action + '?' + new URLSearchParams({ q: term })}>{term}</a>)}
+</nav>}

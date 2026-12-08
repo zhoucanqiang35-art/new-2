@@ -1,0 +1,9 @@
+---
+import Spreadsheet from '../../components/Spreadsheet.astro';
+import { categories } from '../../lib/catalog.js';
+export function getStaticPaths() {
+  return Object.keys(categories).map((key) => ({ params: { category: key === 'ShortSets' ? 'short-sets' : key }, props: { category: key } }));
+}
+const { category } = Astro.props;
+---
+<Spreadsheet category={category} />

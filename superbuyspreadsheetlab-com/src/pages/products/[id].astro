@@ -1,0 +1,106 @@
+---
+import Base from '../../components/Base.astro';
+import { catalog } from '../../lib/data.js';
+import { buyLink, categories, categoryPath, origin, productUsd, formatPrice } from '../../lib/catalog.js';
+import { agentTargets } from '../../lib/purchase-links.js';
+import agents from '../../data/purchase-agents.json';
+import skuSnapshots from '../../data/sku-snapshot.json';
+import listingGalleries from '../../data/listing-galleries.json';
+import galleryMirrors from '../../data/gallery-mirrors.json';
+import '../../styles/product.css';
+
+export function getStaticPaths() {
+  return catalog.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const listing = new URL(item.path, origin).href;
+const weidian = 'https://weidian.com/item.html?itemID=' + item.id;
+const savedGallery = listingGalleries[item.id];
+const savedImages = savedGallery?.images ?? [];
+const savedPhotos = savedGallery?.sellerOrder
+  ? [...new Set(savedImages)]
+  : [...new Set([item.image, ...savedImages.filter((url) => url !== item.sourceImage)])];
+const photos = savedPhotos.length ? savedPhotos : [item.image];
+const photoMirrors = galleryMirrors[item.id];
+const savedPrice = productUsd(item);
+---
+<Base title={item.name.trim() + ' | Superbuy Spreadsheet'} itemName={item.name.trim()}>
+  <article class="wrap inner detail-page" data-product data-id={item.id} data-source={item.path} data-copy-url={weidian} data-catalog-photo={item.sourceImage ?? item.image}>
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/spreadsheet/">Spreadsheet</a><span>/</span><a href={categoryPath(item.category)}>{categories[item.category]}</a></nav>
+    <div class="product-detail">
+      <section class="gallery" aria-label="Product gallery">
+        <div class="panel gallery-frame">
+          <h1 data-item-name={item.name.trim()}>{item.name.trim()}</h1>
+          <div class="main-photo"><img data-product-photo data-item-name={item.name.trim()} src={photos[0]} alt={item.name} width="640" height="560" /></div>
+        </div>
+        <div class="gallery-controls">
+          <button class="button outline" data-photo-prev type="button" aria-label="Previous product photo" disabled={photos.length < 2}>‹</button>
+          <div class="thumbnails" data-thumbnails aria-label="Listing photo thumbnails">
+            {photos.map((photo, index) => <button type="button" data-photo-index={index} aria-label={'View product photo ' + (index + 1)} aria-pressed={String(index === 0)}>
+              <img src={photo} alt="" loading={index < 8 ? 'eager' : 'lazy'} width="60" height="60" />
+            </button>)}
+          </div>
+          <button class="button outline" data-photo-next type="button" aria-label="Next product photo" disabled={photos.length < 2}>›</button>
+        </div>
+        <p class="gallery-counter" data-photo-count aria-live="polite">1 / {photos.length}</p>
+        {photoMirrors && <script is:inline type="application/json" data-gallery-mirrors set:html={JSON.stringify(photoMirrors).replaceAll('<', '\\u003c')} />}
+      </section>
+      <aside class="purchase" aria-label="Purchasing information">
+        <a class="detail-category" href={categoryPath(item.category)}>{categories[item.category]}</a>
+        <p class="detail-kicker">Weidian item <strong>{item.id}</strong></p>
+        <p class="detail-price" data-live-price data-price-usd={savedPrice ?? ''} data-price-cny={item.detailPrice} aria-live="polite">{formatPrice(savedPrice)}</p>
+        <small class="price-note" data-product-price-note hidden={!savedPrice}>Last saved price</small>
+        <a class="button primary purchase-primary" href={buyLink(item.id)} target="_blank" rel="sponsored noopener">Buy on Superbuy</a>
+        <div class="purchase-actions">
+          <details class="agent-picker" data-dropdown>
+            <summary class="button outline">Other purchasing platforms</summary>
+            <div class="picker-panel">
+              <strong>Other purchasing platforms</strong>
+              <div class="picker-grid agent-grid">
+                {agents.map((agent) => <a href={agentTargets(agent.href, item.id).product} target="_blank" rel="noopener" translate="no"><img src={agent.image} alt="" width="26" height="26" loading="lazy" />{agent.name}</a>)}
+              </div>
+              <div class="agent-fallback">
+                <button class="button outline" type="button" data-copy>Copy product link</button>
+                <a class="button outline" href={weidian} target="_blank" rel="noopener">Open Weidian listing</a>
+              </div>
+            </div>
+          </details>
+          <button class="button outline" type="button" data-copy>Copy product link</button>
+        </div>
+        <p class="copy-status" data-copy-status role="status"></p>
+        <input class="copy-field" data-copy-field aria-label="Original Weidian product link" type="url" readonly value={weidian} hidden />
+        {skuSnapshots[item.id] && <script is:inline type="application/json" data-sku-snapshot set:html={JSON.stringify(skuSnapshots[item.id]).replaceAll('<', '\\u003c')} /> }
+        <section class="detail-photo-picker" data-photo-previews aria-label="Product photos">
+          <h2>Product photos</h2>
+          <div class="photo-choices">
+            {photos.slice(0, 5).map((photo, index) => (
+              <button type="button" data-preview-index={index} aria-label={'View product photo ' + (index + 1)} aria-pressed={String(index === 0)}>
+                <img src={photo} alt="" width="48" height="48" />
+              </button>
+            ))}
+          </div>
+        </section>
+        <div class="detail-option" data-specs aria-label="Listing options"><p class="muted" data-spec-status>Checking available styles and sizes…</p><div data-spec-list></div></div>
+        <p class="muted" data-price-source hidden>Current Findspreadsheet listing price. Confirm the selected variant, availability and final total on Superbuy.</p>
+        <div class="source-links"><a href={listing} target="_blank" rel="noopener">Original Findspreadsheet listing</a><a href={weidian} target="_blank" rel="noopener">Open Weidian listing</a><a href="#warehouse-qc">Warehouse QC</a></div>
+      </aside>
+    </div>
+    <section class="detail-photo-section" aria-labelledby="seller-photos-title">
+      <h2 id="seller-photos-title">Product photos</h2>
+      <div class="qc-grid listing-photo-grid" data-listing-photos>
+        {photos.map((photo, index) => <a href={photo} target="_blank" rel="noopener">
+          <img src={photo} alt={item.name + ' listing photo ' + (index + 1)} data-item-name={item.name.trim()} loading="lazy" width="280" height="280" />
+        </a>)}
+      </div>
+    </section>
+    <section class="detail-photo-section" id="warehouse-qc">
+      <h2>Warehouse QC photos</h2>
+      <p class="status" data-qc-status role="status">Checking Findspreadsheet for QC photos…</p>
+      <a class="button outline" data-qc-product-photos href="#seller-photos-title" hidden>Product photos</a>
+      <div class="qc-grid" data-qc-images></div>
+    </section>
+  </article>
+</Base>
+<script>
+  import '../../lib/product.js';
+</script>

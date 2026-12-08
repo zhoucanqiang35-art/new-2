@@ -1,0 +1,25 @@
+---
+import Base from '../components/Base.astro';
+import { officialAppGuide, officialGuide, steps } from '../lib/content.js';
+import shots from '../lib/guide-shots.json';
+---
+<Base title="How to Use Superbuy | Weidian Buying and Shipping Guide">
+  <section class="wrap inner">
+    <div class="page-intro"><h1>How to buy through Superbuy</h1><p>Follow eight steps from finding a Weidian listing to checking your delivered parcel. The app screenshots use Superbuy’s published examples, and the QC step shows an actual Findspreadsheet photo.</p></div>
+    <ol class="guide-workflow">
+      {steps.map((step) => <li class="panel">
+        <h2>{step.title}</h2>
+        <p>{step.text}</p>
+        <figure>
+          <div class="guide-shot"><div class="guide-annotated">
+            <img loading="lazy" src={shots[step.image].src} alt={shots[step.image].alt} />
+            <span class="guide-marker" style={'--marker-x:' + shots[step.image].position.split(' ')[0] + ';--marker-y:' + shots[step.image].position.split(' ')[1]}><span aria-hidden="true">↖</span>{shots[step.image].marker}</span>
+          </div></div>
+          <figcaption>{shots[step.image].caption}</figcaption>
+        </figure>
+        <a class="plain" href={step.link} rel={step.sponsored ? 'sponsored noopener' : undefined}>{step.label}</a>
+      </li>)}
+    </ol>
+    <div class="source-links guide-references"><a href={officialGuide}>Superbuy web tutorial</a><a href={officialAppGuide}>Superbuy app tutorial</a></div>
+  </section>
+</Base>
