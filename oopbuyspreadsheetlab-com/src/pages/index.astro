@@ -1,0 +1,319 @@
+---
+import { Search, ScanLine, ShoppingBag, ClipboardCheck, Package, ChevronDown, ArrowRight } from 'lucide-astro';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Categories from '../components/Categories.astro';
+import Help from '../components/Help.astro';
+import { catalog } from '../lib/data.js';
+import { guide } from '../lib/content.js';
+const buyingSteps = [
+  { id: 'search', icon: ShoppingBag },
+  { id: 'qc', icon: ClipboardCheck },
+  { id: 'parcel', icon: Package },
+].map(({ id, icon }) => ({ ...guide.find((step) => step.id === id), icon }));
+const qcStep = buyingSteps[1];
+const featuredPicks = [
+  { id: '7854156173', localPick: true },
+  { id: '7870774446', localPick: true },
+  { id: '7857261690', localPick: true },
+  { id: '7872625580', localPick: true },
+  { id: '7850988587', localPick: true },
+  { id: '7872176344', localPick: true },
+  { id: '7866623967', localPick: true },
+  { id: '7869160229', localPick: true },
+  { id: '7869644040', localPick: true },
+  { id: '7871778216', localPick: true },
+  { id: '7869649938', localPick: true },
+  { id: '7867748477', localPick: true },
+];
+const featured = featuredPicks.map(({ id, localPick }) => {
+  const item = catalog.find((product) => product.id === id);
+  if (!item) throw new Error(`Featured product ${id} is missing from the catalog`);
+  return { item, image: localPick ? `/picks/${id}.webp` : undefined };
+});
+---
+<Base>
+  <div class="wrap home">
+    <section class="home-search" aria-labelledby="home-title">
+      <h1 id="home-title"><span data-catalog-copy>Oopbuy</span> <em>Spreadsheet</em></h1>
+      <p class="home-intro">Find products by name, photo or Weidian link. Compare prices and QC photos before you buy.</p>
+      <div class="search-actions">
+        <form class="catalog-search" action="/spreadsheet/" method="get">
+          <Search size={22} aria-hidden="true" />
+          <label class="sr-only" for="home-search">Search products</label>
+          <input id="home-search" name="q" type="search" maxlength="240" placeholder="Search products or Weidian ID" />
+          <button class="button" type="submit">Search</button>
+        </form>
+        <a href="/image-search/" class="photo-search"><ScanLine size={20} aria-hidden="true" /> <span>Image Search</span></a>
+      </div>
+    </section>
+    <section class="buying-panel" aria-labelledby="buying-heading">
+      <div class="section-heading">
+        <h2 id="buying-heading">How to buy on Oopbuy</h2>
+        <a href="/how-to-buy/" class="text-link">Buying Guide <ArrowRight size={16} aria-hidden="true" /></a>
+      </div>
+      <div class="buying-layout">
+        <ol class="buying-steps">
+          {buyingSteps.map(({ id, title, icon: Icon }) => <li>
+            <a href={'/how-to-buy/#' + id}>
+              <Icon size={22} aria-hidden="true" />
+              <span>{title}</span>
+            </a>
+          </li>)}
+        </ol>
+        <a class="qc-preview" href={qcStep.href}>
+          <img src="/guide/qc.webp" width="1240" height="385" alt={qcStep.alt} />
+          <span>{qcStep.label} <ArrowRight size={16} aria-hidden="true" /></span>
+        </a>
+      </div>
+    </section>
+    <nav class="home-categories" aria-label="Browse by category">
+      <Categories showAll />
+    </nav>
+    <section class="featured section" aria-labelledby="featured-heading">
+      <div class="section-heading"><div><h2 id="featured-heading">Featured finds</h2><p>Product photos and reference prices from Findspreadsheet.</p></div><a href="/spreadsheet/" class="button outline">Open spreadsheet</a></div>
+      <div class="cards home-grid">{featured.map(({ item, image }, index) => <Card item={item} image={image} eager={index < 4} />)}</div>
+    </section>
+    <details class="home-guide">
+      <summary><span>See the illustrated buying guide</span><ChevronDown size={19} aria-hidden="true" /></summary>
+      <Help kind="guide" />
+    </details>
+    <section class="section home-faq" aria-labelledby="faq-heading">
+      <div class="section-heading"><h2 id="faq-heading">Frequently asked questions</h2><a class="text-link" href="/faq/">FAQ</a></div>
+      <Help kind="faq" compact />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .home-search {
+    display: flex;
+    min-height: clamp(390px, 34vw, 490px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-block: 18px 22px;
+    padding: 40px clamp(14px, 4vw, 52px);
+    border: 1px solid #e2c7d4;
+    border-radius: 28px;
+    color: var(--ink);
+    background-color: #fae3ed;
+    background-image:
+      linear-gradient(90deg, #fae3ed 30%, #fae3edee 53%, #fae3edb3 82%, #fae3ed26 100%),
+      url('/media/home-champagne.webp');
+    background-repeat: no-repeat;
+    background-position: center, right center;
+    background-size: 100% 100%, 70% auto;
+    text-align: center;
+  }
+  .home-search h1 {
+    max-width: 100%;
+    margin: 0 0 15px;
+    font-size: clamp(38px, 6.6vw, 96px);
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  .home-search h1 em { font-style: normal; color: var(--accent); }
+  .home-intro {
+    max-width: 42rem;
+    margin: 0 0 32px;
+    color: #42313b;
+    font-size: clamp(14px, 1.5vw, 18px);
+    text-wrap: balance;
+  }
+  .search-actions {
+    display: grid;
+    width: min(100%, 890px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid #e8ccd9;
+    border-radius: 19px;
+    background: #fffafd;
+    box-shadow: 0 14px 32px #281a2224;
+  }
+  .catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding-left: 13px;
+    border-radius: 12px;
+  }
+  .catalog-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .catalog-search > svg { color: var(--brand-pink); }
+  .catalog-search input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .catalog-search input::placeholder { color: var(--muted); }
+  .catalog-search button { min-height: 52px; padding-inline: 25px; }
+  .photo-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: 1px solid #e2b8cc;
+    border-radius: 10px;
+    color: var(--ink);
+    background: #fbe3ee;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .photo-search:hover { background: #f6cade; }
+  .photo-search:focus-visible { outline-color: var(--accent); }
+  .buying-panel {
+    padding: clamp(14px, 2.4vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+  }
+  .buying-panel h2 { font-size: clamp(21px, 2.8vw, 32px); }
+  .buying-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; }
+  .buying-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .buying-steps a, .qc-preview {
+    height: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font-weight: 800;
+  }
+  .buying-steps a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    background: var(--white);
+    line-height: 1.28;
+    font-size: 14px;
+  }
+  .buying-steps svg {
+    box-sizing: content-box;
+    padding: 8px;
+    border-radius: 50%;
+    color: var(--accent);
+    background: var(--tint);
+  }
+  .buying-steps a:hover { border-color: var(--line-active); background: var(--tint); }
+  .qc-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--surface);
+    color: var(--deep);
+    font-size: 14px;
+  }
+  .qc-preview img {
+    width: 100%;
+    height: 100%;
+    min-height: 96px;
+    object-fit: cover;
+    object-position: left center;
+    border-radius: 6px;
+    background: var(--tint);
+  }
+  .qc-preview span { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .qc-preview:hover { background: var(--tint); border-color: var(--line-active); }
+  .home-categories {
+    margin-top: 17px;
+    padding: 12px 14px 4px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--white);
+  }
+  .home-categories :global(.category-rail) {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 2px 2px 8px;
+  }
+  .home-categories :global(.category-chip) {
+    min-width: 0;
+    min-height: 60px;
+    padding-inline: 14px;
+    background: var(--surface);
+    white-space: normal;
+  }
+  .home-categories :global(.category-chip span) { min-width: 0; overflow-wrap: anywhere; }
+  .home-categories :global(.category-chip:hover),
+  .home-categories :global(.category-chip[aria-current]) { background: var(--tint-strong); color: var(--deep); }
+  .home .featured { padding-top: 25px; }
+  .home-grid :global(.card) { border-radius: 16px; }
+  .home-grid :global(.card-image) { aspect-ratio: 1.25; }
+  .home-grid :global(.card-text) { border-top: 1px solid var(--line); }
+  .home-guide { border: 1px solid var(--line); border-radius: 16px; padding: 0 15px; background: var(--surface); }
+  .home-guide > summary { min-height: 55px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--deep); font-size: 17px; font-weight: 800; }
+  .home-guide[open] > summary svg { transform: rotate(180deg); }
+  .home-guide[open] { padding-bottom: 15px; }
+  .home-faq :global(.faq-topic) {
+    min-width: 0;
+    align-self: start;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--white);
+  }
+  .home-faq :global(.faq-topic > summary) {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--deep);
+  }
+  .home-faq :global(.faq-topic > summary h3) { margin: 0; font-size: 16px; }
+  .home-faq :global(.faq-topic[open] > summary svg) { transform: rotate(180deg); }
+  .home-faq :global(.faq-topic[open] > .faq-list) { margin-bottom: 10px; }
+  .home-faq :global(.faq-list summary) { padding-block: 9px; font-size: 14px; }
+  @media (max-width: 760px) {
+    .home-search {
+      background-image:
+        linear-gradient(180deg, #fae3ed69, #fae3edeb 27%, #fae3edf2 70%, #fae3ed69),
+        url('/media/home-champagne.webp');
+      background-position: center;
+      background-size: 100% 100%, cover;
+    }
+    .buying-layout { grid-template-columns: 1fr; }
+    .qc-preview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .qc-preview img { height: 76px; min-height: 0; }
+  }
+  @media (max-width: 580px) {
+    .home-search { min-height: 334px; margin-block: 10px 13px; padding-block: 25px; border-radius: 21px; }
+    .home-intro { margin-bottom: 19px; }
+    .search-actions { gap: 6px; padding: 5px; border-radius: 14px; }
+    .catalog-search { gap: 6px; padding-left: 4px; }
+    .catalog-search > svg { display: none; }
+    .catalog-search button { min-height: 44px; padding-inline: 8px; }
+    .catalog-search input { font-size: 13px; }
+    .photo-search { padding: 5px 6px; font-size: 11px; flex-direction: column; gap: 2px; text-align: center; }
+    .photo-search svg { width: 17px; height: 17px; }
+    .buying-panel .section-heading { align-items: center; }
+    .buying-panel .text-link { white-space: normal; text-align: right; }
+    .buying-steps { gap: 6px; }
+    .buying-steps a { gap: 6px; padding: 8px; font-size: 12px; overflow-wrap: anywhere; }
+    .buying-steps svg { width: 18px; height: 18px; padding: 5px; }
+    .home-categories { padding-inline: 10px; }
+    .home-categories :global(.category-rail) { grid-template-columns: repeat(6, minmax(132px, 1fr)); gap: 10px; }
+    .home .featured { padding-top: 16px; }
+  }
+  @media (max-width: 350px) and (max-height: 620px) {
+    .home-grid :global(.card-image) { aspect-ratio: 1.65; }
+  }
+</style>

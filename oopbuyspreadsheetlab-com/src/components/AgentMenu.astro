@@ -1,0 +1,35 @@
+---
+import agents from '../data/purchase-agents.json';
+import { agentTargets } from '../lib/purchase-links.js';
+const { id, seller, mainListing } = Astro.props;
+const browserCheck = new Set(['joyagoo', 'lovegobuy', 'superbuy', 'loongbuy', 'pikobuy', 'acbuy', 'cssbuy']);
+const platforms = agents.filter((agent) => agent.key !== 'oopbuy').map((agent) => ({
+  ...agent, ...agentTargets(agent.href, id),
+}));
+platforms.sort((a, b) => Number(browserCheck.has(a.key)) - Number(browserCheck.has(b.key)));
+---
+<details class="agent-menu">
+  <summary class="button outline">Other purchasing platforms</summary>
+  <div class="choice-panel agent-panel">
+    <strong>Other purchasing platforms</strong>
+    <div class="choice-grid agent-grid" role="group" aria-label="Other purchasing platforms" tabindex="0">
+      {platforms.map((agent) => <a href={agent.product} target="_blank" rel="noopener nofollow" data-catalog-copy>
+        <img src={'/agents/' + agent.key + (agent.key === 'rizzitgo' ? '.png' : '.webp')} alt="" width="24" height="24" loading="lazy" /><span>{agent.name}</span>
+      </a>)}
+    </div>
+    <div class="agent-fallback" data-agent-fallback>
+      <p>If a product link opens the homepage or asks for verification, copy the Weidian link and paste it into the platform’s search.</p>
+      <button class="button outline" type="button" data-copy-seller>Copy product link</button>
+      <a href={mainListing} target="_blank" rel="noopener">Original Findspreadsheet listing</a>
+      <a href={seller} target="_blank" rel="noopener">Open Weidian listing</a>
+      <p data-copy-status role="status"></p>
+      <input data-copy-input type="url" aria-label="Product link" readonly value={seller} hidden />
+      <details class="agent-homepages">
+        <summary>Platform homepages</summary>
+        <div class="choice-grid agent-home-grid">
+          {platforms.map((agent) => <a href={agent.homepage} target="_blank" rel="noopener nofollow" data-catalog-copy>{agent.name}</a>)}
+        </div>
+      </details>
+    </div>
+  </div>
+</details>

@@ -1,0 +1,59 @@
+---
+import { Menu } from "lucide-astro";
+import Preferences from '../components/Preferences.astro';
+import { join, source } from '../lib/shared.js';
+import '../site.css';
+const { title = 'Oopbuy Spreadsheet | Finds, Prices & QC', description = 'Browse Oopbuy finds, compare prices, look up photos and open the original Weidian item on Oopbuy.' } = Astro.props;
+const path = Astro.url.pathname;
+const indexable = import.meta.env.SITE_INDEXABLE === '1' && path !== '/404/';
+const links = [['Home','/'],['Spreadsheet','/spreadsheet/'],['Image Search','/image-search/'],['Buying Guide','/how-to-buy/'],['FAQ','/faq/']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {indexable ? <link rel="canonical" href={new URL(path, Astro.site).href} /> : <meta name="robots" content="noindex, nofollow" />}
+  <meta name="description" content={description} />
+  <link rel="icon" href="/media/oop-favicon.png" />
+  <title>{title}</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Oopbuy Spreadsheet home">
+        <img src="/media/oop-wordmark.png" width="99" height="32" alt="Oopbuy" />
+        <span>Spreadsheet</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {links.map(([label, href]) => <a href={href} aria-current={path === href || (href === '/spreadsheet/' && /\/(products|categories)\//.test(path)) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="header-actions">
+        <Preferences />
+        <a class="button join" href={join} target="_blank" rel="noopener sponsored">Join Oopbuy</a>
+        <details class="mobile-nav">
+          <summary aria-label="Main navigation"><Menu size={20} /></summary>
+          <nav class="choice-panel" aria-label="Main navigation">{links.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer>
+    <div class="wrap footer-layout">
+      <div><a class="brand" href="/"><img src="/media/oop-wordmark.png" width="88" height="28" alt="Oopbuy" /><span>Spreadsheet</span></a>
+      <p>Independent recommendation site by Findspreadsheet. Registration may use an invitation link.</p></div>
+      <div class="footer-links"><a href={source} target="_blank" rel="noopener">Findspreadsheet</a><a href="/how-to-buy/">Buying Guide</a><a href="/faq/">FAQ</a></div>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('error', (event) => {
+      if (!(event.target instanceof HTMLImageElement)) return;
+      if (event.target.matches('.card-image img, .category-preview img') && !event.target.dataset.recovered) {
+        event.target.dataset.recovered = 'true';
+        event.target.src = '/media/product-placeholder.webp';
+      }
+    }, true);
+  </script>
+</body>
+</html>

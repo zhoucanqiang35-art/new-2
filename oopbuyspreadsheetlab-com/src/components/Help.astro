@@ -1,0 +1,44 @@
+---
+import { Camera, ChevronDown, ExternalLink } from 'lucide-astro';
+import { guide, faq, officialGuide } from '../lib/content.js';
+const { kind, standalone = false, compact = false } = Astro.props;
+const Heading = standalone ? 'h2' : 'h3';
+const Topic = compact ? 'details' : 'section';
+const sizes = {
+  search: [1155, 640], detail: [1260, 578], variants: [1920, 912],
+  order: [1920, 912], qc: [1240, 385], warehouse: [1267, 602],
+  parcel: [1920, 912], freight: [1920, 912], tracking: [1920, 912],
+};
+---
+{kind === 'guide' ?
+  <>
+    <ol class="illustrated-steps">
+      {guide.map(({id,title,text,label,href,alt,points,own},index) => <li id={id} class="guide-card">
+        <figure>
+          <a class="guide-image" href={'/guide/' + id + '.webp'} target="_blank" rel="noopener" aria-label={'Enlarge: ' + title}>
+            <img src={'/guide/' + id + '.webp'} loading="lazy" decoding="async" width={sizes[id][0]} height={sizes[id][1]} alt={alt} />
+            {points.map(([x,y]) => <span class="guide-pointer" style={`--x:${x}%;--y:${y}%`} aria-hidden="true"></span>)}
+            <span class="guide-zoom" aria-hidden="true"><ExternalLink size={15} /></span>
+          </a>
+          <figcaption><Camera size={13} aria-hidden="true" />{own ? 'Spreadsheet screenshot' : 'Oopbuy official tutorial screenshot'}</figcaption>
+        </figure>
+        <div class="guide-card-copy">
+          <span class="step-number" aria-hidden="true">{index+1}</span>
+          <Heading>{title}</Heading>
+          <p>{text}</p>
+          <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined}>{label}</a>
+        </div>
+      </li>)}
+    </ol>
+    <p class="guide-source"><a href={officialGuide} target="_blank" rel="noopener">Oopbuy official tutorial</a></p>
+  </> :
+  <div class="faq-groups">
+    {faq.map(({id,title,entries}) => <Topic id={id} class:list={{ 'faq-topic': compact }} aria-label={title} name={compact ? 'home-faq-topics' : undefined}>
+      {compact ? <summary><Heading>{title}</Heading><ChevronDown size={18} aria-hidden="true" /></summary> : <Heading>{title}</Heading>}
+      <div class="faq-list">{entries.map(([question,answer,label,href]) => <details>
+        <summary>{question}</summary>
+        <p>{answer}{href && <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined}>{label}</a>}</p>
+      </details>)}</div>
+    </Topic>)}
+  </div>
+}
