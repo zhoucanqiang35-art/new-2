@@ -1,0 +1,118 @@
+.browse-home { padding-top: 14px; }
+
+.browse-intro {
+  display: grid;
+  justify-items: center;
+  padding: clamp(18px, 2vw, 28px) clamp(12px, 4vw, 40px) clamp(16px, 1.65vw, 24px);
+  border-bottom: 1px solid #eaded2;
+  background: radial-gradient(ellipse at 50% 0, #fff6ea, transparent 64%);
+  text-align: center;
+}
+.browse-intro h1 {
+  max-width: 100%;
+  margin: 0 0 8px;
+  font-size: clamp(31px, 4.45vw, 61px);
+  line-height: .99;
+  letter-spacing: -.078em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.browse-intro h1 em { color: var(--accent); font-style: normal; }
+.browse-intro p {
+  max-width: 40rem;
+  margin: 0 0 12px;
+  color: #594b42;
+  font-size: clamp(15px, 1.65vw, 19px);
+  text-wrap: balance;
+}
+.browse-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 760px);
+  padding: 5px 5px 5px 15px;
+  border: 1px solid #e4c6af;
+  border-radius: 12px;
+  color: var(--accent);
+  background: white;
+  box-shadow: 0 8px 20px #7439080b;
+}
+.browse-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.browse-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 16px;
+}
+.browse-search .button { min-height: 40px; border-radius: 8px; padding-inline: 20px; }
+.photo-search {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--deep);
+  font-size: 14px;
+  font-weight: 800;
+}
+.photo-search:hover { background: var(--tint-strong); }
+
+.browse-categories { margin-block: 12px 1px; }
+.browse-categories .category-rail { gap: 6px; padding-inline: 1px; }
+
+.browse-home .featured { padding-top: 16px; }
+.browse-home .home-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.browse-home .card { border-radius: 10px; }
+.browse-home .card-image { aspect-ratio: 1.13; }
+.browse-home .card-image img { object-fit: contain; }
+.browse-home .card-text { overflow-wrap: anywhere; }
+.browse-faq .faq-topic { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white; align-self: start; }
+.browse-faq .faq-topic > summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.browse-faq .faq-topic h3 { margin: 0; font-size: 16px; }
+.browse-faq .faq-list { margin-top: 10px; }
+
+@media (max-width: 940px) {
+  .browse-home .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .browse-home { padding-top: 2px; }
+  .browse-intro { grid-template-columns: minmax(0, 1fr); padding: 12px 4px 11px; }
+  .browse-intro h1 { margin-bottom: 6px; }
+  .browse-intro p { margin-bottom: 10px; }
+  .browse-search { gap: 6px; padding: 4px 4px 4px 8px; }
+  .browse-search > svg { width: 15px; }
+  .browse-search input { font-size: 16px; }
+  .browse-search .button { min-height: 37px; padding-inline: 9px; }
+  .photo-search { position: relative; min-height: 37px; min-width: 37px; padding: 4px; }
+  .photo-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .photo-search svg { width: 17px; }
+  .browse-home .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .browse-home .card-image { aspect-ratio: 1.5; }
+  .browse-home .card-text small { display: block; font-size: 11px; line-height: 1.15; }
+  .browse-home .card-text h3 { font-size: 12px; min-height: 27px; margin-block: 2px 3px; line-height: 1.15; }
+  .browse-home .card-text strong { display: block; font-size: 13px; line-height: 1.2; }
+  .browse-home .card-text { padding: 5px 6px 7px; }
+  .browse-home .featured { padding-top: 12px; }
+}
+@media (max-width: 380px) {
+  .browse-home .card-image { aspect-ratio: 2.16; }
+  .browse-home .card-text { padding-block: 4px; }
+  .browse-categories .category-chip { min-height: 36px; font-size: 12px; }
+  .browse-faq .faq-topic h3 { font-size: 14px; }
+}
+@media (max-width: 350px) {
+  .browse-home .card-image { aspect-ratio: 2.8; }
+  .browse-home .card-text small { font-size: 10px; line-height: 1.08; }
+  .browse-home .card-text h3 { font-size: 11px; min-height: 23px; line-height: 1.05; }
+  .browse-home .card-text strong { line-height: 1.1; }
+  .browse-categories .category-chip { min-height: 33px; line-height: 1.1; }
+  .browse-faq .faq-topic h3 { line-height: 1.1; }
+  .browse-intro h1 { font-size: 28px; }
+}

@@ -1,0 +1,55 @@
+---
+import { Camera, Search } from 'lucide-astro';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Categories from '../components/Categories.astro';
+import Help from '../components/Help.astro';
+import { catalog } from '../lib/data.js';
+import '../storefront.css';
+
+const productsById = new Map(catalog.map((item) => [item.id, item]));
+const featuredIds = [
+  '7848410801', '7866554577', '7867577023', '7869092169', '7869731725', '7866963791',
+  '7866512819', '7857261690', '7854156173', '7869649938', '7870481120', '7871766314',
+  '7872172352', '7872196022', '7868738327', '7848421845', '7872646640', '7866623967', '7872625580',
+  '7846389692', '7855684479', '7870774446', '7869172019', '7869615219', '7868744333', '7869160229',
+  '7703356953', '7868709351', '7867748477', '7872176344', '7872637222', '7871731842', '7869205679',
+  '7846203039', '7869634108', '7693545080', '7872202082', '7870362075', '7868730477', '7686330139',
+  '7846963535', '7869064925', '7870300802', '7857726492', '7869686129', '7871778216', '7868781997',
+  '7854168601', '7857190484',
+];
+const featured = featuredIds.map((id) => productsById.get(id));
+---
+<Base>
+  <div class="wrap browse-home">
+    <section class="browse-intro" aria-labelledby="home-title">
+      <h1 id="home-title"><span data-catalog-copy>OOTDBuy</span> <em>Spreadsheet</em></h1>
+      <p>Find products by name, photo or Weidian link. Compare prices and QC photos before you buy.</p>
+      <form class="browse-search" action="/spreadsheet/" method="get" role="search">
+        <label class="sr-only" for="home-search">Search products</label>
+        <Search size={20} aria-hidden="true" />
+        <input id="home-search" name="q" type="search" maxlength="240" placeholder="Search products or Weidian ID" />
+        <button class="button" type="submit">Search</button>
+        <a class="photo-search" href="/image-search/" aria-label="Image Search" title="Image Search">
+          <Camera size={20} aria-hidden="true" /><span>Image Search</span>
+        </a>
+      </form>
+    </section>
+    <nav class="browse-categories" aria-label="Browse by category"><Categories showAll /></nav>
+
+    <section class="section featured" aria-labelledby="featured-heading">
+      <div class="section-heading">
+        <h2 id="featured-heading">Featured finds</h2>
+        <a href="/spreadsheet/" class="button outline">Open spreadsheet</a>
+      </div>
+      <div class="cards home-grid">
+        {featured.map((item, index) => <Card item={item} image={'/picks/' + item.id + '.webp'} eager={index < 7} />)}
+      </div>
+    </section>
+
+    <section class="section browse-faq">
+      <div class="section-heading"><h2>Frequently asked questions</h2><a class="text-link" href="/faq/">FAQ</a></div>
+      <Help kind="faq" compact />
+    </section>
+  </div>
+</Base>

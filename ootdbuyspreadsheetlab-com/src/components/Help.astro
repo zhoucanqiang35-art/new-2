@@ -1,0 +1,36 @@
+---
+import { ChevronDown } from 'lucide-astro';
+import { guide, faq, officialGuide } from '../lib/content.js';
+const { kind, standalone = false, compact = false } = Astro.props;
+const Heading = standalone ? 'h2' : 'h3';
+const Topic = compact ? 'details' : 'section';
+---
+{kind === 'guide' ?
+  <>
+    <ol class="illustrated-steps">
+      {guide.map(({id,title,text,label,href,alt,official}) => <li id={id} class="guide-card">
+        <figure>
+          <a class="guide-image" href={'/guide/' + id + '.jpg'} target="_blank" rel="noopener">
+            <img src={'/guide/' + id + '.jpg'} loading="lazy" decoding="async" width="640" height="400" alt={alt} />
+          </a>
+          <figcaption>{official ? 'OOTDBuy official guide' : 'Spreadsheet screenshot'}</figcaption>
+        </figure>
+        <div class="guide-card-copy">
+          <Heading>{title}</Heading>
+          <p>{text}</p>
+          <a href={href} target={official ? '_blank' : undefined} rel={official ? 'noopener' : undefined}>{label}</a>
+        </div>
+      </li>)}
+    </ol>
+    <p class="guide-source"><a href={officialGuide} target="_blank" rel="noopener">OOTDBuy official guide</a></p>
+  </> :
+  <div class="faq-groups">
+    {faq.map(({id,title,entries}) => <Topic id={id} class:list={{ 'faq-topic': compact }} aria-label={title} name={compact ? 'home-faq-topics' : undefined}>
+      {compact ? <summary><Heading>{title}</Heading><ChevronDown size={18} aria-hidden="true" /></summary> : <Heading>{title}</Heading>}
+      <div class="faq-list">{entries.map(([question,answer,label,href]) => <details>
+        <summary>{question}</summary>
+        <p>{answer}{href && <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined}>{label}</a>}</p>
+      </details>)}</div>
+    </Topic>)}
+  </div>
+}
