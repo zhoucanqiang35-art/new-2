@@ -22,6 +22,32 @@ const navigation = [
   <meta name="description" content={description} data-product-description={productId} data-product-title={productTitle} />
   <link rel="icon" href={officialFavicon} />
   <title data-product-name={productId}>{title}</title>
+  {
+    import.meta.env.PROD && (
+      <script is:inline>
+        (() => {
+          if (!['eastmallbuyfindhub.com', 'www.eastmallbuyfindhub.com'].includes(location.hostname)) return;
+
+          const measurementId = 'G-1HS5PEJDJR';
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+          document.head.append(tag);
+
+          gtag('js', new Date());
+          gtag('config', measurementId, {
+            page_location: location.origin + location.pathname,
+            page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+          });
+        })();
+      </script>
+    )
+  }
 </head>
 <body class:list={{'home-layout': page === 'home'}}>
   <a class="skip" href="#main">Skip to content</a>
