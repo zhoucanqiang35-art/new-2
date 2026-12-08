@@ -6,6 +6,7 @@ import '../site.css';
 const { title = 'BBDBuy Spreadsheet | Product Finds, QC Photos & Image Search', description = 'Browse BBDBuy finds, compare prices, look up photos and open the original Weidian item on BBDBuy.', noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
+const analyticsId = 'G-FB2QW6RY00';
 const isHome = path === '/';
 const links = [['Home','/'],['Spreadsheet','/products/'],['Image Search','/image-search/'],['Buying Guide','/how-to-buy/'],['FAQ','/faq/']];
 ---
@@ -16,6 +17,22 @@ const links = [['Home','/'],['Spreadsheet','/products/'],['Image Search','/image
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
   <meta name="description" content={description} />
+  <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
+  <script is:inline define:vars={{ analyticsId, analyticsHost: canonical.hostname }}>
+    if (window.location.hostname === analyticsHost) {
+      window.dataLayer = window.dataLayer || [];
+      const gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      gtag('js', new Date());
+      gtag('config', analyticsId);
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsId);
+      document.head.append(tag);
+    }
+  </script>
   <link rel="icon" href="/media/bbdbuy-favicon.ico" />
   <title>{title}</title>
 </head>
