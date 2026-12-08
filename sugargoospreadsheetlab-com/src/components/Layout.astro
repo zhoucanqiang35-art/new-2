@@ -31,6 +31,23 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
 <!doctype html>
 <html lang="en">
 <head>
+  {process.env.SITE_INDEXABLE === '1' && <script is:inline>
+    if (['sugargoospreadsheetlab.com', 'www.sugargoospreadsheetlab.com'].includes(window.location.hostname)) {
+      const measurementId = 'G-X9BXZ0MXZG';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId, {
+        page_location: window.location.origin + window.location.pathname,
+        page_referrer: document.referrer.split(/[?#]/, 1)[0],
+      });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+    }
+  </script>}
   {siteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema).replaceAll('<', '\\u003c')} />}
 
   <meta charset="utf-8" />
