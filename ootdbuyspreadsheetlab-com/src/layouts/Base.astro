@@ -3,8 +3,9 @@ import { Menu } from "lucide-astro";
 import Preferences from '../components/Preferences.astro';
 import { join, source } from '../lib/shared.js';
 import '../site.css';
-const { productCategory, productName, title = 'OOTDBuy Spreadsheet | Finds, Prices & QC', description = 'Browse OOTDBuy finds, compare prices, look up photos and open the original Weidian item on OOTDBuy.' } = Astro.props;
+const { noIndex = false, productCategory, productName, title = 'OOTDBuy Spreadsheet | Finds, Prices & QC', description = 'Browse OOTDBuy finds, compare prices, look up photos and open the original Weidian item on OOTDBuy.' } = Astro.props;
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
 const links = [['Home','/'],['Spreadsheet','/spreadsheet/'],['Image Search','/image-search/'],['Buying Guide','/how-to-buy/'],['FAQ','/faq/']];
 ---
 <!doctype html>
@@ -12,7 +13,7 @@ const links = [['Home','/'],['Spreadsheet','/spreadsheet/'],['Image Search','/im
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
+  {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
   <meta name="description" content={description} data-product-name={productCategory} data-listing-name={productName} />
   <link rel="icon" href="/media/ootd-favicon.ico" />
   <title data-product-name={productCategory} data-listing-name={productName}>{title}</title>
