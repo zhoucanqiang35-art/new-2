@@ -1,0 +1,14 @@
+---
+import { categoryNames, price, productPath, productImage, productPrice } from '../lib/shared.js';
+const { item, eager = false, image = productImage(item), compactDesktop = false } = Astro.props;
+---
+<article class:list={['card', { 'extra-featured': compactDesktop }]}>
+  <a class="card-link" href={productPath(item.id)}>
+    <div class="card-image"><img src={image} alt={item.name} data-product-name={item.category} width="360" height="300" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+    <div class="card-text">
+      <small>{categoryNames[item.category] || 'Finds'}</small>
+      <h3 data-product-name={item.category}>{item.name}</h3>
+      <strong data-price-item={item.id} data-price-cny={productPrice(item)}>{price(productPrice(item))}</strong>
+    </div>
+  </a>
+</article>

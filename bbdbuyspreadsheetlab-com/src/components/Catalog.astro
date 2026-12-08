@@ -1,0 +1,26 @@
+---
+import Card from './Card.astro';
+import Categories from './Categories.astro';
+import { categoryNames, latestItems, catalogPageSize } from '../lib/data.js';
+const { category = '' } = Astro.props;
+const matches = category ? latestItems.filter((item) => item.category === category) : latestItems;
+const pages = Math.max(1, Math.ceil(matches.length / catalogPageSize));
+---
+<div data-catalog data-category={category}>
+  <form class="filters" action="/products/" method="get">
+    <div><label for="query">Search products</label><input id="query" type="search" name="q" maxlength="240" placeholder="Try shoes, hoodie, or ID" /></div>
+    <div><label for="category">Category</label><select id="category" name="category"><option value="">All categories</option>{Object.entries(categoryNames).map(([key, label]) => <option value={key} selected={key === category}>{label}</option>)}</select></div>
+    <div><label for="sort">Sort by</label><select id="sort" name="sort"><option value="latest">Latest</option><option value="popular">Popular</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></div>
+    <button class="button" type="submit">Search</button>
+  </form>
+  <section class="spreadsheet-categories" aria-labelledby="spreadsheet-categories-title">
+    <h2 id="spreadsheet-categories-title">Browse by category</h2>
+    <Categories showAll activeCategory={category} />
+  </section>
+  <p data-status role="status">{matches.length.toLocaleString('en-US')} products</p>
+  <div class="cards catalog-grid" data-results>{matches.slice(0, catalogPageSize).map((item, index) => <Card item={item} eager={index < 7} />)}</div>
+  <div class="pagination" data-pagination hidden={pages < 2}><button type="button" data-previous disabled>Previous</button><span data-page>Page 1 of {pages}</span><button type="button" data-next>Next</button></div>
+</div>
+<script>
+  import '../lib/catalog-ui.js';
+</script>

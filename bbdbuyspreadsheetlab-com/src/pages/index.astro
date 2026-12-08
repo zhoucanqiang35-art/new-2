@@ -1,0 +1,67 @@
+---
+import { Camera, CircleHelp, ClipboardList, LayoutGrid } from 'lucide-astro';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Categories from '../components/Categories.astro';
+import Help from '../components/Help.astro';
+import { catalog, productPath } from '../lib/data.js';
+import '../storefront.css';
+
+const productsById = new Map(catalog.map((item) => [item.id, item]));
+const featuredIds = [
+  '7848410801', '7866623967', '7867577023', '7869731725', '7857726492', '7868781997',
+  '7872172352', '7866963791', '7872176344', '7871731842', '7872646640', '7870481120',
+];
+const featured = featuredIds.map((id) => productsById.get(id)).filter(Boolean);
+const heroItems = ['7854156173', '7869644040', '7869649938'].map((id) => productsById.get(id));
+const quickLinks = [
+  { title: 'Spreadsheet', text: 'Product photos and reference prices from Findspreadsheet.', href: '/products/', icon: LayoutGrid },
+  { title: 'Image Search', text: 'Upload a photo to find similar products across the Findspreadsheet image index.', href: '/image-search/', icon: Camera },
+  { title: 'Buying Guide', text: 'Find a Weidian listing, open it in BBDBuy and check warehouse QC.', href: '/how-to-buy/', icon: ClipboardList },
+  { title: 'FAQ', href: '/faq/', icon: CircleHelp },
+];
+---
+<Base>
+  <div class="wrap store-home">
+    <section class="store-banner" aria-labelledby="home-title">
+      <div class="banner-copy">
+        <h1 id="home-title">BBDBuy <em>Spreadsheet</em></h1>
+        <p>Find products by name, photo or Weidian link. Compare prices and QC photos before you buy.</p>
+        <div class="banner-actions">
+          <a class="button" href="/products/">Open spreadsheet</a>
+          <a class="button banner-image-link" href="/image-search/"><Camera size={18} aria-hidden="true" /><span>Image Search</span></a>
+        </div>
+      </div>
+      <div class="banner-visual">
+        {heroItems.map((item, index) => <a class="hero-item" href={productPath(item.id)}>
+          <img src={'/picks/' + item.id + '.webp'} alt={item.name} data-product-name={item.category} width="480" height="480" fetchpriority={index === 0 ? 'high' : undefined} decoding="async" />
+        </a>)}
+      </div>
+    </section>
+
+    <nav class="store-tools" aria-label="Browse products">
+      {quickLinks.map(({ title, text, href, icon: Icon }) => <a class="store-tool" href={href}>
+        <span class="tool-icon"><Icon size={25} stroke-width={1.8} aria-hidden="true" /></span>
+        <span class="tool-copy"><strong>{title}</strong>{text && <span>{text}</span>}</span>
+      </a>)}
+    </nav>
+
+    <section id="buying-guide" class="section store-guide">
+      <div class="section-heading"><h2>How to buy on BBDBuy</h2><a class="text-link" href="/how-to-buy/">Buying Guide</a></div>
+      <Help kind="guide" />
+    </section>
+
+    <section class="section featured" aria-labelledby="featured-heading">
+      <div class="section-heading">
+        <div><h2 id="featured-heading">Featured finds</h2><p>Product photos and reference prices from Findspreadsheet.</p></div>
+        <a href="/products/" class="button outline">Open spreadsheet</a>
+      </div>
+      <nav class="store-categories" aria-label="Browse by category"><Categories showAll /></nav>
+      <div class="cards home-grid">{featured.map((item, index) => <Card item={item} image={'/picks/' + item.id + '.webp'} eager={index < 3} />)}</div>
+    </section>
+    <section class="section store-faq">
+      <div class="section-heading"><h2>Frequently asked questions</h2><a class="text-link" href="/faq/">FAQ</a></div>
+      <Help kind="faq" compact />
+    </section>
+  </div>
+</Base>

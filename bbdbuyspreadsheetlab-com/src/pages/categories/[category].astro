@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Catalog from '../../components/Catalog.astro';
+import { categoryNames, categorySlug } from '../../lib/shared.js';
+export function getStaticPaths() {
+  return Object.entries(categoryNames).map(([key,label]) => ({params:{category:categorySlug(key)},props:{key,label}}));
+}
+const { key, label } = Astro.props;
+---
+<Base title={label + ' | BBDBuy Spreadsheet'}>
+  <section class="wrap section inner-page">
+    <p class="breadcrumb"><a href="/products/">Spreadsheet</a> / <span>{label}</span></p>
+    <h1>{label}</h1>
+    <p class="intro">Browse finds from the Findspreadsheet catalog and open the matching listing on BBDBuy.</p>
+    <Catalog category={key} />
+  </section>
+</Base>

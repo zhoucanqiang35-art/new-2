@@ -1,0 +1,11 @@
+---
+import { Footprints, Shirt, Layers, ShoppingBag, Watch, Headphones, Boxes, Grid2X2, Ruler, ScanLine, Mic2 } from 'lucide-astro';
+import { categoryNames, categorySlug } from '../lib/shared.js';
+const { activeCategory = '', showAll = false } = Astro.props;
+const icons = [Footprints, Layers, Shirt, Layers, Ruler, ShoppingBag, Watch, ScanLine, Boxes, Headphones, Mic2];
+const entries = Object.entries(categoryNames).map(([key,label],index) => [key,label,icons[index]]);
+if (showAll) entries.unshift(['','All categories',Grid2X2]);
+---
+<div class="category-rail">
+{entries.map(([key,label,Icon]) => <a class="category-chip" href={key ? '/categories/' + categorySlug(key) + '/' : '/products/'} data-catalog-category={key} aria-current={key === activeCategory ? 'page' : undefined}><Icon size={17} aria-hidden="true" /><span>{label}</span></a>)}
+</div>

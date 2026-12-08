@@ -1,0 +1,70 @@
+---
+import { Camera, Menu, Search } from "lucide-astro";
+import Preferences from '../components/Preferences.astro';
+import { join, source } from '../lib/shared.js';
+import '../site.css';
+const { title = 'BBDBuy Spreadsheet | Product Finds, QC Photos & Image Search', description = 'Browse BBDBuy finds, compare prices, look up photos and open the original Weidian item on BBDBuy.' } = Astro.props;
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const links = [['Home','/'],['Spreadsheet','/products/'],['Image Search','/image-search/'],['Buying Guide','/how-to-buy/'],['FAQ','/faq/']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content={description} />
+  <link rel="icon" href="/media/bbdbuy-favicon.ico" />
+  <title>{title}</title>
+</head>
+<body class:list={{ 'storefront': isHome }}>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="BBDBuy Spreadsheet home">
+        <img src="/media/bbdbuy-wordmark.png" width="99" height="32" alt="BBDBuy" />
+        <span>Spreadsheet</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {links.map(([label, href]) => <a href={href} aria-current={path === href || (href === '/products/' && /\/(products|product|categories)\//.test(path)) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="header-actions">
+        <Preferences />
+        <a class="button join" href={join} target="_blank" rel="noopener sponsored">Join BBDBuy</a>
+        <details class="mobile-nav">
+          <summary aria-label="Main navigation"><Menu size={20} /></summary>
+          <nav class="choice-panel" aria-label="Main navigation">{links.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav>
+        </details>
+      </div>
+    </div>
+    {isHome && <div class="wrap store-search-row">
+      <form class="store-search" action="/products/" method="get" role="search">
+        <label class="sr-only" for="store-search">Search products</label>
+        <Search size={21} aria-hidden="true" />
+        <input id="store-search" name="q" type="search" maxlength="240" placeholder="Search products or Weidian ID" />
+        <a class="store-image-search" href="/image-search/" aria-label="Image Search"><Camera size={21} aria-hidden="true" /><span>Image Search</span></a>
+        <button class="button" type="submit">Search</button>
+      </form>
+    </div>}
+  </header>
+  <main><slot /></main>
+  <footer>
+    <div class="wrap footer-layout">
+      <div><a class="brand" href="/"><img src="/media/bbdbuy-wordmark.png" width="88" height="28" alt="BBDBuy" /><span>Spreadsheet</span></a>
+      <p>Independent recommendation site by Findspreadsheet. Registration may use an invitation link.</p></div>
+      <div class="footer-links"><a href={source} target="_blank" rel="noopener">Findspreadsheet</a><a href="/how-to-buy/">Buying Guide</a><a href="/faq/">FAQ</a></div>
+    </div>
+  </footer>
+  <script>
+    import '../lib/card-prices.js';
+
+    document.addEventListener('error', (event) => {
+      if (!(event.target instanceof HTMLImageElement)) return;
+      if (event.target.matches('.card-image img, .category-preview img') && !event.target.dataset.recovered) {
+        event.target.dataset.recovered = 'true';
+        event.target.src = '/media/product-placeholder.webp';
+      }
+    }, true);
+  </script>
+</body>
+</html>

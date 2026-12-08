@@ -1,0 +1,13 @@
+{
+  "name": "bbdbuyspreadsheetlab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --ignore-lock",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "lucide-astro": "^0.468.0"
+  }
+}
