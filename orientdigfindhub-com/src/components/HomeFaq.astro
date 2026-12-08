@@ -1,0 +1,14 @@
+---
+import { faqs, faqTitle } from '../data/help.js';
+const homeTopics = new Set(['spreadsheet', 'warehouse-qc', 'price-payment', 'shipping']);
+const homeFaqs = faqs.filter(([id]) => homeTopics.has(id));
+---
+<section class="home-faq-panel" aria-labelledby="home-faq">
+  <div class="section-head">
+    <h2 id="home-faq">{faqTitle}</h2>
+    <a class="button outline" href="/faq/">All FAQs</a>
+  </div>
+  {homeFaqs.map(([, , [[question, answer]]]) => (
+    <details><summary>{question}</summary><p>{answer}</p></details>
+  ))}
+</section>

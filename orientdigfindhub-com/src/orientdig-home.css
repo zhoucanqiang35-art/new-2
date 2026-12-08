@@ -1,0 +1,196 @@
+.reference-home {
+  --ref-ink: var(--ink);
+  --ref-muted: var(--muted);
+  --ref-orange: var(--brand-ink);
+  --ref-border: var(--line);
+  color: var(--ref-ink);
+  background: var(--page-bg);
+}
+.reference-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-bottom: 5px solid var(--brand-orange);
+  color: #fff;
+  background: #687f86;
+}
+.reference-hero::before,
+.reference-hero::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  pointer-events: none;
+}
+.reference-hero::before {
+  inset: -8px;
+  background: url('/brand/orientdig-shopping-hero.webp') center 46% / cover no-repeat;
+  filter: blur(4px);
+}
+.reference-hero::after {
+  inset: 0;
+  background: linear-gradient(105deg, #7998a3b8 0%, #8493969c 54%, #747f809e 100%);
+}
+.reference-lead {
+  padding: clamp(56px, 8.3vw, 114px) clamp(10px, 3vw, 36px);
+  text-align: center;
+  text-shadow: 0 1px 4px #1d353e;
+}
+.reference-lead h1 {
+  margin: 0;
+  font-size: clamp(2.45rem, 5.6vw, 4.65rem);
+  font-weight: 790;
+  letter-spacing: -.058em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.reference-lead p {
+  max-width: 59ch;
+  margin: 12px auto 22px;
+  color: #f6fafa;
+  text-wrap: pretty;
+}
+.reference-lead .search-form {
+  text-shadow: none;
+  max-width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #ffffff70;
+  border-radius: 28px;
+  gap: 5px;
+  box-shadow: 0 8px 24px #071a2360;
+}
+.reference-lead .search-form input { min-width: 0; border: 0; border-radius: 22px; color: var(--ref-ink); }
+.reference-lead .search-form .button {
+  color: #382409;
+  background: var(--brand-orange);
+  border-color: var(--brand-orange);
+  border-radius: 22px;
+}
+.reference-lead .search-form .button:hover { background: var(--brand-orange-hover); border-color: var(--brand-orange-hover); }
+.reference-tools { text-shadow: none; justify-content: center; flex-wrap: wrap; gap: 6px 9px; margin-top: 14px; }
+.reference-tools a {
+  min-height: 37px;
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff85;
+  border-radius: 8px;
+  color: #fff;
+  background: #243b45d9;
+  white-space: normal;
+}
+.reference-tools a:hover { background: #152d37; }
+.reference-tools a:focus-visible { outline-color: #fff; }
+.reference-tools .reference-primary { color: #382409; background: #fff0dd; border-color: #fff0dd; }
+.reference-tools .reference-primary:hover { background: #ffd6a4; border-color: #ffd6a4; }
+
+.reference-content { display: grid; gap: clamp(14px, 2.2vw, 27px); padding-block: clamp(13px, 2.5vw, 29px); }
+.reference-directory { padding: clamp(8px, 1.5vw, 17px); border: 1px solid var(--ref-border); border-radius: 12px; background: white; }
+.reference-home .section-head { align-items: center; gap: 8px 15px; margin-bottom: 10px; }
+.reference-home .section-head h2 { margin: 0; font-size: clamp(1.4rem, 2.7vw, 2rem); }
+.reference-home .button.outline { border-color: var(--ref-border); color: var(--ref-orange); }
+.reference-totals { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; padding: 0; margin: 0; list-style: none; color: var(--ref-muted); font-size: .88rem; }
+.reference-totals strong { color: var(--ref-orange); }
+.reference-directory .categories {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 1px;
+  overflow: visible;
+}
+.reference-directory .categories a {
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 57px;
+  padding: 6px 8px;
+  gap: 7px;
+  border: 1px solid var(--ref-border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ref-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.reference-directory .categories a:first-child,
+.reference-directory .categories a:hover { color: var(--ref-orange); background: #fff1e5; border-color: #eacbbb; }
+.reference-directory .category-icon { flex: none; }
+.reference-directory .category-icon img { width: 24px; height: 24px; }
+
+.reference-shelves { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 2.4vw, 25px); }
+.reference-shelf { min-width: 0; padding: clamp(8px, 1.2vw, 14px); border: 1px solid var(--ref-border); border-radius: 12px; background: white; }
+.reference-shelf .section-head { flex-wrap: wrap; }
+.reference-shelf .section-head h2 { font-size: clamp(1.13rem, 1.8vw, 1.5rem); }
+.reference-shelf .section-head .button { min-height: 36px; padding: 5px 9px; font-size: .84rem; }
+.reference-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(7px, 1.2vw, 14px); }
+.reference-cards .card { border: 1px solid var(--ref-border); border-radius: 10px; }
+.reference-cards .card:hover { border-color: #c59174; }
+.reference-cards .card-image { aspect-ratio: 1.25; background: #f4efe9; }
+.reference-cards .card-text { padding: 8px 10px; }
+.reference-cards h3 { font-size: .96rem; line-height: 1.24; }
+.reference-cards .card-text strong { color: var(--ref-orange); }
+
+.storefront-help { display: grid; gap: 12px; padding-bottom: clamp(20px, 4vw, 40px); }
+.storefront-guide, .home-faq-panel {
+  padding: clamp(12px, 2vw, 23px);
+  border: 1px solid var(--ref-border);
+  border-radius: 12px;
+  background: white;
+  min-width: 0;
+}
+.storefront-guide .section-head, .home-faq-panel .section-head { flex-wrap: wrap; }
+.home-faq-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px 12px; }
+.home-faq-panel .section-head { grid-column: 1 / -1; margin-bottom: 3px; }
+.home-faq-panel details { padding: 9px 11px; border: 1px solid var(--ref-border); border-radius: 7px; background: #fcfaf7; }
+.home-faq-panel summary { font-weight: 670; }
+.home-faq-panel details p { margin: 6px 0 0; color: var(--ref-muted); font-size: .9rem; }
+
+@media (max-width: 960px) { .reference-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 730px) {
+  .reference-directory .categories { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-faq-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 510px) {
+  .reference-home { font-family: Arial, sans-serif; }
+  .reference-lead { padding-block: 31px 32px; }
+  .reference-lead h1 { font-size: clamp(2rem, 8.5vw, 3rem); }
+  .reference-lead p { font-size: .82rem; line-height: 1.3; margin: 7px auto 11px; }
+  .reference-tools { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 5px 10px; margin-top: 8px; }
+  .reference-tools a { min-height: 40px; font-size: .75rem; padding-inline: 4px; overflow-wrap: anywhere; }
+  .reference-directory .section-head { flex-wrap: wrap; }
+  .reference-directory .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .reference-directory .categories a { min-height: 42px; gap: 4px; padding: 4px; font-size: .76rem; }
+  .reference-directory .category-icon img { width: 19px; height: 19px; }
+  .reference-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .reference-cards .card-image { aspect-ratio: auto; height: clamp(56px, 17vw, 87px); }
+  .reference-cards .card-image img { object-fit: contain; }
+  .reference-cards .card-text { padding: 5px 7px; gap: 2px; line-height: 1.25; }
+  .reference-cards .card-text small { font-size: .7rem; }
+  .reference-cards .card-text strong { font-size: .82rem; }
+  .reference-cards .card-text h3 { margin-bottom: 0; font-size: .82rem; }
+  .storefront-guide .guide-card { padding: 6px; gap: 5px; }
+  .storefront-guide .guide-card p { font-size: .75rem; line-height: 1.27; }
+  .storefront-guide .guide-card .guide-card-heading { font-size: .82rem; }
+  .storefront-guide .guide-card figcaption { font-size: .7rem; line-height: 1.25; }
+  .storefront-guide .guide-card-link { font-size: .75rem; line-height: 1.25; }
+  .home-faq-panel summary { font-size: .85rem; line-height: 1.3; }
+  .reference-home .section-head .button { font-size: .81rem; padding-inline: 8px; }
+  body:has(.reference-home) .site-footer { padding-block: 13px; font-size: .85rem; line-height: 1.35; }
+  body:has(.reference-home) .site-footer p { margin-bottom: 8px; }
+  body:has(.reference-home) .site-footer .wrap > div { row-gap: 6px; }
+}
+
+@media (max-width: 380px) {
+  .reference-lead h1 { font-size: 1.85rem; }
+  .reference-lead .search-form { font-size: .86rem; }
+  .reference-home .section-head h2 { font-size: 1.25rem; }
+  .reference-shelf .section-head h2 { font-size: 1.08rem; }
+  .reference-directory .categories a { line-height: 1.15; }
+  .reference-cards .card-image { height: 52px; }
+  .reference-cards .card-text h3 { line-height: 1.16; }
+  .storefront-guide .guide-card { gap: 4px; }
+  .storefront-guide .guide-card p { line-height: 1.21; }
+  .home-faq-panel details { padding-block: 5px; }
+}

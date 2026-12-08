@@ -1,0 +1,38 @@
+---
+import { guideStages, officialGuide, freight } from '../data/help.js';
+import './guide-photos.css';
+
+const { compact = false } = Astro.props;
+const StepHeading = compact ? 'h3' : 'h2';
+const steps = guideStages.flatMap(([stageId, , entries]) =>
+  entries.map((entry, index) => ({ entry, stageAnchor: index === 0 ? stageId : undefined }))
+);
+---
+{!compact && <nav class="help-jumps" aria-label="Buying guide sections">
+  {guideStages.map(([id, title]) => <a href={'#' + id}>{title}</a>)}
+</nav>}
+<div class="guide-grid">
+  {steps.map(({ entry: [id, title, copy, href, label, [image, x, y, caption]], stageAnchor }, index) => {
+    const external = href.startsWith('https:');
+    const shot = '/guide/' + image + '.jpg';
+    const headingId = compact ? 'home-step-' + id : stageAnchor;
+    return (
+      <article class="guide-card" id={compact ? undefined : 'step-' + id}>
+        <StepHeading class="guide-card-heading" id={headingId}>
+          <span class="guide-card-number" aria-hidden="true">{index + 1}</span>
+          <span>{title}</span>
+        </StepHeading>
+        <figure>
+          <a href={shot} class="guide-screenshot" aria-label={caption}>
+            <img src={shot} alt={caption} loading="lazy" decoding="async" />
+            <span class="guide-pointer" style={'--pointer-x:' + x + '%;--pointer-y:' + y + '%'} aria-hidden="true">↓</span>
+          </a>
+          <figcaption>{caption}</figcaption>
+        </figure>
+        <p>{copy}</p>
+        <a class="guide-card-link" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{label}</a>
+      </article>
+    );
+  })}
+</div>
+{!compact && <p class="guide-sources"><a href={officialGuide}>OrientDig Help Center</a><a href={freight}>OrientDig Freight Calculator</a></p>}

@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import HomeFaq from '../components/HomeFaq.astro';
+import Guide from '../components/Guide.astro';
+import { catalog } from '../lib/data.js';
+import { categoryNames, categorySlug } from '../lib/shared.js';
+import '../orientdig-home.css';
+
+const products = new Map(catalog.map((item) => [item.id, item]));
+const sections = [
+  ['shoes', ['7853385361', '7851503664', '7851422720', '7854138505', '7851315380', '7853393101']],
+  ['hoodies-sweaters', ['7869644040', '7866540145', '7869663730', '7869177927', '7869233128', '7865707535']],
+  ['t-shirts', ['7856859597', '7855396516', '7855455750', '7861529790', '7858422275', '7866912355']],
+].map(([category, ids]) => ({
+  category,
+  items: ids.map((id) => products.get(id)).filter((item) => item?.category === category),
+}));
+const itemCount = catalog.length.toLocaleString('en-US');
+const categoryCount = Object.keys(categoryNames).length;
+const description = 'Find Weidian products by name, link or photo, check archived QC, and understand OrientDig item prices, warehouse parcels and shipping estimates.';
+---
+<Base title="OrientDig Spreadsheet | Product Finds, Image Search & QC Photos" description={description}>
+  <div class="reference-home">
+    <section class="reference-hero" aria-labelledby="home-title">
+      <div class="wrap reference-lead">
+        <h1 id="home-title"><span data-catalog-copy>OrientDig</span> <span>Spreadsheet</span></h1>
+        <p>{description}</p>
+        <Search />
+        <nav class="reference-tools" aria-label="Shopping tools">
+          <a class="button reference-primary" href="/spreadsheet/">View spreadsheet</a>
+          <a href="/image-search/">Image Search</a>
+          <a href="/qc-photos/">QC Photos</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="wrap reference-content">
+      <section class="reference-directory" aria-labelledby="home-categories">
+        <div class="section-head">
+          <h2 id="home-categories">Browse by category</h2>
+          <ul class="reference-totals" aria-label="Spreadsheet catalog">
+            <li><strong data-catalog-copy>{itemCount}</strong> <span>products</span></li>
+            <li><strong data-catalog-copy>{categoryCount}</strong> <span>categories</span></li>
+          </ul>
+        </div>
+        <Categories showAll icons />
+      </section>
+
+      <div class="reference-shelves">
+        {sections.map(({ category, items }) => (
+          <section class="reference-shelf" aria-labelledby={'finds-' + category}>
+            <div class="section-head">
+              <h2 id={'finds-' + category}>{categoryNames[category]}</h2>
+              <a class="button outline" href={'/categories/' + categorySlug(category) + '/'}>View All</a>
+            </div>
+            <div class="cards reference-cards">
+              {items.map((item) => <Card item={item} image={'/featured/' + item.id + '.webp'} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <div class="wrap storefront-help">
+      <section class="storefront-guide" aria-labelledby="home-guide">
+        <div class="section-head">
+          <h2 id="home-guide">How to buy on OrientDig</h2>
+          <a class="button outline" href="/how-to-buy/">Full buying guide</a>
+        </div>
+        <Guide compact />
+      </section>
+      <HomeFaq />
+    </div>
+  </div>
+</Base>

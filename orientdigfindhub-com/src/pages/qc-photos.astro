@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { sampleId } from '../lib/shared.js';
+---
+<Base title="OrientDig QC Photos | Findspreadsheet Warehouse Photo Lookup" description="Look up available Findspreadsheet warehouse QC photos by Weidian item ID before choosing a OrientDig product.">
+  <section class="wrap section qc-panel" data-qc>
+    <h1>OrientDig QC photos</h1>
+    <p class="intro">Enter a Weidian item ID to check Findspreadsheet for warehouse inspection photos. Inspect color, labels, stitching and measurements where shown.</p>
+    <label for="qc-id"><span>Weidian item ID</span> / <span>Product link</span></label>
+    <form class="search-form" aria-label="Look up QC">
+      <input id="qc-id" name="item" type="search" maxlength="240" required placeholder={sampleId} />
+      <button class="button" type="submit">Check QC</button>
+    </form>
+    <p role="status" data-qc-status></p>
+    <p><a data-qc-source href="https://weidian.com/" target="_blank" rel="noopener" hidden>Open Weidian listing</a></p>
+    <div class="qc-grid" data-qc-results></div>
+    <button class="button outline" type="button" data-qc-retry hidden>Retry QC lookup</button>
+    <section class="qc-catalog-fallback" data-qc-fallback hidden aria-labelledby="qc-product-photos">
+      <h2 id="qc-product-photos">Product photos</h2>
+      <div class="cards" data-qc-product></div>
+    </section>
+  </section>
+</Base>
+<script>
+  import '../lib/qc-ui.js';
+</script>

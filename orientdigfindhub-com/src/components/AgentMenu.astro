@@ -1,0 +1,45 @@
+---
+import agents from '../data/purchase-agents.json';
+import { agentTargets } from '../lib/purchase-links.js';
+const { id, seller } = Astro.props;
+const destinations = agents.filter((agent) => agent.key !== "orientdig").map((agent) => ({ ...agent, ...agentTargets(agent.href, id) }));
+---
+<details class="agent-menu" data-agent-menu>
+  <summary class="button outline">Other purchasing platforms</summary>
+  <div class="choice-panel agent-panel">
+    <strong>Other purchasing platforms</strong>
+    <div class="agent-fallback" data-agent-fallback>
+      <button class="button outline" type="button" data-copy-seller>Copy product link</button>
+      <a href={seller} target="_blank" rel="noopener">Open Weidian listing</a>
+      <p data-copy-status role="status"></p>
+      <input data-copy-input type="url" aria-label="Product link" readonly value={seller} hidden />
+    </div>
+    <div class="agent-modes" role="group" aria-label="Other purchasing platforms" data-agent-modes hidden>
+      <button type="button" data-agent-mode="product" aria-pressed="true">Product pages</button>
+      <button type="button" data-agent-mode="homepage" aria-pressed="false">Platform homepages</button>
+    </div>
+    <div class="choice-grid agent-grid" role="group" aria-label="Other purchasing platforms" tabindex="0">
+      {destinations.map((agent) => <a href={agent.product} data-agent-product={agent.product} data-agent-homepage={agent.homepage} target="_blank" rel="noopener nofollow" data-catalog-copy>
+        <img src={'/agents/' + agent.key + '.webp'} alt="" width="24" height="24" loading="lazy" /><span>{agent.name}</span>
+      </a>)}
+    </div>
+  </div>
+</details>
+<script>
+  for (const menu of document.querySelectorAll('.agent-menu')) {
+    const modes = menu.querySelector('[data-agent-modes]');
+    const options = [...modes.querySelectorAll('[data-agent-mode]')];
+    const links = menu.querySelectorAll('.agent-grid a');
+    modes.hidden = false;
+    modes.addEventListener('click', (event) => {
+      const selected = event.target.closest('[data-agent-mode]');
+      if (!selected) return;
+      for (const option of options) option.setAttribute('aria-pressed', String(option === selected));
+      for (const link of links) {
+        link.href = selected.dataset.agentMode === 'homepage'
+          ? link.dataset.agentHomepage
+          : link.dataset.agentProduct;
+      }
+    });
+  }
+</script>
