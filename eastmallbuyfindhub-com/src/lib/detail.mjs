@@ -44,7 +44,7 @@ function gallery(product, images, purchaseMedia) {
   function highlightPhoto() {
     for (const button of thumbs.children) {
       button.setAttribute('aria-pressed', String(button.dataset.photo === selectedPhoto &&
-        (!activeLabel || button.title === activeLabel)));
+        (!activeLabel || button.dataset.variantLabel === activeLabel)));
     }
   }
 
@@ -133,16 +133,16 @@ function gallery(product, images, purchaseMedia) {
     const available = [...new Map(styles.map((item) => [item.label + '\n' + item.photo, item])).values()];
     thumbs.hidden = available.length === 0;
     status.hidden = available.length > 0;
-    const existing = [...thumbs.children].map((node) => [node.title, node.dataset.photo]);
+    const existing = [...thumbs.children].map((node) => [node.dataset.variantLabel, node.dataset.photo]);
     if (JSON.stringify(existing) === JSON.stringify(available.map(({label, photo}) => [label, photo]))) return;
-    const focused = thumbs.contains(document.activeElement) ? document.activeElement.title : null;
+    const focused = thumbs.contains(document.activeElement) ? document.activeElement.dataset.variantLabel : null;
     thumbs.replaceChildren(...available.map(({photo, label}) => {
       const button = thumbnail(photo, label, label, () => selectPhoto(photo, label));
-      button.translate = false;
+      button.dataset.variantLabel = label;
       return button;
     }));
     highlightPhoto();
-    if (focused) [...thumbs.children].find((button) => button.title === focused)?.focus({preventScroll: true});
+    if (focused) [...thumbs.children].find((button) => button.dataset.variantLabel === focused)?.focus({preventScroll: true});
   }
 
   setPurchaseGallery(photos, purchaseMedia?.photos?.length ? 'Purchase listing' : 'Catalog');

@@ -1,0 +1,23 @@
+{
+  "zh-Hans": ["微店商品 ZZ1ZZ", "第 ZZ1ZZ 页，共 ZZ2ZZ 页", "ZZ1ZZ 张照片", "ZZ1ZZ 张照片", "在 EastMallBuy 电子表格中查看 ZZ1ZZ。比较卖家照片、参考价格和微店商品 ZZ2ZZ 的下单选项。"],
+  "de": ["Weidian-Artikel ZZ1ZZ", "Seite ZZ1ZZ von ZZ2ZZ", "ZZ1ZZ Foto", "ZZ1ZZ Fotos", "ZZ1ZZ in der EastMallBuy-Produkttabelle. Vergleiche Verkäuferfotos, Richtpreis und Bestelloptionen für den Weidian-Artikel ZZ2ZZ."],
+  "fr": ["Article Weidian ZZ1ZZ", "Page ZZ1ZZ sur ZZ2ZZ", "ZZ1ZZ photo", "ZZ1ZZ photos", "ZZ1ZZ dans le tableur EastMallBuy. Comparez les photos du vendeur, le prix indicatif et les options de commande de l’article Weidian ZZ2ZZ."],
+  "es": ["Artículo de Weidian ZZ1ZZ", "Página ZZ1ZZ de ZZ2ZZ", "ZZ1ZZ foto", "ZZ1ZZ fotos", "ZZ1ZZ en la hoja de cálculo de EastMallBuy. Compara las fotos del vendedor, el precio de referencia y las opciones de pedido del artículo de Weidian ZZ2ZZ."],
+  "it": ["Articolo Weidian ZZ1ZZ", "Pagina ZZ1ZZ di ZZ2ZZ", "ZZ1ZZ foto", "ZZ1ZZ foto", "ZZ1ZZ nel foglio di calcolo EastMallBuy. Confronta le foto del venditore, il prezzo indicativo e le opzioni di ordine per l’articolo Weidian ZZ2ZZ."],
+  "nl": ["Weidian-artikel ZZ1ZZ", "Pagina ZZ1ZZ van ZZ2ZZ", "ZZ1ZZ foto", "ZZ1ZZ foto's", "ZZ1ZZ in het EastMallBuy-productoverzicht. Vergelijk verkopersfoto’s, de richtprijs en bestelopties voor Weidian-artikel ZZ2ZZ."],
+  "pt": ["Produto Weidian ZZ1ZZ", "Página ZZ1ZZ de ZZ2ZZ", "ZZ1ZZ foto", "ZZ1ZZ fotos", "ZZ1ZZ na planilha EastMallBuy. Compare as fotos do vendedor, o preço de referência e as opções de pedido do produto Weidian ZZ2ZZ."],
+  "pl": ["Produkt Weidian ZZ1ZZ", "Strona ZZ1ZZ z ZZ2ZZ", "ZZ1ZZ zdjęcie", "Zdjęcia: ZZ1ZZ", "ZZ1ZZ w arkuszu EastMallBuy. Porównaj zdjęcia sprzedawcy, cenę orientacyjną i opcje zamówienia produktu Weidian ZZ2ZZ."],
+  "ro": ["Articol Weidian ZZ1ZZ", "Pagina ZZ1ZZ din ZZ2ZZ", "ZZ1ZZ fotografie", "Fotografii: ZZ1ZZ", "ZZ1ZZ în tabelul EastMallBuy. Compară fotografiile vânzătorului, prețul orientativ și opțiunile de comandă pentru articolul Weidian ZZ2ZZ."],
+  "sv": ["Weidian-artikel ZZ1ZZ", "Sida ZZ1ZZ av ZZ2ZZ", "ZZ1ZZ foto", "ZZ1ZZ foton", "ZZ1ZZ i EastMallBuys produktlista. Jämför säljarens foton, riktpriset och beställningsalternativen för Weidian-artikel ZZ2ZZ."],
+  "da": ["Weidian-vare ZZ1ZZ", "Side ZZ1ZZ af ZZ2ZZ", "ZZ1ZZ billede", "ZZ1ZZ billeder", "ZZ1ZZ i EastMallBuys produktliste. Sammenlign sælgerens billeder, referenceprisen og bestillingsmulighederne for Weidian-vare ZZ2ZZ."],
+  "fi": ["Weidian-tuote ZZ1ZZ", "Sivu ZZ1ZZ / ZZ2ZZ", "ZZ1ZZ kuva", "ZZ1ZZ kuvaa", "ZZ1ZZ EastMallBuyn tuoteluettelossa. Vertaile myyjän kuvia, viitehintaa ja tilaustapoja Weidian-tuotteelle ZZ2ZZ."],
+  "no": ["Weidian-vare ZZ1ZZ", "Side ZZ1ZZ av ZZ2ZZ", "ZZ1ZZ bilde", "ZZ1ZZ bilder", "ZZ1ZZ i EastMallBuys produktliste. Sammenlign selgerens bilder, veiledende pris og bestillingsalternativer for Weidian-vare ZZ2ZZ."],
+  "cs": ["Položka Weidian ZZ1ZZ", "Strana ZZ1ZZ z ZZ2ZZ", "ZZ1ZZ fotografie", "Počet fotografií: ZZ1ZZ", "ZZ1ZZ v tabulce EastMallBuy. Porovnejte fotografie prodejce, orientační cenu a možnosti objednání položky Weidian ZZ2ZZ."],
+  "hu": ["Weidian-termék ZZ1ZZ", "ZZ1ZZ. oldal, összesen ZZ2ZZ", "ZZ1ZZ fotó", "ZZ1ZZ fotó", "ZZ1ZZ az EastMallBuy terméktáblázatában. Hasonlítsd össze az eladó képeit, a tájékoztató árat és a ZZ2ZZ számú Weidian-termék rendelési lehetőségeit."],
+  "ja": ["Weidian 商品 ZZ1ZZ", "ZZ2ZZ ページ中 ZZ1ZZ ページ", "写真 ZZ1ZZ 枚", "写真 ZZ1ZZ 枚", "EastMallBuy の商品リストに掲載された ZZ1ZZ。販売者の写真、参考価格、Weidian 商品 ZZ2ZZ の注文オプションを比較できます。"],
+  "ko": ["웨이디안 상품 ZZ1ZZ", "전체 ZZ2ZZ페이지 중 ZZ1ZZ페이지", "사진 ZZ1ZZ장", "사진 ZZ1ZZ장", "EastMallBuy 상품 목록의 ZZ1ZZ. 판매자 사진과 참고 가격, 웨이디안 상품 ZZ2ZZ의 주문 옵션을 비교하세요."],
+  "ru": ["Товар Weidian ZZ1ZZ", "Страница ZZ1ZZ из ZZ2ZZ", "ZZ1ZZ фото", "ZZ1ZZ фото", "ZZ1ZZ в каталоге EastMallBuy. Сравните фото продавца, ориентировочную цену и варианты заказа товара Weidian ZZ2ZZ."],
+  "uk": ["Товар Weidian ZZ1ZZ", "Сторінка ZZ1ZZ із ZZ2ZZ", "ZZ1ZZ фото", "ZZ1ZZ фото", "ZZ1ZZ у каталозі EastMallBuy. Порівняйте фото продавця, орієнтовну ціну й варіанти замовлення товару Weidian ZZ2ZZ."],
+  "ar": ["منتج Weidian رقم ZZ1ZZ", "الصفحة ZZ1ZZ من ZZ2ZZ", "الصور: ZZ1ZZ", "الصور: ZZ1ZZ", "ZZ1ZZ في دليل منتجات EastMallBuy. قارن صور البائع والسعر المرجعي وخيارات طلب منتج Weidian رقم ZZ2ZZ."],
+  "tr": ["Weidian ürünü ZZ1ZZ", "Sayfa ZZ1ZZ / ZZ2ZZ", "ZZ1ZZ fotoğraf", "ZZ1ZZ fotoğraf", "EastMallBuy ürün listesinde ZZ1ZZ. Weidian ürünü ZZ2ZZ için satıcı fotoğraflarını, referans fiyatı ve sipariş seçeneklerini karşılaştırın."]
+}

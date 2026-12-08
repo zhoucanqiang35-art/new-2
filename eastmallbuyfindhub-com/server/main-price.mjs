@@ -5,6 +5,7 @@ const validPath = /^\/[a-z0-9-]+\/[a-z0-9-]+-\d+-*\.html$/i;
 const pending = new Map();
 const prices = new Map();
 const freshness = 120_000;
+const retained = 24 * 60 * 60 * 1000;
 let catalog;
 let retryAt = 0;
 
@@ -48,7 +49,7 @@ function listingPaths(request, env) {
   catalog ??= env.ASSETS.fetch(new Request(new URL('/data/catalog.json', request.url)))
     .then(async (response) => {
       if (!response.ok) throw new Error('Catalog unavailable');
-      return new Map((await response.json()).map(({weidianId, sourcePath}) => [weidianId, sourcePath]));
+      return new Map((await response.json()).map(({weidianId, sourcePath, price}) => [weidianId, {path: sourcePath, snapshot: Number(price)}]));
     }).catch((error) => {
       catalog = undefined;
       throw error;
@@ -62,35 +63,78 @@ function unavailable() {
   return Response.json({error: 'Main price unavailable'}, {status: 503, headers});
 }
 
-function quote(id, yuan, maxAge) {
-  return Response.json({id, yuan}, {headers: {'Cache-Control': 'public, max-age=' + maxAge}});
+function quote(id, yuan, source, maxAge = 0) {
+  const headers = {'Cache-Control': maxAge > 0 ? 'public, max-age=' + maxAge : 'no-store'};
+  if (source !== 'live' && retryAt > Date.now()) headers['Retry-After'] = String(Math.ceil((retryAt - Date.now()) / 1000));
+  return Response.json({id, yuan, source}, {headers});
 }
 
-async function mainPrice(request, env) {
+function cacheKey(request, id) {
+  const key = new URL('/_price-cache', request.url);
+  key.searchParams.set('id', id);
+  return new Request(key);
+}
+
+async function readCached(key) {
+  try {
+    return await (await globalThis.caches?.default?.match(key))?.json();
+  } catch {
+    return null;
+  }
+}
+
+function saveCached(ctx, key, data) {
+  const cache = globalThis.caches?.default;
+  if (cache && ctx) ctx.waitUntil(cache.put(key, Response.json(data, {
+    headers: {'Cache-Control': 'public, max-age=' + retained / 1000},
+  })).catch(() => {}));
+}
+
+async function mainPrice(request, env, ctx) {
   const id = new URL(request.url).searchParams.get('id');
   if (!validId.test(id ?? '')) return new Response('Invalid product', {status: 400});
   const paths = await listingPaths(request, env).catch(() => null);
   if (paths === null) return unavailable();
-  const path = paths.get(id);
-  if (!path || !validPath.test(path)) return new Response('Product not found', {status: 404});
+  const item = paths.get(id);
+  if (!item || !validPath.test(item.path)) return new Response('Product not found', {status: 404});
   const now = Date.now();
-  const cached = prices.get(id);
-  if (cached?.expires > now) return quote(id, cached.yuan, Math.floor((cached.expires - now) / 1000));
+  const memory = prices.get(id);
+  if (memory?.expires > now) return quote(id, memory.yuan, 'live', Math.floor((memory.expires - now) / 1000));
+
+  const key = cacheKey(request, id);
+  const previous = await readCached(key);
+  if (previous?.checkedAt + freshness > now) {
+    return quote(id, previous.yuan, 'live', Math.floor((previous.checkedAt + freshness - now) / 1000));
+  }
+  const cooldownKey = cacheKey(request, 'upstream-cooldown');
+  const sharedCooldown = await readCached(cooldownKey);
+  retryAt = Math.max(retryAt, sharedCooldown?.retryAt ?? 0);
+
+  function fallback() {
+    if (previous?.checkedAt + retained > now) return quote(id, previous.yuan, 'verified-cache');
+    if (Number.isFinite(item.snapshot) && item.snapshot > 0) return quote(id, item.snapshot, 'catalog-snapshot');
+    return unavailable();
+  }
 
   let lookup = pending.get(id);
   if (!lookup) {
-    if (now < retryAt || pending.size >= 4) return unavailable();
-    lookup = readListing(id, path).finally(() => pending.delete(id));
+    if (now < retryAt || pending.size >= 4) return fallback();
+    lookup = readListing(id, item.path).finally(() => pending.delete(id));
     pending.set(id, lookup);
   }
   const yuan = await lookup;
-  return yuan === null ? unavailable() : quote(id, yuan, freshness / 1000);
+  if (yuan === null) {
+    if (retryAt > (sharedCooldown?.retryAt ?? now)) saveCached(ctx, cooldownKey, {retryAt});
+    return fallback();
+  }
+  saveCached(ctx, key, {yuan, checkedAt: Date.now()});
+  return quote(id, yuan, 'live', freshness / 1000);
 }
 
 export default {
-  fetch(request, env) {
+  fetch(request, env, ctx) {
     if (new URL(request.url).pathname !== priceRoute) return env.ASSETS.fetch(request);
     if (request.method !== 'GET') return new Response('Method not allowed', {status: 405});
-    return mainPrice(request, env);
+    return mainPrice(request, env, ctx);
   },
 };

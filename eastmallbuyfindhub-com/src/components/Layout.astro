@@ -5,7 +5,7 @@ import ShoppingMenu from './ShoppingMenu.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import {officialFavicon, officialLogo, registrationUrl} from '../lib/catalog.mjs';
 
-const {title, description = 'Browse the EastMallBuy spreadsheet, explore Weidian finds, and check available QC photos.', page = '', productId} = Astro.props;
+const {title, description = 'Browse the EastMallBuy spreadsheet, explore Weidian finds, and check available QC photos.', page = '', productId, productTitle} = Astro.props;
 const navigation = [
   ['/', 'Home', 'home'], ['/spreadsheet/', 'Spreadsheet', 'sheet'],
   ['/image-search/', 'Image Search', 'image'], ['/qc/', 'QC Finder', 'qc'],
@@ -19,9 +19,9 @@ const navigation = [
   <meta name="theme-color" content={page === 'home' ? '#67141d' : '#32131c'} />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
-  <meta name="description" content={description} />
+  <meta name="description" content={description} data-product-description={productId} data-product-title={productTitle} />
   <link rel="icon" href={officialFavicon} />
-  <title data-product-name={productId} data-product-title-suffix={productId ? ' | EastMallBuy Spreadsheet' : undefined}>{title}</title>
+  <title data-product-name={productId}>{title}</title>
 </head>
 <body class:list={{'home-layout': page === 'home'}}>
   <a class="skip" href="#main">Skip to content</a>

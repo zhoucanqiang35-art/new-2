@@ -34,8 +34,12 @@ import {languages} from '../lib/languages.mjs';
   };
   const attributes = ['placeholder', 'aria-label', 'alt', 'title'];
   const ignored = 'script, style, noscript, [translate="no"], [data-reference-price], [data-product-name]';
-  const textOriginals = new WeakMap<Text, string>();
+  type Original = {source: string, rendered: string};
+  const textOriginals = new WeakMap<Text, Original>();
+  const attributeOriginals = new WeakMap<Element, Map<string, Original>>();
   const productOriginals = new WeakMap<Element, string>();
+  const dictionaries = new Map<string, Promise<Record<string, string>>>();
+  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
   type Dictionary = Record<string, string>;
   let dictionary: Dictionary = {};
   let productTitles: Dictionary = {};
@@ -43,21 +47,66 @@ import {languages} from '../lib/languages.mjs';
   let requestId = 0;
 
   function translated(source: string) {
+    if (active === 'en') return source;
     if (source === 'Other shopping agents') {
       return agentPickerLabels[active] ?? source;
     }
-    const exact = dictionary[source] ?? (source === 'Upload image' ? dictionary['Choose a reference image'] : undefined);
-    if (exact) return exact;
     if (source.startsWith('Buy on ') && dictionary['Buy on ZZ1ZZ']) {
-      return dictionary['Buy on ZZ1ZZ'].replace('ZZ1ZZ', source.slice(7));
+      return phrase('Buy on ZZ1ZZ', [source.slice(7)]);
     }
+    if (dictionary[source]) return dictionary[source];
     const parts: string[] = [];
-    const template = source.replace(/\d+(?:,\d{3})*/g, (part) => {
+    const template = source.replace(/\d+(?:,\d{3})*(?:\.\d+)?/g, (part) => {
       parts.push(part);
       return 'ZZ' + parts.length + 'ZZ';
     });
-    if (!parts.length || !dictionary[template]) return source;
-    return dictionary[template].replace(/ZZ(\d+)ZZ/g, (_, i) => parts[Number(i) - 1] ?? '');
+    return parts.length && dictionary[template] ? interpolate(dictionary[template], parts) : source;
+  }
+
+  function interpolate(template: string, parts: string[]) {
+    return template.replace(/ZZ(\d+)ZZ/g, (token, i) => parts[Number(i) - 1] ?? token);
+  }
+
+  function phrase(source: string, parts: string[]) {
+    return interpolate(dictionary[source] ?? source, parts);
+  }
+
+  function translateAttribute(root: Element, name: string, render = translated) {
+    const value = root.getAttribute(name);
+    if (!value?.trim()) return;
+    let state = attributeOriginals.get(root);
+    if (!state) attributeOriginals.set(root, state = new Map());
+    const previous = state.get(name);
+    const source = previous?.rendered === value ? previous.source : value;
+    const next = render(source.trim());
+    state.set(name, {source, rendered: next});
+    if (next !== value) root.setAttribute(name, next);
+  }
+
+  function translateDescription() {
+    const product = description.dataset.productDescription;
+    translateAttribute(description, 'content', (source) => {
+      if (active === 'en' || !product) return translated(source);
+      return phrase('ZZ1ZZ on the EastMallBuy spreadsheet. Compare seller photos, reference price and ordering options for Weidian item ZZ2ZZ.', [
+        productTitles[product] ?? description.dataset.productTitle ?? '',
+        product,
+      ]);
+    });
+  }
+
+  function loadDictionary(code: string) {
+    if (code === 'en') return Promise.resolve({});
+    if (!dictionaries.has(code)) {
+      const request = fetch('/data/languages/' + encodeURIComponent(code) + '.json', {cache: 'no-cache'}).then((response) => {
+        if (!response.ok) throw new Error('Translation unavailable');
+        return response.json();
+      }).catch((error) => {
+        dictionaries.delete(code);
+        throw error;
+      });
+      dictionaries.set(code, request);
+    }
+    return dictionaries.get(code)!;
   }
 
   function apply(root: Node) {
@@ -68,7 +117,9 @@ import {languages} from '../lib/languages.mjs';
         const original = productOriginals.get(root) ?? (isImage ? root.alt : root.textContent ?? '');
         productOriginals.set(root, original);
         const translatedTitle = productTitles[product];
-        const next = translatedTitle ? translatedTitle + (root.getAttribute('data-product-title-suffix') ?? '') : original;
+        const next = translatedTitle
+          ? root instanceof HTMLTitleElement ? translatedTitle + ' | ' + translated('EastMallBuy Spreadsheet') : translatedTitle
+          : original;
         if (isImage && root.alt !== next) root.alt = next;
         if (!isImage && root.textContent !== next) root.textContent = next;
         return;
@@ -77,28 +128,16 @@ import {languages} from '../lib/languages.mjs';
       if (root instanceof HTMLOptionElement && root.dataset.searchExample) {
         root.value = translated(root.dataset.searchExample);
       }
-      for (const name of attributes) {
-        const value = root.getAttribute(name);
-        if (!value?.trim()) continue;
-        // Remember the visible English label alongside the translated attribute.
-        const originalName = 'data-source-' + name;
-        const original = root.getAttribute(originalName) ?? value;
-        const replacement = translated(original.trim());
-        if (replacement !== value) {
-          root.setAttribute(originalName, original);
-          root.setAttribute(name, replacement);
-        }
-      }
+      for (const name of attributes) translateAttribute(root, name);
     }
     if (root instanceof Text) {
       if (root.parentElement?.closest(ignored)) return;
-      const original = textOriginals.get(root) ?? root.data;
-      if (!original.trim()) return;
-      const next = original.replace(/\S(?:[\s\S]*\S)?/, (trimmed) => translated(trimmed.replace(/\s+/g, ' ')));
-      if (next !== root.data) {
-        textOriginals.set(root, original);
-        root.data = next;
-      }
+      const state = textOriginals.get(root);
+      const source = state?.rendered === root.data ? state.source : root.data;
+      if (!source.trim()) return;
+      const next = source.replace(/\S(?:[\s\S]*\S)?/, (trimmed) => translated(trimmed.replace(/\s+/g, ' ')));
+      textOriginals.set(root, {source, rendered: next});
+      if (next !== root.data) root.data = next;
     }
     for (const child of root.childNodes) apply(child);
   }
@@ -107,10 +146,7 @@ import {languages} from '../lib/languages.mjs';
     const id = ++requestId;
     try {
       const [next, titles] = await Promise.all([
-        code === 'en' ? {} : fetch('/data/languages/' + encodeURIComponent(code) + '.json').then((response) => {
-          if (!response.ok) throw new Error('Translation unavailable');
-          return response.json();
-        }),
+        loadDictionary(code),
         loadProductTitles(code),
       ]);
       if (id !== requestId) return;
@@ -126,6 +162,7 @@ import {languages} from '../lib/languages.mjs';
       }
       status.textContent = '';
       apply(document.querySelector('title')!);
+      translateDescription();
       apply(document.body);
       try { localStorage.setItem(languageStorageKey, code); } catch {}
       window.dispatchEvent(new Event('eastmallbuy-language-change'));
@@ -139,9 +176,16 @@ import {languages} from '../lib/languages.mjs';
   new MutationObserver((changes) => {
     if (active === 'en') return;
     for (const change of changes) {
-      for (const node of change.addedNodes) apply(node);
+      if (change.type === 'attributes') {
+        const element = change.target as Element;
+        if (!element.closest(ignored)) translateAttribute(element, change.attributeName!);
+      } else if (change.type === 'characterData') {
+        apply(change.target);
+      } else {
+        for (const node of change.addedNodes) apply(node);
+      }
     }
-  }).observe(document.body, {childList: true, subtree: true});
+  }).observe(document.body, {childList: true, characterData: true, subtree: true, attributeFilter: attributes});
 
   for (const button of buttons) {
     button.addEventListener('click', () => {

@@ -15,13 +15,13 @@ async function requestPrice(id) {
     const response = await fetch('/api/main-price?' + new URLSearchParams({id}), {
       signal: AbortSignal.timeout(9500),
     });
-    if (!response.ok) {
-      const seconds = Number(response.headers.get('Retry-After'));
-      if (seconds > 0) retryAt = Math.max(retryAt, Date.now() + seconds * 1000);
-      return null;
-    }
+    const seconds = Number(response.headers.get('Retry-After'));
+    if (seconds > 0) retryAt = Math.max(retryAt, Date.now() + seconds * 1000);
+    if (!response.ok) return null;
     const quote = await response.json();
-    return quote.id === id && Number.isFinite(quote.yuan) && quote.yuan > 0 ? quote.yuan : null;
+    if (quote.id !== id || !Number.isFinite(quote.yuan) || quote.yuan <= 0) return null;
+    // The page already has the build snapshot. Preserve a newer quote after an upstream outage.
+    return quote.source === 'catalog-snapshot' ? null : quote.yuan;
   } catch {
     return null;
   }

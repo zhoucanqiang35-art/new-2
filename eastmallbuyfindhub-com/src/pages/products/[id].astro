@@ -45,7 +45,7 @@ const referencePhotos = galleryPreview.slice(0, 4);
 const sourceUrl = new URL(product.sourcePath, sourceOrigin).href;
 const description = product.name + ' on the EastMallBuy spreadsheet. Compare seller photos, reference price and ordering options for Weidian item ' + id + '.';
 ---
-<Layout title={product.name + ' | EastMallBuy Spreadsheet'} description={description} productId={id}>
+<Layout title={product.name + ' | EastMallBuy Spreadsheet'} description={description} productId={id} productTitle={product.name}>
   <section class="wrap page">
     <a href={categoryUrl}>Browse {category}</a>
     <div id="product-detail" data-item={id} data-listing={JSON.stringify({product, photos, purchaseMedia})}>
@@ -77,12 +77,12 @@ const description = product.name + ' on the EastMallBuy spreadsheet. Compare sel
           <section class="detail-options" aria-labelledby="listing-photo-options" data-variant-photos>
             <div class="media-heading">
               <h2 id="listing-photo-options">Color and style</h2>
-              <span class="detail-photo-count" translate="no"></span>
+              <span class="detail-photo-count"></span>
             </div>
             <p class="variant-status" role="status" hidden={styles.length > 0}>Open the purchase listing to check available colors and styles.</p>
             <div class="detail-photo-options" role="group" aria-labelledby="listing-photo-options" hidden={styles.length === 0}>
               {styles.map(({photo, label}) => (
-                <a href={photo} aria-label={label} title={label} target="_blank" rel="noopener" translate="no">
+                <a href={photo} aria-label={label} title={label} target="_blank" rel="noopener">
                   <img src={productThumbnail(photo)} width="74" height="74" alt="" loading="lazy" fetchpriority="low" decoding="async" />
                 </a>
               ))}

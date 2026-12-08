@@ -25,7 +25,7 @@ async function downloadIndex(compressed) {
     transform(chunk, controller) {
       loaded += chunk.byteLength;
       const mb = (loaded / 1e6).toFixed(1);
-      progress.textContent = total > 0 ? mb + ' / ' + (total / 1e6).toFixed(1) + ' MB' : mb + ' MB';
+      progress.textContent = total > 0 ? mb + ' MB of ' + (total / 1e6).toFixed(1) + ' MB' : mb + ' MB';
       controller.enqueue(chunk);
     },
   }));
