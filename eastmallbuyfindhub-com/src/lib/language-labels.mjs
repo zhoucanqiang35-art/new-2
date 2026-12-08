@@ -76,6 +76,7 @@ export function navigationLabels(code) {
     ...Object.fromEntries(labels.map((label, index) => [label, row[index]])),
     'The Findspreadsheet catalog': catalogKicker[code],
     'WEIDIAN PRODUCT DIRECTORY': catalogKicker[code],
+    'EastMallBuy Spreadsheet': code === 'zh-Hans' ? 'EastMallBuy 电子表格' : 'EastMallBuy · ' + row[2],
     'Featured finds': row[7],
     'Shop by category': row[1],
     'All categories': row[1],
