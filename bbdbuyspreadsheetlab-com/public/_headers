@@ -1,2 +1,5 @@
-/*
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:deployment.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow

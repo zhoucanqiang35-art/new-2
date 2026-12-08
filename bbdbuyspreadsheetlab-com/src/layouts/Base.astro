@@ -3,8 +3,9 @@ import { Camera, Menu, Search } from "lucide-astro";
 import Preferences from '../components/Preferences.astro';
 import { join, source } from '../lib/shared.js';
 import '../site.css';
-const { title = 'BBDBuy Spreadsheet | Product Finds, QC Photos & Image Search', description = 'Browse BBDBuy finds, compare prices, look up photos and open the original Weidian item on BBDBuy.' } = Astro.props;
+const { title = 'BBDBuy Spreadsheet | Product Finds, QC Photos & Image Search', description = 'Browse BBDBuy finds, compare prices, look up photos and open the original Weidian item on BBDBuy.', noindex = false } = Astro.props;
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
 const isHome = path === '/';
 const links = [['Home','/'],['Spreadsheet','/products/'],['Image Search','/image-search/'],['Buying Guide','/how-to-buy/'],['FAQ','/faq/']];
 ---
@@ -13,7 +14,7 @@ const links = [['Home','/'],['Spreadsheet','/products/'],['Image Search','/image
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex, nofollow" />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
   <meta name="description" content={description} />
   <link rel="icon" href="/media/bbdbuy-favicon.ico" />
   <title>{title}</title>
