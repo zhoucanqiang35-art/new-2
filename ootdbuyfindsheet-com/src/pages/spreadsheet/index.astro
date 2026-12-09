@@ -1,7 +1,10 @@
 ---
 import { searchHint } from '../../lib/languages.mjs';
 import Layout from '../../layouts/Layout.astro';
-import { categories } from '../../lib/settings.mjs';
+import { catalog } from '../../lib/categories-at-build.mjs';
+import { categories, coverUrl, itemUrl, priceLabel, productCategory } from '../../lib/settings.mjs';
+const pageSize = 24;
+const firstPage = catalog.slice(0, pageSize);
 ---
 <Layout title="Browse the Ootdbuy Spreadsheet | Ootdbuy Findsheet">
   <section class="wrap tool-page">
@@ -14,8 +17,17 @@ import { categories } from '../../lib/settings.mjs';
       <label>Sort by<select name="sort"><option value="">Newest in catalog</option><option value="price-up">Price low to high</option><option value="price-down">Price high to low</option></select></label>
       <button class="button primary">Apply filters</button>
     </form>
-    <p class="status" id="catalog-status" role="status">Loading saved finds…</p>
-    <div class="product-grid" id="catalog-grid"></div>
+    <p class="status" id="catalog-status" role="status">{catalog.length.toLocaleString('en-US')} finds</p>
+    <div class="product-grid" id="catalog-grid" data-page-size={pageSize}>
+      {firstPage.map((product) => <a class="product-card" href={itemUrl(product.weidianId)}>
+        <div class="product-media"><img src={coverUrl(product)} alt={product.name} loading="lazy"></div>
+        <div class="product-info">
+          <span class="eyebrow">{categories[productCategory(product)] ?? 'Other finds'}</span>
+          <strong translate="no">{product.name}</strong>
+          <span class="price" data-price-cny={product.price ?? ''}>{priceLabel(product.price)}</span>
+        </div>
+      </a>)}
+    </div>
     <nav class="pagination" id="catalog-pages" aria-label="Product pages"></nav>
   </section>
 </Layout>
@@ -27,9 +39,9 @@ import { categories } from '../../lib/settings.mjs';
   const query = (params.get('q') || '').trim();
   const category = params.get('category');
   const sort = params.get('sort');
-  const pageSize = 24;
   const status = document.querySelector('#catalog-status');
   const result = document.querySelector('#catalog-grid');
+  const pageSize = Number(result.dataset.pageSize);
   const navigation = document.querySelector('#catalog-pages');
   const input = form.querySelector('[name=q]');
   input.value = query;
@@ -69,6 +81,6 @@ import { categories } from '../../lib/settings.mjs';
     if (page > 1) navigation.append(pageLink(page - 1,'Previous page'));
     if (page < pageCount) navigation.append(pageLink(page + 1,'Next page'));
   } catch {
-    status.textContent = 'The saved catalog could not be loaded. Refresh to try again.';
+    status.textContent = 'Showing the first page. The full catalog could not load. Refresh to try again.';
   }
 </script>

@@ -15,7 +15,7 @@ const next = document.querySelector('#next');
 const pageLabel = document.querySelector('#page-label');
 const viewControl = document.querySelector('#directory-view');
 const viewButtons = [...viewControl.querySelectorAll('button')];
-const pageSize = 24;
+const pageSize = Number(results.dataset.pageSize);
 let catalog = [];
 let page = 1;
 let view = 'grid';
@@ -122,4 +122,4 @@ readJson('/data/catalog.json').then((data) => {
   prev.addEventListener('click', () => { page -= 1; render(true); status.scrollIntoView({block: 'center'}); });
   next.addEventListener('click', () => { page += 1; render(true); status.scrollIntoView({block: 'center'}); });
   window.addEventListener('popstate', () => { fromUrl(); render(); });
-}).catch(() => { status.textContent = 'The saved directory could not load. Reload the page to try again.'; });
+}).catch(() => { status.textContent = 'Showing the first page. The full directory could not load. Reload the page to try again.'; });

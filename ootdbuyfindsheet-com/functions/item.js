@@ -9,5 +9,6 @@ export async function onRequest({ request, env, next }) {
   url.pathname = itemUrl(id);
   url.searchParams.delete('id');
   const asset = await env.ASSETS.fetch(new URL(url.pathname, url), { method: 'HEAD', redirect: 'manual' });
+  if (url.hostname === 'www.ootdbuyfindsheet.com') url.hostname = 'ootdbuyfindsheet.com';
   return asset.ok ? Response.redirect(url, 301) : next();
 }
