@@ -1,6 +1,6 @@
 ---
 import Layout from './Layout.astro';
-import {categoryLabel, originalUrl, productImage, purchaseUrl} from '../lib/catalog.mjs';
+import {categoryLabel, categoryPath, originalUrl, productImage, purchaseUrl} from '../lib/catalog.mjs';
 import {priceFor} from '../lib/shopping.mjs';
 
 const {product} = Astro.props;
@@ -23,7 +23,7 @@ const estimate = product && priceFor(product.price);
           </div>
           <div class="listing-purchase">
             <header class="listing-title">
-              <a href={'/spreadsheet/?category=' + encodeURIComponent(product.category)}>{categoryLabel(product.category)}</a>
+              <a href={categoryPath(product.category)}>{categoryLabel(product.category)}</a>
               <h1 translate="no">{product.name}</h1>
               <p>Weidian item {product.weidianId}</p>
             </header>

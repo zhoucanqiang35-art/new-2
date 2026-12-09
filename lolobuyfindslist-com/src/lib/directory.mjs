@@ -1,21 +1,24 @@
 import qcIndex from '../../public/data/qc-featured.json';
 import {readJson, card, element, referencePrice} from './browser.mjs';
-import {categoryLabel, parseId, productImage, productUrl} from './catalog.mjs';
+import {categoryLabel, collectionPagePath, parseId, productImage, productUrl} from './catalog.mjs';
 
 const form = document.querySelector('#filters');
 const query = document.querySelector('#query');
 const category = document.querySelector('#category');
 const sort = document.querySelector('#sort');
 const qcOnly = document.querySelector('#qc-only');
+const heading = document.querySelector('#catalog-heading');
 const status = document.querySelector('#catalog-status');
 const results = document.querySelector('#catalog-results');
 const pagination = document.querySelector('#pagination');
+const linkedPagination = document.querySelector('#catalog-link-pages');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
 const pageLabel = document.querySelector('#page-label');
 const viewControl = document.querySelector('#directory-view');
 const viewButtons = [...viewControl.querySelectorAll('button')];
 const pageSize = Number(results.dataset.pageSize);
+const staticPage = Number(results.dataset.staticPage);
 let catalog = [];
 let page = 1;
 let view = 'grid';
@@ -26,7 +29,8 @@ function fromUrl() {
   category.value = params.get('category') ?? '';
   sort.value = params.get('sort') ?? 'latest';
   if (!sort.value) sort.value = 'latest';
-  page = Math.max(1, Number.parseInt(params.get('page'), 10) || 1);
+  const pathPage = location.pathname.match(/^\/spreadsheet\/page\/(\d+)\/$/)?.[1];
+  page = Math.max(1, Number.parseInt(params.get('page') ?? pathPage, 10) || 1);
   view = params.get('view') === 'table' ? 'table' : 'grid';
   qcOnly.checked = params.get('qc') === '1';
 }
@@ -84,7 +88,10 @@ function render(updateUrl = false) {
   results.replaceChildren(...(!items.length ? [] : view === 'grid' ? items.map((item) => card(item, undefined, hasQc(item))) : [listingTable(items)]));
   for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.view === view));
   status.textContent = matches.length ? matches.length.toLocaleString('en') + (matches.length === 1 ? ' listing' : ' listings') : 'No matching listings. Try another search or category.';
-  pagination.hidden = pages === 1;
+  const filtered = Boolean(term || category.value || qcOnly.checked || sort.value !== 'latest' || view !== 'grid');
+  const pageSuffix = !filtered && page > 1 ? ' – Page ' + page : '';
+  heading.textContent = 'LoloBuy Spreadsheet' + pageSuffix;
+  document.title = pageSuffix ? heading.textContent + ' | Browse and Search' : 'LoloBuy Product Spreadsheet | Browse and Search';
   pageLabel.textContent = 'Page ' + page + ' of ' + pages;
   prev.disabled = page === 1;
   next.disabled = page >= pages;
@@ -95,10 +102,14 @@ function render(updateUrl = false) {
     if (sort.value !== 'latest') params.set('sort', sort.value);
     if (view === 'table') params.set('view', view);
     if (qcOnly.checked) params.set('qc', '1');
-    if (page > 1) params.set('page', String(page));
+    if (filtered && page > 1) params.set('page', String(page));
     const search = params.size ? '?' + params : '';
-    if (search !== location.search) history.pushState(null, '', location.pathname + search);
+    const pathname = collectionPagePath('/spreadsheet/', filtered ? 1 : page);
+    if (pathname !== location.pathname || search !== location.search) history.pushState(null, '', pathname + search);
   }
+  const useLinkedPages = Boolean(linkedPagination && !filtered && page === staticPage && !location.search);
+  if (linkedPagination) linkedPagination.hidden = !useLinkedPages;
+  pagination.hidden = pages === 1 || useLinkedPages;
 }
 
 function reset() { page = 1; render(true); }

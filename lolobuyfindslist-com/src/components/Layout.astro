@@ -5,13 +5,13 @@ import LanguagePicker from './LanguagePicker.astro';
 import ShoppingMenu from './ShoppingMenu.astro';
 import {registrationUrl} from '../lib/catalog.mjs';
 import {indexablePaths, productionBuild, publicOrigin} from '../lib/production-seo.mjs';
-const {title, description = 'Browse Weidian listings for LoloBuy and check available warehouse QC photos.', page = '', indexableProduct = false} = Astro.props;
+const {title, description = 'Browse Weidian listings for LoloBuy and check available warehouse QC photos.', page = '', indexableProduct = false, indexableDirectory = false} = Astro.props;
 const links = [
   ['/spreadsheet/', 'Spreadsheet', 'sheet'], ['/categories/', 'Categories', 'categories'],
   ['/image-search/', 'Photo search', 'image'],
   ['/guides/how-to-buy/', 'Buying guide', 'guide'], ['/faq/', 'FAQ', 'faq'],
 ];
-const indexable = productionBuild && (indexableProduct || indexablePaths.includes(Astro.url.pathname));
+const indexable = productionBuild && (indexableProduct || indexableDirectory || indexablePaths.includes(Astro.url.pathname));
 const analyticsId = 'G-FZ8D1KV9T3';
 const analyticsHost = new URL(publicOrigin).hostname;
 const schemaUrl = indexable ? new URL(Astro.url.pathname, publicOrigin) : null;

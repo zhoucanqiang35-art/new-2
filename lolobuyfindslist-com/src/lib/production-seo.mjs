@@ -5,8 +5,6 @@ export const indexablePaths = [
   '/',
   '/spreadsheet/',
   '/categories/',
-  '/categories/shoes/',
-  '/categories/hoodies-sweaters/',
   '/qc/',
   '/image-search/',
   '/guides/how-to-buy/',

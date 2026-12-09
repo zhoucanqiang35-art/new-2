@@ -1,0 +1,11 @@
+---
+import CategoryListings from '../../../../components/CategoryListings.astro';
+import {collections, followingPages} from '../../../../lib/catalog-pages.mjs';
+
+export function getStaticPaths() {
+  return collections.flatMap((collection) => followingPages(collection.items).map((page) => ({
+    params: {key: collection.slug, page: String(page)}, props: {collection, page},
+  })));
+}
+---
+<CategoryListings collection={Astro.props.collection} page={Astro.props.page} />

@@ -1,5 +1,5 @@
 import {element, external, getQcRecord, photoGrid, readJson, referencePrice} from './browser.mjs';
-import {categoryLabel, originalUrl, parseId, productImage, sourceOrigin} from './catalog.mjs';
+import {categoryLabel, categoryPath, originalUrl, parseId, productImage, sourceOrigin} from './catalog.mjs';
 import { mainReferencePrice } from './main-reference-price.mjs';
 import {agents, priceFor, purchaseFor, savedItems, shoppingOptions, toggleSaved} from './shopping.mjs';
 import {loadProductOptions, showProductOptions} from './product-options.mjs';
@@ -190,9 +190,8 @@ function render(product, photos) {
   const options = element('div', {className: 'listing-options', textContent: 'Loading listing options…'});
   const galleryPanel = detailPhotos(product);
   const media = gallery(product, photos, galleryPanel.showListing);
-  const categoryPath = '/spreadsheet/?category=' + encodeURIComponent(product.category);
   const title = element('header', {className: 'listing-title'}, [
-    element('a', {textContent: categoryLabel(product.category), href: categoryPath}),
+    element('a', {textContent: categoryLabel(product.category), href: categoryPath(product.category)}),
     element('h1', {textContent: product.name, translate: false}),
     element('p', {textContent: 'Weidian item ' + id}),
   ]);

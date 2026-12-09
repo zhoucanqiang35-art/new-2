@@ -6,9 +6,9 @@ import BuyingFaq from '../components/BuyingFaq.astro';
 import IllustratedGuide from '../components/IllustratedGuide.astro';
 import ConveyorMotion from '../components/ConveyorMotion.astro';
 import {categoryEntries} from '../lib/categories.mjs';
-import {productUrl} from '../lib/catalog.mjs';
+import {categoryPath, productUrl} from '../lib/catalog.mjs';
 import {freightUrl} from '../lib/buying-help.mjs';
-import {buyerCategories, qcPhotos, qcProducts} from '../lib/buyer-catalog.mjs';
+import {qcPhotos, qcProducts} from '../lib/buyer-catalog.mjs';
 import catalog from '../../public/data/catalog.json';
 
 const categoryTiles = [
@@ -20,7 +20,6 @@ const featured = [...new Map(
   [...qcProducts, ...selection.map(id => catalog.find(item => item.id === id)!)].map(product => [product.weidianId, product])
 ).values()].slice(0, selection.length);
 const sample = '7321418559';
-const categoryPath = (key: string) => buyerCategories[key]?.path ?? '/spreadsheet/?category=' + encodeURIComponent(key);
 ---
 <Layout title="LoloBuy Spreadsheet | Weidian Finds and Warehouse QC" description="Browse the LoloBuy Findslist. Search Weidian products, compare available seller and warehouse QC photos, and open the item on LoloBuy." page="home">
   <section class="edit-cover" aria-labelledby="home-title">

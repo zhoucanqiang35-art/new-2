@@ -1,0 +1,9 @@
+---
+import {collectionPagePath} from '../lib/catalog.mjs';
+const {base, page, total, id} = Astro.props;
+---
+{total > 1 && <nav class="pagination" aria-label="Browse listing pages" id={id}>
+  {page > 1 && <a class="button outline" href={collectionPagePath(base, page - 1)}>Previous page</a>}
+  <span>Page {page} of {total}</span>
+  {page < total && <a class="button outline" href={collectionPagePath(base, page + 1)}>Next page</a>}
+</nav>}

@@ -1,0 +1,51 @@
+---
+import Layout from './Layout.astro';
+import CatalogCards from './CatalogCards.astro';
+import CatalogPagination from './CatalogPagination.astro';
+import {qcPhotos} from '../lib/buyer-catalog.mjs';
+import {categoryGuides} from '../lib/category-guides.mjs';
+import {collectionItems, numberOfPages} from '../lib/catalog-pages.mjs';
+
+const {collection, page = 1} = Astro.props;
+const {key, name, path, editorial, items} = collection;
+const guide = categoryGuides[key];
+const title = (editorial?.title ?? `LoloBuy ${name} Spreadsheet`) + (page > 1 ? ' – Page ' + page : '');
+const description = (editorial?.description ?? guide.intro) + (page > 1 ? ` Page ${page} of matching items.` : '');
+const hasQc = items.some(({weidianId}) => qcPhotos[weidianId]?.images?.length);
+const directoryUrl = '/spreadsheet/?category=' + encodeURIComponent(key);
+---
+<Layout {title} {description} page="categories" indexableDirectory>
+  <section class="wrap page">
+    <a href="/categories/">All category guides</a>
+    <h1>{title}</h1>
+    {page === 1 ? <p class="lead">{guide.intro}</p> : <p><a href={path}>Back to {name} overview</a></p>}
+    <div class="actions">
+      <a class="button dark" href={directoryUrl}>Search and filter {name}</a>
+      {hasQc && <a class="button outline" href={directoryUrl + '&qc=1'}>Finds with QC Photos</a>}
+      <a href="/qc/">Look up QC by item ID</a>
+      {key === 'shoes' && page === 1 && <a href="#shoe-size-check">Compare shoe sizes</a>}
+    </div>
+    <section class="edit-section" aria-labelledby="category-finds">
+      <div class="section-title"><h2 id="category-finds">{name} listings</h2></div>
+      <div class="product-grid buyer-product-grid">
+        <CatalogCards items={collectionItems(items, page)} />
+      </div>
+      <CatalogPagination base={path} {page} total={numberOfPages(items)} />
+      {page === 1 && !hasQc && <p class="lead">Compare seller photos or use a Weidian item ID to look for warehouse QC.</p>}
+    </section>
+    {page === 1 && <section class="edit-section qc-reading" aria-labelledby="category-qc">
+      <h2 id="category-qc">What to check before ordering</h2>
+      <div class="qc-reading-grid">
+        <article id={key === 'shoes' ? 'shoe-size-check' : undefined}>
+          <h3>Size and measurements</h3><p>{guide.fit}</p>
+          {key === 'shoes' && <ul>
+            <li>Measure both feet while standing. Use the longer foot in centimetres.</li>
+            <li>Compare foot length with the seller’s foot-length column. If the seller lists insole length, compare it with the insole of a pair that fits.</li>
+            <li>Confirm both size labels in QC photos. Ask for an insole measurement when the seller’s chart leaves you between sizes.</li>
+          </ul>}
+        </article>
+        <article><h3>Warehouse QC</h3><p>{guide.photos}</p></article>
+      </div>
+    </section>}
+  </section>
+</Layout>

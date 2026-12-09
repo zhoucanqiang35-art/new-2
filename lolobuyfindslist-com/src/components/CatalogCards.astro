@@ -1,0 +1,6 @@
+---
+import Card from './Card.astro';
+import {qcPhotos} from '../lib/buyer-catalog.mjs';
+const {items} = Astro.props;
+---
+{items.map((product) => <Card {product} hasQc={Boolean(qcPhotos[product.weidianId]?.images?.length)} />)}

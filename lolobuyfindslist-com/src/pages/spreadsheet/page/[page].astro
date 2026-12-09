@@ -1,0 +1,9 @@
+---
+import CatalogDirectory from '../../../components/CatalogDirectory.astro';
+import {followingPages, listings} from '../../../lib/catalog-pages.mjs';
+
+export function getStaticPaths() {
+  return followingPages(listings).map((page) => ({params: {page: String(page)}, props: {page}}));
+}
+---
+<CatalogDirectory page={Astro.props.page} />

@@ -3,7 +3,7 @@ import Layout from '../components/Layout.astro';
 import catalog from '../../public/data/catalog.json';
 import {categoryEntries} from '../lib/categories.mjs';
 import {categoryGuides} from '../lib/category-guides.mjs';
-import {buyerCategories} from '../lib/buyer-catalog.mjs';
+import {categoryPath} from '../lib/catalog.mjs';
 
 const number = new Intl.NumberFormat('en-US');
 const entries = categoryEntries.map(({key, name, count}) => {
@@ -32,9 +32,8 @@ const entries = categoryEntries.map(({key, name, count}) => {
         <article class="category-guide" id={anchor} aria-labelledby={anchor + '-heading'}>
           <div class="category-guide-visual">
             <img src={'/assets/category-guides/' + key + '.webp'} alt="" width="356" height="356" loading="lazy" />
-            <span>{number.format(count)} listings in the preview</span>
-            <a class="button dark" href={href}>Browse {name}</a>
-            {buyerCategories[key] && <a href={buyerCategories[key].path}>{buyerCategories[key].title}</a>}
+            <span>{number.format(count)} listings</span>
+            <a class="button dark" href={categoryPath(key)}>Browse {name}</a>
           </div>
           <div class="category-guide-copy">
             <h2 id={anchor + '-heading'}>{name}</h2>
