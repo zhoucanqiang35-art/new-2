@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { officialGuide, demo, estimate, tracking, signup, guide, faq, topics, checks } from './editorial.mjs';
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
+const featuredProducts = JSON.parse(readFileSync(new URL('../functions/_lib/catalog-index.json', import.meta.url), 'utf8'));
 const siteOrigin = 'https://superbuyfindsheet.com';
 const analyticsId = 'G-EZW91KL0CY';
 const bingVerification = 'E34A6C20A8A058592D1DC4B20523F6CB';
@@ -46,7 +47,8 @@ const t = s => `<span data-i18n="${escape(s)}">${escape(s)}</span>`;
 const icon = n => `<span data-icon="${n}" aria-hidden="true"></span>`;
 const from = p => `https://weidian.com/item.html?itemID=${p.weidianId}`;
 const purchase = p => 'https://www.superbuy.com/en/page/buy/?'+new URLSearchParams({nTag:'Home-search',from:'search-input',url:from(p),partnercode:'ES7pVI'});
-const detail = id => `/product/?id=${id}`;
+const productPage = id => '/products/' + id + '/';
+const detail = id => Object.hasOwn(featuredProducts, id) ? productPage(id) : `/product/?id=${id}`;
 const external = (url, label, sponsored=false) => `<a class="btn ${sponsored?'primary':'outline'}" href="${escape(url)}" target="_blank" rel="${sponsored?'sponsored noopener':'noopener'}">${t(label)}</a>`;
 const itemsCount = new Intl.NumberFormat('en-US').format(records.length);
 
@@ -194,7 +196,12 @@ page({path:'index.html',indexable:true,title:'Superbuy Spreadsheet – Weidian F
   ${section('product-details',detailIntroHeading,productIntroContent(),'/products/','View all products')}
   ${section('guide',guidesTitle,homeGuide(),'/guide/','Open buying guide')}
   ${section('faq',faqTitle,faqContent(),'/faq/','See all FAQs')}</div>`});
-page({path:'spreadsheet/index.html',indexable:true,title:'Superbuy Finds – Weidian Product Catalog',description:'Browse Weidian sneakers, hoodies, jackets, jerseys and more. Filter by category, search by product name or Weidian ID, and compare reference prices.',active:'/spreadsheet/',kind:'catalog',body:catalog()});
+const featuredProductLinks = '<section class="home-section" aria-labelledby="featured-listings">'
+  + '<h2 id="featured-listings">Selected product listings</h2><ul class="directory">'
+  + Object.entries(featuredProducts).map(([id, item]) =>
+    `<li><a href="${productPage(id)}" translate="no">${escape(item.name)}</a></li>`
+  ).join('') + '</ul></section>';
+page({path:'spreadsheet/index.html',indexable:true,title:'Superbuy Finds – Weidian Product Catalog',description:'Browse Weidian sneakers, hoodies, jackets, jerseys and more. Filter by category, search by product name or Weidian ID, and compare reference prices.',active:'/spreadsheet/',kind:'catalog',body:catalog()+featuredProductLinks});
 page({path:'products/index.html',indexable:true,title:'Superbuy Product Details',description:overviewText,active:'/products/',kind:'catalog',body:
   `<aside class="intro-panel product-index-intro"><p>${t(overviewText)}</p><a class="btn outline" href="${detail('7405460467')}">${t('Open example product')}</a></aside>${catalog({productIndex:true})}`});
 page({path:'product/index.html',title:'Superbuy Product Details',description:'Explore Weidian listing images, USD prices, category-specific checks, warehouse QC where available and Superbuy purchase links.',active:'/products/',kind:'product',body:
@@ -234,6 +241,7 @@ page({path:'404.html',title:'Page not found',description:'Return to Superbuy Fin
 const legacy=[['mesh-runner','shoes'],['heavyweight-hoodie','hoodies-sweaters'],['utility-jacket','jackets'],['straight-cargo-pants','pants-shorts'],['nylon-sling-bag','accessories'],['boxy-cotton-tee','t-shirts']];
 for(const [slug,cat] of legacy) write(`products/${slug}/index.html`,`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/spreadsheet/?category=${cat}"><title>Browse real product listings</title><a href="/spreadsheet/?category=${cat}">Browse this category</a></html>`);
 write('data/site-meta.json',JSON.stringify({categories,languages,spotlight,local:[...local],checks,agents,rates:rateTable.rates,ratesDate:rateTable.date,count:records.length,indexedImages:read('data/visual-photos.json').length}));
+sitemapUrls.push(...Object.keys(featuredProducts).map(id => siteOrigin + productPage(id)));
 write('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls.map(url=>`  <url><loc>${escape(url)}</loc></url>`).join('\n')}
