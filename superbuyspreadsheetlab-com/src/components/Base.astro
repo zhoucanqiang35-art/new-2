@@ -24,6 +24,19 @@ const nav = [
     <meta property="og:description" content={description} />
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
     <title data-item-name={itemName}>{title}</title>
+    <script is:inline>
+      if (['superbuyspreadsheetlab.com', 'www.superbuyspreadsheetlab.com'].includes(location.hostname)) {
+        const measurementId = 'G-H7Q4JZ6N86';
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', measurementId);
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+        document.head.append(tag);
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
