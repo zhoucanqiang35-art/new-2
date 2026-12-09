@@ -1,5 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import CategoryNav from '../../components/CategoryNav.astro';
+import Detail from '../../components/CatalogProduct.astro';
 ---
-<Base title="Product details — OopBuy Findsheet"><main class="wrap page product-page"><div class="overline" data-i18n="browse_categories">BROWSE ALL CATEGORIES</div><CategoryNav/><a class="more" href="/finds/" data-i18n="back_finds">← Back to products</a><section id="product" aria-live="polite"><p data-i18n="loading">Loading product…</p></section></main><script is:inline type="module" src="/product.js"></script></Base>
+<Detail />

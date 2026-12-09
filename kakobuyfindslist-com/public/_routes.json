@@ -1,5 +1,9 @@
 {
   "version": 1,
-  "include": ["/api/seller-photos"],
+  "include": [
+    "/api/seller-photos",
+    "/product",
+    "/product/"
+  ],
   "exclude": []
 }

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryNav from './CategoryNav.astro';
+const {product} = Astro.props;
+const title = product ? product.name + ' | OopBuy Findsheet' : 'Product details — OopBuy Findsheet';
+const description = product ? 'Compare seller photos and OopBuy purchase options for ' + product.name + '.' : undefined;
+---
+<Base {title} {description}>
+  <main class="wrap page product-page"><div class="overline" data-i18n="browse_categories">BROWSE ALL CATEGORIES</div><CategoryNav/>
+    <a class="more" href="/finds/" data-i18n="back_finds">← Back to products</a>
+    <section id="product" aria-live="polite" data-catalog-item={product?.id}>
+      {product ? <div class="product-layout"><img src={product.image} alt={product.name} width="650" height="650" loading="eager" /><div>
+        <h1>{product.name}</h1><p>Weidian item {product.weidianId}</p>
+        {Number(product.priceUsd) > 0 && <p>${product.priceUsd} reference item price</p>}
+        <a class="btn product-buy" href={'https://oopbuy.com/product/weidian/' + product.weidianId + '?inviteCode=U68CWQBN5'}>Buy on OopBuy</a>
+      </div></div> : <p data-i18n="loading">Loading product…</p>}
+    </section>
+  </main>
+  <script is:inline type="module" src="/product.js"></script>
+</Base>

@@ -1,3 +1,6 @@
+import indexedIds from "./indexable-products.json";
+const indexed = new Set(indexedIds);
+
 export interface Product {
   id: string;
   weidianId: string;
@@ -21,7 +24,7 @@ export const highlighted = ["4502", "8648", "7357", "7652", "8477", "7953", "707
 export const featuredImage = (product: Product) => highlighted.includes(product.id) ? "/featured/" + product.id + ".webp" : product.image;
 export const categoryLabel = (key: string) => categories.find(([slug]) => slug === key)?.[1] ?? key;
 export const sourceUrl = (product: Product) => new URL(product.sourcePath, upstream).href;
-export const detailsUrl = (item: string) => "/product/?id=" + encodeURIComponent(item);
+export const detailsUrl = (item: string) => indexed.has(item) ? "/products/" + item + "/" : "/product/?id=" + encodeURIComponent(item);
 export function sellerUrl(item: string) {
   const source = new URL("https://weidian.com/item.html");
   source.searchParams.set("itemID", item);

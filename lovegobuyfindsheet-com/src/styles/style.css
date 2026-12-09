@@ -330,7 +330,7 @@ html[dir=rtl] .hero-search{padding-inline:14px 6px}
 .agent-options a{flex-direction:column;justify-content:center;text-align:center;border-radius:6px;min-height:79px;gap:7px;padding:8px 4px;font-size:13px}
 .agent-options img{width:29px;height:29px}
 .product-page-heading{margin-bottom:25px}
-.product-page-heading h1{font-size:30px;margin-bottom:8px}
+.product-page-heading .product-page-label{font-size:30px;margin-bottom:8px}
 .detail-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:0}
 .detail-copy{min-width:0;padding:0}
 .detail-copy #detail-title{font-size:clamp(25px,3vw,39px);line-height:1.1;letter-spacing:-.035em}

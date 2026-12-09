@@ -22,8 +22,9 @@ export function setupDetail() {
     }
   }
   const params = new URLSearchParams(location.search);
-  const id = itemId(params.get('id') || '');
-  const from = params.get('from') || '';
+  const landing = select('#find-detail');
+  const id = itemId(landing.dataset.item || params.get('id') || '');
+  const from = landing.dataset.source || params.get('from') || '';
   const status = select('#find-status');
   const cover = select('#find-image');
   const fullImage = select('#gallery-open');

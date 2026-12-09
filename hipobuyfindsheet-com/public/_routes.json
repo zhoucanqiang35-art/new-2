@@ -1,1 +1,9 @@
-{"version":1,"include":["/api/qc"],"exclude":[]}
+{
+  "version": 1,
+  "include": [
+    "/api/qc",
+    "/product",
+    "/product/"
+  ],
+  "exclude": []
+}

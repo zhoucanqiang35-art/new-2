@@ -3,7 +3,7 @@ import { currentShopping, agentUrl, ratesDate, formatPrice } from './shopping-da
 import { readJson, parseId, element, external, localize, ui, qcLookup, renderQc, imageLink, favoriteButton, referencePrice } from './browser-data.mjs';
 
 const target = document.getElementById('product-detail');
-const id = parseId(new URLSearchParams(location.search).get('id') ?? '');
+const id = target.dataset.item ?? parseId(new URLSearchParams(location.search).get('id') ?? '');
 
 function sellerImage(url) {
   if (typeof url !== 'string') return false;

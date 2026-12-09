@@ -1,0 +1,23 @@
+---
+import Layout from './Layout.astro';
+import Text from './Text.astro';
+import {agentUrl, defaultAgent, formatPrice} from '../lib/shopping-data.mjs';
+const { product } = Astro.props;
+const title = product ? product.name + ' | Hipobuy Findsheet' : 'Product Details | Hipobuy Findsheet';
+const description = product ? 'Review seller photos and available warehouse QC for ' + product.name + '.' : undefined;
+---
+<Layout {title} {description} page="spreadsheet">
+  <section class="container product-shell">
+    <p class="crumb"><Text as="a" id="spreadsheet" href="/spreadsheet/" /> / <Text id="productDetails" /></p>
+    <div id="product-detail" aria-live="polite" data-item={product?.weidianId}>
+      {product ? <div class="detail-grid"><img src={product.image} alt={product.name} width="720" height="630" /><div>
+        <h1>{product.name}</h1><p>Weidian item {product.weidianId}</p>
+        {Number(product.price) > 0 && <p>{formatPrice(product.price, 'USD')} reference item price</p>}
+        <a class="button button-orange" href={agentUrl(defaultAgent, product.weidianId, product.sourcePath)} target="_blank" rel="sponsored noopener">Buy on Hipobuy</a>
+      </div></div> : <Text as="p" id="loadingProduct" />}
+    </div>
+  </section>
+</Layout>
+<script>
+  import '../lib/detail.mjs';
+</script>

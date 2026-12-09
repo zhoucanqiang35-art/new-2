@@ -1,5 +1,10 @@
 {
   "version": 1,
-  "include": ["/api/qc"],
+  "include": [
+    "/api/qc",
+    "/product",
+    "/product/",
+    "/products/*"
+  ],
   "exclude": []
 }

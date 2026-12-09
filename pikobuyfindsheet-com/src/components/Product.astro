@@ -1,9 +1,10 @@
 ---
+import {productRoute} from "../lib/product-route.mjs";
 import {categoryName} from '../lib/platform.mjs';
 import {productImageSource} from '../lib/product-images.mjs';
 import {formatPrice} from '../lib/shopping.mjs';
 const {product} = Astro.props;
-const target = '/finds/?' + new URLSearchParams(product.id ? {id: product.id, from: product.path} : {from: product.path});
+const target = productRoute(product.id, product.path);
 ---
 <article class="product">
   <a class="product-art" href={target}>

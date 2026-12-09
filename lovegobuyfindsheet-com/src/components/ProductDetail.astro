@@ -8,7 +8,7 @@ const serialized = JSON.stringify({product:p, pictures, warehouse}).replace(/</g
 ---
 <Layout title={p.name + " | LoveGoBuy Findsheet"} description={p.name + " — view product photographs, available seller options and warehouse QC, and compare shopping agents for Weidian item " + item + "."}>
   <div class="shell section utility product-page">
-    <div class="content-heading product-page-heading"><h1>Product details</h1><a class="inline-arrow" href="/browse/">Back to finds</a></div>
+    <div class="content-heading product-page-heading"><p class="product-page-label">Product details</p><a class="inline-arrow" href="/browse/">Back to finds</a></div>
     <p id="detail-status" class="notice" role="status" hidden></p>
     <div id="product">
       <div class="detail-grid">
@@ -21,7 +21,7 @@ const serialized = JSON.stringify({product:p, pictures, warehouse}).replace(/</g
         </div>
         <div class="detail-copy">
           <p class="kicker"><span class="dot"></span><span id="detail-category">{categoryLabel(p.category)}</span> / WEIDIAN</p>
-          <h2 id="detail-title" data-product-name={item}>{p.name}</h2>
+          <h1 id="detail-title" data-product-name={item}>{p.name}</h1>
           <p id="detail-id" class="muted">Weidian item #{item}</p>
           <p id="detail-price" data-i18n-ignore data-price-cny={p.price}>{priceLabel(p.price)}</p>
           <p class="muted">Reference price. Confirm the final price and stock on the agent listing.</p>

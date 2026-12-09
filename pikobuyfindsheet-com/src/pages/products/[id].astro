@@ -1,0 +1,16 @@
+---
+import Detail from '../../components/CatalogProduct.astro';
+import catalog from '../../data/catalog.json';
+import ids from '../../lib/indexable-products.json';
+
+export function getStaticPaths() {
+  const selected = new Set(ids);
+  const byId = new Map();
+  for (const item of catalog.items) {
+    const id = String(item.id);
+    if (selected.has(id) && !byId.has(id)) byId.set(id, item);
+  }
+  return [...byId].map(([id, product]) => ({params: {id}, props: { product } }));
+}
+---
+<Detail {...Astro.props} />

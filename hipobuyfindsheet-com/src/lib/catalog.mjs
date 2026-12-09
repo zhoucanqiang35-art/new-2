@@ -1,7 +1,9 @@
+import indexedIds from "./indexable-products.json";
+const indexed = new Set(indexedIds);
 export const registrationUrl = 'https://hipobuy.com/register?inviteCode=C6D50RQOY';
 export const sourceOrigin = 'https://findspreadsheet.com';
 export const purchaseUrl = (id) => 'https://hipobuy.com/product/weidian/' + id;
-export const productUrl = (id) => '/product/?id=' + id;
+export const productUrl = (id) => indexed.has(String(id)) ? '/products/' + id + '/' : '/product/?id=' + id;
 
 export const categories = {
   shoes: 'Shoes',

@@ -1,0 +1,13 @@
+import listings from './_lib/catalog-index.json';
+const legacy = new Map(Object.entries(listings).map(([id, item]) => [item.record, id]));
+
+export function onRequest({request, next}) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return next();
+  const url = new URL(request.url);
+  const id = url.searchParams.get('id');
+  const target = legacy.get(id);
+  if (!target) return next();
+  url.pathname = '/products/' + target + '/';
+  url.searchParams.delete('id');
+  return Response.redirect(url, 301);
+}

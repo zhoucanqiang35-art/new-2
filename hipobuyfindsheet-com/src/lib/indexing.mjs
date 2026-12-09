@@ -1,3 +1,4 @@
+import indexedIds from "./indexable-products.json";
 const origin = 'https://hipobuyfindsheet.com';
 const publicPaths = [
   '/',
@@ -7,6 +8,7 @@ const publicPaths = [
   '/qc/',
   '/image-search/',
   '/seo/',
+  ...indexedIds.map((id) => '/products/' + id + '/'),
 ];
 
 export const sitemapUrls = publicPaths.map((path) => new URL(path, origin).href);

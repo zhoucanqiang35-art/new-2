@@ -316,7 +316,7 @@ function variantGroups(specifications) {
 }
 
 async function setupProduct() {
-  const id=idFrom(params.get('id')??'');
+  const id=idFrom($('product-view').dataset.catalogItem??params.get('id')??'');
   const product=records.find(p=>p.weidianId===id)||records.find(p=>p.id===id);
   const view=$('product-view');
   if(!product){

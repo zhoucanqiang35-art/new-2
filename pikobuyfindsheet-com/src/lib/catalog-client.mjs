@@ -1,3 +1,4 @@
+import {productRoute} from "./product-route.mjs";
 import {catalogSearchTerm,rankCatalogItems,relatedCatalogItems} from './catalog-search.mjs';
 import {categoryName,sourceOrigin,mainSearch} from './platform.mjs';
 import {formatPrice} from './shopping.mjs';
@@ -17,7 +18,7 @@ export function productCard(product, photo = '') {
   const copy=element('div','product-copy');
   const link=element('a','',title);
   const meta=element('div');
-  link.href=art.href='/finds/?'+new URLSearchParams(id?{id,from:path}:{from:path});
+  link.href=art.href=productRoute(id,path);
   setProductImage(img, photo || image, 480, photo ? image : '');
   img.alt=title;
   img.loading='lazy';
@@ -81,7 +82,7 @@ export function setupCatalog() {
   }
   window.addEventListener('pagehide',()=>remember());
   grid.addEventListener('click',(event)=>{
-    if (event.target.closest?.('a[href*="/finds/"]')) remember();
+    if (event.target.closest?.('a[href*="/finds/"], a[href^="/products/"]')) remember();
   });
   const sortResults=(items,query)=>sort.value==='relevance' && (query.words.length||query.id||query.path)
     ? rankCatalogItems(items,query,true) : items.sort(order);
@@ -153,7 +154,7 @@ export function setupCatalog() {
     }
     if(id&&!results.length) {
       const link=element('a','text-link','Open item '+id);
-      link.href='/finds/?id='+id;
+      link.href=productRoute(id);
       grid.append(link);
     }
   }
