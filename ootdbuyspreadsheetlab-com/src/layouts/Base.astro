@@ -13,6 +13,22 @@ const links = [['Home','/'],['Spreadsheet','/spreadsheet/'],['Image Search','/im
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>
+    if (location.hostname === 'ootdbuyspreadsheetlab.com' || location.hostname === 'www.ootdbuyspreadsheetlab.com') {
+      const measurementId = 'G-B9V5SYBCLN';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      const page = new URL(location.href);
+      page.hash = '';
+      page.searchParams.delete('q');
+      gtag('config', measurementId, { page_location: page.href });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+    }
+  </script>
   {noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
   <meta name="description" content={description} data-product-name={productCategory} data-listing-name={productName} />
   <link rel="icon" href="/media/ootd-favicon.ico" />
