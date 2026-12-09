@@ -1,0 +1,191 @@
+---
+import Shell from '../components/Shell.astro';
+import Icon from '../components/Icon.astro';
+import coverage from '../../public/data/image-index-coverage.json';
+---
+<Shell title="iTaoBuy Image Search | iTaoBuy Spreadsheet" active="image">
+  <div class="wrap inner-page tool-page" data-translate-prose>
+    <p class="eyebrow"><span></span> Find similar product photos</p>
+    <h1 data-i18n="imageSearch">Search by image</h1>
+    <p class="page-intro">Upload a product photo to compare with the catalog, seller galleries, available styles and saved warehouse photos. The current index covers {coverage.coveredItems.toLocaleString('en-US')} products. Matching runs in your browser.</p>
+    <div class="tool-panel">
+      <form data-image-form class="image-form">
+        <label class="file-input">
+          <Icon name="camera" size={32} />
+          <strong data-i18n="upload">Upload image</strong>
+          <small>JPEG, PNG, WebP · 12 MB max</small>
+          <span class="upload-file-name" data-image-file-name hidden></span>
+          <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-i18n-aria="upload" aria-label="Upload image" required />
+        </label>
+        <button class="button button-primary" type="submit" data-i18n="findSimilar">Find similar products</button>
+      </form>
+      <div class="tool-examples"><button type="button" data-image-sample="/featured/sample-shell-jacket.jpg">Try a sample product photo</button></div>
+      <section id="image-results" class="image-result-section" aria-labelledby="image-result-status">
+        <p id="image-result-status" role="status" tabindex="-1" data-image-status></p>
+        <div class="product-grid" data-image-results></div>
+      </section>
+    </div>
+  </div>
+</Shell>
+<script>
+  import { categories, formatPrice, productPath } from '../lib/catalog.js';
+  import { localizeContent, translate } from '../lib/languages.js';
+  type Product = { id: string, name: string, category: string, image: string, price: number | null };
+  const form = document.querySelector<HTMLFormElement>('[data-image-form]')!;
+  const field = form.querySelector<HTMLInputElement>('input')!;
+  const fileName = document.querySelector<HTMLElement>('[data-image-file-name]')!;
+  const sample = document.querySelector<HTMLButtonElement>('[data-image-sample]')!;
+  const submit = form.querySelector<HTMLButtonElement>('button')!;
+  const status = document.querySelector<HTMLElement>('[data-image-status]')!;
+  const results = document.querySelector<HTMLElement>('[data-image-results]')!;
+  const resultsSection = document.querySelector<HTMLElement>('#image-results')!;
+  let activeSearch = 0;
+  let catalogPromise: Promise<[Product[], ArrayBuffer, ArrayBuffer]> | undefined;
+
+  async function loadData(): Promise<[Product[], ArrayBuffer, ArrayBuffer]> {
+    const [catalog, index, supplement] = await Promise.all([
+      fetch('/data/catalog.json'), fetch('/data/image-index.bin'), fetch('/data/image-index-supplement.bin'),
+    ]);
+    if (!catalog.ok || !index.ok || !supplement.ok) throw new Error('Index unavailable');
+    return Promise.all([catalog.json(), index.arrayBuffer(), supplement.arrayBuffer()]);
+  }
+
+  async function fingerprint(file: Blob) {
+    const image = await createImageBitmap(file);
+    let source: CanvasImageSource = image;
+    try {
+      // Reduce large photos in stages so small details do not distort the 8×8 match.
+      for (const size of [128, 64, 32, 16, 8]) {
+        if (size !== 8 && size >= Math.max(image.width, image.height)) continue;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = size;
+        const context = canvas.getContext('2d', { willReadFrequently: size === 8 })!;
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, size, size);
+        context.drawImage(source, 0, 0, size, size);
+        if (size === 8) {
+          return context.getImageData(0, 0, size, size).data.filter((_, index) => index % 4 !== 3);
+        }
+        source = canvas;
+      }
+    } finally {
+      image.close();
+    }
+    throw new Error('Photo fingerprint unavailable');
+  }
+
+  function card(product: Product) {
+    const article = document.createElement('article');
+    article.className = 'product-card';
+    const link = document.createElement('a');
+    link.className = 'product-card-link';
+    link.href = productPath(product);
+    const frame = document.createElement('div');
+    frame.className = 'product-image';
+    const image = document.createElement('img');
+    image.src = product.image;
+    image.alt = '';
+    image.width = image.height = 320;
+    image.loading = 'lazy';
+    frame.append(image);
+    const meta = document.createElement('div');
+    meta.className = 'product-meta';
+    const category = document.createElement('span');
+    category.className = 'muted small';
+    category.dataset.i18n = 'category:' + product.category;
+    category.textContent = translate(category.dataset.i18n) ?? categories.find((item) => item.id === product.category)?.label ?? '';
+    const title = document.createElement('h3');
+    title.dataset.productTitle = product.id;
+    title.dataset.translate = product.name;
+    title.title = product.name;
+    title.textContent = product.name;
+    const price = document.createElement('strong');
+    price.dataset.mainPriceId = product.id;
+    if (product.price !== null) price.dataset.usdPrice = String(product.price);
+    price.textContent = formatPrice(product.price);
+    meta.append(category, title, price);
+    link.append(frame, meta);
+    article.append(link);
+    return article;
+  }
+
+  async function search(file: Blob | Promise<Blob>) {
+    const request = ++activeSearch;
+    sample.disabled = submit.disabled = true;
+    status.textContent = 'Comparing photos…';
+    results.replaceChildren();
+    try {
+      const query = await fingerprint(await file);
+      catalogPromise ??= loadData().catch((error) => { catalogPromise = undefined; throw error; });
+      const [catalog, index, supplement] = await catalogPromise;
+      if (request !== activeSearch) return;
+      const scores = new Map<number, number>();
+      const recordSize = 194;
+      for (const buffer of [index, supplement]) {
+        const bytes = new Uint8Array(buffer);
+        if (!bytes.length || bytes.length % recordSize) throw new Error('Invalid photo index');
+        for (let offset = 0; offset < bytes.length; offset += recordSize) {
+          const id = bytes[offset] + 256 * bytes[offset + 1];
+          if (id >= catalog.length) throw new Error('Invalid catalog reference');
+          let score = 0;
+          for (let channel = 0; channel < query.length; channel++) {
+            const difference = bytes[offset + 2 + channel] - query[channel];
+            score += difference * difference;
+          }
+          if (score < (scores.get(id) ?? Infinity)) scores.set(id, score);
+        }
+      }
+      const matches = [...scores].sort((a, b) => a[1] - b[1]).slice(0, 12);
+      results.append(...matches.map(([index]) => card(catalog[index])));
+      void localizeContent(results);
+      status.textContent = 'Showing ' + matches.length + ' closest matches from the product photo index.';
+      const destination = new URL(location.href);
+      destination.hash = resultsSection.id;
+      history.replaceState(history.state, '', destination);
+      status.focus({ preventScroll: true });
+      resultsSection.scrollIntoView({ block: 'start' });
+    } catch {
+      if (request === activeSearch) {
+        status.textContent = 'The photo could not be searched. Try another image or refresh to reload the index.';
+      }
+    } finally {
+      if (request === activeSearch) sample.disabled = submit.disabled = false;
+    }
+  }
+
+  function searchSelectedPhoto() {
+    const photo = field.files?.[0];
+    if (!photo) return;
+    const types = ['image/jpeg', 'image/png', 'image/webp'];
+    const validType = types.includes(photo.type) || (!photo.type && /\.(jpe?g|png|webp)$/i.test(photo.name));
+    if (!validType || photo.size > 12 * 1024 * 1024 || !photo.size) {
+      activeSearch++;
+      sample.disabled = submit.disabled = false;
+      results.replaceChildren();
+      status.textContent = 'Choose a JPEG, PNG or WebP photo under 12 MB.';
+      return;
+    }
+    void search(photo);
+  }
+
+  field.addEventListener('change', () => {
+    fileName.textContent = field.files?.[0]?.name ?? '';
+    fileName.hidden = !fileName.textContent;
+    searchSelectedPhoto();
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    searchSelectedPhoto();
+  });
+  sample.addEventListener('click', () => {
+    void search(fetch(sample.dataset.imageSample!).then((response) => {
+      if (!response.ok) throw new Error('Sample unavailable');
+      return response.blob();
+    }));
+  });
+</script>
+
+<style>
+  .image-result-section { scroll-margin-top: 12px; }
+  .image-result-section [role="status"] { outline: none; }
+</style>

@@ -1,0 +1,76 @@
+---
+import Shell from '../components/Shell.astro';
+import Icon from '../components/Icon.astro';
+---
+<Shell title="iTaoBuy QC Finder | Weidian Warehouse Photos" description="Look up a Weidian listing by URL or item ID and browse available warehouse QC photos in iTaoBuy Spreadsheet." active="qc">
+  <div class="wrap inner-page tool-page" data-translate-prose>
+    <p class="eyebrow"><span></span> Warehouse photo lookup</p>
+    <h1 data-i18n="findQc">Find QC photos</h1>
+    <p class="page-intro">Look up a Weidian item by its ID or product link. Results come from Findspreadsheet’s warehouse photo service.</p>
+    <div class="tool-panel">
+      <form class="hero-search" data-qc-form role="search">
+        <label class="visually-hidden" for="qc-item">Weidian item ID or product link</label>
+        <Icon name="search" />
+        <input id="qc-item" name="item" type="search" placeholder="Example: 7321418559 or a product link" data-i18n-placeholder="searchHint" required />
+        <button class="button button-primary" type="submit" data-i18n="checkQc">Check QC</button>
+      </form>
+      <div class="tool-examples"><span>Try a sample</span><button type="button" data-example="7321418559">Item with QC</button><button type="button" data-example="7846358424">Item without QC</button></div>
+      <p role="status" data-qc-status></p>
+      <a class="text-link" data-qc-product hidden></a>
+      <div class="qc-grid" data-qc-results></div>
+    </div>
+  </div>
+</Shell>
+<script>
+  import { getQc, renderQcPhotos } from '../lib/qc.js';
+  import { weidianItemId } from '../lib/product-query.js';
+  const field = document.querySelector<HTMLInputElement>('#qc-item')!;
+  const form = document.querySelector<HTMLFormElement>('[data-qc-form]')!;
+  const status = document.querySelector<HTMLElement>('[data-qc-status]')!;
+  const result = document.querySelector<HTMLElement>('[data-qc-results]')!;
+  const product = document.querySelector<HTMLAnchorElement>('[data-qc-product]')!;
+  let activeCheck: AbortController | undefined;
+
+  async function check() {
+    activeCheck?.abort();
+    const request = new AbortController();
+    activeCheck = request;
+    const id = weidianItemId(field.value);
+    result.replaceChildren();
+    product.hidden = true;
+    if (!id) { status.textContent = 'Enter a Weidian item ID or a full product link.'; return; }
+    const url = new URL(location.href);
+    url.searchParams.set('item', id);
+    history.replaceState(null, '', url);
+    status.textContent = 'Checking warehouse photos…';
+    product.href = '/spreadsheet/?q=' + id;
+    product.textContent = 'Look up this product';
+    product.hidden = false;
+    let renderedPhotos = '';
+    function display(record: Awaited<ReturnType<typeof getQc>>) {
+      if (request.signal.aborted) return;
+      status.textContent = record.status === 'ready'
+        ? record.images.length + (record.snapshot ? ' saved warehouse QC photos.' : ' warehouse QC photos.')
+        : record.status === 'pending' ? 'Warehouse QC is being checked. Try again shortly.'
+        : record.snapshot ? 'The last saved check found no warehouse QC for this item.'
+        : 'Findspreadsheet returned no warehouse QC for this item.';
+      const photos = record.images.join('\n');
+      if (renderedPhotos !== photos) {
+        renderedPhotos = photos;
+        renderQcPhotos(result, record.images);
+      }
+    }
+    try {
+      display(await getQc(id, { signal: request.signal, onSnapshot: display }));
+    } catch {
+      if (!request.signal.aborted) status.textContent = 'Live warehouse QC is temporarily unavailable. Try again shortly.';
+    }
+  }
+
+  form.addEventListener('submit', (event) => { event.preventDefault(); void check(); });
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-example]')) {
+    button.addEventListener('click', () => { field.value = button.dataset.example!; void check(); });
+  }
+  const initial = new URLSearchParams(location.search).get('item');
+  if (initial) { field.value = initial; void check(); }
+</script>

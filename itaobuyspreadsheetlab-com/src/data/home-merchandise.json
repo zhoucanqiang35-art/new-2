@@ -1,0 +1,122 @@
+{
+  "categoryTiles": [
+    { "category": "shoes", "productId": "7851499668", "image": "/home-images/street-7851499668.webp" },
+    { "category": "hoodies-sweaters", "productId": "7869598344", "image": "/home-images/street-7869598344.webp" },
+    { "category": "jackets", "productId": "7857826282", "image": "/home-images/street-7857826282.webp" },
+    { "category": "accessories", "productId": "7870429544", "image": "/home-images/street-7870429544.webp" }
+  ],
+  "featured": [
+    {
+      "id": "7850745058",
+      "name": "Adidas Retro Sneakers",
+      "category": "shoes",
+      "price": 462.0,
+      "image": "/home-images/street-7850745058.webp"
+    },
+    {
+      "id": "7855700301",
+      "name": "Premium Knit Cardigan",
+      "category": "hoodies-sweaters",
+      "price": 1150.0,
+      "image": "/home-images/street-7855700301.webp"
+    },
+    {
+      "id": "7867241287",
+      "name": "Double-Buckle Messenger Bag",
+      "category": "accessories",
+      "price": 200.0,
+      "image": "/home-images/street-7867241287.webp"
+    },
+    {
+      "id": "7873320944",
+      "name": "Embroidered Cap Collection",
+      "category": "headwear",
+      "price": 74.0,
+      "image": "/home-images/street-7873320944.webp"
+    },
+    {
+      "id": "7847776547",
+      "name": "Air Jordan 3 Retro Sneakers",
+      "category": "shoes",
+      "price": 630.0,
+      "image": "/home-images/street-7847776547.webp"
+    },
+    {
+      "id": "7858613554",
+      "name": "Vintage Washed Work Jacket",
+      "category": "jackets",
+      "price": 508.0,
+      "image": "/home-images/street-7858613554.webp"
+    },
+    {
+      "id": "7869172019",
+      "name": "Light-Wash Straight-Leg Jeans",
+      "category": "pants-shorts",
+      "price": 234.0,
+      "image": "/home-images/street-7869172019.webp"
+    },
+    {
+      "id": "7870774446",
+      "name": "Foldable Shoulder Tote",
+      "category": "accessories",
+      "price": 230.0,
+      "image": "/home-images/street-7870774446.webp"
+    },
+    {
+      "id": "7846620768",
+      "name": "Hand-Painted Canvas Sneakers",
+      "category": "shoes",
+      "price": 748.0,
+      "image": "/home-images/street-7846620768.webp"
+    },
+    {
+      "id": "7849259519",
+      "name": "Essentials Fleece Hoodie",
+      "category": "hoodies-sweaters",
+      "price": 225.0,
+      "image": "/home-images/street-7849259519.webp"
+    },
+    {
+      "id": "7854693158",
+      "name": "Ralph Lauren Orange Polo Shirt",
+      "category": "t-shirts",
+      "price": 182.0,
+      "image": "/home-images/street-7854693158.webp"
+    },
+    {
+      "id": "7858400089",
+      "name": "Summer Denim Shorts",
+      "category": "pants-shorts",
+      "price": 260.0,
+      "image": "/home-images/street-7858400089.webp"
+    },
+    {
+      "id": "7847071793",
+      "name": "High-Top Canvas Sneakers",
+      "category": "shoes",
+      "price": 430.0,
+      "image": "/home-images/street-7847071793.webp"
+    },
+    {
+      "id": "7866211119",
+      "name": "Sweatshirt and Pants Set",
+      "category": "sets",
+      "price": 200.0,
+      "image": "/home-images/street-7866211119.webp"
+    },
+    {
+      "id": "7870721384",
+      "name": "Woven Tote Bag 003",
+      "category": "accessories",
+      "price": 486.0,
+      "image": "/home-images/street-7870721384.webp"
+    },
+    {
+      "id": "7866270197",
+      "name": "GAP Letter Crewneck Sweatshirt",
+      "category": "hoodies-sweaters",
+      "price": 286.0,
+      "image": "/home-images/street-7866270197.webp"
+    }
+  ]
+}

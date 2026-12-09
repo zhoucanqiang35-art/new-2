@@ -1,0 +1,21 @@
+node_modules/
+.astro/
+dist/
+/public/agent-logos/
+/public/brand/
+/public/data/catalog.json
+/public/data/image-index.bin
+/public/featured/
+/public/guide/
+/public/home-images/
+/public/product-covers/
+/public/product-thumbs/
+/public/qc-media/
+/public/seller-gallery/
+/public/sku/
+/src/data/galleries.json
+
+# Public assets restored by prebuild.
+/public/*
+!/public/_routes.json
+!/public/robots.txt

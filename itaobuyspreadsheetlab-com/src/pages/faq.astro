@@ -1,0 +1,49 @@
+---
+import Shell from '../components/Shell.astro';
+import { faqSections } from '../lib/faq.js';
+
+const official = 'https://www.itaobuy.com';
+const topicLinks = {
+  spreadsheet: [
+    ['/spreadsheet/', 'Browse the spreadsheet', '浏览商品目录'],
+    ['/image-search/', 'Open image search', '打开图片搜索'],
+  ],
+  orders: [
+    ['/guides/how-to-buy/', 'Open the buying guide', '打开购物指南'],
+    [official + '/manual-input', 'Official Fill&Buy', '官方 Fill&Buy 手工下单'],
+    [official + '/transfer', 'Official Forwarding', '官方 Forwarding 转运'],
+  ],
+  qc: [['/qc/?item=7321418559', 'Open an example QC result', '打开 QC 查询示例']],
+  shipping: [[official + '/freight-estimate', 'Official shipping estimator', '官方运费估算']],
+  support: [[official + '/help/center', 'iTaoBuy Help Center', 'iTaoBuy 官方帮助中心']],
+};
+---
+<Shell title="iTaoBuy FAQ | Weidian Orders, QC, Shipping & Returns" description="Find detailed answers about iTaoBuy Spreadsheet, Weidian links, image search, ordering, USD prices, QC photos, warehouse packing, freight estimates, tracking and returns." active="faq">
+  <article class="wrap inner-page faq-page" data-translate-prose>
+    <h1 data-translate="iTaoBuy Spreadsheet FAQ" data-translate-zh="iTaoBuy 商品目录常见问题">iTaoBuy Spreadsheet FAQ</h1>
+    <p class="page-intro" data-translate="Find the right Weidian listing, check your warehouse photos and shipping costs, and see what to do if an order or parcel needs support." data-translate-zh="从查找微店链接到下单、仓库验货、运费估算和包裹售后，按主题查看具体操作与需要核对的项目。">Find the right Weidian listing, check your warehouse photos and shipping costs, and see what to do if an order or parcel needs support.</p>
+    <nav class="article-nav" aria-label="FAQ topics">
+      {faqSections.map((section) => <a class="button" href={'#' + section.id} data-translate={section.title} data-translate-zh={section.titleZh}>{section.title}</a>)}
+    </nav>
+    {faqSections.map((section) => <section class="faq-section" id={section.id} aria-labelledby={section.id + '-heading'}>
+      <h2 id={section.id + '-heading'} data-translate={section.title} data-translate-zh={section.titleZh}>{section.title}</h2>
+      <dl>
+        {section.questions.map(({ question, questionZh, answer, answerZh }) => <div class="faq-answer">
+          <dt data-translate={question} data-translate-zh={questionZh}>{question}</dt>
+          <dd data-translate={answer} data-translate-zh={answerZh}>{answer}</dd>
+        </div>)}
+      </dl>
+      {topicLinks[section.id] && <div class="article-nav">
+        {topicLinks[section.id].map(([href, label, labelZh]) => <a class="button" href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined} data-translate={label} data-translate-zh={labelZh}>{label}</a>)}
+      </div>}
+    </section>)}
+    <section class="faq-section" aria-labelledby="official-references">
+      <h2 id="official-references" data-translate="Official references" data-translate-zh="官方参考资料">Official references</h2>
+      <p data-translate="Use the Help Center and the terms in your order or parcel for current fees, restrictions and deadlines." data-translate-zh="费用、限制和办理时限请查看官方帮助中心及你所下订单或包裹的适用条款。">Use the Help Center and the terms in your order or parcel for current fees, restrictions and deadlines.</p>
+      <div class="article-nav">
+        <a class="button" href={official + '/'} target="_blank" rel="noopener" data-translate="iTaoBuy official site" data-translate-zh="iTaoBuy 官网">iTaoBuy official site</a>
+        <a class="button" href="https://apps.apple.com/us/app/itaobuy/id6742781823" target="_blank" rel="noopener" data-translate="Official iTaoBuy app listing" data-translate-zh="iTaoBuy 官方应用介绍">Official iTaoBuy app listing</a>
+      </div>
+    </section>
+  </article>
+</Shell>

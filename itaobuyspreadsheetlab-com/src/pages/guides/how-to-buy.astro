@@ -1,0 +1,42 @@
+---
+import Shell from '../../components/Shell.astro';
+import GuideScreenshot from '../../components/GuideScreenshot.astro';
+import { guideSteps } from '../../lib/buying-guide.js';
+
+const title = 'How to buy on iTaoBuy';
+const intro = 'Start on the Spreadsheet and follow one Weidian item from the homepage search to the official iTaoBuy listing. The screenshots then walk through the order, warehouse inspection, international shipping and tracking.';
+const checklist = [
+  ['Match the seller link and item number before placing the order.', '下单前核对卖家原链接和商品编号。'],
+  ['Review the selected style, size and quantity before paying.', '付款前核对所选款式、尺码和数量。'],
+  ['Check the product and domestic delivery total first. Review international freight when you submit the parcel.', '先核对商品和国内运费总计，提交包裹时再检查国际运费。'],
+  ['Inspect your own warehouse photos before confirming shipment.', '确认国际发货前查看自己订单的仓库验货图。'],
+];
+---
+<Shell title="How to Buy on iTaoBuy | Illustrated Shopping Guide" description="A step-by-step iTaoBuy buying guide with real screenshots for Weidian product links, order payment, warehouse QC, freight estimates, parcel submission and tracking." active="guide">
+  <article class="wrap inner-page guide-page" data-translate-prose>
+    <h1 data-translate={title} data-translate-zh="iTaoBuy 购物指南">{title}</h1>
+    <p class="page-intro" data-translate={intro} data-translate-zh="用同一个微店商品，从本站首页搜索、打开详情，再跳转 iTaoBuy 官网。接下来按实拍截图查看下单、仓库验货、国际发货和物流追踪。">{intro}</p>
+    <nav class="article-nav" aria-label="Buying guide steps">
+      {guideSteps.map(({ id, title: [label, labelZh] }, index) => <a class="button" href={'#' + id}>
+        <span aria-hidden="true">{index + 1}. </span><span data-translate={label} data-translate-zh={labelZh}>{label}</span>
+      </a>)}
+    </nav>
+    {guideSteps.map((step, index) => <section class="guide-section" id={step.id} aria-labelledby={step.id + '-heading'}>
+      <h2 id={step.id + '-heading'}><span aria-hidden="true">{index + 1}. </span><span data-translate={step.title[0]} data-translate-zh={step.title[1]}>{step.title[0]}</span></h2>
+      {step.paragraphs.map(([paragraph, paragraphZh]) => <p data-translate={paragraph} data-translate-zh={paragraphZh}>{paragraph}</p>)}
+      {step.links.length > 0 && <div class="article-nav">
+        {step.links.map(({ href, text: [label, labelZh] }) => <a class="button" href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined} data-translate={label} data-translate-zh={labelZh}>{label}</a>)}
+      </div>}
+      {step.images.map((image) => <GuideScreenshot {...image} />)}
+    </section>)}
+    <div class="guide-checklist">
+      <h2 data-translate="Checks before payment" data-translate-zh="付款前核对事项">Checks before payment</h2>
+      <ul>{checklist.map(([label, labelZh]) => <li data-translate={label} data-translate-zh={labelZh}>{label}</li>)}</ul>
+    </div>
+    <div class="article-nav">
+      <a class="button button-primary" href="/spreadsheet/" data-i18n="fullSheet">Full spreadsheet</a>
+      <a class="button" href="/faq/" data-i18n="faq">FAQ</a>
+      <a class="button" href="https://www.itaobuy.com/help/center" target="_blank" rel="noopener" data-translate="iTaoBuy Help Center" data-translate-zh="iTaoBuy 官方帮助中心">iTaoBuy Help Center</a>
+    </div>
+  </article>
+</Shell>

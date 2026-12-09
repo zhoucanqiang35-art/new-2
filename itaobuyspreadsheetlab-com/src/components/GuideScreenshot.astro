@@ -1,0 +1,7 @@
+---
+const { src, width, height, alt, caption, captionZh } = Astro.props;
+---
+<figure class="guide-figure" style={`max-width: ${width}px`}>
+  <a href={src} target="_blank" rel="noopener"><img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" /></a>
+  <figcaption data-translate={caption} data-translate-zh={captionZh}>{caption}</figcaption>
+</figure>
