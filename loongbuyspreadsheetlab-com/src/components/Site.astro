@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import GoogleAnalytics from './GoogleAnalytics.astro';
 import languages from '../data/languages.json';
 import { register } from '../lib/catalog.js';
 import fx from '../../public/fx.json';
@@ -15,6 +16,7 @@ const currencyNames = new Intl.DisplayNames('en', { type: 'currency' });
 <!doctype html>
 <html lang="en">
 <head>
+<GoogleAnalytics />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {indexable ? <link rel="canonical" href={new URL(Astro.url.pathname, productionOrigin)} /> : <meta name="robots" content="noindex,nofollow">}

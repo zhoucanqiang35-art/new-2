@@ -1,0 +1,27 @@
+---
+import { isPublicBuild, productionOrigin } from '../lib/deployment.js';
+
+const measurementId = 'G-672Z6JLY5B';
+const productionHost = new URL(productionOrigin).hostname;
+---
+{isPublicBuild && (
+  <script is:inline define:vars={{ measurementId, productionHost }}>
+    if (location.hostname === productionHost) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+
+      gtag('js', new Date());
+      gtag('config', measurementId, {
+        page_location: location.origin + location.pathname,
+        page_referrer: document.referrer.split(/[?#]/, 1)[0],
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+    }
+  </script>
+)}
