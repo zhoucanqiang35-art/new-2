@@ -6,6 +6,8 @@ import { registrationUrl } from '../lib/catalog.js';
 
 const { title, description = 'Search the independent iTaoBuy spreadsheet from Findspreadsheet. Browse Weidian finds, product photos and available warehouse QC.', active = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const measurementId = 'G-WPJB002C77';
+const analyticsHost = canonical.hostname;
 const navigation = [
   ['Spreadsheet', '/spreadsheet/', 'spreadsheet', 'sheet'],
   ['Image Search', '/image-search/', 'image', 'imageSearch'],
@@ -17,7 +19,23 @@ const navigation = [
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ measurementId, analyticsHost }}>
+      if ([analyticsHost, 'www.' + analyticsHost].includes(window.location.hostname)) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', measurementId);
+
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+        document.head.append(tag);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {canonical.pathname === '/' && <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />}
     <link rel="canonical" href={canonical.href} />
     <meta name="description" content={description} />
     <title>{title}</title>
