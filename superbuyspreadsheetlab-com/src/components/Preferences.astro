@@ -1,0 +1,31 @@
+---
+import { languages, currencies, rateDate } from '../lib/preferences-data.js';
+const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(rateDate));
+---
+<div class="preferences" data-preferences>
+  <details class="preference-picker" data-dropdown>
+    <summary class="button outline preference-button" aria-label="Language">
+      <span class="preference-symbol" aria-hidden="true">◎</span><span data-current-language translate="no">EN</span>
+    </summary>
+    <div class="picker-panel">
+      <strong>Language</strong>
+      <div class="picker-grid">
+        {Object.entries(languages).map(([code, name]) => <button type="button" lang={code} translate="no" data-language={code} aria-pressed={code === 'en' ? 'true' : 'false'}>{name}</button>)}
+      </div>
+    </div>
+  </details>
+  <details class="preference-picker" data-dropdown>
+    <summary class="button outline preference-button" aria-label="Currency"><span data-current-currency translate="no">USD</span></summary>
+    <div class="picker-panel">
+      <strong>Currency</strong>
+      <div class="picker-grid">
+        {currencies.map((code) => <button type="button" translate="no" data-currency={code} aria-pressed={code === 'USD' ? 'true' : 'false'}>{code}</button>)}
+      </div>
+      <small>Reference exchange rates: {date}.</small>
+    </div>
+  </details>
+  <p class="preference-status" data-preference-status role="status"></p>
+</div>
+<script>
+  import '../lib/preferences.js';
+</script>

@@ -1,0 +1,16 @@
+---
+import { categories, productPath, productUsd, formatPrice } from '../lib/catalog.js';
+const { item, eager = false } = Astro.props;
+const usd = productUsd(item);
+---
+<article class="product-card" data-refresh-price={item.id} data-price-path={item.path}>
+  <a class="product-image" href={productPath(item.id)} aria-label={item.name} data-item-name={item.name.trim()}>
+    <img src={item.image} alt={item.name} data-item-name={item.name.trim()} loading={eager ? 'eager' : 'lazy'} decoding="async" width="300" height="300" />
+  </a>
+  <div class="product-text">
+    <span class="product-category">{categories[item.category]}</span>
+    <a class="product-name" data-item-name={item.name.trim()} href={productPath(item.id)}>{item.name.trim()}</a>
+    <div class="product-price" data-price-usd={usd ?? ''} data-price-cny={item.detailPrice}>{formatPrice(usd)}</div>
+    <small class="price-note" data-price-note hidden={!usd}>Last saved price</small>
+  </div>
+</article>

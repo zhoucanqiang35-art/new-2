@@ -1,0 +1,7 @@
+---
+import { questions } from '../lib/content.js';
+const { limit = questions.length } = Astro.props;
+---
+<div class="questions">
+  {questions.slice(0, limit).map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+</div>

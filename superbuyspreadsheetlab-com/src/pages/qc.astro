@@ -1,0 +1,22 @@
+---
+import Base from '../components/Base.astro';
+import Icon from '../components/Icon.astro';
+import { qcSampleId, productPath } from '../lib/catalog.js';
+---
+<Base title="Superbuy QC Finder | Warehouse Inspection Photos">
+  <section class="wrap inner" data-qc-tool>
+    <div class="page-intro"><h1>Superbuy QC Finder</h1><p>Check Findspreadsheet for shared warehouse inspection photos using a Weidian item ID or link.</p></div>
+    <form class="search-bar" id="qc-form" action="/qc/" method="get" role="search">
+      <Icon name="search" /><input name="id" aria-label="Weidian item ID or link" placeholder="Paste a Weidian link or item ID" maxlength="220" required />
+      <button class="button primary">Find QC</button>
+    </form>
+    <p class="tool-example">Example <a href={'/qc/?id=' + qcSampleId}>{qcSampleId}</a> · <a href={productPath(qcSampleId)}>View example listing</a></p>
+    <p class="status" data-qc-status role="status"></p>
+    <a class="button outline" data-qc-product-photos hidden>Product photos</a>
+    <div class="qc-grid" data-qc-images></div>
+    <p class="muted">Superbuy shows the QC photos for your own orders in your account after warehouse intake.</p>
+  </section>
+</Base>
+<script>
+  import '../lib/qc.js';
+</script>

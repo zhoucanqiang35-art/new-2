@@ -1,0 +1,28 @@
+---
+import Base from './Base.astro';
+import Search from './Search.astro';
+import Categories from './Categories.astro';
+import Card from './Card.astro';
+import { catalog } from '../lib/data.js';
+import { categories, sorts, selectProducts } from '../lib/catalog.js';
+const { category = '' } = Astro.props;
+const categoryName = categories[category];
+const title = categoryName ? 'Superbuy ' + categoryName + ' Spreadsheet' : 'Superbuy Product Spreadsheet';
+const items = selectProducts(catalog, { cat: category }).slice(0, 24);
+---
+<Base title={title + ' | Weidian Finds'}>
+  <section class="wrap inner" data-directory data-category={category}>
+    <div class="page-intro"><h1>{title}</h1><p>Browse Findspreadsheet listings and open each item to check price, photos and the Superbuy purchase link.</p></div>
+    <Search action={Astro.url.pathname} suggestions={category && items[0] ? [items[0].name.trim()] : undefined} productSuggestions={Boolean(category)} />
+    <Categories current={category} />
+    <div class="results-toolbar">
+      <p id="catalog-status" role="status" aria-live="polite">Showing {items.length} listings</p>
+      <label for="sort">Sort by <select id="sort">{Object.entries(sorts).map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
+    </div>
+    <div class="cards" id="catalog-results">{items.map((item) => <Card item={item} />)}</div>
+    <nav class="pager" aria-label="Product pages" id="catalog-pager"></nav>
+  </section>
+</Base>
+<script>
+  import '../lib/directory.js';
+</script>

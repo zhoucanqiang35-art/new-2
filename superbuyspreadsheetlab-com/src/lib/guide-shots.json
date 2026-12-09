@@ -1,0 +1,10 @@
+{
+  "listing": {"src":"/guide/listing.webp","alt":"Superbuy app example with the search field and copied-link prompt","caption":"Official app example · Find or paste the listing link","marker":"Search field","position":"19% 60%"},
+  "shopping": {"src":"/guide/shopping.webp","alt":"Superbuy item page with size, color and quantity controls","caption":"Official app example · Select the variant","marker":"Size and color","position":"55% 69%"},
+  "item-payment": {"src":"/guide/item-payment.webp","alt":"Superbuy item checkout showing the total, balance and payment options","caption":"Official app example · Item checkout and payment","marker":"Item total","position":"54% 42%"},
+  "warehouse": {"src":"/media/qc-7321418559-1.webp","alt":"Actual warehouse inspection photo of a garment from the Findspreadsheet archive","caption":"Real Findspreadsheet QC photo · Weidian item 7321418559","marker":"Inspect the item","position":"60% 55%"},
+  "parcel": {"src":"/guide/parcel.webp","alt":"Superbuy parcel checkout with delivery and shipping settings","caption":"Official app example · Submit the parcel","marker":"Shipping method","position":"53% 50%"},
+  "shipping-payment": {"src":"/guide/shipping-payment.webp","alt":"Superbuy parcel payment screen showing amount, fee and total charged","caption":"Official app example · Shipping deposit","marker":"Shipping total","position":"57% 58%"},
+  "parcel-tracking": {"src":"/guide/parcel-tracking.webp","alt":"Dispatched parcel in the Superbuy app with a logistics button","caption":"Official app example · View parcel tracking","marker":"Check logistics","position":"49% 73%"},
+  "delivery-confirmation": {"src":"/guide/delivery-confirmation.webp","alt":"Superbuy parcel marked arrived with logistics and review controls","caption":"Official app example · Confirm delivery","marker":"Parcel controls","position":"49% 79%"}
+}

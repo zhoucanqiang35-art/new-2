@@ -1,0 +1,20 @@
+---
+import Base from '../components/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Superbuy Image Search | Find Similar Products">
+  <section class="wrap inner" data-image-search>
+    <div class="page-intro"><h1>Superbuy Image Search</h1><p>Use a photo to find visually similar products in the Findspreadsheet image snapshot.</p></div>
+    <label class="upload-panel" for="query-image" data-drop>
+      <span class="tool-icon"><Icon name="upload" size={27} /></span><strong>Upload a product image</strong>
+      <span>Choose, paste or drop a JPG, PNG, WebP or GIF up to 20 MB.</span>
+      <input id="query-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+    </label>
+    <div class="image-query" data-image-query hidden><img data-query-preview alt="Image used for this search" /><button type="button" class="button outline" data-image-clear>Clear image</button></div>
+    <p class="status" data-image-status role="status">37,359 indexed photos. Your upload stays in your browser.</p>
+    <div class="cards" data-image-results></div>
+  </section>
+</Base>
+<script>
+  import '../lib/image-search.js';
+</script>

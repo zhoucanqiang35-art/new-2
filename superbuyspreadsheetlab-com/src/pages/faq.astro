@@ -1,0 +1,12 @@
+---
+import Base from '../components/Base.astro';
+import Questions from '../components/Questions.astro';
+import { officialGuide, officialHelp, officialFees } from '../lib/content.js';
+---
+<Base title="Superbuy Spreadsheet FAQ | Weidian, QC and Shipping">
+  <section class="wrap inner narrow">
+    <div class="page-intro"><h1>Superbuy Spreadsheet FAQ</h1><p>Find answers about Weidian orders, USD prices, warehouse QC, parcel fees, tracking and after-sales support.</p></div>
+    <Questions />
+    <div class="source-links guide-references"><a href={officialGuide}>Superbuy buying tutorial</a><a href={officialFees}>Superbuy fee breakdown</a><a href={officialHelp}>Superbuy Help Center</a></div>
+  </section>
+</Base>

@@ -1,0 +1,42 @@
+.hero-shell{padding-top:44px}
+.hero{padding:0 0 24px;text-align:center}
+.hero-copy h1{font-size:clamp(2.75rem,6.5vw,5.2rem);line-height:1;font-weight:850;letter-spacing:-.075em}
+.hero-copy h1 em{color:var(--blue);font-style:normal}
+.hero-copy>p{font-size:clamp(1rem,1.5vw,1.15rem);max-width:55ch;margin:15px auto 17px}
+.hero-copy .search-bar{max-width:640px;margin-inline:auto}
+.hero-copy .search-suggestions,.hero-links{justify-content:center}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:14px}
+.hero-links a{display:flex;align-items:center;gap:7px;color:var(--blue-text);font-size:.88rem;font-weight:750}
+.hero-links a:hover{text-decoration:underline}
+.home-section{padding-top:35px}
+.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.category-grid a{display:grid;align-content:center;gap:2px;min-height:66px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:white;box-shadow:inset 3px 0 0 #0083ef33}
+.category-grid a:hover{background:var(--tint);border-color:#91c8f6;box-shadow:inset 3px 0 0 var(--blue)}
+.category-grid strong{font-size:.89rem;line-height:1.16}
+.category-grid small{font-size:.78rem;color:var(--muted)}
+@media(max-width:760px){.category-grid{grid-template-columns:repeat(6,minmax(116px,1fr));overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}}
+@media(max-width:760px){
+  .hero-copy h1{font-size:clamp(2.4rem,9vw,4rem)}
+}
+@media(max-width:600px){
+  .hero-shell{padding-top:22px}.hero{padding-bottom:4px}
+  .hero-copy>p{margin:12px 0 14px}.hero-links{margin-top:10px}
+  .home-section{padding-top:23px}.category-grid{gap:6px}
+  .category-grid a{min-height:55px;padding:7px 8px}.category-grid strong{font-size:.78rem}.category-grid small{font-size:.7rem}
+}
+
+.home-featured-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.home-featured-grid .product-image{aspect-ratio:4 / 3}
+.home-featured-grid .product-image img{object-fit:contain}
+.home-featured-grid .product-text{line-height:1.25}
+.home-section .guide-grid.compact p{line-height:1.35}
+@media(max-width:900px){.home-featured-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:625px){
+  .home-featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-featured-grid .product-image{aspect-ratio:auto;height:clamp(3.75rem,19vw,6.25rem)}
+  .home-featured-grid .product-name{line-height:1.15;min-height:2.3em}
+  .home-section .guide-grid.compact h3{font-size:1rem}
+  .home-section .guide-grid.compact p{font-size:.85rem;line-height:1.25}
+  .home-section .questions summary{font-size:.92rem;line-height:1.3}
+}
+@media(max-width:350px){.home-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
