@@ -1,0 +1,53 @@
+---
+import Site from '../components/Site.astro';
+import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
+import GuideCards from '../components/GuideCards.astro';
+import FaqItems from '../components/FaqItems.astro';
+import { faqPage, homeFaq } from '../data/faq-content.js';
+import home from '../data/home.json';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import '../styles/home.css';
+
+const originalPicks = new Set(home.picks.map(product => product.id));
+const featuredProducts = [...home.picks, ...home.categories.filter(product => !originalPicks.has(product.id))];
+---
+<Site home>
+ <section class="hero" aria-labelledby="home-title">
+  <div class="container hero-inner">
+   <div class="hero-copy">
+    <p class="hero-source">FindSpreadsheet catalog</p>
+    <h1 id="home-title"><span>LoongBuy</span> <span>Spreadsheet</span></h1>
+    <p class="hero-lead">Find your next haul. Search real listings, compare product photos, and open what you like on LoongBuy.</p>
+    <Search large />
+    <div class="hero-actions">
+     <a href="/spreadsheet/?category=shoes">Shoes &amp; sneakers</a>
+     <a href="/spreadsheet/?category=t-shirts">T-shirts</a>
+     <a href="/image-search/">Image Search</a>
+     <a href="/qc/">QC Photos</a>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div class="container">
+  <CategoryGrid />
+  <section class="section picks" aria-labelledby="picks-title">
+   <div class="section-head"><div><h2 id="picks-title">Curated Picks</h2><p>Browse a selection from the FindSpreadsheet catalog.</p></div><a class="button secondary" href="/spreadsheet/">Browse all products</a></div>
+   <div class="product-grid">{featuredProducts.map(product => <Card product={product} />)}</div>
+  </section>
+  <section class="section home-guide" aria-labelledby="home-guide-title">
+   <div class="section-head">
+    <div><h2 id="home-guide-title">How to buy on LoongBuy</h2><p>Search, compare, check warehouse photos and plan your shipment.</p></div>
+    <a class="button secondary" href="/guides/">Shopping Guides</a>
+   </div>
+   <GuideCards compact />
+  </section>
+  <section class="section faq-home" aria-labelledby="home-faq-title">
+   <div class="section-head">
+    <div><h2 id="home-faq-title">{faqPage.heading}</h2><p>{faqPage.homeIntro}</p></div>
+    <a class="button secondary" href="/faq/">View FAQ</a>
+   </div>
+   <FaqItems items={homeFaq} />
+  </section>
+ </div>
+</Site>

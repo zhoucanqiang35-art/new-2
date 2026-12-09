@@ -1,0 +1,69 @@
+---
+import Site from '../../components/Site.astro';
+import '../../styles/product-photos.css';
+import { products, categoryLabel, displayPrice, buy } from '../../lib/catalog.js';
+import gallery from '../../data/galleries.json';
+import qc from '../../../public/qc-snapshot.json';
+import home from '../../data/home.json';
+const local = new Map([...home.categories, ...home.picks].map(product => [product.id, product.localImage]));
+export function getStaticPaths(){ return products.map(product=>({params:{id:product.id},props:{product}})); }
+const { product } = Astro.props;
+const photos = [...new Set([local.get(product.id) || product.image, ...(gallery[product.id] || [])])].slice(0,10);
+const qcPhotos = qc[product.weidianId] || [];
+const folder = '/spreadsheet/?category=' + encodeURIComponent(product.category);
+const source = new URL('https://findspreadsheet.com');
+source.pathname = product.sourcePath;
+---
+<Site title={product.name + ' | LoongBuy Spreadsheet Lab'} description={'Photos and buying options for ' + product.name + ', FindSpreadsheet item ' + product.weidianId + '.'}>
+ <div class="container" data-product={product.weidianId}>
+  <nav class="breadcrumbs" aria-label="Product navigation"><a href="/spreadsheet/">Product spreadsheet</a><span aria-hidden="true">/</span><a href={folder}>{categoryLabel(product.category)}</a></nav>
+  <div class="product-layout">
+   <section class="product-panel product-media">
+    <h1 data-product-title data-product-id={product.id} dir="auto">{product.name}</h1>
+    <div class="product-photo-stage">
+     <a href={photos[0]} id="photo-link" target="_blank" rel="noopener"><img class="hero-photo" id="main-photo" src={photos[0]} alt={product.name} data-product-photo={product.id} data-product-name={product.name} fetchpriority="high" referrerpolicy="no-referrer"></a>
+     <button class="photo-arrow photo-prev" type="button" aria-label="Previous photo" disabled={photos.length < 2}></button>
+     <button class="photo-arrow photo-next" type="button" aria-label="Next photo" disabled={photos.length < 2}></button>
+    </div>
+    <div class="thumbs" id="product-thumbnails" aria-label="Product photos">
+     {photos.map((photo,i)=><button type="button" data-photo={photo} aria-label={'Photo '+(i+1)} aria-pressed={!i}><img src={photo} alt="" loading="lazy" referrerpolicy="no-referrer"></button>)}
+    </div>
+   </section>
+   <div class="product-side">
+   <section class="product-panel buy-panel">
+    <h2>Buying options</h2>
+    <p>Weidian item ID {product.weidianId}</p>
+    <p class="price" data-cny={product.price}>{displayPrice(product.price)}</p>
+    <p>FindSpreadsheet catalog price. Review the seller’s current price, options and availability on LoongBuy before ordering.</p>
+    <div class="buy-actions">
+     <a class="button primary" href={buy(product)} target="_blank" rel="sponsored noopener">Buy on LoongBuy</a>
+    </div>
+    <div class="listing-actions">
+     <a class="button secondary" href={source} target="_blank" rel="noopener">View original listing</a>
+     <details class="picker agent-picker" id="agent-picker">
+      <summary>Other purchasing platforms</summary>
+      <div class="picker-panel">
+       <p class="panel-label">Other purchasing platforms</p>
+       <div class="picker-grid agent-list" id="platform-list"></div>
+       <p class="picker-note" id="platform-status" role="status"></p>
+      </div>
+     </details>
+    </div>
+   </section>
+   <section class="product-panel product-variants" aria-labelledby="variant-title">
+    <h2 id="variant-title">Colors &amp; styles</h2>
+    <p class="variant-status" id="variant-status" role="status">Loading listing photos…</p>
+    <div id="variant-groups" aria-busy="true"></div>
+    <a class="variant-source" href={buy(product)} target="_blank" rel="sponsored noopener" hidden>View options on LoongBuy</a>
+   </section>
+   </div>
+  </div>
+  <section class="section qc-section">
+   <div class="section-head"><div><h2>QC Photos</h2><p>{qcPhotos.length ? 'Warehouse photos from the FindSpreadsheet catalog.' : 'No warehouse photos in this preview. Product photos are shown below.'}</p></div></div>
+   <div class="photo-grid">{qcPhotos.length
+    ? qcPhotos.slice(0,10).map((photo,i)=><a href={photo.url} target="_blank" rel="noopener"><img src={photo.url} alt={'QC photo '+(i+1)} loading="lazy"></a>)
+    : photos.slice(0,5).map((photo,i)=><a href={photo} target="_blank" rel="noopener"><img src={photo} alt={'Photo '+(i+1)} loading="lazy"></a>)}</div>
+  </section>
+ </div>
+ <script src="/product.js?v=locale-v1" is:inline defer type="module"></script>
+</Site>

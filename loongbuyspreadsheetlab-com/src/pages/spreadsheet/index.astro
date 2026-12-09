@@ -1,0 +1,21 @@
+---
+import Site from '../../components/Site.astro';
+import Search from '../../components/Search.astro';
+import Card from '../../components/Card.astro';
+import { categories, products } from '../../lib/catalog.js';
+const initial = products.slice(0, 24);
+---
+<Site title="LoongBuy Product Spreadsheet | Browse Finds">
+ <div class="container">
+  <header class="page-intro"><h1>Product spreadsheet</h1><p>Browse the catalog by category, product name, or Weidian item ID.</p></header>
+  <div id="catalog" class="section">
+   <div class="catalog-controls"><Search /><label>Sort by <select id="sort"><option value="default">Featured</option><option value="newest">Newest in snapshot</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label></div>
+   <nav class="chips" aria-label="Product categories"><a class="chip" data-category="" href="/spreadsheet/" aria-current="true">All finds</a>{categories.map(([slug,label])=><a class="chip" data-category={slug} href={'?category='+encodeURIComponent(slug)}>{label}</a>)}</nav>
+   <p class="listing-meta" id="catalog-status" role="status">{products.length.toLocaleString()} finds</p>
+   <div class="product-grid" id="catalog-grid">{initial.map(product=><Card product={product} />)}</div>
+   <nav class="pagination" aria-label="Pagination" id="catalog-pages"></nav>
+   <p class="listing-meta">USD prices follow the FindSpreadsheet catalog. Other currency conversions are estimates.</p>
+  </div>
+ </div>
+ <script src="/catalog.js?v=locale-v1" is:inline defer type="module"></script>
+</Site>

@@ -1,0 +1,12 @@
+---
+import { categoryLabel, detail, displayPrice } from '../lib/catalog.js';
+const { product, image = product.localImage || product.image, eager = false } = Astro.props;
+---
+<article class="product-card">
+ <a class="card-image" href={detail(product)}><img src={image} alt={product.name} loading={eager ? 'eager' : 'lazy'} decoding="async" width="360" height="390"></a>
+ <div class="card-body">
+  <span class="card-category">{categoryLabel(product.category)}</span>
+  <a class="product-name" href={detail(product)} data-product-title data-product-id={product.id} dir="auto">{product.name}</a>
+  <span class="price" data-cny={product.price}>{displayPrice(product.price)}</span>
+ </div>
+</article>

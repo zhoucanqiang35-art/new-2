@@ -1,0 +1,16 @@
+{
+  "name": "loongbuyspreadsheetlab",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "prebuild": "node scripts/check-product-translations.mjs && node scripts/check-faq-translations.mjs",
+    "build": "astro build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}

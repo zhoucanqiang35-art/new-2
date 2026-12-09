@@ -1,0 +1,116 @@
+---
+import { categories } from '../lib/catalog.js';
+
+const icons: Record<string, string> = {
+ shoes: 'M3 16v-4l4-1 2-5 4 4 3 3 4 1a2 2 0 0 1 2 2v3H3z M3 16h19 M11 9l-2 2 M14 11l-2 2',
+ 'hoodies-sweaters': 'M8 7c0-3 1-5 4-5s4 2 4 5l4 3 2 8-4 1-2-5v7H8v-7l-2 5-4-1 2-8z M8 7l4 3 4-3 M10 10v3 M14 10v3 M10 18h4',
+ 't-shirts': 'M8 4 3 7l-2 5 4 2 2-3v9h10v-9l2 3 4-2-2-5-5-3a4 4 0 0 1-8 0Z',
+ jackets: 'M8 3 4 6 2 19l4 1 2-8v9h8v-9l2 8 4-1-2-13-4-3z M8 3l4 5 4-5 M12 8v13 M8 15h2 M14 15h2',
+ 'pants-shorts': 'M6 3h12l2 18h-6l-2-11-2 11H4z M6 6h12 M12 6v4',
+ accessories: 'M4 9h16l2 12H2z M8 11V7a4 4 0 0 1 8 0v4 M2.5 16h19',
+ jersey: 'M8 4 3 7l-2 5 4 2 2-3v9h10v-9l2 3 4-2-2-5-5-3-4 3z M9 16l6-5 M2.5 10l3 1.5 M21.5 10l-3 1.5',
+ headwear: 'M3 15V12a7 7 0 0 1 14 0v2 M10 5c-2 2-3 5-3 9 M3 14h12c3 0 5 1 7 3-3 2-7 2-11 0H5a2 2 0 0 1-2-2z',
+ ShortSets: 'M7 3 3 5l-1 3 3 1 1-1v4h8V8l1 1 3-1-1-3-4-2a3 3 0 0 1-6 0z M12 15h8l2 6h-5l-1-3-1 3h-5z',
+ electronics: 'M3 14v-3a9 9 0 0 1 18 0v3 M3 13h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M21 13h-3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z',
+ 'other-stuff': 'm3 7 9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10 M7.5 5l9 4',
+ all: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'
+};
+const links = [...categories, ['', 'All finds']];
+---
+<nav class="categories" aria-label="Product categories">
+ {links.map(([category, label]) => (
+  <a class="category-tile" href={category ? '/spreadsheet/?category=' + encodeURIComponent(category) : '/spreadsheet/'}>
+   <span class="category-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+     <path d={icons[category || 'all']} />
+    </svg>
+   </span>
+   <span class="category-label" dir="auto">{label}</span>
+  </a>
+ ))}
+</nav>
+
+<style>
+ .categories {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  padding: 10px;
+  margin-bottom: 29px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+ }
+
+ .category-tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 5px 3px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+ }
+
+ .category-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: #fff2e9;
+  color: var(--orange-dark);
+ }
+
+ .category-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+ }
+
+ .category-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+ }
+
+ .category-tile:is(:hover, :focus-visible) {
+  color: var(--orange-dark);
+  background: #fff7f0;
+ }
+
+ .category-tile:focus-visible {
+  outline-offset: -2px;
+ }
+
+ @media (max-width: 670px) {
+  .categories {
+   gap: 3px;
+   padding: 6px;
+   margin-bottom: 22px;
+  }
+
+  .category-tile {
+   gap: 4px;
+   min-height: 62px;
+   padding-inline: 1px;
+   font-size: 11px;
+  }
+
+  .category-icon {
+   width: 32px;
+   height: 32px;
+   border-radius: 8px;
+  }
+
+  .category-icon svg {
+   width: 21px;
+   height: 21px;
+  }
+ }
+</style>

@@ -1,0 +1,14 @@
+---
+import Site from '../../components/Site.astro';
+---
+<Site title="LoongBuy Image Search | Find Similar Products">
+ <div class="container">
+  <header class="page-intro"><h1>LoongBuy Image Search</h1><p>Upload a product photo to find visually similar items in the FindSpreadsheet catalog snapshot.</p></header>
+  <section class="section">
+   <label class="upload"><img id="upload-preview" alt="Selected photo" hidden><h2>Upload a product image</h2><p>JPG, PNG or WebP · up to 15 MB</p><span class="upload-control"><input id="image-upload" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose file"><span class="upload-button" aria-hidden="true">Choose file</span><span id="upload-empty" aria-hidden="true">No file chosen</span><span id="upload-filename" aria-hidden="true" data-i18n-ignore hidden></span></span></label>
+   <p role="status" id="image-status" class="listing-meta">Your photo is processed in your browser.</p>
+   <div id="image-results" class="product-grid"></div>
+  </section>
+ </div>
+ <script src="/image.js?v=locale-v1" is:inline defer type="module"></script>
+</Site>

@@ -1,0 +1,27 @@
+---
+import { guides } from '../data/shopping-content.js';
+import '../styles/shopping-content.css';
+const { compact = false } = Astro.props;
+---
+<div class:list={['guide-grid', {'guide-grid--compact':compact}]}>
+ {guides.map((guide,index) => {
+   const image = '/assets/guides/' + guide.id + '.webp';
+   const external = guide.href.startsWith('https:');
+   return <article class="guide-card" id={compact ? undefined : guide.id}>
+    <a class="guide-media" href={compact ? '/guides/#' + guide.id : image} aria-label={guide.alt}
+      target={compact ? undefined : '_blank'} rel={compact ? undefined : 'noopener'}>
+     <img src={image} alt={guide.alt} width="1360" height="936" loading="lazy" decoding="async" />
+    </a>
+    <div class="guide-copy">
+     <h3><span class="guide-step">{index + 1}</span>{guide.title}</h3>
+     {compact ? <p>{guide.summary}</p> : <>
+      <p class="guide-source">{guide.source}</p>
+      <ol class="guide-instructions">{guide.steps.map(step => <li>{step}</li>)}</ol>
+     </>}
+     <a class="guide-action" href={compact ? '/guides/#' + guide.id : guide.href}
+       target={!compact && external ? '_blank' : undefined}
+       rel={!compact && external ? 'noopener' : undefined}>{compact ? 'View steps' : guide.action}</a>
+    </div>
+   </article>;
+ })}
+</div>

@@ -1,0 +1,19 @@
+---
+import Site from '../../components/Site.astro';
+import FaqItems from '../../components/FaqItems.astro';
+import { faqGroups, faqPage } from '../../data/faq-content.js';
+---
+<Site title={faqPage.title} description={faqPage.description}>
+ <div class="container">
+  <header class="page-intro"><h1>{faqPage.heading}</h1><p>{faqPage.intro}</p></header>
+  <nav class="chips" aria-label={faqPage.topicsLabel}>
+   {faqGroups.map(group => <a class="chip" href={'#'+group.id}>{group.title}</a>)}
+  </nav>
+  <div class="faq-topics section">
+   {faqGroups.map(group => <section class="faq-topic" id={group.id}>
+    <h2>{group.title}</h2>
+    <FaqItems items={group.items} />
+   </section>)}
+  </div>
+ </div>
+</Site>

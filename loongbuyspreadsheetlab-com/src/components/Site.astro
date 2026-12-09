@@ -1,0 +1,72 @@
+---
+import '../styles/site.css';
+import languages from '../data/languages.json';
+import { register } from '../lib/catalog.js';
+import fx from '../../public/fx.json';
+import { isPublicBuild, productionOrigin } from '../lib/deployment.js';
+
+const indexable = isPublicBuild && Astro.response.status !== 404;
+
+const { home = false, title = 'LoongBuy Spreadsheet | Product Finds & Buying Guide', description = 'Browse FindSpreadsheet products, compare photos, and open the matching Weidian item on LoongBuy.' } = Astro.props;
+const nav = [['/','Home'],['/spreadsheet/','Spreadsheet'],['/image-search/','Image Search'],['/qc/','QC Photos'],['/guides/','Guides'],['/faq/','FAQ']];
+const currencies = ['USD','EUR','GBP','CAD','AUD','CNY','JPY','KRW','HKD','SGD','CHF','SEK','NOK','DKK','PLN','NZD','MYR','THB','INR','AED','BRL','MXN'];
+const currencyNames = new Intl.DisplayNames('en', { type: 'currency' });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{indexable ? <link rel="canonical" href={new URL(Astro.url.pathname, productionOrigin)} /> : <meta name="robots" content="noindex,nofollow">}
+<meta name="description" content={description}>
+<meta name="theme-color" content="#ff6619">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<title>{title}</title>
+</head>
+<body class:list={{ "home-page": home }}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+ <div class="container topbar">
+  <a class="brand" href="/" aria-label="LoongBuy Spreadsheet Lab">
+   <img src="/assets/loongbuy.png" width="184" height="20" alt="LoongBuy">
+   <span>Spreadsheet Lab</span>
+  </a>
+  <div class="tools">
+   <details class="picker" id="language-picker">
+    <summary id="language-toggle"><span class="globe" aria-hidden="true">◎</span><span id="current-language" data-i18n-ignore>English</span></summary>
+    <div class="picker-panel">
+     <p class="panel-label" id="language-panel-label">Language</p>
+     <div class="picker-grid" aria-label="Language">
+      {languages.map(l => <button type="button" data-language={l.code} data-i18n-ignore data-direction={l.dir} data-translation-note={l.note} aria-pressed={l.code === 'en'}><span>{l.name}</span><small>{l.english}</small></button>)}
+     </div>
+     <p class="picker-note" id="language-note" hidden data-i18n-ignore></p><p class="picker-note" role="status" id="language-status"></p>
+    </div>
+   </details>
+   <details class="picker" id="currency-picker">
+    <summary aria-label="Currency"><span aria-hidden="true">$</span><span id="current-currency">USD</span></summary>
+    <div class="picker-panel">
+     <p class="panel-label">Currency</p>
+     <div class="picker-grid" aria-label="Currency">
+     {currencies.filter(code => fx.rates[code]).map(code => <button type="button" data-currency={code} aria-pressed={code === 'USD'}><span>{code}</span><small data-i18n-ignore>{currencyNames.of(code)}</small></button>)}
+     </div>
+    </div>
+   </details>
+   <a class="button primary join" href={register} target="_blank" rel="sponsored noopener">Join LoongBuy</a>
+  </div>
+ </div>
+ <div class="navline"><nav class="container nav" aria-label="Main navigation">
+  {nav.map(([href,label])=><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+ </nav></div>
+</header>
+<main id="main"><slot /></main>
+<footer class="footer">
+ <div class="container foot-inner">
+  <div><a href="/" class="foot-brand">LoongBuy Spreadsheet Lab</a><p>Independent product discovery by FindSpreadsheet.</p></div>
+  <nav aria-label="Footer"><a href="/spreadsheet/">Spreadsheet</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a href="https://www.loongbuy.com/" target="_blank" rel="noopener">LoongBuy website</a></nav>
+ </div>
+ <div class="container foot-disclosure">Some links include referrals. Purchases and shipping are handled on the selected agent’s website.</div>
+</footer>
+<script src="/site.js?v=locale-v1" is:inline defer></script>
+<script src="/i18n.js?v=faq-v1" is:inline defer></script>
+</body>
+</html>

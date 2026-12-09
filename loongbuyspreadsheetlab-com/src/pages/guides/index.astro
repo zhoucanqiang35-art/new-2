@@ -1,0 +1,26 @@
+---
+import Site from '../../components/Site.astro';
+import GuideCards from '../../components/GuideCards.astro';
+import { guides, officialProcess, officialHelp } from '../../data/shopping-content.js';
+---
+<Site title="How to Buy on LoongBuy | Shopping Guide with Screenshots"
+ description="Follow six illustrated steps to search the LoongBuy spreadsheet, choose variants, check QC photos, estimate international shipping, and track your parcel.">
+ <div class="container">
+  <header class="page-intro">
+   <h1>How to buy on LoongBuy</h1>
+   <p>Follow the shopping journey from finding a Weidian item to checking warehouse photos and estimating international shipping.</p>
+  </header>
+  <nav class="chips guide-nav" aria-label="Shopping guide topics">
+   {guides.map((guide,index) => <a class="chip" href={'#'+guide.id}><span>{index + 1}.</span> {guide.title}</a>)}
+  </nav>
+  <section class="section" aria-label="Illustrated shopping steps"><GuideCards /></section>
+  <section class="section box">
+   <h2>LoongBuy official shopping help</h2>
+   <p>Check LoongBuy’s instructions for order review, warehouse inspection, parcel submission and tracking.</p>
+   <div class="guide-source-links">
+    <a href={officialProcess} target="_blank" rel="noopener">Official shopping process</a>
+    <a href={officialHelp} target="_blank" rel="noopener">Official help center</a>
+   </div>
+  </section>
+ </div>
+</Site>

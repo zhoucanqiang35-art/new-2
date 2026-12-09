@@ -1,0 +1,153 @@
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.guide-grid--compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.guide-card:target,
+.faq-question:target {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.guide-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f4ede7;
+}
+
+.guide-grid--compact img {
+  aspect-ratio: 1.9;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+.guide-media {
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-media:hover {
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+
+.guide-copy {
+  padding: 13px 16px 15px;
+}
+
+.guide-copy h3 {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.guide-step {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 22px;
+  height: 22px;
+  color: #943300;
+  border-radius: 50%;
+  background: #fff0e5;
+  font-size: 13px;
+}
+
+.guide-copy p {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.guide-copy .guide-source {
+  font-size: 13px;
+}
+
+.guide-instructions {
+  margin: 9px 0 10px;
+  padding-inline-start: 20px;
+}
+
+.guide-instructions li + li {
+  margin-top: 4px;
+}
+
+.guide-action {
+  display: inline-block;
+  color: var(--orange-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.guide-action:hover {
+  text-decoration: underline;
+}
+
+.guide-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.guide-nav .chip {
+  gap: 5px;
+}
+
+.faq-topics {
+  display: grid;
+  gap: 14px;
+}
+
+.faq-topic {
+  scroll-margin-top: 16px;
+}
+
+.faq-topic h2 {
+  margin: 0 0 11px;
+  font-size: 24px;
+}
+
+.faq-question {
+  scroll-margin-top: 16px;
+}
+
+.faq-question .guide-action {
+  margin-top: 7px;
+}
+
+@media (max-width: 770px) {
+  .guide-grid--compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .guide-grid:not(.guide-grid--compact) {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-copy {
+    padding: 10px;
+  }
+
+  .guide-grid--compact .guide-copy h3 {
+    font-size: 14px;
+  }
+}

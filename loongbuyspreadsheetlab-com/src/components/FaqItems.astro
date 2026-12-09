@@ -1,0 +1,12 @@
+---
+import '../styles/shopping-content.css';
+const { items } = Astro.props;
+---
+<div class="faq-list">
+ {items.map(item => <details class="faq-question" id={item.id}>
+  <summary>{item.q}</summary>
+  <p>{item.a}</p>
+  {item.href && <a class="guide-action" href={item.href} target={item.href.startsWith('https:') ? '_blank' : undefined}
+    rel={item.href.startsWith('https:') ? 'noopener' : undefined}>{item.label}</a>}
+ </details>)}
+</div>

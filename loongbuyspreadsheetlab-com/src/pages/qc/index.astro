@@ -1,0 +1,15 @@
+---
+import Site from '../../components/Site.astro';
+---
+<Site title="LoongBuy QC Photos | Warehouse Photo Finder">
+ <div class="container">
+  <header class="page-intro"><h1>LoongBuy QC Photos</h1><p>Check the FindSpreadsheet preview for warehouse photos by Weidian item ID or listing link.</p></header>
+  <section class="section box">
+   <form class="search" id="qc-form"><label for="qc-query" class="sr-only">Weidian item ID or listing link</label><input id="qc-query" type="text" name="q" placeholder="Weidian item ID or listing link" required><button class="button primary" type="submit">Search QC</button></form>
+   <p class="listing-meta" role="status" id="qc-status"></p>
+   <div class="photo-grid" id="qc-results"></div>
+   <a class="button secondary result-link" id="qc-product" hidden>View product</a>
+  </section>
+ </div>
+ <script src="/qc.js?v=locale-v1" is:inline defer type="module"></script>
+</Site>
