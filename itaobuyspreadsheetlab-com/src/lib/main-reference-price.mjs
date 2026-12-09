@@ -1,47 +1,87 @@
-const source = 'https://findspreadsheet.com/api/Goods/getSkuData';
+const api = 'https://api.itaobuy.com';
 const ttl = 5 * 60 * 1000;
 const maxConcurrent = 3;
 const pending = [];
 const cache = new Map();
+let usdRate;
 let active = 0;
 
-async function releaseRequests() {
-  while (active < maxConcurrent && pending.length) {
-    const {id, resolve} = pending.shift();
-    active++;
-    const url = new URL(source);
-    url.searchParams.set('weidian_id', id);
-    void fetch(url, {credentials: 'omit', signal: AbortSignal.timeout(6500)})
-      .then(async response => {
-        if (!response.ok) return null;
-        const item = await response.json();
-        const price = typeof item?.price === 'number' || typeof item?.price === 'string' ? Number(item.price) : NaN;
-        return String(item?.weidian_id) === id && Number.isFinite(price) && price > 0 ? price : null;
-      })
+async function officialData(path) {
+  const response = await fetch(api + path, { credentials: 'omit', signal: AbortSignal.timeout(10000) });
+  if (!response.ok) return null;
+  const result = await response.json();
+  return result?.success === true ? result.data : null;
+}
+
+function positiveAmount(value) {
+  const number = typeof value === 'string' || typeof value === 'number' ? Number(value) : NaN;
+  return Number.isFinite(number) && number > 0 ? number : null;
+}
+
+function officialUsdRate() {
+  if (usdRate && usdRate.expires > Date.now()) return usdRate.value;
+  const request = {
+    expires: Date.now() + ttl,
+    value: officialData('/pay/currentList')
+      .then(rates => Array.isArray(rates) ? positiveAmount(rates.find(rate => rate.currency === 'USD')?.rate) : null)
       .catch(() => null)
-      .then(price => {
-        if (price === null) cache.delete(id);
-        resolve(price);
-      })
-      .finally(() => {
-        active--;
-        void releaseRequests();
-      });
+      .then(rate => {
+        if (rate === null && usdRate === request) usdRate = undefined;
+        return rate;
+      }),
+  };
+  usdRate = request;
+  return request.value;
+}
+
+function decimalParts(value) {
+  const [whole, fraction = ''] = String(value).split('.');
+  if (!/^\d+$/.test(whole) || !/^\d*$/.test(fraction)) return null;
+  return [BigInt(whole + fraction), 10n ** BigInt(fraction.length)];
+}
+
+export function officialUsdAmount(yuan, rate) {
+  if (positiveAmount(yuan) === null || positiveAmount(rate) === null) return null;
+  const amount = decimalParts(yuan);
+  const ratio = decimalParts(rate);
+  if (!amount || !ratio) return null;
+  const numerator = amount[0] * ratio[1] * 100n;
+  const denominator = amount[1] * ratio[0];
+  // iTaoBuy rounds half up to two decimal places.
+  return Number((2n * numerator + denominator) / (2n * denominator)) / 100;
+}
+
+async function quote(id) {
+  const seller = 'https://weidian.com/item.html?itemID=' + id;
+  const query = new URLSearchParams({ url: seller });
+  const [product, rate] = await Promise.all([
+    officialData('/product/item/detail?' + query),
+    officialUsdRate(),
+  ]);
+  if (String(product?.id) !== id || product.sourceType !== 'wd') return null;
+  return officialUsdAmount(product.price, rate);
+}
+
+function releaseRequests() {
+  while (active < maxConcurrent && pending.length) {
+    const { id, resolve } = pending.shift();
+    active++;
+    void quote(id).catch(() => null).then(price => {
+      if (price === null) cache.delete(id);
+      resolve(price);
+    }).finally(() => {
+      active--;
+      releaseRequests();
+    });
   }
 }
 
-export function mainReferencePrice(id) {
+export function purchasePagePrice(id) {
   if (typeof id !== 'string' || !/^\d{10}$/.test(id)) return Promise.resolve(null);
   const cached = cache.get(id);
   if (cached && cached.expires > Date.now()) return cached.price;
-  const price = new Promise(resolve => pending.push({id, resolve}));
-  cache.set(id, {price, expires: Date.now() + ttl});
-  void releaseRequests();
+  const price = new Promise(resolve => pending.push({ id, resolve }));
+  cache.set(id, { price, expires: Date.now() + ttl });
+  releaseRequests();
   return price;
-}
-
-export async function refreshReferencePrice(node, sellerId, update) {
-  if (!node) return;
-  const yuan = await mainReferencePrice(sellerId);
-  if (yuan !== null && node.isConnected) update(node, yuan);
 }

@@ -92,8 +92,7 @@ const [example] = searchExamples(category);
       title.textContent = product.name;
       const price = fragment.querySelector('strong')!;
       price.dataset.mainPriceId = product.id;
-      if (product.price !== null) price.dataset.usdPrice = String(product.price);
-      price.textContent = formatPrice(product.price);
+      price.textContent = formatPrice(null);
       cards.append(fragment);
     }
     grid.replaceChildren(cards);

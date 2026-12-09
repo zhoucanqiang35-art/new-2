@@ -4,14 +4,15 @@
 </span>
 <script>
   import { formatMoney } from '../lib/currency.js';
-  import { refreshReferencePrice } from '../lib/main-reference-price.mjs';
+  import { purchasePagePrice } from '../lib/main-reference-price.mjs';
 
   const selector = '[data-main-price-id]';
   function refresh(node: HTMLElement) {
-    void refreshReferencePrice(node, node.dataset.mainPriceId, (target: HTMLElement, amount: number) => {
-      target.dataset.usdPrice = String(amount);
-      target.textContent = formatMoney(amount);
-      const unit = target.nextElementSibling;
+    void purchasePagePrice(node.dataset.mainPriceId).then((amount) => {
+      if (amount === null || !node.isConnected) return;
+      node.dataset.usdPrice = String(amount);
+      node.textContent = formatMoney(amount);
+      const unit = node.nextElementSibling;
       if (unit instanceof HTMLElement && unit.hasAttribute('data-price-unit')) unit.hidden = false;
     });
   }

@@ -63,8 +63,8 @@ const findspreadsheet = 'https://findspreadsheet.com' + product.mainPath;
         {category && <a class="detail-category" href={'/categories/' + category.id + '/'} data-i18n={'category:' + category.id}>{category.label}</a>}
         <p class="item-id"><span data-i18n="itemId">Item ID</span> <bdi>{product.id}</bdi></p>
         <div class="detail-price">
-          <bdi data-main-price-id={product.id} data-usd-price={product.price ?? undefined}>{formatPrice(product.price)}</bdi>
-          <span data-price-unit hidden={product.price === null}>USD</span>
+          <bdi data-main-price-id={product.id}>{formatPrice(null)}</bdi>
+          <span data-price-unit hidden>USD</span>
         </div>
         <a class="button button-primary buy" href={buyUrl(product)} target="_blank" rel="noopener" data-i18n="buy">Buy on iTaoBuy</a>
 
@@ -115,7 +115,7 @@ const findspreadsheet = 'https://findspreadsheet.com' + product.mainPath;
         </template>
 
         <div class="reference-links" data-translate-prose>
-          <p class="muted price-note">Catalog reference price from Findspreadsheet. Confirm the selected variant, stock and order total on iTaoBuy.</p>
+          <p class="muted price-note" data-i18n="variantsUnavailable">Check available options on iTaoBuy.</p>
         <div class="product-sources">
           <a href={original} target="_blank" rel="noopener" data-i18n="originalWeidian">Original Weidian listing</a>
           <a href={findspreadsheet} target="_blank" rel="noopener" data-i18n="viewOnFindspreadsheet">View on Findspreadsheet</a>

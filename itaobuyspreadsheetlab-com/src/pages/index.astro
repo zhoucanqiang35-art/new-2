@@ -2,7 +2,6 @@
 import Shell from '../components/Shell.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
-import mainPrices from '../data/main-prices.json';
 import SearchExamples from '../components/SearchExamples.astro';
 import { homeFaq } from '../lib/faq.js';
 import homeMerchandise from '../data/home-merchandise.json';
@@ -53,7 +52,7 @@ const tools = [
       </div>
       <div class="product-grid">
         {homeMerchandise.featured.map((product) => (
-          <ProductCard product={{ ...product, price: mainPrices[product.id] ?? product.price }} category={categories.find((category) => category.id === product.category)?.label} />
+          <ProductCard product={product} category={categories.find((category) => category.id === product.category)?.label} />
         ))}
       </div>
     </section>

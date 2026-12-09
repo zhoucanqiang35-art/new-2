@@ -156,10 +156,10 @@ export const faqSections = [
       {
         "question": "Why can the USD price here differ from iTaoBuy checkout?",
         "questionZh": "为什么本站美元价和 iTaoBuy 结算价不同？",
-        "answer": "The displayed USD price is the Findspreadsheet catalog reference. The official checkout reflects the live variant price, order quantity, any applicable fees and delivery to the warehouse. International freight is calculated later from the outgoing parcel. Compare the same item and variant before assuming the price changed.",
-        "answerZh": "本站显示 Findspreadsheet 的美元参考价。官网结算依据实时规格价格、购买数量、适用费用及寄往仓库的国内运费。国际运费在创建出库包裹后另算。判断价格是否有变动时，先确认是同一商品和规格。",
-        "summary": "The USD figure is a catalog reference. Check the live option and official order total before paying.",
-        "summaryZh": "美元金额为目录参考价，付款前请核对官网所选规格与订单总价。"
+        "answer": "The displayed USD price is for the default item on iTaoBuy. At checkout, confirm the selected option, quantity and domestic delivery. International shipping is calculated separately.",
+        "answerZh": "本站显示 iTaoBuy 默认商品的美元价格。结算时请核对所选规格、数量和国内运费。国际运费另算。",
+        "summary": "The USD price is for the default item on iTaoBuy. Confirm your selected option and order total before paying.",
+        "summaryZh": "美元价格对应 iTaoBuy 默认商品，付款前请核对所选规格与订单总价。"
       },
       {
         "question": "Does changing languages change the price currency?",

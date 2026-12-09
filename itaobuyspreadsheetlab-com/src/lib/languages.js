@@ -1,3 +1,4 @@
+import purchasePriceCopy from '../data/purchase-price-copy.json';
 import { categoryLabel, registerCatalogTitles, storedProductTitle } from './catalog-language.js';
 
 export const languages = [
@@ -240,7 +241,7 @@ async function loadPack(locale) {
 function localizedCopy(text) {
   const source = text.trim().replace(/\s+/g, ' ');
   if (!source) return text;
-  let label = activePack.ui[source];
+  let label = purchasePriceCopy[document.documentElement.lang]?.[source] ?? activePack.ui[source];
   if (dynamicCopy.test(source)) {
     const values = [];
     const pattern = source.replace(/\d+/g, (value) => {
