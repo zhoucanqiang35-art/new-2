@@ -24,8 +24,7 @@ export async function renderCatalog(slug,page,categories){
 export async function renderProduct(source,categories){
  const path=new URL(source,'https://findspreadsheet.com');
  if(path.origin!=='https://findspreadsheet.com'||!/^\/[\w-]+\/[\w-]+-\d+\.html$/.test(path.pathname)||!categories.some(c=>path.pathname.startsWith('/'+c.slug+'/')))throw new Error('Invalid product listing');
- const products=Object.values(get_snapshot().pages).flatMap(v=>v.products);
- let item=products.find(p=>p.source===path.pathname);if(!item)throw new Error('Product not found');
+ const item=getProductBySource(path.pathname);if(!item)throw new Error('Product not found');
  const category=categories.find(c=>path.pathname.startsWith('/'+c.slug+'/'));
  let detail=get_details()[item.id]||{};
  if(!detail.images?.length&&!item.productId&&detail.mainGallery?.status!=='source_no_images'){try{const html=await sourceFetch(path.pathname);const gallery=html.split('<!-- Right side product info -->')[0].split('<div class="product-gallery">').pop();detail={...detail,images:[...new Set([...gallery.matchAll(/data-src="(\/uploads\/[^\"]+)"/g)].map(m=>m[1]))],usfans:html.match(/https:\/\/usfans\.com\/product\/\d+\/\d+/)?.[0]};}catch{}}

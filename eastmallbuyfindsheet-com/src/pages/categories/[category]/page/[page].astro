@@ -1,0 +1,12 @@
+---
+import CategoryPage from '../../../../components/CategoryPage.astro';
+import {categoryPaginationRoutes} from '../../../../lib/category-pagination.mjs';
+
+export function getStaticPaths() {
+  return categoryPaginationRoutes.map(({category, slug, page}) => ({
+    params: {category: slug, page: String(page)},
+    props: {category, page},
+  }));
+}
+---
+<CategoryPage {...Astro.props} />

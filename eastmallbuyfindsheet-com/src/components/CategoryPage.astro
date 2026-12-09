@@ -1,0 +1,46 @@
+---
+import Layout from './Layout.astro';
+import Card from './Card.astro';
+import CategoryPagination from './CategoryPagination.astro';
+import qc from '../../public/data/qc-featured.json';
+import {categoryGuides} from '../lib/category-guides.mjs';
+import {categoryLabel} from '../lib/catalog.mjs';
+import {categoryFinds, categoryLanding, categoryOrder} from '../lib/landing-paths.mjs';
+import {categoryPageProducts} from '../lib/category-pagination.mjs';
+const {category, page = 1} = Astro.props;
+const name = categoryLabel(category);
+const guide = categoryGuides[category];
+const {items: products, start, end, total} = categoryPageProducts(category, page);
+const description = page === 1 ? guide.intro : `Browse listings ${start}–${end} of ${total} in our Weidian store's ${name} category.`;
+const title = name + ' | EastMallBuy Spreadsheet Finds' + (page === 1 ? '' : ' | Page ' + page);
+---
+<Layout {title} description={description} page="categories">
+  <div class="wrap page">
+    <p class="eyebrow"><a href="/categories/">All 11 categories</a></p>
+    <h1>{name} in the EastMallBuy Spreadsheet{page > 1 && ` · Page ${page}`}</h1>
+    <p class="lead">{description}</p>
+    <div class="actions">
+      <a class="button dark" href={categoryFinds(category)}>Browse all {name}</a>
+      <a class="button outline" href="/qc/#qc-finder">Check QC by ID</a>
+    </div>
+    <section class="section" aria-labelledby="category-picks">
+      <div class="section-title"><h2 id="category-picks">From our Weidian store</h2></div>
+      <div class="product-grid">
+        {products.map((product) => <Card product={product} hasQc={qc[product.weidianId]?.status === 'available'} />)}
+      </div>
+      <CategoryPagination {category} {page} />
+    </section>
+    {page === 1 && <section class="section" aria-labelledby="category-checks">
+      <div class="section-title"><h2 id="category-checks">What to check before ordering</h2></div>
+      <ul class="steps">
+        {guide.compare.map((tip) => <li><p>{tip}</p></li>)}
+        <li><p><strong>Size and measurements</strong> {guide.fit}</p></li>
+        <li><p><strong>Seller and warehouse photos</strong> {guide.photos}</p></li>
+      </ul>
+    </section>}
+    <div class="actions">
+      {categoryOrder.filter((key) => key !== category).map((key) => <a class="button outline" href={categoryLanding(key)}>{categoryLabel(key)}</a>)}
+      <a class="button outline" href="/guides/how-to-buy/">Read the buying guide</a>
+    </div>
+  </div>
+</Layout>

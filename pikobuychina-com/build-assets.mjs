@@ -56,13 +56,25 @@ if (production) {
   const locales=Object.keys(JSON.parse(await readFile('locales.json','utf8'))).slice(1).join('|');
   const localePattern=/\(zh\|fr\|de\|es\|it\|pl\|nl\|pt(?:\|[a-z]{2})*\)/g;
   const raw=source.replace(localePattern,'('+locales+')').replace(/(headers\.set\('x-pikobuy-release',')[^']+/, '$1findspreadsheet-catalog');
+  const products=JSON.parse(await readFile('indexable-products.json','utf8'));
   const entry=resolve('findspreadsheet/pages-worker-build.mjs');
   await writeFile(entry,"import original from 'original-pages-worker';\nimport {catalogApi} from './worker.mjs';\n"
-    +`export default {async fetch(request,env){
+    +`const productIds = new Set(${JSON.stringify(products)});
+    const productRoute = new RegExp('^(/(?:${locales}))?/finds/product/?$');
+    export default {async fetch(request,env){
       const api=catalogApi(request,(path)=>env.ASSETS.fetch(new URL(path,request.url)));
       if(api) return api;
-      const response=await original.fetch(request,env);
       const url=new URL(request.url);
+      const legacy = url.pathname.match(productRoute);
+      const id = url.searchParams.get('id');
+      if (legacy && productIds.has(id) && (request.method === 'GET' || request.method === 'HEAD')) {
+        url.pathname = (legacy[1] || '') + '/finds/product/' + id;
+        url.searchParams.delete('id');
+        url.searchParams.delete('from');
+        if (url.hostname === 'www.pikobuychina.com') url.hostname = 'pikobuychina.com';
+        return Response.redirect(url,301);
+      }
+      const response=await original.fetch(request,env);
       const filtered=[...url.searchParams.keys()].some((key)=>['q','keywords','category','sort'].includes(key));
       if (!filtered && !url.pathname.startsWith('/data/') && url.pathname!=='/catalog-data.json') return response;
       const headers=new Headers(response.headers);

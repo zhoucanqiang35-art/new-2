@@ -98,7 +98,7 @@ const sellerUrl = product ? 'https://weidian.com/item.html?itemID=' + product.we
 
       <details class="review-notes">
         <summary>Before you order</summary>
-        <p>Check whether the photos show your intended variant. Confirm current price, size and availability on OrientDig. Review your own warehouse QC before you submit a parcel.</p>
+        <p>Check whether the photos show your intended variant. Confirm current price, size and availability on OrientDig. Review your own warehouse QC before you submit a parcel. <a class="text-link" href={categoryUrl(product.category)}>Compare more {categories[product.category].toLowerCase()} listings</a>.</p>
         <div class="row"><a class="text-link" href="/qc/">Check another item</a><a class="text-link" href="/guides/shipping/">Estimate international shipping</a></div>
       </details>
     </article>}

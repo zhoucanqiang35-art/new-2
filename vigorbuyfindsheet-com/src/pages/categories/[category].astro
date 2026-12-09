@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Catalog from '../../components/Catalog.astro';
+import CategoryPagination from '../../components/CategoryPagination.astro';
 import { categories } from '../../lib/site';
 export function getStaticPaths() {
   return categories.map((category) => ({params:{category:category.slug}, props:{category}}));
@@ -15,5 +16,6 @@ const { category } = Astro.props;
       <p class="intro">{category.count.toLocaleString('en-US')} {category.name.toLowerCase()} listings to compare and open on VigorBuy.</p>
     </header>
     <Catalog category={category.id} />
+    <CategoryPagination {category} />
   </section>
 </Base>

@@ -47,6 +47,11 @@ function getProductIndex() {
     Object.values(get_snapshot().pages).flatMap(page => page.products.map(product => [product.id, product]))
   );
 }
+let productBySource;
+function getProductBySource(path) {
+  productBySource ??= new Map(Object.values(getProductIndex()).map(product => [product.source, product]));
+  return productBySource.get(path);
+}
 ${source}
 const assetData = ${JSON.stringify(chunks.join(''))};
 const assets = ${JSON.stringify(assets)};

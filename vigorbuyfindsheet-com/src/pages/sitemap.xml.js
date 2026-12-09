@@ -1,6 +1,8 @@
 import { getListingItems } from '../lib/catalog-build';
 import { categories } from '../lib/site';
 
+import {categoryPaginationPaths} from '../lib/category-pagination.mjs';
+
 export function GET({ site }) {
   const paths = [
     '/',
@@ -11,6 +13,7 @@ export function GET({ site }) {
     '/faq/',
     '/qc/',
     ...categories.map(({ slug }) => '/categories/' + slug + '/'),
+    ...categoryPaginationPaths,
     ...getListingItems().map(({ id }) => '/products/' + encodeURIComponent(id) + '/'),
   ];
 

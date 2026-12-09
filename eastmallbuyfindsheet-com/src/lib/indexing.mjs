@@ -1,5 +1,7 @@
 import {categoryLanding, categoryOrder, indexedProductIds, indexedProductPath} from './landing-paths.mjs';
 
+import {categoryPaginationPaths} from './category-pagination.mjs';
+
 export const siteOrigin = 'https://eastmallbuyfindsheet.com';
 
 export const indexablePaths = [
@@ -11,5 +13,6 @@ export const indexablePaths = [
   '/image-search/',
   '/qc/',
   ...categoryOrder.map(categoryLanding),
+  ...categoryPaginationPaths,
   ...indexedProductIds.map(indexedProductPath),
 ];

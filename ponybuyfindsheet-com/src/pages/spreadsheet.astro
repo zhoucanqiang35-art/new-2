@@ -2,7 +2,7 @@
 import Shell from '../layouts/Shell.astro';
 import SearchBar from '../components/SearchBar.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { catalog, categories, mainCatalog } from '../lib/catalog.js';
+import { additionalProducts, catalog, categories, mainCatalog, productPath } from '../lib/catalog.js';
 ---
 <Shell title="PonyBuy Finds | Search the Spreadsheet" description="Search the PonyBuy Findsheet catalog by name, listing ID or product URL." active="/spreadsheet/">
   <section class="wrap page-top">
@@ -37,6 +37,10 @@ import { catalog, categories, mainCatalog } from '../lib/catalog.js';
       <span id="page-number"></span>
       <button type="button" class="button button-ghost" id="next">Next</button>
     </nav>
+  </section>
+  <section class="wrap section" aria-labelledby="new-catalog-products">
+    <h2 id="new-catalog-products">More finds by category</h2>
+    <ul>{additionalProducts.map(item => <li><a href={productPath(item)} translate="no">{item.title}</a> · {item.category}</li>)}</ul>
   </section>
 </Shell>
 

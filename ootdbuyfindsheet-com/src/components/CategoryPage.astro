@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategoryPagination from './CategoryPagination.astro';
+import {categoryPageProducts} from '../lib/category-pagination.mjs';
+import {itemUrl, coverUrl, priceLabel} from '../lib/settings.mjs';
+const {category, page = 1} = Astro.props;
+const {items: rows, start, end, total} = categoryPageProducts(category, page);
+const title = category.name + ' | Ootdbuy Findsheet' + (page === 1 ? '' : ' | Page ' + page);
+const description = page === 1 ? category.description : `Browse ${category.name} listings ${start}–${end} of ${total} on Ootdbuy Findsheet.`;
+---
+<Layout {title} {description}>
+  <section class="wrap tool-page">
+    <p class="eyebrow"><a href="/categories/">Categories</a> / {category.name}</p>
+    <div class="category-detail">
+      <div class="category-detail-image"><img src={category.image} alt={category.name} fetchpriority="high"></div>
+      <div><h1>{category.name}{page > 1 && ` · Page ${page}`}</h1><p>{description}</p>
+        <p>{category.count.toLocaleString('en-US')} finds</p>
+        <a class="button primary" href={category.href}>Browse all products</a>
+      </div>
+    </div>
+    <section class="section">
+      <h2>{page === 1 ? 'Product picks' : 'More listings'}</h2>
+      <div class="product-grid">
+        {rows.map(product=><a class="product-card" href={itemUrl(product.weidianId)}>
+          <span class="product-media"><img src={coverUrl(product)} alt="" loading="lazy"></span>
+          <span class="product-info"><strong translate="no">{product.name}</strong><span data-price-cny={product.price}>{priceLabel(product.price)}</span></span>
+        </a>)}
+      </div>
+      <CategoryPagination {category} {page} />
+    </section>
+  </section>
+</Layout>

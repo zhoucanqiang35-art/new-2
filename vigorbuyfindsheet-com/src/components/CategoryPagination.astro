@@ -1,0 +1,13 @@
+---
+import {categoryPageCount, categoryPagePath} from '../lib/category-pagination.mjs';
+const {category, page = 1} = Astro.props;
+const total = categoryPageCount(category);
+---
+{total > 1 && <nav class="category-pagination" aria-label="Category pages">
+  {page > 1 && <a class="button quiet" href={categoryPagePath(category, page - 1)}>Previous page</a>}
+  <span>Page {page} of {total}</span>
+  {page < total && <a class="button quiet" href={categoryPagePath(category, page + 1)}>Next page</a>}
+</nav>}
+<style>
+  .category-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin-top:24px; }
+</style>

@@ -1,0 +1,26 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ProductCard from '../../../../components/ProductCard.astro';
+import CategoryPagination from '../../../../components/CategoryPagination.astro';
+import {categoryPageProducts, categoryPaginationRoutes, categoryPagePath} from '../../../../lib/category-pagination.mjs';
+
+export function getStaticPaths() {
+  return categoryPaginationRoutes.map(({category, slug, page}) => ({
+    params: {category: slug, page: String(page)},
+    props: {category, page},
+  }));
+}
+const {category, page} = Astro.props;
+const {items, start, end, total} = categoryPageProducts(category, page);
+---
+<Base title={'VigorBuy ' + category.name + ' Spreadsheet | Page ' + page} description={'Browse ' + category.name + ' listings ' + start + '–' + end + ' in the VigorBuy spreadsheet.'} active="/categories/">
+  <section class="wrap page-top">
+    <header class="page-intro">
+      <a class="breadcrumb" href={categoryPagePath(category)}>Browse all {category.name}</a>
+      <h1>{category.name} on VigorBuy · Page {page}</h1>
+      <p class="intro">Listings {start}–{end} of {total.toLocaleString('en-US')}</p>
+    </header>
+    <div class="product-grid">{items.map(item => <ProductCard {item} />)}</div>
+    <CategoryPagination {category} {page} />
+  </section>
+</Base>

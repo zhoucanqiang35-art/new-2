@@ -1,6 +1,7 @@
 ---
+import {categoryPath} from '../lib/seo.mjs';
 import Layout from '../layouts/Layout.astro';
-import { buyUrl, categories, priceLabel, productCategory } from '../lib/settings.mjs';
+import { buyUrl, categories, mainSite, priceLabel, productCategory } from '../lib/settings.mjs';
 const { initial } = Astro.props;
 const product = initial?.product;
 const category = product && categories[productCategory(product)];
@@ -10,7 +11,7 @@ const description = product && 'Browse photos, price and seller information for 
 ---
 <Layout {title} {description} indexable={Boolean(product)}>
   <section class="wrap tool-page">
-    <p class="eyebrow"><a href="/spreadsheet/">Spreadsheet</a> / Product details</p>
+    <p class="eyebrow"><a href="/spreadsheet/">Spreadsheet</a> / {category ? <a href={categoryPath(productCategory(product))}>{category}</a> : 'Product details'}</p>
     <p id="item-status" class="status" role="status" hidden={Boolean(product)}>Loading product details…</p>
     <div class="detail" id="item" hidden={!product} data-item={initial && JSON.stringify(initial)}>
       <div class="detail-imagery">
@@ -34,11 +35,12 @@ const description = product && 'Browse photos, price and seller information for 
         <input id="item-share-url" class="item-share-url" type="url" aria-label="Product link" readonly hidden>
         <div class="seller-options" id="seller-options" hidden></div>
         <div class="detail-utilities">
-          <a id="item-source">Findspreadsheet listing</a>
+          <a id="item-source" href={product && new URL(product.sourcePath, mainSite).href}>Findspreadsheet listing</a>
           <button id="item-save" type="button" aria-pressed="false">Save product</button>
         </div>
       </div>
     </div>
+    {product && <p>Compare the seller photos with the intended variant and confirm size, availability and current price before ordering. <a href="/how-to-order/">Read the ordering guide</a>.</p>}
     <section class="item-qc section" id="item-qc" hidden>
       <div class="detail-photo-heading">
         <h2 data-qc-heading>Product photos</h2>

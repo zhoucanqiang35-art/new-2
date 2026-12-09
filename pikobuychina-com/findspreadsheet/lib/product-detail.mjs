@@ -8,8 +8,8 @@ import {text} from './ui-text.mjs';
 export function setupDetail() {
   const select = (selector) => document.querySelector(selector);
   const params = new URLSearchParams(location.search);
-  const id = itemId(params.get('id') || '');
-  const from = params.get('from') || '';
+  const id = select('#find-detail').dataset.productId || itemId(params.get('id') || '');
+  const from = select('#find-detail').dataset.sourcePath || params.get('from') || '';
   const status = select('#find-status');
   const cover = select('#find-image');
   const fullImage = select('#gallery-open');

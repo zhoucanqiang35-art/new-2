@@ -3,7 +3,7 @@ import {asset} from '../../lib/assets.js';
 import Base from '../../layouts/Base.astro';
 import optionSnapshots from '../../data/options-snapshot.js';
 
-import {products,categoryNames,listingImages,hasSeller,agentLinks,productUrl,snapshotDate} from '../../lib/catalog.js';
+import {products,categoryNames,listingImages,hasSeller,agentLinks,productUrl,categoryDescriptions,snapshotDate} from '../../lib/catalog.js';
 export function getStaticPaths(){return products.map(product=>({params:{id:String(product.id)},props:{product}}));}
 const {product:p}=Astro.props;
 const images=listingImages(p);
@@ -35,7 +35,11 @@ const schema={'@context':'https://schema.org','@type':'WebPage',name:p.name,desc
  </div>
  <section class="gallery-panel"><h2 data-home-i18n="listing_photos">Detail photos</h2><p data-home-i18n="listing_photos_notice">Listing photos from the source catalog or seller. Not verified warehouse QC.</p><div class="gallery-grid">{images.map((url,i)=><a href={url} target="_blank" rel="noopener"><img src={url} alt={`${p.name} listing photo ${i+1}`} loading="lazy" width="360" height="360"/></a>)}</div></section>
 
-
+ <section class="gallery-panel" aria-labelledby="listing-checks">
+   <h2 id="listing-checks">What to check before ordering</h2>
+   <p>{categoryDescriptions[p.category]}</p>
+   <p><a href={'/categories/' + p.category + '/'}>Compare more {categoryNames[p.category].toLowerCase()}</a> · <a href="/guide/">Read the Litbuy buying guide</a></p>
+ </section>
 </main><script src={asset('/product-page.js')} is:inline></script><script type="module" src={asset('/product-options.js')} is:inline></script>
 </Base>
 

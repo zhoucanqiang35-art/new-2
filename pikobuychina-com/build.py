@@ -46,6 +46,7 @@ FIND_ORIGIN = 'https://findspreadsheet.com'
 REGISTER = 'https://www.pikobuy.com/register?invitedCode=KPNJVF&inviteUserId=1109716'
 SEARCH_IMAGE = '/image-search'
 PRODUCT_DETAIL = '/finds/product'
+INDEXABLE_PRODUCT_IDS = set(json.loads((ROOT / 'indexable-products.json').read_text()))
 SAVED = '/saved'
 SHOPPING_AGENTS = json.loads((ROOT/'findspreadsheet/lib/agents.json').read_text())
 EXCHANGE = json.loads((ROOT/'findspreadsheet/lib/rates.json').read_text())
@@ -224,6 +225,16 @@ def catalog_panel(parent, category='', keyword=''):
     empty=add(section,'div',id='catalog-empty',hidden='')
     add(empty,'button','Clear search and filters',id='catalog-reset',type='button',class_='button secondary')
     add(section,'button','Show more products',id='catalog-more',type='button',class_='button',hidden='')
+    if not category and not keyword:
+        picks = add(parent, 'section', class_='action-panel')
+        add(picks, 'h2', 'Selected Weidian listings')
+        links = add(picks, 'ul', class_='catalog-links')
+        for item in FEATURED:
+            if item['id'] in INDEXABLE_PRODUCT_IDS:
+                link(add(links, 'li'), item['title'], PRODUCT_DETAIL + '/' + item['id'], translate='no')
+        linked = {item['id'] for item in FEATURED}
+        for id in sorted(INDEXABLE_PRODUCT_IDS-linked):
+            link(add(links, 'li'), ITEMS_BY_ID[id]['title'], PRODUCT_DETAIL + '/' + id, translate='no')
 
 
 def categories(parent):
@@ -241,7 +252,8 @@ def grid(parent, products, **attrs):
         query={'from':item['path']}
         if item['id']:
             query['id']=item['id']
-        destination=PRODUCT_DETAIL+'?'+urlencode(query)
+        destination=(PRODUCT_DETAIL+'/'+item['id'] if item['id'] in INDEXABLE_PRODUCT_IDS
+                     else PRODUCT_DETAIL+'?'+urlencode(query))
         card=add(listing,'article',class_='catalog-card')
         picture=link(card,None,destination)
         photo=item.get('image','')
@@ -553,7 +565,7 @@ def local_links(doc,code):
         if url.scheme or url.netloc or not url.path.startswith('/'):
             continue
         original=strip_locale(url.path)
-        updated=href(original,code)
+        updated=(route(original,code) if original.startswith(PRODUCT_DETAIL+'/') else href(original,code))
         if updated != original or original in BUILT_PATHS:
             node.set(attr,urlunsplit(('', '', updated,url.query,url.fragment)))
 
@@ -692,8 +704,8 @@ def render(doc,main,page,code,production):
             id='runtime-messages',type='application/json')
     head_meta(doc,page,code,production,index_ready(page,code))
     seo = {
-        '/':('Pikobuy Spreadsheet – Finds, QC Photos & Image Search',
-             'Browse the Pikobuy spreadsheet with FindSpreadsheet product links, Weidian item search, warehouse QC photos, image search and buying guides.'),
+        '/':('PikoBuy China Spreadsheet | Weidian Finds & QC Photos',
+             'Browse the PikoBuy China spreadsheet. Compare Weidian listings and reference prices, find available warehouse QC photos and search by image or item ID.'),
         '/finds':('Pikobuy Finds & Weidian Links | FindSpreadsheet Catalog',
                   'Search Pikobuy finds by product name, Weidian ID or link. Filter FindSpreadsheet listings by category and sort by date, popularity or price.'),
         '/qc':('Pikobuy QC Finder | Look Up Warehouse QC Photos',
@@ -724,6 +736,70 @@ def render(doc,main,page,code,production):
     dest.write_text('<!DOCTYPE html>\n'+html.tostring(doc,encoding='unicode',method='html'),encoding='utf-8')
 
 
+def product_spotlights(production):
+    indexed_locales = tuple(code for code in LOCALES if code in LEGACY)
+    product_items = [ITEMS_BY_ID[id] for id in sorted(INDEXABLE_PRODUCT_IDS)]
+    category_slugs = {external: slug for slug, (_, external, _) in CATEGORIES.items()}
+    for code in LOCALES:
+        template = html.parse(DIST / route(PRODUCT_DETAIL, code).strip('/') / 'index.html').getroot()
+        for item in product_items:
+            doc = copy.deepcopy(template)
+            sel = lambda id: doc.xpath('//*[@id=$id]', id=id)[0]
+            id, name = item['id'], item['title']
+            path = PRODUCT_DETAIL + '/' + id
+            canonical = DOMAIN + route(path, code)
+            head = doc.find('head')
+            head.find('title').text = name + ' | PikoBuy China Spreadsheet'
+            for tag in head.xpath('./link[@rel="canonical" or @hreflang] | ./meta[@name="robots" or @property="og:url"] | ./script[@type="application/ld+json"]'):
+                remove(tag)
+            add(head, 'link', rel='canonical', href=canonical)
+            add(head, 'meta', property='og:url', content=canonical)
+            if not production or code not in indexed_locales:
+                add(head, 'meta', name='robots', content='noindex,follow')
+            else:
+                for locale in indexed_locales:
+                    add(head, 'link', rel='alternate', hreflang=LOCALES[locale][1], href=DOMAIN+route(path, locale))
+                add(head, 'link', rel='alternate', hreflang='x-default', href=DOMAIN+path)
+            description = name + ' · Weidian #' + id + ' · PikoBuy China Spreadsheet'
+            for tag in head.xpath('./meta[@name="description" or @property="og:description"]'):
+                tag.set('content', description)
+            for tag in head.xpath('./meta[@property="og:title"]'):
+                tag.set('content', name)
+            for tag in doc.xpath('//a[@data-language-link]'):
+                tag.set('href', tag.get('href').rstrip('/') + '/' + id)
+            sel('find-detail').set('data-product-id', id)
+            sel('find-detail').set('data-source-path', item['path'])
+            sel('find-detail').attrib.pop('hidden', None)
+            sel('find-status').set('hidden', '')
+            sel('find-title').text = name
+            sel('find-title').set('translate', 'no')
+            sel('find-id').text = id
+            sel('find-price').text = f'${item["price"]/7.26:,.2f}'
+            sel('find-price').set('data-cny-price', str(item['price']))
+            photo = FIND_ORIGIN + item['image']
+            for node, attr, value in (
+                (sel('gallery-open'), 'href', photo),
+                (sel('find-image'), 'src', photo),
+                (sel('find-weidian'), 'href', 'https://weidian.com/item.html?itemID=' + id),
+                (sel('find-source'), 'href', FIND_ORIGIN + item['path']),
+                (sel('find-buy'), 'href', 'https://www.pikobuy.com/product/detail?' + urlencode({
+                    'productUrl': 'https://weidian.com/item.html?itemID=' + id
+                })),
+            ):
+                node.set(attr, value)
+                node.attrib.pop('hidden', None)
+            sel('find-image').set('alt', name)
+            sel('find-buy').set('data-product-purchase', '')
+            sel('gallery-empty').set('hidden', '')
+            category_slug = category_slugs[item['category']]
+            category = CATEGORIES[category_slug][0]
+            link(doc.find('.//main'), translated_value(category, code), route('/categories/'+category_slug, code))
+            dest = DIST / route(path, code).strip('/') / 'index.html'
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text('<!DOCTYPE html>\n' + html.tostring(doc, encoding='unicode', method='html'), encoding='utf-8')
+    return [(PRODUCT_DETAIL+'/'+item['id'], indexed_locales) for item in product_items]
+
+
 INDEXABLE={}
 
 
@@ -743,14 +819,15 @@ def build(production):
     for page in sorted(BUILT_PATHS):
         for code in LOCALES:
             render(*prepare(page,code),page,code,production)
+    product_sitemap = product_spotlights(production)
     ns='http://www.sitemaps.org/schemas/sitemap/0.9'
     xhtml='http://www.w3.org/1999/xhtml'
     ET.register_namespace('',ns)
     ET.register_namespace('xhtml',xhtml)
     root=ET.Element('{'+ns+'}urlset')
     urls=[]
-    for page in sorted(BUILT_PATHS):
-        codes=[code for code in LOCALES if index_ready(page,code)]
+    sitemap_pages = [(page, [code for code in LOCALES if index_ready(page,code)]) for page in sorted(BUILT_PATHS)]
+    for page, codes in [*sitemap_pages, *product_sitemap]:
         for code in codes:
             url=ET.SubElement(root,'{'+ns+'}url')
             loc=DOMAIN+route(page,code)
