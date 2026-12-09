@@ -1,6 +1,13 @@
 ---
 import Layout from '../components/Layout.astro';
+import Card from '../components/Card.astro';
 import {categories} from '../lib/catalog.mjs';
+import catalog from '../../public/data/catalog.json';
+import qcIndex from '../../public/data/qc-featured.json';
+
+const pageSize = 24;
+const listings = catalog.filter((item) => /^\d+$/.test(item.weidianId ?? ''));
+const firstPage = listings.slice(0, pageSize);
 ---
 <Layout title="LoloBuy Product Spreadsheet | Browse and Search" page="sheet">
   <section class="wrap page">
@@ -23,13 +30,15 @@ import {categories} from '../lib/catalog.mjs';
       </form>
       <div class="spreadsheet-list">
         <div class="directory-toolbar">
-          <p class="result-status" id="catalog-status" role="status">Loading the saved directory…</p>
+          <p class="result-status" id="catalog-status" role="status">{listings.length.toLocaleString('en-US')} listings</p>
           <div id="directory-view" class="directory-view" role="group" aria-label="Spreadsheet view" hidden>
             <button type="button" data-view="grid" aria-pressed="true">Photos</button>
             <button type="button" data-view="table" aria-pressed="false">Table</button>
           </div>
         </div>
-        <div id="catalog-results"></div>
+        <div id="catalog-results" class="product-grid" data-page-size={pageSize}>
+          {firstPage.map((product) => <Card {product} hasQc={Boolean(qcIndex[product.weidianId]?.images?.length)} />)}
+        </div>
         <nav class="pagination" aria-label="Product pages" id="pagination" hidden>
           <button type="button" id="prev" class="button outline">Previous</button><span id="page-label"></span><button type="button" id="next" class="button outline">Next</button>
         </nav>
