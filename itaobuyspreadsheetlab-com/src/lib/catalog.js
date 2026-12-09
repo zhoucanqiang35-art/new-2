@@ -1,4 +1,4 @@
-export { formatMoney as formatPrice } from './currency.js';
+export { formatMoney as formatPrice, formatCatalogEstimate } from './currency.js';
 import featured from '../data/featured.json';
 
 export const registrationUrl = 'https://itaobuy.allapp.link/db7krg90b4mnp0vmfdv0';

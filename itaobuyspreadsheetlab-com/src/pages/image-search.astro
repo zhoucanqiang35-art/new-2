@@ -28,7 +28,7 @@ import coverage from '../../public/data/image-index-coverage.json';
   </div>
 </Shell>
 <script>
-  import { categories, formatPrice, productPath } from '../lib/catalog.js';
+  import { categories, formatCatalogEstimate, productPath } from '../lib/catalog.js';
   import { localizeContent, translate } from '../lib/languages.js';
   type Product = { id: string, name: string, category: string, image: string, price: number | null };
   const form = document.querySelector<HTMLFormElement>('[data-image-form]')!;
@@ -101,7 +101,8 @@ import coverage from '../../public/data/image-index-coverage.json';
     title.textContent = product.name;
     const price = document.createElement('strong');
     price.dataset.mainPriceId = product.id;
-    price.textContent = formatPrice(null);
+    if (product.price !== null) price.dataset.catalogPrice = String(product.price);
+    price.textContent = formatCatalogEstimate(product.price, product.id);
     meta.append(category, title, price);
     link.append(frame, meta);
     article.append(link);

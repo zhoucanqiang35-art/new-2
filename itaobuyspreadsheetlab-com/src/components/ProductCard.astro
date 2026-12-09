@@ -1,5 +1,5 @@
 ---
-import { productPath, formatPrice } from '../lib/catalog.js';
+import { productPath, formatCatalogEstimate } from '../lib/catalog.js';
 const { product, category } = Astro.props;
 ---
 <article class="product-card">
@@ -8,7 +8,7 @@ const { product, category } = Astro.props;
     <div class="product-meta">
       <span class="muted small" data-i18n={'category:' + product.category}>{category}</span>
       <h3 data-product-title={product.id} data-translate={product.name} title={product.name}>{product.name}</h3>
-      <strong data-main-price-id={product.id}>{formatPrice(null)}</strong>
+      <strong data-main-price-id={product.id} data-catalog-price={product.price ?? undefined}>{formatCatalogEstimate(product.price, product.id)}</strong>
     </div>
   </a>
 </article>

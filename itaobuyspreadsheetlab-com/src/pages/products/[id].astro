@@ -1,7 +1,7 @@
 ---
 import { existsSync } from 'node:fs';
 import Shell from '../../components/Shell.astro';
-import { buyUrl, categories, formatPrice, sourceUrl } from '../../lib/catalog.js';
+import { buyUrl, categories, formatCatalogEstimate, sourceUrl } from '../../lib/catalog.js';
 import { sortVariantGroups, variantTitle } from '../../lib/variants.js';
 import catalog from '../../../public/data/catalog.json';
 import galleries from '../../data/galleries.json';
@@ -63,8 +63,8 @@ const findspreadsheet = 'https://findspreadsheet.com' + product.mainPath;
         {category && <a class="detail-category" href={'/categories/' + category.id + '/'} data-i18n={'category:' + category.id}>{category.label}</a>}
         <p class="item-id"><span data-i18n="itemId">Item ID</span> <bdi>{product.id}</bdi></p>
         <div class="detail-price">
-          <bdi data-main-price-id={product.id}>{formatPrice(null)}</bdi>
-          <span data-price-unit hidden>USD</span>
+          <bdi data-main-price-id={product.id} data-catalog-price={product.price ?? undefined}>{formatCatalogEstimate(product.price, product.id)}</bdi>
+          <span data-price-unit hidden={product.price === null}>USD</span>
         </div>
         <a class="button button-primary buy" href={buyUrl(product)} target="_blank" rel="noopener" data-i18n="buy">Buy on iTaoBuy</a>
 
@@ -115,7 +115,7 @@ const findspreadsheet = 'https://findspreadsheet.com' + product.mainPath;
         </template>
 
         <div class="reference-links" data-translate-prose>
-          <p class="muted price-note" data-i18n="variantsUnavailable">Check available options on iTaoBuy.</p>
+          <p class="muted price-note" data-translate="Prices marked ≈ are USD estimates. Confirm your selected option and total on iTaoBuy." data-translate-zh="带 ≈ 的金额为美元估价。请在 iTaoBuy 核对所选规格和结算总价。">Prices marked ≈ are USD estimates. Confirm your selected option and total on iTaoBuy.</p>
         <div class="product-sources">
           <a href={original} target="_blank" rel="noopener" data-i18n="originalWeidian">Original Weidian listing</a>
           <a href={findspreadsheet} target="_blank" rel="noopener" data-i18n="viewOnFindspreadsheet">View on Findspreadsheet</a>

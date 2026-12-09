@@ -1,3 +1,6 @@
+import { checkedPrices, checkedRate, officialUsdAmount, positiveAmount } from './currency.js';
+export { officialUsdAmount } from './currency.js';
+
 const api = 'https://api.itaobuy.com';
 const ttl = 5 * 60 * 1000;
 const maxConcurrent = 3;
@@ -5,12 +8,6 @@ const pending = [];
 const cache = new Map();
 const guestLimitKey = 'itaobuy-price-guest-limit';
 const checkedAt = Date.parse('2026-12-09T05:29:00Z');
-const checkedRate = 5.6511;
-const checkedPrices = new Map([
-  ['7866625981', 368],
-  ['7857237924', 210],
-  ['7851499668', 670],
-]);
 let guestLimitedUntil = 0;
 try {
   guestLimitedUntil = Number(sessionStorage.getItem(guestLimitKey)) || 0;
@@ -35,12 +32,7 @@ async function officialData(path) {
   return result?.success === true ? result.data : null;
 }
 
-function positiveAmount(value) {
-  const number = typeof value === 'string' || typeof value === 'number' ? Number(value) : NaN;
-  return Number.isFinite(number) && number > 0 ? number : null;
-}
-
-function officialUsdRate() {
+export function officialUsdRate() {
   if (usdRate && usdRate.expires > Date.now()) return usdRate.value;
   const request = {
     expires: Date.now() + ttl,
@@ -56,23 +48,6 @@ function officialUsdRate() {
   return request.value;
 }
 
-function decimalParts(value) {
-  const [whole, fraction = ''] = String(value).split('.');
-  if (!/^\d+$/.test(whole) || !/^\d*$/.test(fraction)) return null;
-  return [BigInt(whole + fraction), 10n ** BigInt(fraction.length)];
-}
-
-export function officialUsdAmount(yuan, rate) {
-  if (positiveAmount(yuan) === null || positiveAmount(rate) === null) return null;
-  const amount = decimalParts(yuan);
-  const ratio = decimalParts(rate);
-  if (!amount || !ratio) return null;
-  const numerator = amount[0] * ratio[1] * 100n;
-  const denominator = amount[1] * ratio[0];
-  // iTaoBuy rounds half up to two decimal places.
-  return Number((2n * numerator + denominator) / (2n * denominator)) / 100;
-}
-
 function recentlyCheckedPrice(id, rate = checkedRate) {
   return Date.now() - checkedAt < 24 * 60 * 60 * 1000
     ? officialUsdAmount(checkedPrices.get(id), rate)
@@ -80,7 +55,7 @@ function recentlyCheckedPrice(id, rate = checkedRate) {
 }
 
 async function quote(id) {
-  if (guestLimitedUntil > Date.now()) return recentlyCheckedPrice(id);
+  if (guestLimitedUntil > Date.now()) return recentlyCheckedPrice(id, (await officialUsdRate()) ?? checkedRate);
   const seller = 'https://weidian.com/item.html?itemID=' + id;
   const query = new URLSearchParams({ url: seller });
   const [product, rate] = await Promise.all([

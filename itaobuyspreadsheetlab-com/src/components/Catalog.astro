@@ -35,7 +35,7 @@ const [example] = searchExamples(category);
   </template>
 </div>
 <script>
-  import { categories, formatPrice, number, productPath } from '../lib/catalog.js';
+  import { categories, formatCatalogEstimate, number, productPath } from '../lib/catalog.js';
   import { localizeContent, translate } from '../lib/languages.js';
   import { storedProductTitle } from '../lib/catalog-language.js';
   import { weidianItemId } from '../lib/product-query.js';
@@ -92,7 +92,8 @@ const [example] = searchExamples(category);
       title.textContent = product.name;
       const price = fragment.querySelector('strong')!;
       price.dataset.mainPriceId = product.id;
-      price.textContent = formatPrice(null);
+      if (product.price !== null) price.dataset.catalogPrice = String(product.price);
+      price.textContent = formatCatalogEstimate(product.price, product.id);
       cards.append(fragment);
     }
     grid.replaceChildren(cards);

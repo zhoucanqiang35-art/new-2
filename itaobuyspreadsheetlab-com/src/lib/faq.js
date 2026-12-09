@@ -156,10 +156,10 @@ export const faqSections = [
       {
         "question": "Why can the USD price here differ from iTaoBuy checkout?",
         "questionZh": "为什么本站美元价和 iTaoBuy 结算价不同？",
-        "answer": "The displayed USD price is for the default item on iTaoBuy. At checkout, confirm the selected option, quantity and domestic delivery. International shipping is calculated separately.",
-        "answerZh": "本站显示 iTaoBuy 默认商品的美元价格。结算时请核对所选规格、数量和国内运费。国际运费另算。",
-        "summary": "The USD price is for the default item on iTaoBuy. Confirm your selected option and order total before paying.",
-        "summaryZh": "美元价格对应 iTaoBuy 默认商品，付款前请核对所选规格与订单总价。"
+        "answer": "Prices marked ≈ are USD estimates. Confirm your selected option and total on iTaoBuy. International shipping is calculated separately.",
+        "answerZh": "带 ≈ 的金额为美元估价。请在 iTaoBuy 核对所选规格和结算总价。国际运费另算。",
+        "summary": "Prices marked ≈ are USD estimates. Confirm your selected option and total on iTaoBuy.",
+        "summaryZh": "带 ≈ 的金额为美元估价。请在 iTaoBuy 核对所选规格和结算总价。"
       },
       {
         "question": "Does changing languages change the price currency?",

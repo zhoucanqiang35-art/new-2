@@ -3,12 +3,18 @@
   <span data-currency-indicator>USD</span>
 </span>
 <script>
-  import { formatMoney } from '../lib/currency.js';
-  import { purchasePagePrice } from '../lib/main-reference-price.mjs';
+  import { formatCatalogEstimate, formatMoney } from '../lib/currency.js';
+  import { officialUsdRate, purchasePagePrice } from '../lib/main-reference-price.mjs';
 
   const selector = '[data-main-price-id]';
   function refresh(node: HTMLElement) {
-    void purchasePagePrice(node.dataset.mainPriceId).then((amount) => {
+    const id = node.dataset.mainPriceId;
+    void officialUsdRate().then((rate) => {
+      if (rate !== null && node.isConnected && !node.hasAttribute('data-usd-price')) {
+        node.textContent = formatCatalogEstimate(node.dataset.catalogPrice, id, rate);
+      }
+    });
+    void purchasePagePrice(id).then((amount) => {
       if (amount === null || !node.isConnected) return;
       node.dataset.usdPrice = String(amount);
       node.textContent = formatMoney(amount);
