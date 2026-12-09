@@ -10,7 +10,7 @@ const firstPage = catalog.slice(0, pageSize);
   <section class="wrap tool-page">
     <p class="eyebrow"><a href="/">Home</a> / Spreadsheet</p>
     <div class="section-head"><h1>Browse the spreadsheet</h1></div>
-    <p class="intro">Search Findspreadsheet’s saved catalog by title, product ID or Weidian link.</p>
+    <p class="intro">Search Findspreadsheet’s saved catalog by title, product ID or Weidian link. <a href="/categories/">Browse category guides</a>.</p>
     <form class="filter-bar" id="catalog-filter" action="/spreadsheet/">
       <label>Search finds<input name="q" placeholder={searchHint}></label>
       <label>Category<select name="category"><option value="">All categories</option>{Object.entries(categories).map(([value, text]) => <option value={value}>{text}</option>)}</select></label>
