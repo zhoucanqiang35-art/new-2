@@ -5,9 +5,9 @@ import productOptions from '../data/product-options.json';
 import agentLinks from '../data/agent-links.json';
 
 const byRecordId = new Map(searchProducts.map(item => [item.id, item]));
-export const additionalProducts = indexableRecords.map(id => {
+export const additionalProducts = Object.entries(indexableRecords).map(([id, marketId]) => {
   const item = byRecordId.get(id);
-  if (!item?.photo || !/^\d{9,12}$/.test(item.marketId) || !(item.price > 0)) {
+  if (!item?.photo || !/^\d{9,12}$/.test(marketId) || item.marketId !== marketId || !(item.price > 0)) {
     throw new Error('Invalid PonyBuy catalog record: ' + id);
   }
   const image = catalogPhotoUrl(item.photo);
