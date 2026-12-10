@@ -3,9 +3,17 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ImageLookup from '../../components/ImageLookup.astro';
 ---
-<Base title="Pikobuy QC Photos | Warehouse Photo Finder & Inspection Checklist" description="Look up FindSpreadsheet warehouse photos by Weidian item ID and use a product-specific checklist before approving your Pikobuy parcel.">
-  <PageHead title="Pikobuy QC photos" copy="Upload a photo to find similar products, then open a result to check its warehouse photos."/>
+<Base title="PikoBuy QC Finder | Warehouse Photos by Weidian Item ID" description="Look up saved warehouse QC photos by Weidian item ID, try a real sweatshirt inspection example, and check your own Pikobuy order before shipping.">
+  <PageHead title="Pikobuy QC Finder" copy="Look up warehouse photos by Weidian item ID, or upload a photo to find similar products." parentLabel="PikoBuy Spreadsheet home"/>
   <div class="container section qc-workspace">
+    <section aria-labelledby="qc-item-search-title">
+      <h2 id="qc-item-search-title">Find warehouse photos by item ID</h2>
+      <form class="search-form" action="/qc/" method="get">
+        <label for="qc-item" class="sr">Weidian item ID or listing link</label>
+        <input id="qc-item" name="item" type="search" maxlength="500" placeholder="Weidian item ID or listing link" required />
+        <button type="submit" class="button primary">Find QC photos</button>
+      </form>
+    </section>
     <section class="qc-image-search" aria-labelledby="qc-image-search-title">
       <h2 id="qc-image-search-title">Search by image</h2>
       <ImageLookup/>
@@ -13,10 +21,21 @@ import ImageLookup from '../../components/ImageLookup.astro';
   </div>
   <section class="container section reading" id="qc-checklist">
     <article>
+      <h2>Example warehouse check for a graphic sweatshirt</h2>
+      <p>Open item <strong>7321418559</strong> and jump to Warehouse QC photos. The saved image shows a folded black sweatshirt with a partially visible front print. It helps you check the color and print placement. Ask for an unfolded photo of the full print and a close-up of the size label before checking your own order.</p>
+      <figure>
+        <a href="/qc-media/7321418559-1.webp" target="_blank" rel="noopener" aria-label="Open the saved sweatshirt inspection photo">
+          <img src="/qc-media/7321418559-1.webp" alt="Saved warehouse photo of a folded black graphic sweatshirt with part of the white print visible" width="280" height="210" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Historical warehouse photo saved by FindSpreadsheet for Weidian item 7321418559.</figcaption>
+      </figure>
+      <p><a href="/products/7321418559/#product-qc" class="text-link">Open the warehouse photos for item 7321418559</a></p>
+    </article>
+    <article>
       <h2>Find the right photo set</h2>
       <p>Search by image above or look up a Weidian item ID in the spreadsheet. Open the product and scroll to its warehouse QC photos. Available photos are matched to the listing ID and may show another order’s size or color. For an existing purchase, open the photos attached to your order in Pikobuy.</p>
-      <p>Seller photos appear above the purchase links on the product page. Scroll to Warehouse QC photos for actual inspection images when available. A saved photo can help you plan what to ask for, but decisions about shipping or returning your purchase should use the warehouse record for your own order.</p>
-      <p><a href="/spreadsheet/" class="text-link">Find a product and its Weidian ID</a></p>
+      <p>Seller photos appear above the purchase links. If Warehouse QC photos are unavailable, verify the item ID and use the warehouse record in your own Pikobuy order to make shipping or return decisions.</p>
+      <p><a href="/spreadsheet/" class="text-link">Browse PikoBuy products for item IDs</a></p>
     </article>
     <article>
       <h2>Warehouse photo checklist</h2>
@@ -38,9 +57,10 @@ import ImageLookup from '../../components/ImageLookup.astro';
 </Base>
 <script>
   import {itemId} from '../../lib/platform.mjs';
+  import {productRoute} from '../../lib/product-route.mjs';
   const input = new URLSearchParams(location.search).get('item');
   if (input) {
     const id = itemId(input);
-    location.replace(id ? '/finds/?id=' + id + '#product-qc' : '/spreadsheet/?q=' + encodeURIComponent(input));
+    location.replace(id ? productRoute(id) + '#product-qc' : '/spreadsheet/?q=' + encodeURIComponent(input));
   }
 </script>

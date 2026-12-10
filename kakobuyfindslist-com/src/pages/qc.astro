@@ -1,16 +1,17 @@
 ---
 import Layout from "../components/Layout.astro";
 import Icon from "../components/Icon.astro";
+import { detailsUrl } from "../lib/catalog";
 ---
 <Layout title="Kakobuy QC Finder | Search Warehouse Photos by Weidian ID" description="Look up saved warehouse QC photos with a Weidian item ID, Weidian listing link, or supported Kakobuy product link. See the source of any available photos.">
   <section class="shell section utility qc-page">
-    <a class="inline-arrow" href="/browse/">← Back to finds</a>
+    <a class="inline-arrow" href="/browse/">← Browse Kakobuy products</a>
     <div class="utility-heading">
       <p class="kicker"><span class="dot"></span> WEIDIAN QUALITY CHECK</p>
       <h1>Kakobuy <em>QC Finder.</em></h1>
       <p>Enter a Weidian item ID, paste a Weidian listing, or use a Kakobuy product link that points to Weidian. The finder checks saved warehouse photo records from FindSpreadsheet.</p>
     </div>
-    <form id="qc-form" class="hero-search">
+    <form id="qc-form" class="hero-search" action="/qc/" method="get">
       <label class="visually-hidden" for="qc-id">Weidian product ID or link</label><Icon name="qc" />
       <input type="text" name="id" id="qc-id" placeholder="Paste a product link or Weidian ID" required />
       <button class="button" type="submit">Check QC <Icon name="arrow" size={17} /></button>
@@ -21,11 +22,22 @@ import Icon from "../components/Icon.astro";
       <div id="qc-images" class="qc-photos"></div>
       <a id="qc-source" class="inline-arrow" hidden>Open item in the catalog →</a>
     </section>
+    <section class="qc-panel" aria-labelledby="qc-example-title">
+      <h2 id="qc-example-title">Try the finder with a saved sweater inspection</h2>
+      <p>Search for Weidian item <strong>7405460467</strong> to see saved QC photos for the Classic Versatile Knit Sweater. The photo below shows the folded sweater on a measuring mat. You can compare the color, knit pattern and chest embroidery with the listing. Ask for an unfolded, flat measurement with the tape endpoints visible if you need the chest width.</p>
+      <figure>
+        <a href="/qc-media/7405460467-1.webp" target="_blank" rel="noopener" aria-label="Open the saved sweater inspection photo">
+          <img src="/qc-media/7405460467-1.webp" alt="Saved warehouse photo of a black cable-knit sweater folded on a measuring mat" width="350" height="263" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Historical warehouse photo from the FindSpreadsheet QC feed. Check the inspection photos for your own order before shipping.</figcaption>
+      </figure>
+      <p><a class="inline-arrow" href="/qc/?id=7405460467">Look up item 7405460467</a> · <a class="inline-arrow" href={detailsUrl('7405460467')}>Compare the seller listing</a></p>
+    </section>
     <section class="qc-panel" aria-labelledby="qc-help-title">
       <h2 id="qc-help-title">How to read the QC results</h2>
       <p>Warehouse photos show an item that reached a warehouse. Compare the color, size tag and selected option with your listing before using a saved photo as a reference.</p>
-      <p>If the finder shows listing photos, those are the seller’s images. For an order you have already placed, use the inspection photos in your own Kakobuy account.</p>
-      <p><a class="inline-arrow" href="/guide/how-to-buy/">Read the Kakobuy buying guide →</a></p>
+      <p>If there are no saved warehouse photos, check that you copied the item ID from the original seller URL. The fallback gallery shows seller images. For an order you have already placed, use the inspection photos in your Kakobuy account.</p>
+      <p><a class="inline-arrow" href="/">Kakobuy Spreadsheet home</a> · <a class="inline-arrow" href="/guide/how-to-buy/">Kakobuy buying guide</a></p>
     </section>
   </section>
 </Layout>

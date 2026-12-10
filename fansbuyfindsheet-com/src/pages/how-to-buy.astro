@@ -2,11 +2,14 @@
 import Site from '../layouts/Site.astro';
 import GuideCapture from '../components/GuideCapture.astro';
 import { register } from '../lib/fansbuy.js';
+import { catalogProductAt } from '../lib/catalog-product.js';
+const example = catalogProductAt('/t-shirts/cp-company-t-shirt-2993.html');
+const exampleUrl = '/product/?' + new URLSearchParams({path: example.path});
 ---
-<Site title="How to Buy on Fansbuy | Illustrated Shopping Guide" description="Find a product, place a Fansbuy order, check warehouse photos and track your parcel with illustrated steps.">
+<Site title="How to Find Fansbuy W2C Links and Buy | Illustrated Guide" description="Find a Fansbuy W2C link by Weidian item ID, verify the matching listing, and use DIY Order when a product link does not open. Follow the illustrated buying and QC steps.">
   <section class="shell section walkthrough">
-    <h1 data-copy>Fansbuy Buying Guide</h1>
-    <p class="prose" data-copy>Find an item on Findsheet, then follow it through the Fansbuy warehouse and international delivery. Select any screenshot to open it full size.</p>
+    <h1 data-copy>How to find Fansbuy W2C links</h1>
+    <p class="prose" data-copy>W2C means “where to cop,” or where to buy an item. To find a link, search the <a href="/spreadsheet/">Fansbuy Spreadsheet</a> by product name or Weidian ID. On the product page, compare the item ID and seller photos, then choose <strong>Buy on Fansbuy</strong>. If the agent link fails, copy the original Weidian link and use <a href="#diy">DIY Order</a>.</p>
     <nav data-copy-attrs class="faq-topics" aria-label="Buying steps">
       <a href="#find" data-copy>Find & order</a>
       <a href="#review" data-copy>Warehouse QC</a>
@@ -20,8 +23,9 @@ import { register } from '../lib/fansbuy.js';
       </section>
       <section id="order" class="walkthrough-step">
         <h2 data-copy>2. Open the listing on Fansbuy</h2>
+        <p data-copy>Try the example in the screenshot. <a href={exampleUrl}>Open the T-shirt listing</a> and check that the Weidian item ID is <strong>{example.id}</strong> before following the buy link. Compare the color and size options on Fansbuy with the seller listing, since stock and prices can change.</p>
         <p data-copy>Select <strong>Buy on Fansbuy</strong> and <a href={register} rel="sponsored">sign up</a> if needed. Confirm your color, size and quantity, then review the item price and domestic delivery at checkout.</p>
-        <GuideCapture name="product" source="Findsheet detail · Open the original listing with Buy on Fansbuy." alt="Findsheet product detail showing the Fansbuy buying button" arrows={[[1518,338,1443,401]]}/>
+        <GuideCapture name="product" source="Findsheet screenshot of Weidian item 7711451421 before opening it on Fansbuy." alt="T-shirt listing 7711451421 with the Buy on Fansbuy button highlighted" arrows={[[1518,338,1443,401]]}/>
       </section>
       <section id="diy" class="walkthrough-step">
         <h2 data-copy>3. Use DIY Order if the link fails</h2>

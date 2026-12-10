@@ -39,7 +39,7 @@ const steps = [
           <li data-copy>Open the original item on Fansbuy</li>
         </ul>
         <div class="hero-links">
-          <a class="button light" href="/spreadsheet/" data-t="catalog">Open the catalog</a>
+          <a class="button light" href="/spreadsheet/" data-copy>Browse the Fansbuy Spreadsheet</a>
           <a class="button hero-outline" href="/how-to-buy/" data-t="guide">Buying Guide</a>
         </div>
       </div>
@@ -50,6 +50,7 @@ const steps = [
         </form>
         <nav data-copy-attrs class="hero-shortcuts" aria-label="Popular categories">
           {shortcuts.map(([slug,label]) => <a href={'/spreadsheet/?category=' + slug} data-t={categoryKeys[slug]}>{label}</a>)}
+          <a href="/spreadsheet/#catalog-picks" data-copy>Example listings</a>
           <a class="hero-image-search" href="/image-search/" data-t="image">Image Search</a>
         </nav>
       </div>

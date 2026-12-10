@@ -26,7 +26,7 @@ const stepImages = [
       <StepText class:list={['guide-step-text', {'compact-guide-step': !standalone}]}>
         {standalone ? <Text as="h3" id={key} /> : <summary><Text as="h3" id={key} /></summary>}
         <Text as="p" id={key + 'Body'} />
-        {key === 'stepFind' && <Text as="a" id="openProduct" href="/spreadsheet/?q=7869664333" class="inline-link" />}
+        {key === 'stepFind' && <p><Text as="a" id="spreadsheetTitle" href="/spreadsheet/" class="inline-link" /> · <Text as="a" id="openProduct" href="/spreadsheet/?q=7869664333" class="inline-link" /></p>}
       {files.length > 0 && <div class="step-images">
         {files.map(([file, label]) => <figure>
           <a href={'/guide-images/' + file} target="_blank" rel="noopener noreferrer">

@@ -4,6 +4,16 @@ import { categoryKeys } from '../lib/locale-controls.js';
 import { catalogProducts } from '../lib/catalog-product.js';
 import { money } from '../lib/locale.js';
 const initialProducts = catalogProducts.slice(0, 24);
+const exampleLabels = [
+  ['7711451421', 'T-shirt'],
+  ['7321418559', 'Graphic sweatshirt'],
+  ['7869696051', 'Orb Graphic Crew Socks'],
+];
+const examples = exampleLabels.flatMap(([id, label]) => {
+  const product = catalogProducts.find(entry => entry.id === id);
+  return product ? [{product, label}] : [];
+});
+const detailUrl = (product) => '/product/?' + new URLSearchParams({path: product.path});
 const categories = Object.entries({
   shoes: 'Shoes', 'hoodies-sweaters': 'Hoodies & sweaters', 't-shirts': 'T-shirts',
   jackets: 'Jackets', 'pants-shorts': 'Pants & shorts', headwear: 'Headwear',
@@ -11,9 +21,10 @@ const categories = Object.entries({
   electronics: 'Electronics', 'other-stuff': 'Other finds'
 });
 ---
-<Site title="Browse the Fansbuy Spreadsheet | Findsheet" description="Browse FindSpreadsheet products and find matching Weidian items on Fansbuy.">
+<Site title="Fansbuy Spreadsheet | Find Weidian Products & W2C Links" description="Browse Fansbuy finds by category or Weidian item ID. Open real example products, compare listing photos and find the matching W2C links.">
   <section class="shell section">
-    <h1 data-t="spreadsheet">Browse the spreadsheet</h1>
+    <h1 data-copy>Fansbuy Spreadsheet</h1>
+    <p data-copy>Search for Weidian finds by name or item ID, compare listing photos, then open the matching item on Fansbuy.</p>
     <form class="search" action="/spreadsheet/">
       <input type="search" name="q" data-t-placeholder="searchHint" data-copy-attrs="aria-label" aria-label="Search products" placeholder="Try sneakers, hoodies, jerseys, or a Weidian ID" maxlength="120" />
       <button class="button" data-t="search">Search</button>
@@ -22,6 +33,10 @@ const categories = Object.entries({
       <a href="/spreadsheet/" data-t="all">All finds</a>
       {categories.map(([slug,name]) => <a data-category={slug} data-t={categoryKeys[slug]} href={'/spreadsheet/?category=' + slug}>{name}</a>)}
     </div>
+    <nav class="faq-topics" id="catalog-picks" aria-label="Example product listings" data-copy-attrs>
+      {examples.map(({product, label}) => <a href={detailUrl(product)} data-copy>{label} · {product.id}</a>)}
+      <a href="/how-to-buy/" data-copy>Find and verify Fansbuy W2C links</a>
+    </nav>
     <form class="search" id="sort" action="/spreadsheet/">
       <label for="order" data-t="sort">Sort products</label>
       <select id="order" name="sort" disabled>
@@ -38,7 +53,7 @@ const categories = Object.entries({
     <div class="grid" id="products">
       {initialProducts.map((product) => (
         <article class="card">
-          <a href={'/product/?' + new URLSearchParams({path: product.path})}>
+          <a href={detailUrl(product)}>
             <img src={product.image} alt="" loading="lazy" />
             <div class="card-info"><strong>{product.name}</strong>{Number(product.price) > 0 && <span data-cny={product.price}>{money(product.price)}</span>}</div>
           </a>

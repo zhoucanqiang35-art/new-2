@@ -48,7 +48,7 @@ const shoppingTools = [
     <div class="category-grid">{shortcuts.map(([cat, icon]) => <a href={'/spreadsheet/?category=' + cat}><span><Icon name={icon} size={24} /></span><Text as="strong" id={'category.' + cat} /></a>)}</div>
   </section>
   <section class="container section" aria-labelledby="featured-title">
-    <div class="section-head"><h2 id="featured-title"><Text id="featured" /></h2><Text as="a" id="openSpreadsheet" class="text-link" href="/spreadsheet/" /></div>
+    <div class="section-head"><h2 id="featured-title"><Text id="featured" /></h2><Text as="a" id="spreadsheetTitle" class="text-link" href="/spreadsheet/" /></div>
     <div class="product-grid">{selected.map((product) => <ProductCard product={product} image={'/images/' + product.id + '.webp'} />)}</div>
   </section>
   {example && <ProductIntro product={example} />}

@@ -17,14 +17,14 @@ const sections = [
   <article class="wrap inner-page guide-page">
     <p class="eyebrow"><span></span><span class="eyebrow-text" data-i18n="guide">Buying guide</span></p>
     <h1>How to buy on iTaoBuy</h1>
-    <p class="page-intro">Follow a Weidian product from the iTaoBuy Spreadsheet to the official agent. The screenshots show real search, product, QC and freight screens, so you can see where to click and what to verify.</p>
+    <p class="page-intro">Follow a Weidian product from the <a href="/">iTaoBuy Spreadsheet</a> to the official agent. The screenshots show real search, product, QC and freight screens, so you can see where to click and what to verify.</p>
     <nav class="article-nav" aria-label="Buying guide steps">
       {sections.map(([id, title]) => <a class="button" href={'#' + id}>{title}</a>)}
     </nav>
 
     <section class="guide-section" id="find">
       <h2>1. Find the Weidian item in the spreadsheet</h2>
-      <p>Open the <a href="/spreadsheet/">iTaoBuy Spreadsheet</a> and type a product name or Weidian item ID. Use the category selector to narrow the list and price sorting to compare results. If you only have a reference photo, use <a href="/image-search/">Image Search</a> and confirm promising matches by their product photos and original item ID.</p>
+      <p>Open the <a href="/spreadsheet/">iTaoBuy product catalog</a> and type a product name or Weidian item ID. Use the category selector to narrow the list and price sorting to compare results. If you only have a reference photo, use <a href="/image-search/">Image Search</a> and confirm promising matches by their product photos and original item ID.</p>
       <p>To follow the example, enter <strong>7871821866</strong>, then click <strong>Search</strong>. Wait for <strong>1 product</strong> and open <a href={productPath(sample)}>Graphic T-Shirt Collection</a>. The item ID shown on the detail page should still be <strong>7871821866</strong>.</p>
       <GuideScreenshot name="spreadsheet-search" alt="Spreadsheet search after loading the one Graphic T-Shirt Collection result for item 7871821866" caption="Findspreadsheet preview · The exact Weidian item ID returns one matching listing." />
     </section>
