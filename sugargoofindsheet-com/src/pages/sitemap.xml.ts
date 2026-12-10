@@ -1,7 +1,9 @@
+import { sugargoo as profile } from '../../../editorial/platform-articles.mjs';
+import { editorialPaths } from '../../../editorial/routes.mjs';
 import indexedProductIds from '../lib/indexed-products.json';
 
 export function GET() {
-  const routes = ['/', '/browse/', '/products/', '/qc/', '/image-search/', '/guide/', '/faq/', '/seo/',
+  const routes = [...editorialPaths(profile), '/', '/browse/', '/products/', '/qc/', '/image-search/', '/guide/', '/faq/', '/seo/',
     ...indexedProductIds.map(id => `/products/${id}/`)];
   const entries = routes.map(route => `  <url><loc>https://sugargoofindsheet.com${route}</loc></url>`);
   const xml = ['<?xml version="1.0" encoding="UTF-8"?>',

@@ -1,6 +1,9 @@
+import { hipobuy as profile } from '../../../editorial/platform-articles.mjs';
+import { editorialPaths } from '../../../editorial/routes.mjs';
 import indexedIds from "./indexable-products.json";
 const origin = 'https://hipobuyfindsheet.com';
 const publicPaths = [
+  ...editorialPaths(profile),
   '/',
   '/spreadsheet/',
   '/how-to-buy/',

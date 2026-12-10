@@ -57,7 +57,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <span>Findsheet</span>
     </a>
     <nav class="navigation" aria-label="Main navigation">
-      {links.map(([key, href, pageKey]) => <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}
+      {links.map(([key, href, pageKey]) => <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}<a href="/seo-articles/" aria-current={page === 'seo-articles' ? 'page' : undefined}>SEO Articles</a>
     </nav>
     <div class="header-actions">
       {showShopping && <ShoppingMenu kind="agent" />}
@@ -76,7 +76,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <ShoppingMenu kind="currency" />
       <Text as="a" id="join" class="button small button-dark signup" href={registrationUrl} target="_blank" rel="noopener noreferrer" />
       <details class="mobile-nav"><summary aria-label={copy('menu')} data-i18n-label="menu"><Icon name="menu" /></summary>
-        <nav aria-label="Mobile navigation">{links.map(([key, href, pageKey]) => <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}<Text as="a" id="join" class="mobile-signup" href={registrationUrl} target="_blank" rel="noopener noreferrer" /></nav>
+        <nav aria-label="Mobile navigation">{links.map(([key, href, pageKey]) => <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}<a href="/seo-articles/" aria-current={page === 'seo-articles' ? 'page' : undefined}>SEO Articles</a><Text as="a" id="join" class="mobile-signup" href={registrationUrl} target="_blank" rel="noopener noreferrer" /></nav>
       </details>
     </div>
   </div></header>

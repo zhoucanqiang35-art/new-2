@@ -2,6 +2,8 @@ import { readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { officialGuide, demo, estimate, tracking, signup, guide, faq, moreFaq, topics, checks } from './editorial.mjs';
+import { superbuy } from '../../editorial/platform-articles.mjs';
+import { staticArticles } from '../../editorial/static-articles.mjs';
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
 const featuredProducts = JSON.parse(readFileSync(new URL('../functions/_lib/catalog-index.json', import.meta.url), 'utf8'));
@@ -39,7 +41,7 @@ const languages = [
   ['ru','Русский'],['uk','Українська'],['ar','العربية'],['he','עברית'],['hi','हिन्दी'],['id','Bahasa Indonesia'],
   ['ms','Bahasa Melayu'],['ja','日本語'],['ko','한국어'],['th','ไทย'],['vi','Tiếng Việt']
 ];
-const links = [['/','Home'], ['/spreadsheet/','Spreadsheet'], ['/guide/','Buying guide'], ['/faq/','FAQ']];
+const links = [['/','Home'], ['/spreadsheet/','Spreadsheet'], ['/guide/','Buying guide'], ['/faq/','FAQ'], ['/seo-articles/','SEO Articles']];
 const spotlight = ['6250','8779','8573','8661','8945','8381','5977','8563'];
 const local = new Set(readdirSync(join(output,'featured')).map(name => name.split('.')[0]));
 const escape = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -213,6 +215,16 @@ page({path:'product/index.html',title:'Superbuy Product Details',description:'Ex
 page({path:'guide/index.html',indexable:true,title:'How to Buy with Superbuy – Illustrated Guide',description:'An illustrated Superbuy guide to exact Weidian links, order options, payment, warehouse QC, parcel submission and tracking.',active:'/guide/',body:
   heading(guidesTitle,'Follow a Weidian find from this catalog to Superbuy’s official order, warehouse and shipping screens.')+guideContent()});
 page({path:'faq/index.html',indexable:true,title:'Superbuy Spreadsheet FAQ',description:'Answers about Weidian IDs, reverse image search, listing photos, QC, prices, sizing, parcel shipping, and tracking.',active:'/faq/',body:heading(faqTitle,'Answers for finding products, checking photos and placing orders with Superbuy.')+faqContent(true)});
+for (const article of staticArticles(superbuy)) {
+  page({
+    path: article.path.slice(1) + 'index.html',
+    indexable: true,
+    title: article.title,
+    description: article.description,
+    active: '/seo-articles/',
+    body: heading(article.title, article.description) + '<div class="faq-list"><article>' + article.body + '</article></div>',
+  });
+}
 page({path:'seo/index.html',title:'Superbuy Spreadsheet Search Guide – Weidian, QC & Shipping',description:seoDescription,body:heading(seoTitle,seoIntro)+seoContent()+
   `<section class="home-section"><h2>${t('Site directory')}</h2><ul class="directory">${links.map(([href,label])=>`<li><a href="${href}">${t(label)}</a></li>`).join('')}<li><a href="/image-search/">${t('Search by image')}</a></li></ul></section>
   <section class="home-section"><h2>${t('Research references')}</h2>

@@ -1,6 +1,7 @@
 const siteOrigin = 'https://usfansfindsheet.com';
 const publicHosts = new Set(['usfansfindsheet.com', 'www.usfansfindsheet.com']);
 const editorialRoutes = [
+  '/seo-articles/', '/seo-articles/request-warehouse-photos-before-repacking/',
   '/', '/spreadsheet/', '/categories/', '/guides/how-to-buy/',
   '/faq/', '/qc/', '/image-search/', '/seo/',
 ];

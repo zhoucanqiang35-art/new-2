@@ -8,7 +8,7 @@ const {compactHome = false, title = "LoveGoBuy Spreadsheet | Findsheet", descrip
 const canonical = isIndexableSite(Astro.site) && isIndexablePath(Astro.url.pathname) ? new URL(Astro.url.pathname,Astro.site).href : undefined;
 const navigation = [
   ["Home", "/"], ["Browse finds", "/browse/"], ["Image search", "/image-search/"],
-  ["Buying guide", "/guide/how-to-buy/"], ["FAQ", "/faq/"], ["SEO", "/seo/"],
+  ["Buying guide", "/guide/how-to-buy/"], ["FAQ", "/faq/"], ["SEO Articles", "/seo-articles/"],
 ];
 const schemaUrl = canonical ? new URL(canonical) : null;
 const schemaName = title.split(/ \| | — /)[0];

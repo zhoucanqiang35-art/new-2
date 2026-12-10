@@ -1,3 +1,5 @@
+import { vigor as profile } from '../../../editorial/platform-articles.mjs';
+import { editorialPaths } from '../../../editorial/routes.mjs';
 import { getListingItems } from '../lib/catalog-build';
 import { categories } from '../lib/site';
 
@@ -5,6 +7,7 @@ import {categoryPaginationPaths} from '../lib/category-pagination.mjs';
 
 export function GET({ site }) {
   const paths = [
+    ...editorialPaths(profile),
     '/',
     '/spreadsheet/',
     '/categories/',

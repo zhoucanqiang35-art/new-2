@@ -7,7 +7,7 @@ import {officialFavicon, officialLogo, registrationUrl} from '../lib/catalog.mjs
 import {indexablePaths, siteOrigin} from '../lib/indexing.mjs';
 const { title, description = 'Browse the EastMallBuy spreadsheet, explore Weidian finds, and check available QC photos.', page = '' } = Astro.props;
 const canonical = indexablePaths.includes(Astro.url.pathname) ? new URL(Astro.url.pathname, siteOrigin) : null;
-const nav = [['/', 'Home', 'home'], ['/categories/', 'Categories', 'categories'], ['/spreadsheet/', 'Spreadsheet', 'sheet'], ['/image-search/', 'Image Search', 'image'], ['/guides/how-to-buy/', 'Buying Guide', 'guide'], ['/faq/', 'FAQ', 'faq']];
+const nav = [['/', 'Home', 'home'], ['/categories/', 'Categories', 'categories'], ['/spreadsheet/', 'Spreadsheet', 'sheet'], ['/image-search/', 'Image Search', 'image'], ['/guides/how-to-buy/', 'Buying Guide', 'guide'], ['/faq/', 'FAQ', 'faq'], ['/seo-articles/', 'SEO Articles', 'seo-articles']];
 const schemaUrl = canonical;
 const schemaName = title.split(/ \| | — /)[0];
 const siteSchema = schemaUrl?.pathname === '/' ? {
