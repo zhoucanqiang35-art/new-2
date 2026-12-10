@@ -1,4 +1,6 @@
 ---
+import MoreFaq from '../../../editorial/MoreFaq.astro';
+import profile from '../data/editorial.mjs';
 import Site from '../layouts/Site.astro';
 import { faq } from '../data/faq.js';
 import FaqTopics from '../components/FaqTopics.astro';
@@ -12,6 +14,7 @@ const { canonical } = Astro.props;
       {faq.map(([slug,title]) => <a href={'#'+slug} data-copy>{title}</a>)}
     </nav>
     <FaqTopics />
+    <MoreFaq profile={profile} />
     <div class="actions">
       <a class="button" href="/how-to-buy/" data-copy>View the illustrated buying guide</a>
       <a class="button secondary" href="https://fansbuy.com/helpCenter" data-copy>Official Fansbuy Help Center</a>

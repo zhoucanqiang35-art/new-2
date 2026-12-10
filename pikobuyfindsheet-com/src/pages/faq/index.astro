@@ -1,4 +1,6 @@
 ---
+import MoreFaq from '../../../../editorial/MoreFaq.astro';
+import profile from '../../data/editorial.mjs';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import {faqs} from '../../data/faq.mjs';
@@ -16,5 +18,6 @@ import {faqs} from '../../data/faq.mjs';
       ))}
     </div>
     <div class="help-links"><a class="text-link" href="/guides/">Browse the buying guides</a><a class="text-link" href="/guides/shipping/">Read the shipping guide</a></div>
+    <MoreFaq profile={profile} />
   </section>
 </Base>

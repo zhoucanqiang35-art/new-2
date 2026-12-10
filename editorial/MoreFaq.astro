@@ -1,0 +1,26 @@
+---
+const { profile, heading = 'More questions about orders and parcels' } = Astro.props;
+const { brand, faq, sources } = profile;
+---
+<section class="editorial-faq" aria-labelledby="editorial-faq-title">
+  <h2 id="editorial-faq-title" data-copy>{heading}</h2>
+  {faq.map(([question, answer, source]) => (
+    <details>
+      <summary data-copy>{question}</summary>
+      <div>
+        <p data-copy>{answer}</p>
+        <p><a href={sources[source][1]} data-copy>{sources[source][0]}</a></p>
+      </div>
+    </details>
+  ))}
+  {profile.articles?.length > 0 && <p><a href="/seo-articles/" data-copy>Read the {brand} SEO articles</a></p>}
+</section>
+
+<style>
+  .editorial-faq { margin-block: 2rem; line-height: 1.6; }
+  .editorial-faq details { padding: .65rem .85rem; margin: .45rem 0; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: .55rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  details div { padding: .5rem .2rem 0; }
+  details p { margin: 0 0 .4rem; }
+  a { text-decoration: underline; text-underline-offset: .16em; }
+</style>

@@ -11,6 +11,7 @@ const active = Astro.url.pathname;
 const nav = [
   ['/spreadsheet/', 'Spreadsheet'], ['/categories/', 'Categories'], ['/image-search/', 'Image Search'],
   ['/guides/', 'Guides'], ['/guides/shipping/', 'Shipping'], ['/faq/', 'FAQ'],
+  ['/seo-articles/', 'SEO Articles'],
 ];
 const mainNav = nav.filter(([href]) => href !== '/guides/shipping/');
 const activeLink = mainNav.findLast(([href]) => active.startsWith(href))?.[0];

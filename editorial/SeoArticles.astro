@@ -1,0 +1,87 @@
+---
+const { brand, articles, sources, faqPath, article } = Astro.props;
+const related = article && (article.related ?? []).map(slug => articles.find(entry => entry.slug === slug)).filter(Boolean);
+---
+<section class="editorial-shell">
+  {article ? (
+    <article>
+      <nav aria-label="Breadcrumb"><a href="/seo-articles/">SEO Articles</a></nav>
+      <h1>{article.title}</h1>
+      <p class="lede">{article.description}</p>
+      {article.figure && <figure>
+        <img src={article.figure[0]} alt={article.figure[1]} width={article.figure[2]} height={article.figure[3]} loading="lazy" />
+        <figcaption>{article.figure[4]}</figcaption>
+      </figure>}
+      {article.sections.map(([heading, ...paragraphs]) => (
+        <section>
+          <h2>{heading}</h2>
+          {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        </section>
+      ))}
+      {article.links?.length > 0 && <section>
+        <h2>Try it on {brand} Findsheet</h2>
+        <ul>{article.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </section>}
+      <section class="editorial-references">
+        <h2>Official {brand} references</h2>
+        <ul>{article.sources.map(key => <li><a href={sources[key][1]}>{sources[key][0]}</a></li>)}</ul>
+      </section>
+      <section>
+        <h2>Read next</h2>
+        <ul>
+          {related.map(({title, slug}) => <li><a href={`/seo-articles/${slug}/`}>{title}</a></li>)}
+          <li><a href={faqPath}>{brand} FAQ</a></li>
+        </ul>
+      </section>
+    </article>
+  ) : (
+    <>
+      <h1>{brand} SEO Articles</h1>
+      <p class="lede">Practical guides for comparing items, checking warehouse photos and preparing an order or parcel on {brand}.</p>
+      <ul class="editorial-list">
+        {articles.map(({title, slug, description}) => (
+          <li>
+            <h2><a href={`/seo-articles/${slug}/`}>{title}</a></h2>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+      <p><a href={faqPath}>Browse the {brand} FAQ</a></p>
+    </>
+  )}
+</section>
+
+<style>
+  .editorial-shell {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+    padding-block: clamp(1.75rem, 4vw, 3.5rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  article { max-width: 48rem; margin-inline: auto; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.85rem); line-height: 1.15; margin: .5em 0; }
+  h2 { font-size: 1.25rem; line-height: 1.35; margin: 0 0 .5em; }
+  p { margin: 0 0 .8em; }
+  .lede { font-size: 1.125rem; max-width: 64ch; }
+  article section { margin-top: 1.8rem; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .editorial-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0;
+  }
+  .editorial-list li, .editorial-references {
+    padding: 1rem 1.15rem;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: .85rem;
+  }
+  .editorial-list li p { margin-bottom: 0; }
+  figure { margin: 1.5rem 0; }
+  figure img { display: block; max-width: 100%; height: auto; border-radius: .65rem; }
+  figcaption { font-size: .88rem; margin-top: .4rem; }
+</style>

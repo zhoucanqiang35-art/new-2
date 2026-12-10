@@ -1,8 +1,10 @@
 import catalog from '../data/main-catalog.json';
 import { productPath } from '../lib/fansbuy.js';
+import profile from '../data/editorial.mjs';
+import { editorialPaths } from '../../../editorial/routes.mjs';
 
 const origin = 'https://fansbuyfindsheet.com';
-const pages = ['/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/', '/qc-photos/'];
+const pages = ['/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/', '/qc-photos/', ...editorialPaths(profile)];
 
 export const prerender = true;
 

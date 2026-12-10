@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Site.astro';
+import profile from '../../data/editorial.mjs';
+import SeoArticles from '../../../../editorial/SeoArticles.astro';
+import { editorialMetadata, editorialStaticPaths } from '../../../../editorial/routes.mjs';
+
+export function getStaticPaths() {
+  return editorialStaticPaths(profile);
+}
+
+const { article } = Astro.props;
+---
+<Layout {...editorialMetadata(profile, article)}>
+  <SeoArticles {...profile} article={article} />
+</Layout>
