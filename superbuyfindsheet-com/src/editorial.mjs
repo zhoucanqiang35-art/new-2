@@ -27,6 +27,19 @@ export const faq = [
   ['Is this an official Superbuy store?', '这是 Superbuy 官方商店吗？', 'Superbuy Findsheet is an independent product directory. Registration, orders, payments and official support take place on Superbuy. This site may receive referral credit when you use sponsored links.', 'Superbuy Findsheet 是独立商品目录。注册、下单、付款和官方客服由 Superbuy 提供。通过推广链接使用服务时，本站可能获得推广收益。']
 ];
 
+export const moreFaq = [
+  ['How do I write a Superbuy manual purchase request?', 'Save the original seller URL and enter the exact product option, size and quantity. If the listing is ambiguous, identify the intended option in a screenshot before asking Superbuy to buy it.', officialGuide],
+  ['What do I compare if two Weidian listings use the same picture?', 'Compare the seller IDs, selected options, seller size charts and current delivery charges. Keep each listing separate when using Superbuy to import it or looking up warehouse reference photos.', officialGuide],
+  ['Which charge comes before Superbuy’s international parcel quote?', 'Review the seller product price and any seller-to-warehouse freight during the purchase order. Once the items arrive, check the separate international parcel charge and the costs of selected services.', officialGuide],
+  ['How can I check which parts of a split seller delivery reached Superbuy?', 'Match each domestic tracking number to its expected items and compare the received quantities in My Warehouse. If the counts differ, give support the order and the separate domestic references.', officialGuide],
+  ['What if I want Superbuy to show a specific tag or garment measurement?', 'Find the item in My Warehouse. Describe the label or the two points needed in a measurement photo and confirm the available extra service and price before preparing shipping.', 'https://www.superbuy.com/en/page/help/index.html'],
+  ['Where can I ask if an item should be returned from the Superbuy warehouse?', 'Use the item order and send the saved seller variant alongside the photo showing the issue. Check the current terms, relevant timing and charges while the item is still available at the warehouse.', 'https://www.superbuy.com/en/page/help/index.html'],
+  ['How do I compare available Superbuy routes using the same carton?', 'Start with the same destination, contents, gross weight and outside dimensions for each line. Check billed weight and eligibility first, then compare the displayed charges and included services.', estimate],
+  ['How do I check whether new packing changes a Superbuy shipping estimate?', 'Save the original dimensions and weight and rerun the estimator after packing. Use the actual exterior box dimensions and account for the weight of the box and protective materials.', estimate],
+  ['What is the right way to review a Superbuy parcel with items from several sellers?', 'Make a short list of cleared warehouse items, with the quantity on each order. Leave an unresolved return or missing item photo out of the shipment and check the available route for the remaining contents.', officialGuide],
+  ['How do I trace the local delivery after Superbuy sends a package?', 'Open the parcel tracking and check for the carrier name and any last-mile tracking number. Save the last confirmed scan and use the local provider’s instructions if it reports a delivery attempt or pickup.', tracking],
+];
+
 export const topics = [
   {
     title: ['Superbuy spreadsheet and Weidian finds', 'Superbuy 商品表与微店选品'],

@@ -1,7 +1,7 @@
 import { readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { officialGuide, demo, estimate, tracking, signup, guide, faq, topics, checks } from './editorial.mjs';
+import { officialGuide, demo, estimate, tracking, signup, guide, faq, moreFaq, topics, checks } from './editorial.mjs';
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
 const featuredProducts = JSON.parse(readFileSync(new URL('../functions/_lib/catalog-index.json', import.meta.url), 'utf8'));
@@ -161,7 +161,9 @@ function homeGuide() {
   }).join('')}</div>`;
 }
 function faqContent(expanded = false) {
-  return `<div class="faq-list">${faq.map(([q,zh,body])=>expanded ? `<article><h2>${t(q)}</h2><p>${t(body)}</p></article>` : `<details><summary>${t(q)}</summary><p>${t(body)}</p></details>`).join('')}</div>`;
+  const questions = faq.map(([question, , answer]) => [question, answer]);
+  if (expanded) questions.push(...moreFaq);
+  return `<div class="faq-list">${questions.map(([question, answer, source])=>expanded ? `<article><h2>${t(question)}</h2><p>${t(answer)}</p>${source ? `<p><a href="${escape(source)}">${t('Official Superbuy reference')}</a></p>` : ''}</article>` : `<details><summary>${t(question)}</summary><p>${t(answer)}</p></details>`).join('')}</div>`;
 }
 function seoContent() {
   return `<div class="topic-grid">${topics.map(({title,summary,detail,queries,links})=>`<article>

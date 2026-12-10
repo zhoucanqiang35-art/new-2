@@ -1,0 +1,13 @@
+---
+import Shell from '../layouts/Shell.astro';
+import profile from '../lib/editorial-faq.mjs';
+import MoreFaq from '../../../editorial/MoreFaq.astro';
+---
+<Shell title="PonyBuy FAQ | Product Links, Warehouse QC and Shipping" description="Answers about ordering from seller links, checking warehouse photos, combining orders and following PonyBuy international parcels.">
+  <article class="wrap">
+    <h1>PonyBuy FAQ</h1>
+    <p>Check your seller listing, inspect an order at the warehouse and prepare a PonyBuy parcel.</p>
+    <MoreFaq profile={profile} heading="Orders, warehouse and delivery questions" />
+    <p><a href="/guides/">Browse the PonyBuy guides</a></p>
+  </article>
+</Shell>

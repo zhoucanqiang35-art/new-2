@@ -1,4 +1,6 @@
 ---
+import MoreFaq from '../../../editorial/MoreFaq.astro';
+import { itao as profile } from '../../../editorial/platform-faqs.mjs';
 import Shell from '../components/Shell.astro';
 import { faqSections } from '../lib/faq.js';
 ---
@@ -15,6 +17,7 @@ import { faqSections } from '../lib/faq.js';
         {section.questions.map(([question, answer]) => <div class="faq-answer"><dt>{question}</dt><dd>{answer}</dd></div>)}
       </dl>
     </section>)}
+    <MoreFaq profile={profile} />
     <div class="article-nav">
       <a class="button button-primary" href="/guides/how-to-buy/">Open the buying guide</a>
       <a class="button" href="/spreadsheet/">Browse the spreadsheet</a>

@@ -1,7 +1,10 @@
 ---
+import MoreFaq from '../../../editorial/MoreFaq.astro';
+import { lovegobuy as profile } from '../../../editorial/platform-faqs.mjs';
 import Layout from "../components/Layout.astro";
 import Faq from "../components/Faq.astro";
 ---
 <Layout title="LoveGoBuy Spreadsheet FAQ | Weidian Finds, QC, USD & Shipping" description="Learn how to buy on LoveGoBuy, search Weidian finds, read warehouse QC photos, compare USD prices, use the shipping calculator and track parcels.">
   <Faq />
+  <div class="shell"><MoreFaq profile={profile} /></div>
 </Layout>

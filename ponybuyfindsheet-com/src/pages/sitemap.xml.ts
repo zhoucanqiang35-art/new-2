@@ -2,7 +2,7 @@ import { catalog, productPath } from '../lib/catalog';
 import { guides } from '../lib/guide-content';
 
 export function GET({ site }) {
-  const paths = ['/', '/spreadsheet/', '/image-search/', '/guides/',
+  const paths = ['/', '/spreadsheet/', '/image-search/', '/guides/', '/faq/',
     ...guides.map(({ slug }) => '/guides/' + slug + '/'), ...catalog.map(productPath)];
   const published = site?.hostname === 'ponybuyfindsheet.com';
   const entries = published ? paths.map((path) => '<url><loc>' + new URL(path, site).href + '</loc></url>') : [];
