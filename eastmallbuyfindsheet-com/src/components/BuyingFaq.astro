@@ -1,5 +1,5 @@
 ---
-import {faqGroups} from '../lib/buying-help.mjs';
+import {additionalFaqGroup, faqGroups} from '../lib/buying-help.mjs';
 const {home = false} = Astro.props;
 const GroupHeading = home ? 'h3' : 'h2';
 const QuestionBlock = home ? 'details' : 'article';
@@ -9,7 +9,7 @@ const QuestionHeading = home ? 'summary' : 'h3';
   {home ? <h2 id="buying-faq-heading">EastMallBuy FAQ</h2> : <h1 id="buying-faq-heading">EastMallBuy FAQ</h1>}
   <p class="walkthrough-lead">Answers on finding Weidian products, ordering with the agent, checking QC, estimating shipping and tracking a parcel.</p>
   <div class="buying-faq-groups">
-    {faqGroups.map(({title, entries}) => (
+    {(home ? faqGroups : [...faqGroups, additionalFaqGroup]).map(({title, entries}) => (
       <section class="buying-faq-group">
         <GroupHeading>{title}</GroupHeading>
         <div class="questions">

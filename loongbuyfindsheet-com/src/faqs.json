@@ -238,5 +238,19 @@
     "q": "What should I include when asking about a delay?",
     "a": "Give official support the order or parcel reference, last visible event, date checked and the specific point you need clarified. Keep personal delivery details out of public comments.",
     "article": "loongbuy-warehouse-tracking"
+  },
+  {
+    "group": "Shipping & Tracking",
+    "q": "How do I compare a LoongBuy quote before and after repacking?",
+    "a": "Save the destination, route and the first packed weight and outside dimensions. Rerun the quote with the measured carton once repacking is complete, then compare the billed weight and packaging services for the same route.",
+    "article": "loongbuy-country-shipping",
+    "source": "https://loongbuy.com/help/shipping"
+  },
+  {
+    "group": "Shipping & Tracking",
+    "q": "Which tracking details should I carry over to a local delivery provider?",
+    "a": "Start with the international number on the parcel record. Save any new number and the local carrier name shown in the handoff event, then use that carrier’s tracking for pickup or delivery. Share both references if LoongBuy needs to investigate.",
+    "article": "loongbuy-warehouse-tracking",
+    "source": "https://www.loongbuy.com/m/help"
   }
 ]

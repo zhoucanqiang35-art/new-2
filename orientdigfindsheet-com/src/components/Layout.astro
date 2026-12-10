@@ -14,9 +14,11 @@ const links = [
   ['/tools/', 'Image search'],
   ['/guides/how-to-buy/', 'How to use'],
   ['/guides/shipping/', 'Shipping'],
+  ['/articles/', 'SEO Articles'],
+  ['/faq/', 'FAQ'],
 ];
 const path = Astro.url.pathname;
-const isSection = href => ['/categories/', '/guides/'].includes(href) &&
+const isSection = href => ['/categories/', '/guides/', '/articles/'].includes(href) &&
   path.startsWith(href) && !links.some(([link]) => link === path);
 const schemaUrl = indexable && !noIndex ? new URL(canonicalUrl(path)) : null;
 const schemaName = title.split(/ \| | — /)[0];

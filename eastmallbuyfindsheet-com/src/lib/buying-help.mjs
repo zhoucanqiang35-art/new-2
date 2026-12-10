@@ -52,6 +52,20 @@ export const buyingSteps = [
   },
 ];
 
+export const additionalFaqGroup = {
+    title: 'Check a specific order or parcel',
+    entries: [
+      ['How can I tell which Weidian shop a Findsheet result came from?', 'This Findsheet is scoped to one shop. Open the original Weidian listing and compare its seller and item ID with the product here before using the EastMallBuy purchase link.', officialOrder, 'Official EastMallBuy purchase workflow'],
+      ['What if the seller offers two versions with nearly identical photos?', 'Choose the precise seller variant on the EastMallBuy order and check the associated image and price. Save the option text, size and quantity. Ask support to confirm the version when the seller’s labels are unclear.', officialOrder, 'Official EastMallBuy purchase workflow'],
+      ['What if my warehouse photos do not show an accessory?', 'Check whether the listing says the accessory is included. Give support the order number and request a picture showing the main item and the specific accessory together before selecting the shipment.', helpCenter, 'Official EastMallBuy Help Center'],
+      ['How should I report an EastMallBuy warehouse count that seems too low?', 'Compare the placed quantities with the received items and check whether the seller dispatched more than one domestic shipment. Share the purchase order and the receiving photos for the parcel that arrived.', helpCenter, 'Official EastMallBuy Help Center'],
+      ['How do I compare two EastMallBuy shipping quotes for the same shipment?', 'Use the same destination and packed dimensions, weight and contents on both quotes. Check the billed weight and what each route includes. Rerun the estimate after the warehouse measures the final parcel.', 'https://www.eastmallbuy.com/index/page/estimate', 'Official EastMallBuy shipping estimate'],
+      ['Which number does EastMallBuy need if tracking stopped after handoff?', 'Send the parcel ID and carrier number with the latest scan. If the international carrier lists a new local tracking number, include it and the carrier name so support can trace that leg.', helpCenter, 'Official EastMallBuy Help Center'],
+      ['What if I need to keep one item outside a combined shipment?', 'Select only the orders you are ready to send. Check the storage deadline for the held item and use its order to discuss a close-up, return or replacement with support.', officialReturns, 'Official EastMallBuy return guidance'],
+      ['Where do I confirm which terms apply to my shipping insurance?', 'Review the route and coverage shown for your parcel, then check the relevant insurance and compensation instructions in EastMallBuy’s Help Center. Save the parcel ID and the terms for the service you purchased.', helpCenter, 'Official EastMallBuy Help Center'],
+    ],
+};
+
 export const faqGroups = [
   {
     title: 'Spreadsheet and shopping',

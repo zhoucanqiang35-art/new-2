@@ -13,6 +13,12 @@ export const steps = [
   {title: 'Submit your parcel', text: 'Select your warehouse items, compare the available routes and charges for your address, then follow LoloBuy’s parcel and tracking instructions.', href: officialOrder, label: 'Visit the LoloBuy website'},
 ];
 
+export const additionalFaqGroup = {title: 'Resolve a specific order issue', entries: [
+    ['What should I do if two LoloBuy results have the same seller photos?', 'Compare the original Weidian item IDs and sellers. Record the exact option, size and purchase price for each listing so that the two orders and their warehouse photos stay separate.', officialOrder, 'Official LoloBuy website'],
+    ['Which reference do I use for a seller parcel split into two shipments?', 'Keep both domestic tracking numbers and note what the seller said each parcel contains. Check the warehouse receipt against those contents and give support the affected purchase order if one shipment is still missing.', officialOrder, 'Official LoloBuy website'],
+    ['How do I compare LoloBuy routes for a smaller carton?', 'Start by choosing the same destination in both estimates. Keep the parcel contents and destination fixed, then update the outside dimensions and weight to reflect the two packing options. Confirm the route and service choices after the parcel is packed.', 'https://www.lolobuy.com/estimate', 'Official LoloBuy shipping calculator'],
+  ]};
+
 export const faqGroups = [
   {title: 'Find products', entries: [
     ['What is the LoloBuy spreadsheet?', 'It is a FindSpreadsheet directory of Weidian listings with seller photos, reference prices and purchase links that open on LoloBuy.', sheet, 'Browse listings'],

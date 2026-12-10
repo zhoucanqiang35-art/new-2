@@ -70,4 +70,44 @@ export const articles = [
       { title: 'Check the international delivery options', text: 'Start with the same destination and packed parcel on both estimators. Verify available routes, restrictions, tracking, and the total charged for the option you would actually use. Use the parcel quote in the agent account when you are ready to submit.', links: [[official.estimate, 'OrientDig estimator'], [hoobuyEstimate, 'Hoobuy estimator']] },
     ],
   },
+  {
+    slug: 'orientdig-check-shared-seller-photos',
+    title: 'Compare OrientDig Weidian listings that reuse seller photos',
+    intro: 'Keep similar listings separate, compare their actual options and match the right Weidian ID to reference QC.',
+    sections: [
+      { title: 'Identify the seller before comparing an image', text: 'Open two similar cards and record the original seller link for each. Extract the digits after itemID from the Weidian URL. Two listings can share a gallery and still have separate sellers, size charts or fabrics. Keep both IDs until you have checked what each seller offers.', links: [['/spreadsheet/', 'Compare OrientDig finds']] },
+      { title: 'Set the same variant in each import', text: 'For a dark sweatshirt, compare the selected size, fabric notes and print for both sellers. Check the displayed price and domestic delivery amount with the actual option selected. If one import does not show an option from the original listing, save the seller’s option text and ask through DIY Order before approving a purchase.', links: [[official.diy, 'Official DIY Order'], [help.buying, 'Official ordering steps']] },
+      { title: 'Use QC for the matching ID', text: 'Search each item ID separately. The reference set for 7321418559 includes a dark garment with a visible print and can help you identify the listing. Save the photo angles you need to compare with your own warehouse order. A previous purchase can have a different size or color.', links: [['/qc/?id=7321418559', 'See the reference QC example']] },
+    ],
+  },
+  {
+    slug: 'orientdig-confirm-time-sensitive-order',
+    title: 'What to check when an OrientDig order needs your confirmation',
+    intro: 'Recognize a seller stock or price question, review the requested change and give OrientDig a specific reply.',
+    sections: [
+      { title: 'Read the request on the purchase order', text: 'Match the order number to the original item ID and variant. Open the latest status on OrientDig and note what the buyer needs you to confirm. Keep the quoted change with the existing order, including any domestic delivery amount, so you can check what would be added.', links: [[help.statuses, 'Official OrientDig order statuses']] },
+      { title: 'Look for changes beyond the listed price', text: 'For a stock question, compare the proposed size, color and seller. For a revised amount, verify whether it changes the product price, local delivery or a selected service. If a buyer offers an alternative listing, check its ID and size chart separately before accepting. Ask for clarification when the reason is unclear.', links: [[help.buying, 'Official purchasing workflow']] },
+      { title: 'Reply with the decision and keep a copy', text: 'State what you accept and name the final seller variant. If you prefer to cancel, use the order’s available action or contact support to confirm the next step. Save the reply and review the item photos at the warehouse against the final agreed order.', links: [[official.help, 'Official OrientDig help center']] },
+    ],
+  },
+  {
+    slug: 'orientdig-warehouse-order-cutoff',
+    title: 'Choose which OrientDig orders to include in a consolidated parcel',
+    intro: 'Group orders by receipt and QC status, then compare waiting for another seller with shipping cleared items now.',
+    sections: [
+      { title: 'Build a warehouse inventory for this shipment', text: 'Write down the order number, receipt date, quantity and QC decision for each item. OrientDig distinguishes receipt from storage and inspection, so review the current entry before selecting it. For a seller shipment split into two packages, compare the warehouse count with the quantities actually received.', links: [[help.statuses, 'Official definitions for purchase and warehouse states']] },
+      { title: 'Put a date on the decision to wait', text: 'Keep an order aside if QC needs a reply or the seller is still sending part of it. Check the storage dates of the items already received and how long the other order is expected to take. Compare the freight for the cleared items now and for the planned combined box, using a realistic package size in each case.', links: [[help.storage, 'Official warehouse storage guidance'], [official.estimate, 'Compare eligible routes in the official estimator']] },
+      { title: 'Review the actual item list just before submission', text: 'Match the chosen quantities and variants to the cleared rows. If one item changes route eligibility, ask which lines support the combined contents or run a second legitimate parcel quote. Keep any return or exchange out of the submitted parcel until OrientDig confirms resolution.', links: [[help.returns, 'Official return and exchange terms']] },
+    ],
+  },
+  {
+    slug: 'orientdig-track-last-mile-delivery',
+    title: 'Track an OrientDig parcel after a local carrier handoff',
+    intro: 'Identify the latest international scan, local carrier reference and next action when delivery tracking changes.',
+    sections: [
+      { title: 'Start with the parcel record', text: 'Save the OrientDig parcel ID, shipping line, dispatch event and international tracking number. Keep this separate from the domestic tracking for the seller-to-warehouse leg. If your warehouse items went into multiple parcels, look up each tracking record independently.', links: [[help.logistics, 'Official OrientDig logistics guidance']] },
+      { title: 'Check the carrier listed for the next leg', text: 'Look for a named local carrier or a new reference in the international status history. Use the local tracking page when identified. An entry that says a parcel has reached a destination area can precede a finished handoff. Record the latest confirmed date, place and status rather than estimating the delivery day yourself.' },
+      { title: 'Provide both numbers when asking for help', text: 'If the local carrier reports an attempted delivery, check its pickup or redelivery instructions. For a missing handoff reference, send OrientDig the parcel ID, carrier number and last confirmed scan. A screenshot showing different events in the carrier and agent views can make the question clearer.', links: [[official.help, 'Official OrientDig support']] },
+    ],
+  },
 ].map(article => ({ ...article, href: '/articles/' + article.slug + '/' }));
