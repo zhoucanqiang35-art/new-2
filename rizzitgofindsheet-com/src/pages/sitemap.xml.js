@@ -1,7 +1,10 @@
 import { catalog, categoryNames, categorySlug, productPath } from '../lib/data.js';
+import profile from '../data/editorial.mjs';
+import { editorialPaths } from '../../../editorial/routes.mjs';
 
 export function GET({ site }) {
   const pages = ['/', '/spreadsheet/', '/image-search/', '/qc-photos/', '/how-to-buy/', '/faq/',
+    ...editorialPaths(profile),
     ...Object.keys(categoryNames).map((key) => '/categories/' + categorySlug(key) + '/'),
     ...catalog.map((item) => productPath(item.id))];
   const entries = pages.map((path) => '<url><loc>' + new URL(path, site).href + '</loc></url>').join('\n');

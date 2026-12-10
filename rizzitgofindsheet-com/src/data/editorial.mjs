@@ -1,0 +1,140 @@
+import { freight, officialGuide } from './help.js';
+
+export default {
+  brand: 'RizzitGo',
+  faqPath: '/faq/',
+  sources: {
+    guide: ['Official RizzitGO walkthrough', officialGuide],
+    freight: ['Official RizzitGO Freight Calculator', freight],
+  },
+  faq: [
+    ['How do I verify a RizzitGO goodsId against a Weidian listing?', 'Compare the number in goodsId on RizzitGO with itemID in the original Weidian link. After matching the item, check the seller’s exact variant, price and availability before adding it to the bag.', 'guide'],
+    ['What should I include when requesting a size-tag or measurement photo?', 'Send the warehouse order reference, expected variant and specific label or points you need visible. Check the price or availability of extra photography before submitting the parcel.', 'guide'],
+    ['How do I compare keeping a shoe box with removing it on RizzitGO?', 'Estimate both packing options with the same destination and accurately described contents. Compare outside dimensions, billed weight and route eligibility. Check what protection will remain before confirming your packing selection.', 'freight'],
+  ],
+  articles: [
+    {
+      slug: 'match-rizzitgo-goodsid-to-weidian',
+      title: 'Match a RizzitGO goodsId to the Original Weidian Listing',
+      description: 'Try a real listing and verify that its RizzitGO product page points to the intended item before selecting a variant.',
+      sources: ['guide'],
+      links: [['Inspect Findsheet item 7872190238', '/products/7872190238/'], ['Open the illustrated RizzitGo buying guide', '/how-to-buy/']],
+      related: ['write-a-rizzitgo-order-enquiry', 'narrow-an-image-search'],
+      sections: [
+        ['Follow the numeric identifier', 'Open item 7872190238 in the Findsheet. Its original seller URL uses itemID=7872190238. The RizzitGO buying link uses the same number in goodsId. Copy each link into your order notes. This helps when two catalog entries have similar names or pictures.'],
+        ['Check the actual option in the RizzitGO bag', 'Open the agent product and choose one option. When labels are in the seller’s language, retain the original string and compare the option picture. Choose size and quantity, then use the bag to recheck the line, seller delivery and payable amount.'],
+        ['Keep the identifiers available after checkout', 'Save the RizzitGO purchase order and seller link together. You can give the order number to support while using the seller ID to find reference warehouse photos. Compare the photos for your own order once the warehouse receives it.'],
+      ],
+    },
+    {
+      slug: 'narrow-an-image-search',
+      title: 'Narrow a RizzitGo Image Search From a Shopping Screenshot',
+      description: 'Crop for distinctive product details and compare likely matches by seller ID and current options.',
+      sources: ['guide'],
+      links: [['Open Findsheet Image Search', '/image-search/'], ['Browse the RizzitGo spreadsheet', '/spreadsheet/']],
+      related: ['match-rizzitgo-goodsid-to-weidian'],
+      sections: [
+        ['Remove the interface around the product', 'If the screenshot includes a social feed or storefront, crop the product so captions, buttons and other items occupy as little of the picture as possible. Run the first search with the whole item, then try a close view of the print, panels or hardware.'],
+        ['Use a second angle to eliminate look-alikes', 'Open the best results and compare the positions of seams or other features in their galleries. Verify color, quantity and the exact option. Two results can share an image while leading to sellers with different sizes or prices.'],
+        ['Track the match across checkout and QC', 'Save the confirmed Weidian ID. Check it again when the RizzitGO buying link loads. Later, search public QC by that ID, then compare your own order photos in Warehouse before submitting the international parcel.'],
+      ],
+    },
+    {
+      slug: 'write-a-rizzitgo-order-enquiry',
+      title: 'Write a RizzitGO Order Enquiry for a Stock or Price Change',
+      description: 'Use the order screen to confirm a revised checkout total or set a clear condition for a seller substitution.',
+      sources: ['guide'],
+      related: ['match-rizzitgo-goodsid-to-weidian', 'send-a-warehouse-item-back'],
+      sections: [
+        ['Open the purchase order and identify the question', 'In Order Enquiry, read the seller or agent message against your original listing and variant. A seller may ask for confirmation of a new price, or the desired color may be unavailable. Keep a screenshot of your original choice and the updated message together.'],
+        ['Evaluate the proposed change on its own terms', 'Compare the new price and what it covers, including any changed delivery within China. For a possible substitution, ask for the new option text, seller ID or size chart. A different seller option can affect fit and what arrives at the warehouse.'],
+        ['Respond with one instruction the agent can act on', 'For example, approve the same size and color at the stated total, or ask whether the original order can be cancelled if only a different size is available. Use the existing order reference in the reply and check the final order details when the agent confirms.'],
+      ],
+    },
+    {
+      slug: 'verify-multiple-units-in-warehouse',
+      title: 'Verify a Multi-Unit RizzitGO Order in Warehouse QC',
+      description: 'Check the quantity, variants and photographs for separately packed items before consolidating.',
+      sources: ['guide'],
+      links: [['Find public warehouse photos by item ID', '/qc-photos/']],
+      related: ['send-a-warehouse-item-back', 'plan-a-shared-rizzitgo-carton'],
+      sections: [
+        ['Record each option and its quantity', 'For the same seller listing, a medium black item and a large black item are separate selections. Open the order and copy each variant, expected count and domestic tracking number if displayed. Check for separate seller packages before treating a lower count as a shortage.'],
+        ['Match the warehouse views to the order', 'In User Center → Warehouse, see which package has been received, then open its photos. Look at tags and the visible count. If a picture shows only a folded stack, ask for the individual size tags or a layout that shows all units.'],
+        ['Clear the order one line at a time', 'Send the warehouse record and expected quantity to support if any unit is still unaccounted for. Add only the cleared items when you prepare shipping. Keep the count and original photographs until you have verified delivery.'],
+      ],
+    },
+    {
+      slug: 'send-a-warehouse-item-back',
+      title: 'Prepare a RizzitGO Warehouse Return or Exchange Request',
+      description: 'Use the original option and your inspection record to ask about a return before the parcel leaves the warehouse.',
+      sources: ['guide'],
+      related: ['verify-multiple-units-in-warehouse', 'write-a-rizzitgo-order-enquiry'],
+      sections: [
+        ['Save both the expected and received details', 'Open the original seller order and capture the selected variant. In Warehouse, save the photo that shows the wrong size, damage or other condition. Match the purchase number to the warehouse item before showing both records to RizzitGO.'],
+        ['Use the after-sales options for that order', 'Ask whether the seller accepts a return or exchange, when the request is due and whether domestic return shipping or handling applies. For a replacement, confirm the intended size and color before the agent buys it again.'],
+        ['Check the final state before preparing shipping', 'Leave the affected item in storage while the agent reviews it. Check the order for next steps and save any resolution. If a replacement arrives, inspect its own images and labels before adding it to a parcel.'],
+      ],
+    },
+    {
+      slug: 'pack-with-box-removal-or-reinforcement',
+      title: 'Compare RizzitGO Box Removal and Package Reinforcement',
+      description: 'Choose packing services using the contents, protection required and the change to a route’s billed weight.',
+      sources: ['guide', 'freight'],
+      related: ['plan-a-shared-rizzitgo-carton', 'compare-rizzitgo-deposit-and-final-freight'],
+      sections: [
+        ['Identify which packaging matters', 'For shoes, decide if the original box is important to protect or keep. For a mixed parcel, note parts that can bend, sharp hardware and items that should stay away from each other. Review which box removal or reinforcement options RizzitGO offers in your parcel flow.'],
+        ['Estimate each supported packing choice', 'Use the same destination and contents in the Freight Calculator. Compare a smaller exterior carton against a reinforced one using estimated packed measurements. Check how the carrier bills weight and whether a different carton changes route eligibility.'],
+        ['Verify the final carton after packing', 'Check the weight and size recorded in the parcel and confirm that your packing choices are itemized where applicable. If the line or charge changed, use the measured carton and selected services to reconcile the difference before paying.'],
+      ],
+    },
+    {
+      slug: 'plan-a-shared-rizzitgo-carton',
+      title: 'Plan a RizzitGO Consolidated Parcel When Seller Arrivals Differ',
+      description: 'Choose a cutoff date for the orders going together and check storage and freight before you wait.',
+      sources: ['guide', 'freight'],
+      related: ['verify-multiple-units-in-warehouse', 'pack-with-box-removal-or-reinforcement'],
+      sections: [
+        ['List what has cleared warehouse inspection', 'Use User Center → Warehouse to list the items ready for shipment. Beside each order write the warehouse deadline and whether a QC question is still open. If two sellers shipped at different times, check the domestic tracking for the last order before choosing a cutoff.'],
+        ['Compare waiting with shipping part now', 'Quote a parcel with the cleared items and another with the items you expect to add. Check the total weight, outside dimensions, item types and appropriate route rules. If waiting approaches an item’s storage deadline, verify the available extension and its cost in your account.'],
+        ['Check the submitted item list and address', 'Select the cleared items in Warehouse and confirm their quantities. Use the correct destination and select an eligible route before reviewing the deposit. Leave the pending order available for follow-up and build a separate parcel after it clears.'],
+      ],
+    },
+    {
+      slug: 'compare-rizzitgo-deposit-and-final-freight',
+      title: 'Compare a RizzitGO Parcel Deposit With Its Final Freight',
+      description: 'Reconcile the original parcel request and the measured carton using the same carrier, packing and charges.',
+      sources: ['guide', 'freight'],
+      related: ['pack-with-box-removal-or-reinforcement', 'follow-rizzitgo-view-tracking'],
+      sections: [
+        ['Keep a copy of the parcel quote', 'When you submit the RizzitGO parcel, save the ID, route, expected weight, outside dimensions and selected services. Record the shipping deposit as its own line next to the initial quote. Keep the item purchase orders linked for reference.'],
+        ['Reproduce the quote with final measurements', 'Open the parcel after it is packed. Compare the measured box and gross weight with the estimate and check whether the line bills by actual or dimensional weight. Include any added protection or other service shown on the parcel record.'],
+        ['Connect an adjustment to the correct shipment', 'Follow the RizzitGO parcel and account history for the final amount and any credit. If the figures differ from the line calculation, send the parcel number, route, both amounts and the measurements to support and ask which charge explains the difference.'],
+      ],
+    },
+    {
+      slug: 'follow-rizzitgo-view-tracking',
+      title: 'Follow RizzitGO View Tracking Through a Carrier Handoff',
+      description: 'Find the correct international parcel and any local delivery reference using the account’s parcel record.',
+      sources: ['guide'],
+      related: ['record-a-rizzitgo-delivery-issue'],
+      sections: [
+        ['Start in User Center → Parcels', 'Open the shipment in Parcel Details and choose View Tracking. Record the platform parcel ID, route and international tracking number. Check whether the status indicates actual carrier receipt or a preliminary tracking entry.'],
+        ['Look for the local delivery handoff', 'On the carrier’s tracking page, find the last confirmed date and location. If the record identifies a new carrier or number, use that number for the local delivery details. For pickup or an address issue, follow the carrier’s delivery instructions while keeping the original tracking record.'],
+        ['Give support one consistent shipment record', 'If the update has stalled or the carrier and RizzitGO status views disagree, include both tracking references and the latest scan when asking for help. Keep separate entries for each parcel if you split the warehouse shipment.'],
+      ],
+    },
+    {
+      slug: 'record-a-rizzitgo-delivery-issue',
+      title: 'Record a Damaged or Incomplete RizzitGO Delivery',
+      description: 'Document the carton and its contents, then send the platform’s parcel after-sales team the details needed to investigate.',
+      sources: ['guide'],
+      related: ['follow-rizzitgo-view-tracking', 'verify-multiple-units-in-warehouse'],
+      sections: [
+        ['Compare the delivered carton with your shipment record', 'Check the delivery label and parcel ID against User Center → Parcels. Keep the external packaging, labels and internal padding. Photograph the condition and identify every item that arrived using the parcel contents list.'],
+        ['Record the issue while the evidence is available', 'Save a photo of any crushed area and a close-up of the affected product. For a missing item, identify the order and expected quantity. If a shipment was split into two cartons, check both tracking numbers and their contents before reporting a shortage.'],
+        ['Start the appropriate parcel after-sales request', 'Use the parcel’s after-sales action and follow the deadline and evidence instructions shown for the route. Include the tracking, relevant photos and item order references. Keep the shipment record until the request is resolved and confirm receipt when you have checked the delivery.'],
+      ],
+    },
+  ],
+};

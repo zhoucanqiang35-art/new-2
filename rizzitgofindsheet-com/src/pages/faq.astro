@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
+import profile from '../data/editorial.mjs';
+import MoreFaq from '../../../editorial/MoreFaq.astro';
 ---
 <Base title="RizzitGo Spreadsheet FAQ | Products, Prices & QC" description="Answers about RizzitGo product search, estimated prices, ordering, warehouse QC, and international shipping.">
-  <article class="wrap section"><h1>RizzitGo spreadsheet FAQ</h1><Faq /></article>
+  <article class="wrap section"><h1>RizzitGo spreadsheet FAQ</h1><Faq /><MoreFaq profile={profile} /></article>
 </Base>
