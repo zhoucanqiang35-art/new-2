@@ -3,8 +3,12 @@ import Layout from '../components/Layout.astro';
 import Text from '../components/Text.astro';
 import Icon from '../components/Icon.astro';
 import catalog from '../../public/data/catalog.json';
+import ProductCard from '../components/ProductCard.astro';
+import indexedIds from '../lib/indexable-products.json';
 import { copy } from '../lib/messages.mjs';
 const categories = [...new Set(catalog.map((row) => row.category))].sort();
+const productsById = new Map(catalog.map((item) => [String(item.weidianId), item]));
+const indexedProducts = indexedIds.map((id) => productsById.get(id)).filter(Boolean);
 ---
 <Layout title="Browse the Hipobuy Spreadsheet | Hipobuy Findsheet" description="Search Weidian products by name, ID or category and compare reference prices." page="spreadsheet" showShopping>
   <div class="container inner-hero"><Text as="p" id="directoryKicker" class="kicker" /><Text as="h1" id="spreadsheetTitle" /><Text as="p" id="listingCount" args={[catalog.length.toLocaleString('en')]} /></div>
@@ -16,7 +20,9 @@ const categories = [...new Set(catalog.map((row) => row.category))].sort();
       <Text as="button" id="apply" class="button button-orange" type="submit" />
     </form>
     <p class="result-status" id="result-status" role="status"><Text id="loading" /></p>
-    <div id="results" class="product-grid"></div>
+    <div id="results" class="product-grid">
+      {indexedProducts.map((product) => <ProductCard product={product} />)}
+    </div>
     <nav class="pagination" id="pagination" aria-label="Product pages" hidden><button class="button" type="button" id="previous"><Text id="previous" /></button><span id="page-number"></span><button class="button" type="button" id="next"><Text id="next" /></button></nav>
   </section>
 </Layout>

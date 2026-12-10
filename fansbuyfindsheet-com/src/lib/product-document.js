@@ -1,6 +1,7 @@
 import { catalogDetail, catalogProducts } from './catalog-product.js';
 import { savedSellerOptions } from './catalog-options.js';
 import { savedQc } from './catalog-qc.js';
+import { money } from './locale.js';
 
 function escapeHtml(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -46,7 +47,9 @@ export function productDocument(html, path, indexable = false) {
     .replace('<div class="product-layout" id="product" hidden>', '<div class="product-layout" id="product">')
     .replace('<div class="primary-frame" id="frame" hidden>', '<div class="primary-frame" id="frame">')
     .replace('<p class="note" id="item-id"></p>', () => product.id ? `<p class="note" id="item-id">Weidian item ${escapeHtml(product.id)}</p>` : '<p class="note" id="item-id"></p>')
-    .replace('<p id="price"></p>', () => Number(product.price) > 0 ? `<p id="price">¥${Number(product.price).toFixed(2)} CNY · listing reference</p>` : '<p id="price">Check the original listing for price.</p>')
+    .replace('<p id="price"></p>', () => Number(product.price) > 0
+      ? `<p id="price" data-cny="${Number(product.price)}" title="Reference price">${money(product.price)}</p>`
+      : '<p id="price">Check the original listing for price.</p>')
     .replace('<a id="buy" class="button purchase-button" hidden rel="nofollow"', () => product.buy ? `<a id="buy" class="button purchase-button" href="${escapeHtml(product.buy)}" rel="sponsored noopener"` : '<a id="buy" class="button purchase-button" hidden rel="nofollow"')
     .replace('<a id="source" href="https://findspreadsheet.com/"', () => `<a id="source" href="${escapeHtml(product.source)}"`)
     .replace('<script id="product-seed"', () => links + '<script id="product-seed"')

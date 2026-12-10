@@ -38,7 +38,7 @@ export const faqSections = [
     questions: [
       ['Are iTaoBuy Spreadsheet prices in US dollars?', 'USD is the default display currency. Use the currency button next to the language control to view the same reference prices in supported currencies.'],
       ['Does changing language also change the currency?', 'The controls are independent. For example, you can browse in English and display Canadian dollars, or use Chinese with prices in USD. Both choices are saved in your browser.'],
-      ['How are the converted catalog prices calculated?', 'Catalog amounts are recorded in CNY. The preview estimates USD using a conversion observed on iTaoBuy product pages and uses dated European Central Bank cross-rates for other currencies. Select CNY to see the original amount. Use iTaoBuy checkout for payment.'],
+      ['How are the converted catalog prices calculated?', 'Catalog amounts are recorded in CNY. USD uses the shared FindSpreadsheet reference conversion. Other currencies use dated European Central Bank cross-rates. Select CNY to see the original amount. Use iTaoBuy checkout for payment.'],
       ['Does the reference price include shipping?', 'Treat the catalog price as an item reference. Check domestic delivery, any applicable service or payment charges, international shipping, and customs charges separately.'],
       ['Can I use an iTaoBuy coupon?', 'Check the offer in your official account before paying. Eligibility can depend on route, expiry, minimum spend and whether the offer covers a product order or international shipping.'],
     ],

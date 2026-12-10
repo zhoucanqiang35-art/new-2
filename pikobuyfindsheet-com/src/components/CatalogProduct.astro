@@ -4,9 +4,12 @@ import {agents, purchaseFor, formatPrice} from '../lib/shopping.mjs';
 import {sourceOrigin} from '../lib/platform.mjs';
 const { product } = Astro.props;
 const image = product && new URL(product.image, sourceOrigin).href;
+const description = product
+  ? `See seller photos, the reference price and available warehouse QC for ${product.title} (Weidian item ${product.id}) before ordering on Pikobuy.`
+  : undefined;
 
 ---
-<Base title={product ? product.title + " | Pikobuy Spreadsheet" : "Product Find | Pikobuy Spreadsheet"} noindex={!product}>
+<Base title={product ? product.title + " | Pikobuy Spreadsheet" : "Product Find | Pikobuy Spreadsheet"} description={description} noindex={!product}>
   <section class="container section product-detail-page">
     <div class="breadcrumbs"><a id="find-back" href="/spreadsheet/">Browse all products</a></div>
     <p id="find-status" class="catalog-status" role="status" hidden={Boolean(product)}>Opening product…</p>

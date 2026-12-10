@@ -284,7 +284,7 @@ export function setupDetail() {
       if (!options) return false;
       sellerOptions = options;
       const current = product?.id === item.id ? product : item;
-      render({...current, title: current.title || options.title, price: current.price ?? options.price});
+      render({...current, title: current.title || options.title, price: options.price ?? current.price});
       renderSellerOptions(options.groups);
       return true;
     }

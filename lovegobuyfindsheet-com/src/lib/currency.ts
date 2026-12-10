@@ -19,7 +19,8 @@ export function setCurrency(code: string, language = locale) {
 export function formatPrice(price: string) {
   const cny = Number(price);
   if (!price.trim() || !Number.isFinite(cny) || cny <= 0) return "Price on listing";
-  const value = cny / rates.CNY * rates[active];
+  const cnyPerUsd = 7.26;
+  const value = active === "USD" ? cny / cnyPerUsd : cny / rates.CNY * rates[active];
   return new Intl.NumberFormat(locale === "en" ? "en-US" : locale, {
     style: "currency", currency: active,
     currencyDisplay: active === "USD" ? "narrowSymbol" : "symbol",

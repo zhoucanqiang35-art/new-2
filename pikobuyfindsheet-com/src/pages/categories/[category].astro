@@ -7,6 +7,7 @@ import {categoryGuides} from '../../data/category-guides.mjs';
 import {categoryExamples} from '../../data/category-examples.mjs';
 import {categoryCoverIds} from '../../data/category-covers.mjs';
 import {productImageSource} from '../../lib/product-images.mjs';
+import {productRoute} from '../../lib/product-route.mjs';
 import data from '../../data/catalog.json';
 import '../../styles/categories.css';
 export function getStaticPaths() {return categories.map(([slug,label,copy])=>({params:{category:slug},props:{label,copy}}));}
@@ -30,7 +31,7 @@ const featured = data.items.find((item) => item.id === categoryCoverIds[category
           <a href="#category-qc"><Icon name="camera" size={18}/>QC photos</a>
         </nav>
       </div>
-      {featured && <a class="category-hero-product" href={'/finds/?id=' + featured.id} aria-label={featured.title} translate="no">
+      {featured && <a class="category-hero-product" href={productRoute(featured.id, featured.path)} aria-label={featured.title} translate="no">
         <img src={productImageSource(featured.image)} data-product-image={featured.image} width="440" height="440" alt="" referrerpolicy="no-referrer" fetchpriority="high"/>
       </a>}
     </div>

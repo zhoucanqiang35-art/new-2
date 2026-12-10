@@ -2,8 +2,8 @@ import reference from '../data/currency-rates.json';
 
 export const { rates, asOf, source } = reference;
 const formatters = new Map();
-// The November 23 iTaoBuy product screens show ¥128 ≈ $22.65 and ¥368 ≈ $65.12.
-const usdPerCny = 0.17695;
+// Use the same USD catalog estimate as the other FindSpreadsheet sites.
+const cnyPerUsd = 7.26;
 
 export function selectedCurrency() {
   if (typeof document === 'undefined') return 'USD';
@@ -16,5 +16,6 @@ export function formatMoney(value, code = selectedCurrency()) {
   if (!formatters.has(currency)) {
     formatters.set(currency, new Intl.NumberFormat('en-US', { style: 'currency', currency }));
   }
-  return formatters.get(currency).format(currency === 'CNY' ? value : value * usdPerCny * rates[currency]);
+  const converted = currency === 'USD' ? value / cnyPerUsd : value * rates[currency] / rates.CNY;
+  return formatters.get(currency).format(converted);
 }

@@ -25,5 +25,7 @@ export const languages = {
 };
 export const euroRates = { EUR:1, USD:1.0963, CNY:7.3063, JPY:174.39, KRW:1473.99, BRL:6.4349, PLN:4.4599, TRY:55.5029, IDR:19983.58, MYR:4.5118, THB:37.197, INR:101.867, SEK:11.221, DKK:7.4744, NOK:10.735, CZK:24.428, HUF:369.70, RON:5.3442 };
 export function money(amount, language = 'en', currency = 'USD') {
-  return new Intl.NumberFormat(language, { style:'currency', currency }).format(Number(amount) * euroRates[currency] / euroRates.CNY);
+  const cnyPerUsd = 7.26;
+  const value = currency === 'USD' ? Number(amount) / cnyPerUsd : Number(amount) * euroRates[currency] / euroRates.CNY;
+  return new Intl.NumberFormat(language, { style:'currency', currency }).format(value);
 }

@@ -32,7 +32,7 @@ export function paintPrice(node, value) {
   if (!String(value ?? '').trim() || !Number.isFinite(Number(value))) return;
   node.dataset.cny = String(value);
   node.textContent = money(value, lang, currency);
-  node.title = translate('reference') + ' · ECB 2026-11-24';
+  node.title = translate('reference') + (currency !== 'USD' && currency !== 'CNY' ? ' · ECB 2026-11-24' : '');
 }
 function apply() {
   const languageChanged = document.documentElement.lang !== lang;
