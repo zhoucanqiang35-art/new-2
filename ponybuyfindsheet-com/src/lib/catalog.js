@@ -2,7 +2,7 @@ import records from '../data/catalog.json';
 import indexableRecords from '../data/indexable-records.json';
 import {categoryName, catalogPhotoUrl, searchProducts, sourceSite} from './search-catalog.js';
 import productOptions from '../data/product-options.json';
-import agentLinks from '../data/agent-links.json';
+import agentPlatforms from '../data/agent-platforms.json';
 
 const byRecordId = new Map(searchProducts.map(item => [item.id, item]));
 export const additionalProducts = Object.entries(indexableRecords).map(([id, marketId]) => {
@@ -51,7 +51,8 @@ export function getProductData(item) {
 }
 
 export function getAgentLinks(item) {
-  return agentLinks[item.id] ?? [];
+  if (item.source !== 'weidian' || !/^\d{8,20}$/.test(item.id)) return undefined;
+  return agentPlatforms.map(({ name, key, href }) => ({ name, key, url: href.replaceAll('{id}', item.id) }));
 }
 
 export function purchaseUrl(item) {

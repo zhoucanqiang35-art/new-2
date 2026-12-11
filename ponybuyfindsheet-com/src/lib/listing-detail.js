@@ -94,7 +94,7 @@ export function loadListing(root) {
     const seller = 'https://weidian.com/item.html?' + new URLSearchParams({ itemID: item.marketId });
     const picker = root.querySelector('.agent-options');
     for (const link of picker.querySelectorAll('[data-agent-url]')) {
-      link.href = link.dataset.agentUrl.replace('{id}', item.marketId);
+      link.href = link.dataset.agentUrl.replaceAll('{id}', item.marketId);
     }
     picker.querySelector('.agent-source').href = seller;
     picker.hidden = false;

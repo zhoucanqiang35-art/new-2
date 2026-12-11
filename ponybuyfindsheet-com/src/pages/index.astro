@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { catalogPhotoUrl } from '../lib/search-catalog.js';
 import Shell from '../layouts/Shell.astro';
 import SearchBar from '../components/SearchBar.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -14,15 +16,23 @@ const featured = rankedCategories.slice(0, 8).flatMap((slug) => {
   const item = photoCheckedFeatured.find((entry) => entry.categorySlug === slug);
   return item ? [item] : [];
 });
+function homePhoto(path, fallback) {
+  return existsSync('public' + path) ? path : fallback;
+}
+
 const categoryCounts = new Map();
+const categoryPhotos = new Map();
 for (const [, , , path, photo] of searchCatalog) {
   if (!photo) continue;
   const slug = path.split('/')[1];
   categoryCounts.set(slug, (categoryCounts.get(slug) ?? 0) + 1);
+  if (!categoryPhotos.has(slug)) categoryPhotos.set(slug, catalogPhotoUrl(photo));
 }
 const categoryTiles = categories.flatMap(([slug, title]) => {
   const count = categoryCounts.get(slug);
-  return count ? [{ slug, title, count }] : [];
+  if (!count) return [];
+  const cover = homePhoto('/media/home/category-' + slug + '.webp', categoryPhotos.get(slug));
+  return [{ slug, title, count, cover }];
 });
 ---
 <Shell title="PonyBuy Spreadsheet | Product Finds, Image Search & Guides" description="Browse PonyBuy finds from the Findspreadsheet catalog, search by listing link or ID, and search with a photo.">
@@ -54,9 +64,9 @@ const categoryTiles = categories.flatMap(([slug, title]) => {
       <a class="text-link" href="/spreadsheet/">View full catalog</a>
     </div>
     <div class="browse-grid home-categories" role="group" aria-labelledby="category-title" tabindex="0">
-      {categoryTiles.map(({ slug, title, count }) => (
+      {categoryTiles.map(({ slug, title, count, cover }) => (
         <a class="browse-tile" href={'/spreadsheet/?category=' + encodeURIComponent(slug)}>
-          <img src={'/media/home/category-' + slug + '.webp'} alt="" width="104" height="104" loading="lazy" decoding="async" />
+          <img src={cover} alt="" width="104" height="104" loading="lazy" decoding="async" />
           <span><strong>{title}</strong><small data-ui-text={count === 1 ? '{count} item' : '{count} items'} data-ui-values={JSON.stringify({ count })}>{count} {count === 1 ? 'item' : 'items'}</small></span>
         </a>
       ))}
@@ -68,7 +78,7 @@ const categoryTiles = categories.flatMap(([slug, title]) => {
       <div><h2 id="featured-title">Popular finds</h2><p>Frequently viewed listings across categories.</p></div>
       <a class="text-link" href="/spreadsheet/?sort=popular">Browse popular products</a>
     </div>
-    <div class="product-grid home-popular" role="group" aria-labelledby="featured-title" tabindex="0">{featured.map((item) => <ProductCard item={item} cover={'/media/home/popular-' + item.id + '.webp'} />)}</div>
+    <div class="product-grid home-popular" role="group" aria-labelledby="featured-title" tabindex="0">{featured.map((item) => <ProductCard item={item} cover={homePhoto('/media/home/popular-' + item.id + '.webp', item.image)} />)}</div>
   </section>
 
   <section class="wrap section" aria-labelledby="faq-title">
