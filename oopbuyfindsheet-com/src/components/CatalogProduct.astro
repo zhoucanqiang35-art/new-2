@@ -21,5 +21,5 @@ const sourceUrl = product && findSpreadsheetProductUrl(product.sourcePath);
     </section>
   </main>
   {product && <script is:inline id="catalog-product-data" type="application/json" set:html={JSON.stringify(product).replaceAll('<', '\\u003c')}></script>}
-  <script is:inline type="module" src="/product.js"></script>
+  <script is:inline type="module" src="/product.js?v=20261211"></script>
 </Base>
