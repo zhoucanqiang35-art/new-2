@@ -6,7 +6,7 @@ import '../site.css';
 const { title = 'Oopbuy Spreadsheet | Finds, Prices & QC', description = 'Browse Oopbuy finds, compare prices, look up photos and open the original Weidian item on Oopbuy.' } = Astro.props;
 const path = Astro.url.pathname;
 const indexable = import.meta.env.SITE_INDEXABLE === '1' && path !== '/404/';
-const links = [['Home','/'],['Spreadsheet','/spreadsheet/'],['Image Search','/image-search/'],['Buying Guide','/how-to-buy/'],['FAQ','/faq/']];
+const links = [['Home','/'],['Spreadsheet','/spreadsheet/'],['Image Search','/image-search/'],['Buying Guide','/how-to-buy/'],['FAQ','/faq/'], ['SEO Articles','/seo-articles/']];
 ---
 <!doctype html>
 <html lang="en">

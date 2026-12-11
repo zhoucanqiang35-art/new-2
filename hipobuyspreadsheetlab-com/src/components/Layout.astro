@@ -11,7 +11,7 @@ import '../styles/lab.css';
 const { title, description, page = '' } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname);
 const analyticsId = 'G-ZFCWPBHV30';
-const links = [['home','/',''],['spreadsheet','/spreadsheet/','spreadsheet'],['imageSearch','/image-search/','image-search'],['buyingGuide','/how-to-buy/','how-to-buy'],['faq','/faq/','faq']];
+const links = [['home','/',''],['spreadsheet','/spreadsheet/','spreadsheet'],['imageSearch','/image-search/','image-search'],['buyingGuide','/how-to-buy/','how-to-buy'],['faq','/faq/','faq'], ['seoArticles','/seo-articles/','seo-articles']];
 const schemaUrl = canonical ? new URL(canonical) : null;
 const schemaName = title.split(/ \| | — /)[0];
 const siteSchema = schemaUrl?.pathname === '/' ? {
@@ -60,7 +60,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <span>Spreadsheet Lab</span>
     </a>
     <nav class="navigation" aria-label="Main navigation">
-      {links.map(([key, href, pageKey]) => <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}
+      {links.map(([key, href, pageKey]) => key === 'seoArticles' ? <a href={href} aria-current={page === pageKey ? 'page' : undefined}>SEO Articles</a> : <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}
     </nav>
     <div class="header-actions">
       <details id="language-menu" class="disclosure language-menu">
@@ -78,7 +78,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <ShoppingMenu />
       <Text as="a" id="join" class="button small button-dark signup" href={registrationUrl} target="_blank" rel="noopener noreferrer" />
       <details class="mobile-nav"><summary aria-label={copy('menu')} data-i18n-label="menu"><Icon name="menu" /></summary>
-        <nav aria-label="Mobile navigation">{links.map(([key, href, pageKey]) => <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}<Text as="a" id="join" class="mobile-signup" href={registrationUrl} target="_blank" rel="noopener noreferrer" /></nav>
+        <nav aria-label="Mobile navigation">{links.map(([key, href, pageKey]) => key === 'seoArticles' ? <a href={href} aria-current={page === pageKey ? 'page' : undefined}>SEO Articles</a> : <Text as="a" id={key} href={href} aria-current={page === pageKey ? 'page' : undefined} />)}<Text as="a" id="join" class="mobile-signup" href={registrationUrl} target="_blank" rel="noopener noreferrer" /></nav>
       </details>
     </div>
   </div></header>

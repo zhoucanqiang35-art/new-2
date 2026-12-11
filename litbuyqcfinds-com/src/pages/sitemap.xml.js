@@ -1,6 +1,7 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import products from '../data.json';
 
-const publicPages = ['/', '/spreadsheet/', '/how-to-buy/', '/faq/', '/qc/', '/image-search/'];
+const publicPages = ['/', '/spreadsheet/', '/how-to-buy/', '/faq/', ...labPaths('litbuyqcfinds.com'), '/qc/', '/image-search/'];
 
 export function GET({ site }) {
   const productPages = products.map(({ id }) => `/product/weidian/${encodeURIComponent(id)}/`);

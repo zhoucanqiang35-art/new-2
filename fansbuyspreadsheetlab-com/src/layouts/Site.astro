@@ -66,6 +66,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
         <a href="/image-search/" aria-current={Astro.url.pathname === '/image-search/' ? 'page' : undefined} data-t="image">Image Search</a>
         <a href="/how-to-buy/" aria-current={Astro.url.pathname === '/how-to-buy/' ? 'page' : undefined} data-t="guide">Buying Guide</a>
         <a href="/faq/" aria-current={Astro.url.pathname === '/faq/' ? 'page' : undefined} data-t="faq">FAQ</a>
+        <a href="/seo-articles/" aria-current={Astro.url.pathname.startsWith('/seo-articles/') ? 'page' : undefined}>SEO Articles</a>
       </nav>
       <div class="header-tools"><Preferences /><a class="button" rel="sponsored" href={register} data-t="join">Join Fansbuy</a></div>
     </div>

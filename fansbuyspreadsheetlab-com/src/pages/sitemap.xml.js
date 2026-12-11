@@ -1,8 +1,9 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import catalog from '../data/main-catalog.json';
 import { productPath } from '../lib/fansbuy.js';
 
 const origin = 'https://fansbuyspreadsheetlab.com';
-const pages = ['/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/', '/qc-photos/'];
+const pages = ['/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/', ...labPaths('fansbuyspreadsheetlab.com'), '/qc-photos/'];
 
 export const prerender = true;
 

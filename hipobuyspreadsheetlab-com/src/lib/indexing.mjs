@@ -1,10 +1,11 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 const origin = 'https://hipobuyspreadsheetlab.com';
 export const isProduction = import.meta.env.CF_PAGES_BRANCH === 'main';
 const publicPaths = [
   '/',
   '/spreadsheet/',
   '/how-to-buy/',
-  '/faq/',
+  '/faq/', ...labPaths('hipobuyspreadsheetlab.com'),
   '/qc/',
   '/image-search/',
   '/seo/',

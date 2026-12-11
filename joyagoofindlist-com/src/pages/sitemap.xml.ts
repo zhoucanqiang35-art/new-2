@@ -1,3 +1,4 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import type { APIRoute } from 'astro';
 import { categories } from '../lib/site.mjs';
 import catalog from '../../public/catalog.json';
@@ -6,7 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   if (!site) throw new Error('A site URL is required to generate the sitemap.');
 
   const staticPaths = [
-    '/', '/catalog/', '/image-search/', '/how-to-buy/', '/faq/',
+    '/', '/catalog/', '/image-search/', '/how-to-buy/', '/faq/', ...labPaths('joyagoofindlist.com'),
     ...categories.map(([slug]) => `/categories/${slug}/`),
   ];
   const productPaths = catalog.products.map(({ id }) => `/product/?id=${encodeURIComponent(id)}`);

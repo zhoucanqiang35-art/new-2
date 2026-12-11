@@ -1,3 +1,4 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import { products } from '../catalog.js';
 
 export function GET({ site }) {
@@ -6,7 +7,7 @@ export function GET({ site }) {
     '/spreadsheet/',
     '/image-search/',
     '/how-to-buy/',
-    '/faq/',
+    '/faq/', ...labPaths('pikobuyspreadsheetlab.com'),
     '/qc/',
     ...products.map(({ id }) => `/product/${encodeURIComponent(id)}/`),
   ];

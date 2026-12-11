@@ -1,0 +1,17 @@
+---
+import Layout from '../../components/Layout.astro';
+import LabArticles from '../../../../editorial/LabArticles.astro';
+import { labEditorial, labStaticPaths } from '../../../../editorial/lab-routes.mjs';
+import { editorialMetadata } from '../../../../editorial/routes.mjs';
+
+export function getStaticPaths() {
+  return labStaticPaths('eastmallbuyfindhub.com');
+}
+
+const { article } = Astro.props;
+const collection = labEditorial('eastmallbuyfindhub.com');
+const { title, description } = editorialMetadata(collection, article);
+---
+<Layout title={title} description={description} page="seo-articles">
+  <LabArticles site="eastmallbuyfindhub.com" collection={collection} article={article} />
+</Layout>

@@ -1,0 +1,10 @@
+---
+import MoreFaq from './MoreFaq.astro';
+import { labFaq } from './lab-routes.mjs';
+const { site } = Astro.props;
+---
+<div class="lab-faq"><MoreFaq profile={labFaq(site)} heading="More answers from the official platform" /></div>
+
+<style>
+  .lab-faq { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+</style>

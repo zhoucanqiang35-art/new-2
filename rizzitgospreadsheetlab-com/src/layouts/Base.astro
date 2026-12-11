@@ -6,7 +6,7 @@ import '../style.css';
 const { title, description, path = Astro.url.pathname, noindex = false, structured } = Astro.props;
 const canonical = new URL(path, Astro.site);
 const isProductionBuild = process.env.SITE_PREVIEW !== '1';
-const nav = [['/spreadsheet/', 'Spreadsheet'], ['/image-search/', 'Image Search'], ['/qc-photos/', 'QC Photos'], ['/how-to-buy/', 'Buying Guide'], ['/faq/', 'FAQ']];
+const nav = [['/spreadsheet/', 'Spreadsheet'], ['/image-search/', 'Image Search'], ['/qc-photos/', 'QC Photos'], ['/how-to-buy/', 'Buying Guide'], ['/faq/', 'FAQ'], ['/seo-articles/', 'SEO Articles']];
 ---
 <!doctype html>
 <html lang="en">

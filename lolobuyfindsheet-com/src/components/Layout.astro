@@ -6,7 +6,7 @@ import '../styles.css';
 const { title, description = 'Explore LoloBuy spreadsheet finds from FindSpreadsheet with product prices, photos and Weidian purchase links.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const noIndex = Astro.url.pathname === '/search/';
-const nav = [['/','home','Home'],['/spreadsheet/','catalog','Spreadsheet'],['/image-search/','image','Image search'],['/buying-guide/','guide','Buying guide'],['/faq/','faq','FAQ']];
+const nav = [['/','home','Home'],['/spreadsheet/','catalog','Spreadsheet'],['/image-search/','image','Image search'],['/buying-guide/','guide','Buying guide'],['/faq/','faq','FAQ'], ['/seo-articles/','seoArticles','SEO Articles']];
 const codes = 'USD EUR GBP CAD AUD CNY JPY KRW CHF SEK NOK DKK PLN CZK RON TRY BRL MXN NZD SGD HKD AED'.split(' ');
 const rates = Object.fromEntries(codes.map(code => [code, rateSource.rates[code] / rateSource.rates.USD]));
 ---

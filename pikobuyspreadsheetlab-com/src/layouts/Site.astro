@@ -3,7 +3,7 @@ import Icon from '../components/Icon.astro';
 import { join } from '../catalog.js';
 import '../styles.css';
 const { title = 'Pikobuy Spreadsheet & Finds', description = 'Browse FindSpreadsheet finds, compare product details and research purchases on Pikobuy.' } = Astro.props;
-const links = [['/','home','Home'],['/spreadsheet/','browse','Spreadsheet'],['/image-search/','image','Image Search'],['/faq/','faq','FAQ'],['/how-to-buy/','guide','Buying Guide']];
+const links = [['/','home','Home'],['/spreadsheet/','browse','Spreadsheet'],['/image-search/','image','Image Search'],['/faq/','faq','FAQ'], ['/seo-articles/','seoArticles','SEO Articles'],['/how-to-buy/','guide','Buying Guide']];
 const current = Astro.url.pathname;
 const isProduction = !process.env.CF_PAGES_BRANCH || process.env.CF_PAGES_BRANCH === 'main';
 const indexable = current !== '/spreadsheet/item/' && isProduction;

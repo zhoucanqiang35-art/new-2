@@ -1,6 +1,7 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import { brand } from './platform.mjs';
 
-export const landingPaths = ['/', '/catalog/', '/image-search/', '/guide/', '/faq/'];
+export const landingPaths = ['/', '/catalog/', '/image-search/', '/guide/', '/faq/', ...labPaths('usfanssheetlab.com')];
 
 export function productCanonical(path) {
   return brand.origin + '/product/?source=' + encodeURIComponent(path);

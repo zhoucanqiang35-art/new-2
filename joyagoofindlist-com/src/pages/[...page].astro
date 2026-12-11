@@ -1,4 +1,8 @@
 ---
+import LabArticles from '../../../editorial/LabArticles.astro';
+import LabFaq from '../../../editorial/LabFaq.astro';
+import { labPaths, labEditorial, labStaticPaths } from '../../../editorial/lab-routes.mjs';
+import { editorialMetadata } from '../../../editorial/routes.mjs';
 import { categories, currencies, languages, register } from '../lib/site.mjs';
 import { faqTopics, sources } from '../lib/faq.mjs';
 import { messages as m } from '../lib/messages.mjs';
@@ -10,15 +14,22 @@ import GuideSteps from '../components/GuideSteps.astro';
 import featured from '../lib/featured.json';
 import '../style.css';
 export function getStaticPaths() {
-  return [undefined, 'catalog', 'product', 'image-search', 'how-to-buy', 'faq', ...categories.map(([slug]) => 'categories/' + slug)]
+  const pages = [undefined, 'catalog', 'product', 'image-search', 'how-to-buy', 'faq', ...categories.map(([slug]) => 'categories/' + slug)]
     .map(page => ({ params: { page } }));
+  return [...pages, ...labStaticPaths('joyagoofindlist.com').map(({ params: { slug }, props }) => ({
+    params: { page: slug ? 'seo-articles/' + slug : 'seo-articles' }, props,
+  }))];
 }
 const page = Astro.params.page ?? '';
 const category = categories.find(([slug]) => page === 'categories/' + slug);
 const mode = category ? 'catalog' : page || 'home';
 const titles = { home:'home', catalog:'browse', product:'product', 'image-search':'imageTitle', 'how-to-buy':'guideTitle', faq:'faqTitle' };
 const titleKey = category ? 'category-' + category[2] : titles[mode];
-const title = mode === 'home' ? 'Joyagoo Spreadsheet' : m[titleKey];
+const isEditorial = page === 'seo-articles' || page.startsWith('seo-articles/');
+const { article } = Astro.props;
+const collection = labEditorial('joyagoofindlist.com');
+const editorial = isEditorial && editorialMetadata(collection, article);
+const title = editorial ? editorial.title : mode === 'home' ? 'Joyagoo Spreadsheet' : m[titleKey];
 const listing = mode === 'catalog'
   ? category ? catalog.products.filter(product => product.category === category[2]) : catalog.products
   : [];
@@ -52,7 +63,8 @@ const preview = process.env.CF_PAGES_BRANCH !== 'main';
   </script>
 )}
 <meta name="robots" content={preview ? 'noindex,nofollow' : 'index,follow'}/>
-<meta name="description" content={mode === 'faq' ? m.faqIntro : "Explore the Joyagoo Spreadsheet with Findspreadsheet products, item photos, estimated prices and available warehouse QC."}/>
+<meta name="description" content={editorial ? editorial.description : mode === 'faq' ? m.faqIntro : "Explore the Joyagoo Spreadsheet with Findspreadsheet products, item photos, estimated prices and available warehouse QC."}/>
+{isEditorial && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <title>{title} | Joyagoo Findlist</title>
 </head>
@@ -65,6 +77,7 @@ const preview = process.env.CF_PAGES_BRANCH !== 'main';
       <a href="/image-search/" data-i="image" aria-current={mode === 'image-search' ? 'page' : undefined}>Image Search</a>
       <a href="/how-to-buy/" data-i="guide" aria-current={mode === 'how-to-buy' ? 'page' : undefined}>How to Buy</a>
       <a href="/faq/" data-i="faqNav" aria-current={mode === 'faq' ? 'page' : undefined}>FAQ</a>
+      <a href="/seo-articles/" aria-current={isEditorial ? 'page' : undefined}>SEO Articles</a>
     </nav>
     <div class="preferences">
       <details class="picker"><summary aria-label={m.language} data-aria="language"><span aria-hidden="true">◎</span> <strong id="language-label">EN</strong></summary>
@@ -147,6 +160,8 @@ const preview = process.env.CF_PAGES_BRANCH !== 'main';
     </details>)}
   </section>)}
 </section>}
+{mode === 'faq' && <LabFaq site="joyagoofindlist.com" />}
+{isEditorial && <LabArticles site="joyagoofindlist.com" collection={collection} article={article} />}
 </main>
 <footer><div class="shell footer-content"><a class="brand" href="/"><span><img src="/joyagoo.svg" width="90" height="27" alt="Joyagoo"/></span><b>Findlist</b></a><p data-i="independent">{m.independent}</p><a href="https://findspreadsheet.com/" target="_blank" rel="noopener">Findspreadsheet.com</a></div></footer>
 <script src="../client.js"></script>

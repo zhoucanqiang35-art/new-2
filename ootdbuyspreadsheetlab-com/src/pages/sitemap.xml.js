@@ -1,6 +1,7 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import { catalog, categoryNames, categorySlug } from '../lib/data.js';
 
-const pages = ['/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/'];
+const pages = ['/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/', ...labPaths('ootdbuyspreadsheetlab.com')];
 
 export function GET({ site }) {
   const paths = [

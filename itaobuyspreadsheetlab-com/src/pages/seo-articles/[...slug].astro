@@ -1,0 +1,17 @@
+---
+import Shell from '../../components/Shell.astro';
+import LabArticles from '../../../../editorial/LabArticles.astro';
+import { labEditorial, labStaticPaths } from '../../../../editorial/lab-routes.mjs';
+import { editorialMetadata } from '../../../../editorial/routes.mjs';
+
+export function getStaticPaths() {
+  return labStaticPaths('itaobuyspreadsheetlab.com');
+}
+
+const { article } = Astro.props;
+const collection = labEditorial('itaobuyspreadsheetlab.com');
+const { title, description } = editorialMetadata(collection, article);
+---
+<Shell title={title} description={description} active="seo-articles">
+  <LabArticles site="itaobuyspreadsheetlab.com" collection={collection} article={article} />
+</Shell>

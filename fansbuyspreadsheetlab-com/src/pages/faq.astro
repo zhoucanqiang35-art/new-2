@@ -1,4 +1,5 @@
 ---
+import LabFaq from '../../../editorial/LabFaq.astro';
 import Site from '../layouts/Site.astro';
 import { faq, homeQuestionIds } from '../data/faq.js';
 import FaqTopics from '../components/FaqTopics.astro';
@@ -18,4 +19,5 @@ const shortcuts = homeQuestionIds.map(id => faq.flatMap(([, , entries]) => entri
     </header>
     <FaqTopics />
   </section>
+  <LabFaq site="fansbuyspreadsheetlab.com" />
 </Site>

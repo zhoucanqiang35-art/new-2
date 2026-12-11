@@ -1,7 +1,8 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import indexedProductIds from '../lib/indexed-products.json';
 
 export function GET() {
-  const routes = ['/', '/browse/', '/products/', '/qc/', '/image-search/', '/guide/', '/faq/', '/seo/',
+  const routes = ['/', '/browse/', '/products/', '/qc/', '/image-search/', '/guide/', '/faq/', ...labPaths('sugargoospreadsheetlab.com'), '/seo/',
     ...indexedProductIds.map(id => `/products/${id}/`)];
   const entries = routes.map(route => `  <url><loc>https://sugargoospreadsheetlab.com${route}</loc></url>`);
   const xml = ['<?xml version="1.0" encoding="UTF-8"?>',

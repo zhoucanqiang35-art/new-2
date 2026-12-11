@@ -1,3 +1,4 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import type { APIRoute } from 'astro';
 import catalog from '../../public/data/catalog.json';
 import { categories, productPath } from '../lib/catalog.js';
@@ -6,7 +7,7 @@ const paths = [
   '/',
   '/spreadsheet/',
   '/guides/how-to-buy/',
-  '/faq/',
+  '/faq/', ...labPaths('itaobuyspreadsheetlab.com'),
   '/image-search/',
   '/qc/',
   ...categories.map(({ id }) => `/categories/${id}/`),

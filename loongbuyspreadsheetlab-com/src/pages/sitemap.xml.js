@@ -1,7 +1,8 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import { detail, products } from '../lib/catalog.js';
 import { isPublicBuild, productionOrigin } from '../lib/deployment.js';
 
-const mainPages = ['/', '/spreadsheet/', '/guides/', '/faq/', '/qc/', '/image-search/'];
+const mainPages = ['/', '/spreadsheet/', '/guides/', '/faq/', ...labPaths('loongbuyspreadsheetlab.com'), '/qc/', '/image-search/'];
 
 export function GET() {
   if (!isPublicBuild) return new Response(null, { status: 404 });

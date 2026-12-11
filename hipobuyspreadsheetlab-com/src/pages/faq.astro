@@ -1,9 +1,11 @@
 ---
+import LabFaq from '../../../editorial/LabFaq.astro';
 import Layout from '../components/Layout.astro';
 import Text from '../components/Text.astro';
 import Faq from '../components/Faq.astro';
 ---
-<Layout title="Hipobuy FAQ | Orders, Warehouse QC, Shipping & Returns" description="24 answers on finding Weidian products, paying on Hipobuy, checking warehouse QC, estimating shipping and requesting order or parcel help." page="faq">
+<Layout title="Hipobuy FAQ | Orders, Warehouse QC, Shipping & Returns" description="Answers on finding Weidian products, paying on Hipobuy, checking warehouse QC, estimating shipping and requesting order or parcel help." page="faq">
   <div class="container inner-hero faq-hero"><h1 id="faq-page-title"><Text id="faqTitle" /></h1><Text as="p" id="faqIntro" /></div>
   <Faq standalone />
+  <LabFaq site="hipobuyspreadsheetlab.com" />
 </Layout>

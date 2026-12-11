@@ -1,5 +1,6 @@
 ---
-const { brand, articles, sources, faqPath, article } = Astro.props;
+const { brand, articles, sources, faqPath, article, intro } = Astro.props;
+const references = article?.sources.map(source => Array.isArray(source) ? source : sources[source]);
 const related = article && (article.related ?? []).map(slug => articles.find(entry => entry.slug === slug)).filter(Boolean);
 ---
 <section class="editorial-shell">
@@ -23,8 +24,8 @@ const related = article && (article.related ?? []).map(slug => articles.find(ent
         <ul>{article.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
       </section>}
       <section class="editorial-references">
-        <h2>Official {brand} references</h2>
-        <ul>{article.sources.map(key => <li><a href={sources[key][1]}>{sources[key][0]}</a></li>)}</ul>
+        <h2>Official references</h2>
+        <ul>{references.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
       </section>
       <section>
         <h2>Read next</h2>
@@ -37,11 +38,11 @@ const related = article && (article.related ?? []).map(slug => articles.find(ent
   ) : (
     <>
       <h1>{brand} SEO Articles</h1>
-      <p class="lede">Practical guides for comparing items, checking warehouse photos and preparing an order or parcel on {brand}.</p>
+      <p class="lede">{intro ?? `Practical guides for comparing items, checking warehouse photos and preparing an order or parcel on ${brand}.`}</p>
       <ul class="editorial-list">
-        {articles.map(({title, slug, description}) => (
+        {articles.map(({title, slug, description, href}) => (
           <li>
-            <h2><a href={`/seo-articles/${slug}/`}>{title}</a></h2>
+            <h2><a href={href ?? `/seo-articles/${slug}/`}>{title}</a></h2>
             <p>{description}</p>
           </li>
         ))}

@@ -9,7 +9,7 @@ import { isPublicBuild, productionOrigin } from '../lib/deployment.js';
 const indexable = isPublicBuild && Astro.response.status !== 404;
 
 const { home = false, title = 'LoongBuy Spreadsheet | Product Finds & Buying Guide', description = 'Browse FindSpreadsheet products, compare photos, and open the matching Weidian item on LoongBuy.' } = Astro.props;
-const nav = [['/','Home'],['/spreadsheet/','Spreadsheet'],['/image-search/','Image Search'],['/qc/','QC Photos'],['/guides/','Guides'],['/faq/','FAQ']];
+const nav = [['/','Home'],['/spreadsheet/','Spreadsheet'],['/image-search/','Image Search'],['/qc/','QC Photos'],['/guides/','Guides'],['/faq/','FAQ'], ['/seo-articles/','SEO Articles']];
 const currencies = ['USD','EUR','GBP','CAD','AUD','CNY','JPY','KRW','HKD','SGD','CHF','SEK','NOK','DKK','PLN','NZD','MYR','THB','INR','AED','BRL','MXN'];
 const currencyNames = new Intl.DisplayNames('en', { type: 'currency' });
 ---

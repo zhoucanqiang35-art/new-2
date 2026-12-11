@@ -1,9 +1,10 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import { catalog } from '../lib/data.js';
 import { categoryNames, categorySlug, productPath } from '../lib/shared.js';
 
 export function GET({ site }) {
   const paths = [
-    '/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/',
+    '/', '/spreadsheet/', '/image-search/', '/how-to-buy/', '/faq/', ...labPaths('oopbuyspreadsheetlab.com'),
     ...Object.keys(categoryNames).map((category) => '/categories/' + categorySlug(category) + '/'),
     ...catalog.map(({ id }) => productPath(id)),
   ];
