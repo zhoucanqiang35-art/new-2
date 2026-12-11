@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import catalog from '../../public/data/catalog.json';
 import { articles } from '../lib/articles.mjs';
 import { itemUrl } from '../lib/catalog.mjs';
+import { categoryPaginationRoutes, categoryPageUrl } from '../lib/catalog-pagination.mjs';
 import { categoryEntries } from '../lib/category-content.mjs';
 import { canonicalUrl, indexable } from '../lib/seo.mjs';
 
@@ -12,6 +13,8 @@ export const GET: APIRoute = () => {
     '/', '/spreadsheet/', '/categories/', '/tools/', '/qc/', '/articles/', '/faq/',
     '/guides/how-to-buy/', '/guides/agent/', '/guides/shipping/',
     ...categoryEntries.map(category => category.href),
+    ...categoryPaginationRoutes(catalog, categoryEntries)
+      .map(({ category, page }) => categoryPageUrl(category, page)),
     ...articles.map(article => article.href),
     ...catalog.map(entry => itemUrl(entry.weidianId)),
   ] : [];

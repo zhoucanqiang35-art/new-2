@@ -40,7 +40,7 @@ const picks = category && page === 1 ? [...new Map(
     </form>
     {useCards ? <nav class="catalog-categories" aria-label="Browse by category">
         {categoryLinks.map(([key, name]) => <a
-          href={key ? '/spreadsheet/?' + new URLSearchParams({ category: key }) : '/spreadsheet/'}
+          href={key ? categoryPageUrl(key) : '/spreadsheet/'}
           data-catalog-category={key}
           aria-current={key === selectedCategory ? 'true' : undefined}
         >{name}</a>)}

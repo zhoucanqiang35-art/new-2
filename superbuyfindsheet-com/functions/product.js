@@ -5,7 +5,7 @@ export function onRequest({request, next}) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
   const url = new URL(request.url);
   const id = url.searchParams.get('id');
-  const target = legacy.get(id);
+  const target = Object.hasOwn(listings, id) ? id : legacy.get(id);
   if (!target) return next();
   url.pathname = '/products/' + target + '/';
   url.searchParams.delete('id');
