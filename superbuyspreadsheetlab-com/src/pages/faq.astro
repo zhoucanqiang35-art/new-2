@@ -1,4 +1,5 @@
 ---
+import LabFaq from '../../../editorial/LabFaq.astro';
 import Base from '../components/Base.astro';
 import Questions from '../components/Questions.astro';
 import { officialGuide, officialHelp, officialFees } from '../lib/content.js';
@@ -9,4 +10,5 @@ import { officialGuide, officialHelp, officialFees } from '../lib/content.js';
     <Questions />
     <div class="source-links guide-references"><a href={officialGuide}>Superbuy buying tutorial</a><a href={officialFees}>Superbuy fee breakdown</a><a href={officialHelp}>Superbuy Help Center</a></div>
   </section>
+  <LabFaq site="superbuyspreadsheetlab.com" />
 </Base>

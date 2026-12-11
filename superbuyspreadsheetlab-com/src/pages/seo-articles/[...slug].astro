@@ -1,0 +1,17 @@
+---
+import Base from '../../components/Base.astro';
+import LabArticles from '../../../../editorial/LabArticles.astro';
+import { labEditorial, labStaticPaths } from '../../../../editorial/lab-routes.mjs';
+import { editorialMetadata } from '../../../../editorial/routes.mjs';
+
+export function getStaticPaths() {
+  return labStaticPaths('superbuyspreadsheetlab.com');
+}
+
+const { article } = Astro.props;
+const collection = labEditorial('superbuyspreadsheetlab.com');
+const { title, description } = editorialMetadata(collection, article);
+---
+<Base title={title} description={description}>
+  <LabArticles site="superbuyspreadsheetlab.com" collection={collection} article={article} />
+</Base>

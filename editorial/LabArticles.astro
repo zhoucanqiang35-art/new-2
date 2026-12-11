@@ -1,0 +1,17 @@
+---
+import SeoArticles from './SeoArticles.astro';
+
+const { site, collection, article } = Astro.props;
+const origin = 'https://' + site;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const schema = article && {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  inLanguage: 'en',
+  mainEntityOfPage: canonical,
+};
+---
+{article && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
+<SeoArticles {...collection} article={article} />

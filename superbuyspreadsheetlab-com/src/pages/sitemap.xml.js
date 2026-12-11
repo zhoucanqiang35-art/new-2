@@ -1,9 +1,10 @@
+import { labPaths } from '../../../editorial/lab-routes.mjs';
 import { catalog } from '../lib/data.js';
 import { categories, categoryPath, productPath } from '../lib/catalog.js';
 
 export function GET({ site }) {
   const paths = [
-    '/', '/spreadsheet/', '/image-search/', '/qc/', '/guide/', '/faq/',
+    '/', '/spreadsheet/', '/image-search/', '/qc/', '/guide/', '/faq/', ...labPaths('superbuyspreadsheetlab.com'),
     ...Object.keys(categories).map(categoryPath),
     ...catalog.map(({ id }) => productPath(id)),
   ];
