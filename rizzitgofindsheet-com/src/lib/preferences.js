@@ -67,7 +67,7 @@ async function selectLanguage(code) {
   const status = controls.querySelector('[data-language-status]');
   try {
     if (!dictionaries.has(code)) {
-      dictionaries.set(code, fetch('/locales/' + code + '.json').then((response) => {
+      dictionaries.set(code, fetch('/locales/' + code + '.json?v=editorial-20261211').then((response) => {
         if (!response.ok) throw new Error('Language unavailable');
         return response.json();
       }).catch((error) => {
