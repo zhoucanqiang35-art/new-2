@@ -1,9 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import CategoryNav from './CategoryNav.astro';
+import {findSpreadsheetProductUrl, oopbuyProductUrl} from '../../public/oopbuy-links.js';
 const {product} = Astro.props;
 const title = product ? product.name + ' | OopBuy Findsheet' : 'Product details — OopBuy Findsheet';
 const description = product ? 'Compare seller photos and OopBuy purchase options for ' + product.name + '.' : undefined;
+const buyUrl = product && oopbuyProductUrl(product.weidianId);
+const sourceUrl = product && findSpreadsheetProductUrl(product.sourcePath);
 ---
 <Base {title} {description}>
   <main class="wrap page product-page"><div class="overline" data-i18n="browse_categories">BROWSE ALL CATEGORIES</div><CategoryNav/>
@@ -12,9 +15,11 @@ const description = product ? 'Compare seller photos and OopBuy purchase options
       {product ? <div class="product-layout"><img src={product.image} alt={product.name} width="650" height="650" loading="eager" /><div>
         <h1>{product.name}</h1><p>Weidian item {product.weidianId}</p>
         {Number(product.priceUsd) > 0 && <p>${product.priceUsd} reference item price</p>}
-        <a class="btn product-buy" href={'https://oopbuy.com/product/weidian/' + product.weidianId + '?inviteCode=U68CWQBN5'}>Buy on OopBuy</a>
+        {buyUrl && <a class="btn product-buy" href={buyUrl}>Buy on OopBuy</a>}
+        {sourceUrl && <a class="product-secondary" href={sourceUrl}>FindSpreadsheet ↗</a>}
       </div></div> : <p data-i18n="loading">Loading product…</p>}
     </section>
   </main>
+  {product && <script is:inline id="catalog-product-data" type="application/json" set:html={JSON.stringify(product).replaceAll('<', '\\u003c')}></script>}
   <script is:inline type="module" src="/product.js"></script>
 </Base>

@@ -1,4 +1,5 @@
 import {normalizeOptions, safeImage} from './source-options.js';
+import {findSpreadsheetProductUrl, oopbuyProductUrl, weidianItemUrl} from './oopbuy-links.js';
 
 (() => {
  const root=document.querySelector('#product'); if(!root)return;
@@ -35,7 +36,7 @@ import {normalizeOptions, safeImage} from './source-options.js';
  for(const [code,values] of Object.entries(additionalProductRows)) translations[code]=Object.fromEntries(additionalProductKeys.map((key,i)=>[key,values[i]]));
  Object.assign(buttonLabels,{cs:['Další nákupní agenti','Kopírovat odkaz Weidian'],hu:['Más vásárlási ügynökök','Weidian-link másolása'],el:['Άλλοι πράκτορες αγορών','Αντιγραφή συνδέσμου Weidian'],tr:['Diğer alışveriş aracıları','Weidian bağlantısını kopyala'],uk:['Інші посередники','Копіювати посилання Weidian'],ru:['Другие посредники','Копировать ссылку Weidian'],ja:['その他の購入代行','Weidianリンクをコピー'],ko:['다른 구매대행','Weidian 링크 복사'],ar:['وكلاء شراء آخرون','نسخ رابط Weidian'],id:['Agen belanja lain','Salin tautan Weidian']});
  // Platform templates checked against two FindSpreadsheet product pages on 2026-11-12.
- const platformLinks=[["Joyagoo","https://joyagoo.com/product?id={id}&platform=WEIDIAN&productUrl=&productPwd="],["Oopbuy","https://oopbuy.com/product/weidian/{id}?inviteCode=U68CWQBN5"],["Litbuy","https://litbuy.com/product/weidian/{id}"],["Lovegobuy","https://www.lovegobuy.com/product?id={id}&shop_type=weidian&invite_code=161CPG"],["Hipobuy","https://hipobuy.com/product/weidian/{id}"],["Sugargoo","https://www.sugargoo.com/#/home/productDetail?productLink=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}&memberId=1771881989097259278"],["Kakobuy","https://kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}"],["Superbuy","https://www.superbuy.com/en/page/buy/?nTag=Home-search&from=search-input&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}&partnercode=ES7pVI"],["Loongbuy","https://loongbuy.com/product-details?url=https://weidian.com/item.html?itemID={id}"],["USFans","https://usfans.com/product/3/{id}"],["Mulebuy","https://mulebuy.com/zh/product/?shop_type=weidian&id={id}&ref=200232406"],["Hoobuy","https://hoobuy.com/product/2/{id}?utm_source=share&utm_medium=product_details&inviteCode=vXpLpmrX"],["Ootdbuy","https://www.ootdbuy.com/goods/details?id={id}&channel=weidian&inviteCode=179LQ1SVA"],["Orientdig","https://orientdig.com/product/?shop_type=weidian&id={id}&ref=100114240"],["Eastmallbuy","https://eastmallbuy.com/index/weidian/itemID={id}&inviter=lianglook520"],["Ponybuy","https://www.ponybuy.com/en-gb/goods?tracking=e6cd1dcf21&product_id={id}&platform=weidian"],["Pikobuy","https://www.pikobuy.com/product/detail?productUrl=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}"],["Lolobuy","https://www.lolobuy.com/productDetail/1783404849631986?url=https://weidian.com/item.html?itemID={id}"],["Panglobalbuy","https://panglobalbuy.com/#/details?type=3&offerId={id}&share_id=14918"]];
+ const platformLinks=[["Joyagoo","https://joyagoo.com/product?id={id}&platform=WEIDIAN&productUrl=&productPwd="],["Litbuy","https://litbuy.com/product/weidian/{id}"],["Lovegobuy","https://www.lovegobuy.com/product?id={id}&shop_type=weidian&invite_code=161CPG"],["Hipobuy","https://hipobuy.com/product/weidian/{id}"],["Sugargoo","https://www.sugargoo.com/#/home/productDetail?productLink=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}&memberId=1771881989097259278"],["Kakobuy","https://kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}"],["Superbuy","https://www.superbuy.com/en/page/buy/?nTag=Home-search&from=search-input&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}&partnercode=ES7pVI"],["Loongbuy","https://loongbuy.com/product-details?url=https://weidian.com/item.html?itemID={id}"],["USFans","https://usfans.com/product/3/{id}"],["Mulebuy","https://mulebuy.com/zh/product/?shop_type=weidian&id={id}&ref=200232406"],["Hoobuy","https://hoobuy.com/product/2/{id}?utm_source=share&utm_medium=product_details&inviteCode=vXpLpmrX"],["Ootdbuy","https://www.ootdbuy.com/goods/details?id={id}&channel=weidian&inviteCode=179LQ1SVA"],["Orientdig","https://orientdig.com/product/?shop_type=weidian&id={id}&ref=100114240"],["Eastmallbuy","https://eastmallbuy.com/index/weidian/itemID={id}&inviter=lianglook520"],["Ponybuy","https://www.ponybuy.com/en-gb/goods?tracking=e6cd1dcf21&product_id={id}&platform=weidian"],["Pikobuy","https://www.pikobuy.com/product/detail?productUrl=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{id}"],["Lolobuy","https://www.lolobuy.com/productDetail/1783404849631986?url=https://weidian.com/item.html?itemID={id}"],["Panglobalbuy","https://panglobalbuy.com/#/details?type=3&offerId={id}&share_id=14918"]];
  const lang=()=>window.oopLanguage?.()||'en';let item=null, failed=false, seller=null, sellerFailed=false;
  const productId = root.dataset.catalogItem || new URLSearchParams(location.search).get('id') || '';
  let activePhoto='', selectedOptions=[];
@@ -71,7 +72,6 @@ import {normalizeOptions, safeImage} from './source-options.js';
    const summary = make('summary', 'product-secondary choice-trigger', label);
    const grid = make('div', 'choice-grid choice-popover platform-menu-grid');
    for (const [name, template] of platformLinks) {
-     if (name === 'Oopbuy') continue;
      const link = make('a', 'platform-menu-link', name);
      link.prepend(picture('/agents/' + name.toLowerCase() + '.webp', ''));
      link.href = template.replaceAll('{id}', id);
@@ -253,24 +253,32 @@ import {normalizeOptions, safeImage} from './source-options.js';
    info.append(make('h1', '', title), make('p', 'product-meta', t.id + ': ' + item.weidianId),
      make('div', 'sku', t.price), make('div', 'product-price-usd'));
    const actions = make('div', 'product-actions');
-   const id = encodeURIComponent(item.weidianId);
-   const buy = make('a', 'btn product-buy', t.buy.replace(/\s*↗$/, ''));
-   buy.href = 'https://oopbuy.com/product/weidian/' + id + '?inviteCode=U68CWQBN5';
-   const labels = buttonLabels[language] || buttonLabels.en;
-   const copy = make('button', 'product-secondary', labels[1]);
-   copy.type = 'button';
-   const feedback = make('span', 'product-copy-feedback');
-   feedback.setAttribute('role', 'status');
-   copy.addEventListener('click', async () => {
-     const url = 'https://weidian.com/item.html?itemID=' + id;
-     try {
-       await navigator.clipboard.writeText(url);
-       feedback.textContent = t.copied;
-     } catch {
-       feedback.textContent = t.failed + ' ' + url;
-     }
-   });
-   actions.append(buy, menu(id, labels[0], menuOpen), copy, feedback);
+   const id = String(item.weidianId);
+   const sellerUrl = weidianItemUrl(id);
+   const sourceUrl = findSpreadsheetProductUrl(item.sourcePath);
+   if (sourceUrl) {
+     const source = make('a', 'product-secondary', 'FindSpreadsheet ↗');
+     source.href = sourceUrl;
+     actions.append(source);
+   }
+   if (sellerUrl) {
+     const buy = make('a', 'btn product-buy', t.buy.replace(/\s*↗$/, ''));
+     buy.href = oopbuyProductUrl(id);
+     const labels = buttonLabels[language] || buttonLabels.en;
+     const copy = make('button', 'product-secondary', labels[1]);
+     copy.type = 'button';
+     const feedback = make('span', 'product-copy-feedback');
+     feedback.setAttribute('role', 'status');
+     copy.addEventListener('click', async () => {
+       try {
+         await navigator.clipboard.writeText(sellerUrl);
+         feedback.textContent = t.copied;
+       } catch {
+         feedback.textContent = t.failed + ' ' + sellerUrl;
+       }
+     });
+     actions.prepend(buy, menu(id, labels[0], menuOpen), copy, feedback);
+   }
    info.append(actions);
    renderOptions(info, setPhoto, () => setPhoto(gallery[0]), styleLabels[language] || styleLabels.en);
    info.append(make('p', 'product-disclaimer', t.note));
@@ -280,17 +288,21 @@ import {normalizeOptions, safeImage} from './source-options.js';
  }
 
  async function loadProduct() {
+   const embedded = document.querySelector('#catalog-product-data');
+   if (embedded) item = JSON.parse(embedded.textContent);
    try {
      if (!/^\d+$/.test(productId)) throw Error('Invalid product');
      const response = await fetch('/data/catalog.json');
      if (!response.ok) throw Error('Catalog unavailable');
      const {products} = await response.json();
      window.oopBuildTitleNameIndex?.(products);
-     item = products.find(p => String(p.id) === productId && p.name && p.sourcePath && /^\d{5,20}$/.test(String(p.weidianId)));
-     if (!item) throw Error('Product unavailable');
-   } catch { failed = true; }
+     const available = p => p.name && p.sourcePath;
+     item ||= products.find(p => String(p.id) === productId && available(p))
+       || products.find(p => String(p.weidianId) === productId && available(p));
+   } catch { /* Keep the embedded product when the catalog request fails. */ }
+   failed = !item;
    render();
-   if (!item) return;
+   if (!item || !weidianItemUrl(item.weidianId)) return;
 
    try {
      const endpoint = new URL('https://findspreadsheet.com/api/Goods/getSkuData');
