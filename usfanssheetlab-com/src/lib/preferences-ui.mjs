@@ -1,3 +1,4 @@
+import editorialNavigation from '../data/editorial-navigation.json';
 import { currencies, defaultCurrency, defaultLanguage, formatPrice, languages } from './preferences.mjs';
 
 const storageKey = 'usfans-sheet-lab-preferences';
@@ -5,6 +6,7 @@ const byCode = new Map(languages.map(language=>[language[0],language]));
 const rtl = new Set(['ar']);
 const ignoredText = 'script,style,.brand,.agent-name,.variant-values,.variant-selection,.card-copy strong,#product-name,[data-language],[data-currency],[data-current-language],[data-current-currency],[data-price-cny],[data-source-price-cny]';
 const rendered = new WeakMap();
+const editorial = document.querySelector('.editorial-shell');
 let language = defaultLanguage;
 let currency = defaultCurrency;
 let terms = {};
@@ -35,6 +37,16 @@ function refresh() {
   while(walker.nextNode()) {
     const node = walker.currentNode;
     update(node,node.data,value=>{node.data=value;});
+  }
+  if(editorial) {
+    const title = document.head.querySelector('title');
+    if(title) update(title,title.textContent,value=>{title.textContent=value;});
+    for(const node of document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]')) {
+      update(node,node.content,value=>{node.content=value;});
+    }
+    for(const node of editorial.querySelectorAll('[aria-label]')) {
+      update(node,node.getAttribute('aria-label'),value=>{node.setAttribute('aria-label',value);});
+    }
   }
   for(const node of document.querySelectorAll('input[type="search"][placeholder]')) {
     update(node,node.placeholder,value=>{node.placeholder=value;});
@@ -72,14 +84,21 @@ function setIndicators() {
 function persist() {
   try { localStorage.setItem(storageKey,JSON.stringify({language,currency})); } catch {}
 }
+async function readLocale(directory, code) {
+  const response = await fetch('/data/' + directory + '/' + encodeURIComponent(code) + '.json');
+  if(!response.ok) throw new Error('Language could not be loaded');
+  return response.json();
+}
 async function setLanguage(next, panel) {
   const request=++changing;
   let messages={};
   if(next!==defaultLanguage) {
     try {
-      const response=await fetch('/data/locales/'+encodeURIComponent(next)+'.json');
-      if(!response.ok) throw new Error('Language could not be loaded');
-      messages=await response.json();
+      const [siteMessages, articleMessages] = await Promise.all([
+        readLocale('locales',next),
+        editorial ? readLocale('editorial-locales',next) : null,
+      ]);
+      messages = { ...siteMessages, 'SEO Articles': editorialNavigation[next], ...articleMessages };
     } catch { return; }
   }
   if(request!==changing) return;
