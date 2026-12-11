@@ -65,7 +65,9 @@ const preview = process.env.CF_PAGES_BRANCH !== 'main';
 )}
 <meta name="robots" content={preview ? 'noindex,nofollow' : 'index,follow'}/>
 <meta name="description" content={editorial ? editorial.description : mode === 'faq' ? m.faqIntro : "Explore the Joyagoo Spreadsheet with Findspreadsheet products, item photos, estimated prices and available warehouse QC."}/>
-{isEditorial && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+{(isEditorial || (!preview && mode !== 'product')) && (
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <title>{title} | Joyagoo Findlist</title>
 </head>

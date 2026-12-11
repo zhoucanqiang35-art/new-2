@@ -1,0 +1,32 @@
+---
+const { siteName } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page not found | {siteName}</title>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p><a href="/">Return to {siteName}</a></p>
+    </main>
+  </body>
+</html>
+<style>
+  body {
+    margin: 0;
+    padding: 12vh 1.5rem 3rem;
+    font-family: system-ui, sans-serif;
+    background: #fafafa;
+    color: #1c232c;
+  }
+
+  main {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+</style>
