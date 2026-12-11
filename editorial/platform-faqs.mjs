@@ -43,6 +43,9 @@ export const lovegobuy = profile('LoveGoBuy', {
   ['What should I record if LoveGoBuy imports a listing with unclear options?', 'Save the original seller URL, the exact option and its picture. Check the active variant price and quantity in LoveGoBuy before reviewing the cart, and ask for clarification if the pictures disagree.', 'order'],
   ['How do I compare the effects of LoveGoBuy rehearsal packing?', 'Save the original route and provisional dimensions. When the warehouse returns measured dimensions, use them in the same destination and item category to find out which eligible lines or charges changed.', 'estimate'],
   ['Where do I match the LoveGoBuy domestic and overseas tracking references?', 'Follow the purchase order for the seller’s delivery to the warehouse, then use the international parcel record after dispatch. Give official support the reference for the stage you are asking about.', 'order'],
+  ['Where can I confirm that a LoveGoBuy order reached the warehouse?', 'Open User Center and choose Warehouse. Match the arrived item to the purchase record and selected option before including it in a shipment.', 'order'],
+  ['Should I compare LoveGoBuy shipping quotes before or after the parcel is packed?', 'Use an early estimate to compare options, then check the same destination again after the warehouse measures your actual packed box. Record any service costs separately so you can explain the difference.', 'estimate'],
+  ['What should I record when a LoveGoBuy shipment stops updating?', 'Open Parcels and copy the current tracking reference, last scan and its date. If the local carrier assigned a second number, include both numbers when contacting support.', 'order'],
 ]);
 
 export const oopbuy = profile('OopBuy', {

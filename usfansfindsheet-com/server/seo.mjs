@@ -1,7 +1,17 @@
 const siteOrigin = 'https://usfansfindsheet.com';
 const publicHosts = new Set(['usfansfindsheet.com', 'www.usfansfindsheet.com']);
 const editorialRoutes = [
-  '/seo-articles/', '/seo-articles/request-warehouse-photos-before-repacking/',
+  '/seo-articles/',
+  '/seo-articles/request-warehouse-photos-before-repacking/',
+  '/seo-articles/spreadsheet-links/',
+  '/seo-articles/qc-photos/',
+  '/seo-articles/purchase-vs-forwarding/',
+  '/seo-articles/warehouse-storage/',
+  '/seo-articles/route-not-found/',
+  '/seo-articles/received-vs-warehoused/',
+  '/seo-articles/product-variants/',
+  '/seo-articles/mixed-parcel-plan/',
+  '/seo-articles/parcel-tracking/',
   '/', '/spreadsheet/', '/categories/', '/guides/how-to-buy/',
   '/faq/', '/qc/', '/image-search/', '/seo/',
 ];

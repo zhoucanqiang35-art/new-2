@@ -1,4 +1,4 @@
-import { ponybuy as profile } from '../../../editorial/platform-articles.mjs';
+import { ponybuy as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 import { catalog, productPath } from '../lib/catalog';
 import { guides } from '../lib/guide-content';

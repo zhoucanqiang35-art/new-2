@@ -1,4 +1,4 @@
-import { lolobuy as profile } from '../../../editorial/platform-articles.mjs';
+import { lolobuy as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 export const publicOrigin = 'https://lolobuyfindslist.com';
 

@@ -1,4 +1,5 @@
 ---
+import FindsiteLanguage from '../../../editorial/FindsiteLanguage.astro';
 import LanguagePicker from "./LanguagePicker.astro";
 import SiteTracking from "./SiteTracking.astro";
 import {isIndexableSite,isIndexablePath} from "../lib/seo.mjs";
@@ -64,5 +65,6 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     </div>
     <p class="currency-attribution">Reference rates · 2026-11-24 · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
   </footer>
+<FindsiteLanguage />
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { lovegobuy as profile } from '../../../editorial/platform-articles.mjs';
+import { lovegobuy as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 export const productionOrigin = "https://lovegobuyfindsheet.com";
 export const indexablePaths = [...editorialPaths(profile), "/", "/browse/", "/guide/how-to-buy/", "/faq/", "/image-search/", "/qc/", "/seo/"];

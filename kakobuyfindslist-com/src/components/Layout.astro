@@ -1,4 +1,5 @@
 ---
+import FindsiteLanguage from '../../../editorial/FindsiteLanguage.astro';
 import LanguagePicker from "./LanguagePicker.astro";
 import { registration } from "../lib/catalog";
 import "../styles/style.css";
@@ -84,5 +85,6 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <div><a href="/guide/how-to-buy/">Buying guide</a><a href="/product-details/">Product Details</a><a href="https://findspreadsheet.com/">FindSpreadsheet ↗</a></div>
     </div>
   </footer>
+<FindsiteLanguage />
 </body>
 </html>

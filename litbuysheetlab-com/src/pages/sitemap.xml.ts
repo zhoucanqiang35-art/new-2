@@ -1,4 +1,4 @@
-import { litbuy as profile } from '../../../editorial/platform-articles.mjs';
+import { litbuy as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 import {products,categoryNames,productUrl} from '../lib/catalog.js';
 export const prerender=true;

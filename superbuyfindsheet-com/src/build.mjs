@@ -2,8 +2,9 @@ import { readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { officialGuide, demo, estimate, tracking, signup, guide, faq, moreFaq, topics, checks } from './editorial.mjs';
-import { superbuy } from '../../editorial/platform-articles.mjs';
+import { superbuy } from '../../editorial/findsite-collections.mjs';
 import { staticArticles } from '../../editorial/static-articles.mjs';
+import { writeFindsiteLocales } from '../../editorial/static-findsite-locales.mjs';
 
 const output = fileURLToPath(new URL('../dist/', import.meta.url));
 const featuredProducts = JSON.parse(readFileSync(new URL('../functions/_lib/catalog-index.json', import.meta.url), 'utf8'));
@@ -101,7 +102,7 @@ ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : '<meta name
 <meta name="description" content="${escape(description)}">
 <meta name="theme-color" content="#f2f8fe">
 <title>${escape(title)} | Superbuy Findsheet</title>
-<link rel="icon" href="/assets/superbuy-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=superbuy-layout-2"><script src="/app.js?v=superbuy-layout-2" type="module"></script></head>
+<link rel="icon" href="/assets/superbuy-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=superbuy-layout-2"><script src="/app.js?v=superbuy-layout-2" type="module"></script><script src="/findsite-copy.js" type="module"></script></head>
 <body data-page="${kind}"><a class="skip" href="#main">${t('Skip to content')}</a>
 <header class="header"><div class="wrap navigation">
 <a class="brand" href="/" aria-label="Superbuy Findsheet"><img src="/assets/superbuy-logo.svg" width="110" height="33" alt="Superbuy"><span>Findsheet</span></a>
@@ -222,7 +223,7 @@ for (const article of staticArticles(superbuy)) {
     title: article.title,
     description: article.description,
     active: '/seo-articles/',
-    body: heading(article.title, article.description) + '<div class="faq-list"><article>' + article.body + '</article></div>',
+    body: '<div data-findsite-copy data-findsite-articles data-i18n-ignore>' + heading(article.title, article.description) + '<div class="faq-list"><article>' + article.body + '</article></div></div>',
   });
 }
 page({path:'seo/index.html',title:'Superbuy Spreadsheet Search Guide – Weidian, QC & Shipping',description:seoDescription,body:heading(seoTitle,seoIntro)+seoContent()+
@@ -262,3 +263,5 @@ ${sitemapUrls.map(url=>`  <url><loc>${escape(url)}</loc></url>`).join('\n')}
 </urlset>
 `);
 write('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap.xml\n`);
+
+writeFindsiteLocales(output, superbuy);

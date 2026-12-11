@@ -1,4 +1,4 @@
-import { vigor as profile } from '../../../editorial/platform-articles.mjs';
+import { vigor as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 import { getListingItems } from '../lib/catalog-build';
 import { categories } from '../lib/site';

@@ -1,8 +1,8 @@
 ---
-const { profile, heading = 'More questions about orders and parcels' } = Astro.props;
+const { profile, localize = false, heading = 'More questions about orders and parcels' } = Astro.props;
 const { brand, faq, sources } = profile;
 ---
-<section class="editorial-faq" aria-labelledby="editorial-faq-title">
+<section class="editorial-faq" aria-labelledby="editorial-faq-title" data-findsite-copy={localize || undefined} data-i18n-ignore={localize || undefined} data-no-i18n={localize || undefined}>
   <h2 id="editorial-faq-title" data-copy>{heading}</h2>
   {faq.map(([question, answer, source]) => (
     <details>

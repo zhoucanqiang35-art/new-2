@@ -1,4 +1,4 @@
-import { sugargoo as profile } from '../../../editorial/platform-articles.mjs';
+import { sugargoo as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 import indexedProductIds from '../lib/indexed-products.json';
 

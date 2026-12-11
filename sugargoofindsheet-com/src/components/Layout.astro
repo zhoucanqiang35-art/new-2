@@ -1,4 +1,5 @@
 ---
+import FindsiteLanguage from '../../../editorial/FindsiteLanguage.astro';
 import '../styles/site.css';
 import '../styles/browse-grid.css';
 import '../styles/v5.css';
@@ -65,6 +66,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
   {!home && !catalogView && <div class="global-tools"><div class="wrap"><BrowseOptions /></div></div>}
   <main id="main"><slot /></main>
   <footer class="site-footer"><div class="wrap footer-inner"><div><a class="footer-brand" data-i18n-ignore href="/">Sugargoo Finds List</a><p>Independent product directory by FindSpreadsheet.</p></div><nav class="footer-links" aria-label="Footer navigation">{links.map(([href,label]) => <a href={href}>{label}</a>)}</nav></div><p class="wrap affiliate-note">Reference prices exclude delivery and optional services. Some links are referral links.</p></footer>
+<FindsiteLanguage />
 </body>
 </html>
 <script>

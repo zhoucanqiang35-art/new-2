@@ -1,4 +1,5 @@
 ---
+import FindsiteLanguage from "../../../editorial/FindsiteLanguage.astro";
 import { register, origin } from '../lib/catalog.mjs';
 import { official } from '../lib/orientdig.mjs';
 import { canonicalUrl, indexable } from '../lib/seo.mjs';
@@ -112,5 +113,6 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     }
   });
 </script>
+<FindsiteLanguage />
 </body>
 </html>

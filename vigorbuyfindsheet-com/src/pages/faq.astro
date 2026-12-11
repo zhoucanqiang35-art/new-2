@@ -16,7 +16,7 @@ import { groups } from '../data/faq';
             {group.entries.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
           </section>
         ))}
-        <MoreFaq profile={profile} />
+        <MoreFaq profile={profile} localize />
       </div>
       <aside class="guide-aside">
         <h2>Browse by topic</h2>

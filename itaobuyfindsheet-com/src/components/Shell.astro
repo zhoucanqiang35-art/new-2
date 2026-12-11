@@ -1,4 +1,5 @@
 ---
+import FindsiteLanguage from '../../../editorial/FindsiteLanguage.astro';
 import '../styles/site.css';
 import LanguagePicker from './LanguagePicker.astro';
 import CurrencyPicker from './CurrencyPicker.astro';
@@ -82,5 +83,6 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       </div>
       <div class="wrap foot-note">Product data is a Findspreadsheet snapshot. Reference prices and availability may change. iTaoBuy handles orders and shipping. We may earn a commission through the sign-up link.</div>
     </footer>
-  </body>
+  <FindsiteLanguage />
+</body>
 </html>

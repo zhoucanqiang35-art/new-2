@@ -1,4 +1,4 @@
-import { hipobuy as profile } from '../../../editorial/platform-articles.mjs';
+import { hipobuy as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 import indexedIds from "./indexable-products.json";
 const origin = 'https://hipobuyfindsheet.com';

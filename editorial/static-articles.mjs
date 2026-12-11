@@ -24,7 +24,7 @@ export function staticArticles({ brand, articles, sources, faqPath }) {
       body: article.sections.map(([heading, ...paragraphs]) =>
         `<section><h2>${escape(heading)}</h2>${paragraphs.map(paragraph).join('')}</section>`).join('') +
         (article.links?.length ? `<section><h2>Try it on ${escape(brand)} Findsheet</h2>${list(article.links.map(([label, href]) => link(href, label)))}</section>` : '') +
-        `<section><h2>Official ${escape(brand)} references</h2>${list(article.sources.map(key => link(sources[key][1], sources[key][0])))}</section>`,
+        `<section><h2>Official ${escape(brand)} references</h2>${list(article.sources.map(source => Array.isArray(source) ? link(source[1], source[0]) : link(sources[source][1], sources[source][0])))}</section>`,
     })),
   ].map(page => ({
     ...page,

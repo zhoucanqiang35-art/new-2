@@ -1,4 +1,4 @@
-import { itao as profile } from '../../../editorial/platform-articles.mjs';
+import { itao as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 import { categories } from './catalog.js';
 import indexedIds from './indexable-products.json';

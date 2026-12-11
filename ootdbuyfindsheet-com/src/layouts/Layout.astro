@@ -1,4 +1,5 @@
 ---
+import FindsiteLanguage from '../../../editorial/FindsiteLanguage.astro';
 import { register, mainSite } from '../lib/settings.mjs';
 import '../site.css';
 import { isProductionSite, siteUrl } from '../lib/seo.mjs';
@@ -99,7 +100,8 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
         </nav>
       </div>
     </footer>
-  </body>
+  <FindsiteLanguage />
+</body>
 </html>
 
 <script>

@@ -1,4 +1,4 @@
-import { eastmallbuy as profile } from '../../../editorial/platform-articles.mjs';
+import { eastmallbuy as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 import {categoryLanding, categoryOrder, indexedProductIds, indexedProductPath} from './landing-paths.mjs';
 

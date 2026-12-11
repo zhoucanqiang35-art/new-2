@@ -1,0 +1,5 @@
+<script>
+  import { localizeFindsite } from './findsite-language.mjs';
+  const dictionaries = import.meta.glob('./findsite-locales/*.json', { import: 'default' });
+  localizeFindsite(code => dictionaries['./findsite-locales/' + code + '.json']?.() ?? {});
+</script>

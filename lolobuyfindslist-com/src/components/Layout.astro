@@ -1,4 +1,5 @@
 ---
+import FindsiteLanguage from '../../../editorial/FindsiteLanguage.astro';
 import '../styles.css';
 import '../workspace.css';
 import LanguagePicker from './LanguagePicker.astro';
@@ -82,5 +83,6 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     window.addEventListener('pageshow', updateDisplayedPrices);
     updateDisplayedPrices();
   </script>
+<FindsiteLanguage />
 </body>
 </html>

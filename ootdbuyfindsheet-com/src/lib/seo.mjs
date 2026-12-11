@@ -1,4 +1,4 @@
-import { ootdbuy as profile } from '../../../editorial/platform-articles.mjs';
+import { ootdbuy as profile } from '../../../editorial/findsite-collections.mjs';
 import { editorialPaths } from '../../../editorial/routes.mjs';
 export const productionOrigin = 'https://ootdbuyfindsheet.com';
 export const isProductionSite = process.env.SITE_INDEXABLE === '1';
