@@ -341,3 +341,5 @@ p { line-height: 1.6; }
 
   .buying-steps-home .buying-card { scroll-snap-align: start; }
 }
+
+.editorial-list h2 a { display: block; }
