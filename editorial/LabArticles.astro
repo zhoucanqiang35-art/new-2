@@ -14,4 +14,14 @@ const schema = article && {
 };
 ---
 {article && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
-<SeoArticles {...collection} article={article} />
+{site === 'usfanssheetlab.com' ? (
+  <SeoArticles {...collection} article={article} />
+) : (
+  <div data-editorial-brand={collection.brand} data-i18n-ignore data-no-i18n>
+    <SeoArticles {...collection} article={article} />
+  </div>
+)}
+
+<style is:global>
+  [data-editorial-brand] .editorial-list h2 a { display: block; }
+</style>
