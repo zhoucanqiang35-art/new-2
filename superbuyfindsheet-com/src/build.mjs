@@ -214,7 +214,8 @@ page({path:'product/index.html',title:'Superbuy Product Details',description:'Ex
   <div id="product-view"><h1>${t('Product Details')}</h1><p role="status">${t('Loading product…')}</p></div>
   <noscript><p>${t('Enable JavaScript to search and filter the full catalog.')}</p></noscript>`});
 page({path:'guide/index.html',indexable:true,title:'How to Buy with Superbuy – Illustrated Guide',description:'An illustrated Superbuy guide to exact Weidian links, order options, payment, warehouse QC, parcel submission and tracking.',active:'/guide/',body:
-  heading(guidesTitle,'Follow a Weidian find from this catalog to Superbuy’s official order, warehouse and shipping screens.')+guideContent()});
+  heading(guidesTitle,'Follow a Weidian find from this catalog to Superbuy’s official order, warehouse and shipping screens.')+guideContent()+
+  `<p><a class="btn outline" href="/guide/spreadsheet-search/">${t(seoTitle)}</a></p>`});
 page({path:'faq/index.html',indexable:true,title:'Superbuy Spreadsheet FAQ',description:'Answers about Weidian IDs, reverse image search, listing photos, QC, prices, sizing, parcel shipping, and tracking.',active:'/faq/',body:heading(faqTitle,'Answers for finding products, checking photos and placing orders with Superbuy.')+faqContent(true)});
 for (const article of staticArticles(superbuy)) {
   page({
@@ -226,7 +227,7 @@ for (const article of staticArticles(superbuy)) {
     body: '<div data-findsite-copy data-findsite-articles data-i18n-ignore>' + heading(article.title, article.description) + '<div class="faq-list"><article>' + article.body + '</article></div></div>',
   });
 }
-page({path:'seo/index.html',title:'Superbuy Spreadsheet Search Guide – Weidian, QC & Shipping',description:seoDescription,body:heading(seoTitle,seoIntro)+seoContent()+
+page({path:'guide/spreadsheet-search/index.html',active:'/guide/',title:'Superbuy Spreadsheet Search Guide – Weidian, QC & Shipping',description:seoDescription,body:heading(seoTitle,seoIntro)+seoContent()+
   `<section class="home-section"><h2>${t('Site directory')}</h2><ul class="directory">${links.map(([href,label])=>`<li><a href="${href}">${t(label)}</a></li>`).join('')}<li><a href="/image-search/">${t('Search by image')}</a></li></ul></section>
   <section class="home-section"><h2>${t('Research references')}</h2>
     <ul class="directory">

@@ -497,6 +497,11 @@ header{border-color:var(--line)}
 .language-note{font-size:12px;margin:9px 0 0}
 #language-status:empty{display:none}
 header nav a{font-size:14px}
+header nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:32px 4%;max-width:1440px;margin:auto;align-items:start}
 .detail-info{min-width:0}
 .detail-layout h1{font-size:clamp(24px,2.5vw,36px);letter-spacing:-.7px;margin:0 0 12px}
@@ -535,7 +540,7 @@ header nav a{font-size:14px}
 .platform-list a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:7px 4px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:13px}
 .platform-list a:hover{border-color:#e65000;background:#fff6ed}
 .platform-list a img{width:78px;height:25px;object-fit:contain}
-@media(max-width:800px){header{flex-wrap:wrap;gap:12px}header nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding-bottom:4px;gap:20px}.language-panel{position:absolute;max-width:calc(100vw - 24px)}.detail-layout{gap:22px}.variant-options{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:800px){header{flex-wrap:wrap;gap:12px}header nav{order:3;width:100%;flex-wrap:wrap;justify-content:center;overflow:visible;white-space:normal;padding-bottom:4px;gap:4px 16px}.language-panel{position:absolute;max-width:calc(100vw - 24px)}.detail-layout{gap:22px}.variant-options{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:600px){.detail-layout{grid-template-columns:1fr;padding:20px 4%;gap:20px}.detail-layout h1{font-size:25px}.photo-open img{height:340px}.photo-thumbnails{grid-template-columns:repeat(6,minmax(0,1fr));max-height:130px}.variant-options{grid-template-columns:repeat(6,minmax(0,1fr));max-height:200px}.detail-links .button{min-height:48px}.detail-layout .detail-price{font-size:28px}.qc-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Small language popup and reference photo/SKU proportions. */
@@ -558,3 +563,19 @@ header nav a{font-size:14px}
 @media(max-width:600px){.detail-layout{grid-template-columns:1fr;gap:18px}.language-options{max-height:204px}.photo-thumbnails{max-height:75px}.variant-options{max-height:200px}}
 
 .directory-product-name{font-size:16px;letter-spacing:0;line-height:1.5;margin:14px 12px 6px}.product-breadcrumb{padding-block:20px;justify-content:flex-start;font-size:14px}.product-listing-notes{padding-top:22px;border-top:1px solid var(--line)}.product-listing-notes h2{font-size:25px}.product-listing-notes dl{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:14px}.product-listing-notes dt{font-weight:700}.product-listing-notes dd{margin:0}.product-listing-notes a{text-decoration:underline}@media(max-width:600px){.product-listing-notes dl{grid-template-columns:110px 1fr}.directory-product-name{font-size:14px}}
+
+@media (max-width: 550px) {
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 6px;
+  }
+  header nav a {
+    display: grid;
+    place-items: center;
+    min-height: 36px;
+    padding: 4px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
