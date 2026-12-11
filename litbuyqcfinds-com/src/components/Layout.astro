@@ -1,4 +1,5 @@
 ---
+import EditorialLanguage from '../../../editorial/EditorialLanguage.astro';
 import '../site.css';
 const { title = 'LitBuy Spreadsheet | QC Finds', description = 'Browse the LitBuy spreadsheet, compare product prices, and check warehouse QC photos from Findspreadsheet.', page = '' } = Astro.props;
 const nav = [['/', 'home', 'Home'], ['/spreadsheet/', 'browse', 'Spreadsheet'], ['/image-search/', 'image', 'Image Search'], ['/how-to-buy/', 'guide', 'How to Buy'], ['/faq/', 'faq', 'FAQ'], ['/seo-articles/', 'seoArticles', 'SEO Articles']];
@@ -43,4 +44,5 @@ const nav = [['/', 'home', 'Home'], ['/spreadsheet/', 'browse', 'Spreadsheet'], 
 <main><slot /></main>
 <footer><div class="shell foot"><a class="brand" href="/"><img src="/img/litbuy.png" width="32" height="32" alt=""><span>LitBuy<span> QC Finds</span></span></a><small data-ui="independent">Independent shopping guide by Findspreadsheet.</small><a href="/faq/" data-ui="faq">FAQ</a></div></footer>
 <script src="../interactions.js"></script>
+  <EditorialLanguage />
 </body></html>

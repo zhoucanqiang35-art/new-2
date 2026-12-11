@@ -1,4 +1,5 @@
 ---
+import EditorialLanguage from '../../../editorial/EditorialLanguage.astro';
 import '../styles/site.css';
 import GoogleAnalytics from './GoogleAnalytics.astro';
 import languages from '../data/languages.json';
@@ -70,5 +71,6 @@ const currencyNames = new Intl.DisplayNames('en', { type: 'currency' });
 </footer>
 <script src="/site.js?v=locale-v1" is:inline defer></script>
 <script src="/i18n.js?v=faq-v1" is:inline defer></script>
+  <EditorialLanguage />
 </body>
 </html>

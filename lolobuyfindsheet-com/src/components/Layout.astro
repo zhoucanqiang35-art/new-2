@@ -1,4 +1,5 @@
 ---
+import EditorialLanguage from '../../../editorial/EditorialLanguage.astro';
 import { languages } from '../../public/ui.js';
 import rateSource from '../rates.json';
 import { join } from '../catalog.js';
@@ -55,5 +56,6 @@ const rates = Object.fromEntries(codes.map(code => [code, rateSource.rates[code]
 </header>
 <main><slot /></main>
 <footer><div class="wrap foot"><div><strong>LoloBuy Findsheet</strong><p>Independent shopping guide by FindSpreadsheet. Orders are handled on the agent’s website.</p></div><a href="https://findspreadsheet.com/AllProducts/">FindSpreadsheet catalog</a></div></footer>
+  <EditorialLanguage />
 </body>
 </html>

@@ -1,4 +1,5 @@
 ---
+import EditorialLanguage from '../../../editorial/EditorialLanguage.astro';
 import CurrencyPicker from "./CurrencyPicker.astro";
 import LanguagePicker from "./LanguagePicker.astro";
 import { registration } from "../lib/catalog";
@@ -85,5 +86,6 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <div><a href="/guide/how-to-buy/">Buying guide</a><a href="/product-details/">Product Details</a><a href="https://findspreadsheet.com/">FindSpreadsheet ↗</a></div>
     </div>
   </footer>
+  <EditorialLanguage />
 </body>
 </html>

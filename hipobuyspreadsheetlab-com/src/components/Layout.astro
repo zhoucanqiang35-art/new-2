@@ -1,4 +1,5 @@
 ---
+import EditorialLanguage from '../../../editorial/EditorialLanguage.astro';
 import Icon from './Icon.astro';
 import Text from './Text.astro';
 import ShoppingMenu from './ShoppingMenu.astro';
@@ -87,6 +88,7 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     <div><a class="footer-brand" href="/">Hipobuy Spreadsheet Lab</a><Text as="p" id="powered" /></div>
     <div class="footer-links"><Text as="a" id="spreadsheet" href="/spreadsheet/" /><Text as="a" id="buyingGuide" href="/how-to-buy/" /><Text as="a" id="faq" href="/faq/" /><Text as="a" id="saved" href="/saved/" /><Text as="a" id="seo" href="/seo/" /><a href="https://findspreadsheet.com/">Findspreadsheet.com</a></div>
   </div></footer>
+  <EditorialLanguage />
 </body>
 </html>
 <script>

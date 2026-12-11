@@ -1,4 +1,5 @@
 ---
+import EditorialLanguage from '../../../editorial/EditorialLanguage.astro';
 import { Menu } from "lucide-astro";
 import Preferences from '../components/Preferences.astro';
 import { join, source } from '../lib/shared.js';
@@ -70,5 +71,6 @@ const links = [['Home','/'],['Spreadsheet','/spreadsheet/'],['Image Search','/im
       }
     }, true);
   </script>
+  <EditorialLanguage />
 </body>
 </html>
