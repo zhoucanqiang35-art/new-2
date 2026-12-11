@@ -6,7 +6,7 @@ const byCode = new Map(languages.map(language=>[language[0],language]));
 const rtl = new Set(['ar']);
 const ignoredText = 'script,style,.brand,.agent-name,.variant-values,.variant-selection,.card-copy strong,#product-name,[data-language],[data-currency],[data-current-language],[data-current-currency],[data-price-cny],[data-source-price-cny]';
 const rendered = new WeakMap();
-const editorial = document.querySelector('.editorial-shell');
+const editorial = document.querySelector('.editorial-shell:not([data-site-articles] .editorial-shell)');
 let language = defaultLanguage;
 let currency = defaultCurrency;
 let terms = {};

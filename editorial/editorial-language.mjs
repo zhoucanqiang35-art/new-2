@@ -1,6 +1,8 @@
 import navigation from './navigation-locales.json';
+import { messageKey } from './message-key.mjs';
 
 const articleLocales = import.meta.glob('./locales/*.json', { import: 'default' });
+const siteLocales = import.meta.glob('./article-locales/*.json', { import: 'default' });
 const root = document.querySelector('[data-editorial-brand]');
 const navLinks = [...document.querySelectorAll('header a[href="/seo-articles/"], header a[href^="/seo-articles/?"]')];
 const nodes = root ? [...root.querySelectorAll('h1, h2, p, a, figcaption')].filter(node => !node.childElementCount) : [];
@@ -23,7 +25,9 @@ function localeCode(value) {
   return base === 'no' ? 'nb' : base === 'iw' ? 'he' : base;
 }
 
-function translateText(text, messages) {
+function translateText(text, messages, siteMessages) {
+  const localized = siteMessages[messageKey(text)];
+  if (localized !== undefined) return localized;
   if (Object.hasOwn(messages, text)) return messages[text];
   if (!brand) return text;
   if (text === hubDescription) {
@@ -32,8 +36,9 @@ function translateText(text, messages) {
   if (text === hubHeading || text.startsWith(hubHeading + ' |')) {
     return (messages['USFans SEO Articles'] ?? text).replace('USFans', brand);
   }
-  if (originalTitle && text.startsWith(originalTitle + ' |') && Object.hasOwn(messages, originalTitle)) {
-    return messages[originalTitle] + text.slice(originalTitle.length);
+  const localizedTitle = originalTitle && (siteMessages[messageKey(originalTitle)] ?? messages[originalTitle]);
+  if (localizedTitle && text.startsWith(originalTitle + ' |')) {
+    return localizedTitle + text.slice(originalTitle.length);
   }
   const generic = text.replace(brand, 'USFans');
   return Object.hasOwn(messages, generic) ? messages[generic].replace('USFans', brand) : text;
@@ -46,23 +51,23 @@ async function setEditorialLanguage() {
   for (const link of navLinks) if (link.textContent !== label) link.textContent = label;
   if (!root || pendingLanguage === language) return;
   pendingLanguage = language;
-  const loader = articleLocales['./locales/' + code + '.json'];
-  let messages = {};
-  if (loader) {
-    try {
-      messages = await loader();
-    } catch {
-      if (pendingLanguage === language) pendingLanguage = undefined;
-      return;
-    }
+  const baseLoader = articleLocales['./locales/' + code + '.json'];
+  const siteLoader = root.hasAttribute('data-site-articles') ? siteLocales['./article-locales/' + code + '.json'] : undefined;
+  let messages;
+  let siteMessages;
+  try {
+    [messages, siteMessages] = await Promise.all([baseLoader?.() ?? {}, siteLoader?.() ?? {}]);
+  } catch {
+    if (pendingLanguage === language) pendingLanguage = undefined;
+    return;
   }
   if (pendingLanguage !== language) return;
   root.lang = language;
   root.dir = code === 'ar' || code === 'he' ? 'rtl' : 'ltr';
-  for (const [node, source] of sourceText) node.textContent = translateText(source, messages);
+  for (const [node, source] of sourceText) node.textContent = translateText(source, messages, siteMessages);
   if (breadcrumb) breadcrumb.setAttribute('aria-label', messages.Breadcrumb ?? 'Breadcrumb');
   for (const [node, source] of sources) {
-    const value = translateText(source, messages);
+    const value = translateText(source, messages, siteMessages);
     if (node.tagName === 'TITLE') node.textContent = value;
     else node.content = value;
   }

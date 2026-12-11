@@ -1,4 +1,5 @@
 ---
+import EditorialLanguage from '../../../editorial/EditorialLanguage.astro';
 import { brand } from '../lib/platform.mjs';
 import Preferences from './Preferences.astro';
 import '../styles/site.css';
@@ -42,5 +43,6 @@ const nav = [
   </header>
   <main><slot /></main>
   <footer class="footer"><div class="shell footer-inner"><a class="brand" href="/">USFans <i>Sheet Lab</i></a><p>Independent FindSpreadsheet directory. Orders and customer support are handled by USFans. Registration uses a referral link.</p><a href="https://findspreadsheet.com/">FindSpreadsheet</a></div></footer>
+  <EditorialLanguage />
 </body>
 </html>
