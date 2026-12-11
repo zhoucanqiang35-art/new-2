@@ -1,32 +1,25 @@
-import guides from './lab-guides.mjs';
+import legacyGuides from './lab-guides.mjs';
+import guides from './site-guides.mjs';
 import faqs from './lab-faqs.mjs';
 import { editorialPaths, editorialStaticPaths } from './routes.mjs';
 
 export function labFaq(site) {
-  return { ...faqs[site], articles: guides };
+  return { ...faqs[site], articles: guides[site] };
 }
 
 export function labEditorial(site) {
-  const featured = guides.filter(guide => guide.sites.includes(site));
-  const rest = guides.filter(guide => !guide.sites.includes(site));
   return {
     brand: faqs[site].brand,
     faqPath: '/faq/',
-    articles: [...featured, ...rest].map(({ host, ...guide }) => ({
-      ...guide,
-      href: (host === site ? '' : 'https://' + host) + '/seo-articles/' + guide.slug + '/',
-    })),
+    articles: guides[site],
   };
 }
 
-function localGuides(site) {
-  return { articles: guides.filter(guide => guide.host === site) };
-}
-
 export function labPaths(site) {
-  return editorialPaths(localGuides(site));
+  return editorialPaths(labEditorial(site));
 }
 
 export function labStaticPaths(site) {
-  return editorialStaticPaths(localGuides(site));
+  const legacy = legacyGuides.filter(guide => guide.host === site).map(guide => ({ ...guide, legacy: true }));
+  return editorialStaticPaths({ articles: [...guides[site], ...legacy] });
 }

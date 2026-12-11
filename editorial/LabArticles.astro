@@ -14,10 +14,10 @@ const schema = article && {
 };
 ---
 {article && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
-{site === 'usfanssheetlab.com' ? (
+{site === 'usfanssheetlab.com' && article?.legacy ? (
   <SeoArticles {...collection} article={article} />
 ) : (
-  <div data-editorial-brand={collection.brand} data-i18n-ignore data-no-i18n>
+  <div data-editorial-brand={collection.brand} data-site-articles={!article?.legacy || undefined} data-i18n-ignore data-no-i18n>
     <SeoArticles {...collection} article={article} />
   </div>
 )}
