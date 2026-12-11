@@ -9,5 +9,6 @@ export function onRequest({ request, next }) {
   if (!canonicalIds.has(id)) return next();
   url.pathname = '/products/' + id + '/';
   url.searchParams.delete('id');
+  if (url.hostname === 'www.sugargoofindsheet.com') url.hostname = 'sugargoofindsheet.com';
   return Response.redirect(url, 301);
 }

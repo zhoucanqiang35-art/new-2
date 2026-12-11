@@ -63,7 +63,7 @@ const preview = process.env.CF_PAGES_BRANCH !== 'main';
     }
   </script>
 )}
-<meta name="robots" content={preview ? 'noindex,nofollow' : 'index,follow'}/>
+<meta name="robots" content={preview ? 'noindex,nofollow' : mode === 'product' ? 'noindex,follow' : 'index,follow'}/>
 <meta name="description" content={editorial ? editorial.description : mode === 'faq' ? m.faqIntro : "Explore the Joyagoo Spreadsheet with Findspreadsheet products, item photos, estimated prices and available warehouse QC."}/>
 {(isEditorial || (!preview && mode !== 'product')) && (
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />

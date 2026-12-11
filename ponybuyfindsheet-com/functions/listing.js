@@ -14,5 +14,6 @@ export function onRequest({ request, next }) {
   if (!weidian) return next();
   url.pathname = '/product/weidian-' + weidian + '/';
   url.searchParams.delete('id');
+  if (url.hostname === 'www.ponybuyfindsheet.com') url.hostname = 'ponybuyfindsheet.com';
   return Response.redirect(url, 301);
 }

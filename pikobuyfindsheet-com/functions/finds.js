@@ -8,5 +8,7 @@ export function onRequest({request, next}) {
   if (!productIds.has(id)) return next();
   url.pathname = '/products/' + id + '/';
   url.searchParams.delete('id');
+  url.searchParams.delete('from');
+  if (url.hostname === 'www.pikobuyfindsheet.com') url.hostname = 'pikobuyfindsheet.com';
   return Response.redirect(url, 301);
 }

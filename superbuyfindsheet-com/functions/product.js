@@ -9,5 +9,6 @@ export function onRequest({request, next}) {
   if (!target) return next();
   url.pathname = '/products/' + target + '/';
   url.searchParams.delete('id');
+  if (url.hostname === 'www.superbuyfindsheet.com') url.hostname = 'superbuyfindsheet.com';
   return Response.redirect(url, 301);
 }
