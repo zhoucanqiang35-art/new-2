@@ -82,5 +82,10 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     </div>
   </footer>
 <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {paintPrice} from '../lib/preferences.js';
+  observeReferencePrices((node, yuan) => { paintPrice(node, yuan); });
+</script>
 </body>
 </html>

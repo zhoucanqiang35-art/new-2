@@ -14,7 +14,7 @@ const sourceUrl = product && findSpreadsheetProductUrl(product.sourcePath);
     <section id="product" aria-live="polite" data-catalog-item={product?.id}>
       {product ? <div class="product-layout"><img src={product.image} alt={product.name} width="650" height="650" loading="eager" /><div>
         <h1>{product.name}</h1><p>Weidian item {product.weidianId}</p>
-        {Number(product.priceUsd) > 0 && <p>${product.priceUsd} reference item price</p>}
+        {Number(product.price) > 0 && <p>${(Number(product.price)/7.26).toFixed(2)} reference item price</p>}
         {buyUrl && <a class="btn product-buy" href={buyUrl}>Buy on OopBuy</a>}
         {sourceUrl && <a class="product-secondary" href={sourceUrl}>FindSpreadsheet ↗</a>}
       </div></div> : <p data-i18n="loading">Loading product…</p>}

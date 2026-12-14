@@ -89,7 +89,7 @@ const description = product && 'Browse photos, price and seller information for 
     byId('item-name').textContent = product.name;
     byId('item-price').textContent = priceLabel(product.price);
     byId('item-price').dataset.priceCny = product.price ?? '';
-    void refreshReferencePrice(byId('item-price'), product.weidianId, (node: HTMLElement, yuan: number) => {
+    void refreshReferencePrice(byId('item-price'), product.weidianId, product.sourcePath, (node: HTMLElement, yuan: number) => {
       node.dataset.priceCny = String(yuan);
       node.textContent = priceLabel(String(yuan));
     });

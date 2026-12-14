@@ -1,5 +1,10 @@
 {
   "version": 1,
-  "include": ["/product", "/product/"],
+  "include": [
+    "/product",
+    "/product/",
+    "/api/reference-price",
+    "/api/reference-price/"
+  ],
   "exclude": []
 }

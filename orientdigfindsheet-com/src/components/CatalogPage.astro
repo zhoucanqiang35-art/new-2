@@ -71,7 +71,7 @@ const picks = category && page === 1 ? [...new Map(
         <tbody id="catalog-list">{pageProducts.map(product=>
           <tr>
             <th scope="row"><a class="listing" href={itemUrl(product.weidianId)}><img src={product.image} alt="" width="62" height="54" loading="lazy" /><span><strong translate="no">{product.name}</strong><small>{categories[product.category]} · {product.weidianId}</small></span></a></th>
-            <td class="catalog-price" data-price-cny={product.price ?? ""}>{priceLabel(product.price)}</td>
+            <td class="catalog-price" data-price-cny={product.price ?? ""} data-main-catalog-path={product.sourcePath} data-main-catalog-id={product.weidianId}>{priceLabel(product.price)}</td>
             <td>{savedQc[product.weidianId]?.photos?.length ? <a class="qc-count" href={itemUrl(product.weidianId)}>{savedQc[product.weidianId].photos.length} saved photos</a> : savedQcLabel(0, savedQc[product.weidianId]?.status)}</td>
             <td><div class="row"><a class="text-link" href={itemUrl(product.weidianId)}>Review</a><a href={buyUrl(product.weidianId)} data-agent-product={product.weidianId} data-source-path={product.sourcePath} rel="sponsored noopener" target="_blank">Buy on OrientDig</a></div></td>
           </tr>)}</tbody>

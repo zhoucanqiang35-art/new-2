@@ -99,7 +99,7 @@ const {product} = Astro.props;
     document.querySelector("#detail-category")!.textContent = categoryLabel(p.category);
     const amount = document.querySelector<HTMLElement>("#detail-price")!;
     amount.textContent = priceLabel(p.price);
-    void refreshReferencePrice(amount, p.weidianId, (node: HTMLElement, yuan: number) => {
+    void refreshReferencePrice(amount, p.weidianId, p.sourcePath, (node: HTMLElement, yuan: number) => {
       node.textContent = priceLabel(String(yuan));
     });
     document.querySelector("#detail-id")!.textContent = "Weidian item #" + item;

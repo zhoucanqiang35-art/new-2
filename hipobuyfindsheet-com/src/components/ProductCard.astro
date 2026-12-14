@@ -1,4 +1,5 @@
 ---
+import {formatPrice} from "../lib/shopping-data.mjs";
 import { productUrl } from '../lib/catalog.mjs';
 import Text from './Text.astro';
 import Icon from './Icon.astro';
@@ -12,6 +13,6 @@ const { product, image = product.image } = Astro.props;
   <div class="product-info">
     <Text id={'category.' + product.category} class="product-category" />
     <a class="product-name" href={productUrl(product.weidianId)}>{product.name}</a>
-    {product.price && <strong class="product-price" data-price-amount={product.price}>¥{product.price}</strong>}
+    {product.price && <strong class="product-price" data-price-amount={product.price} data-main-catalog-path={product.sourcePath} data-main-catalog-id={product.weidianId}>{formatPrice(product.price, "USD")}</strong>}
   </div>
 </article>

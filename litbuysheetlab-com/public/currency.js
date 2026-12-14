@@ -11,9 +11,9 @@
   const currency=sel.value;
   document.querySelectorAll('.money').forEach(el=>{
    const cny=Number(el.dataset.cny || Number(el.dataset.usd)*7.26);if(!Number.isFinite(cny))return;
-   const available=currency==='CNY'||rates?.CNY>0&&(currency==='USD'||rates[currency]>0);
+   const available=currency==='CNY'||currency==='USD'||(rates?.CNY>0&&rates[currency]>0);
    const target=available?currency:'CNY';
-   const amount=target==='CNY'?cny:cny/rates.CNY*(target==='USD'?1:rates[target]);
+   const amount=target==='USD'?cny/7.26:target==='CNY'?cny:cny/rates.CNY*rates[target];
    const text=new Intl.NumberFormat('en-US',{style:'currency',currency:target,minimumFractionDigits:2,maximumFractionDigits:2}).format(amount)+' '+target;
    if(el.textContent!==text)el.textContent=text;
    el.title=el.hasAttribute('data-main-price-current') ? t('reference_price','Reference · excludes shipping') : t('price_warning','Archived reference, not a live Litbuy quote. Excludes delivery, fees and taxes.');

@@ -84,5 +84,10 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <div class="wrap foot-note">Product data is a Findspreadsheet snapshot. Reference prices and availability may change. iTaoBuy handles orders and shipping. We may earn a commission through the sign-up link.</div>
     </footer>
   <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {formatMoney} from '../lib/currency.js';
+  observeReferencePrices((node, yuan) => { node.dataset.cnyPrice = String(yuan); node.textContent = formatMoney(yuan); });
+</script>
 </body>
 </html>

@@ -86,5 +86,10 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     </div>
   </footer>
 <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {priceLabel} from '../lib/catalog';
+  observeReferencePrices((node, yuan) => { node.textContent = priceLabel(String(yuan)); });
+</script>
 </body>
 </html>

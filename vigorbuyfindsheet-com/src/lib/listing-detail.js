@@ -1,3 +1,4 @@
+import {refreshReferencePrice} from '../../../editorial/main-catalog-price-client.mjs';
 import { agentHref } from './agent-links';
 import { catalog } from './browser';
 import { currentCurrency, paintPrice, translate } from './preferences';
@@ -195,10 +196,7 @@ export function initListing() {
 
     arrangePhotos(combined.slice(1), combined);
     const sku = await skuRequest;
-    if (sku.referencePrice != null) {
-      paintPrice(get('amount'), sku.referencePrice);
-      get('price').hidden = false;
-    }
+
     showVariants(sku.groups);
     const variantPhotos = sku.groups.flatMap(({ options }) => options.map(({ image }) => image)).filter(Boolean);
     const sellerDetails = [...sku.images, ...combined.slice(1)];
@@ -225,6 +223,7 @@ export function initListing() {
     category.textContent = translate(category.dataset.t, names[item.category] || 'Weidian product');
     const formatted = price(item.price);
     if (formatted) paintPrice(get('amount'), item.price);
+    void refreshReferencePrice(get('amount'), item.id, item.path, paintPrice);
     get('price').hidden = !formatted;
     root.querySelector('[data-currency-code]').textContent = currentCurrency();
     get('item').textContent = item.id;

@@ -66,5 +66,10 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     <p class="currency-attribution">Reference rates · 2026-11-24 · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
   </footer>
 <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {formatPrice} from '../lib/currency';
+  observeReferencePrices((node, yuan) => { node.dataset.priceCny = String(yuan); node.textContent = formatPrice(String(yuan)); });
+</script>
 </body>
 </html>

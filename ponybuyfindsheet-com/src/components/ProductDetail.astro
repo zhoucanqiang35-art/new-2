@@ -54,7 +54,7 @@ function optionLabel(group) {
         <p class="eyebrow" data-detail-category>{item?.category}</p>
         <h1 data-detail-title data-no-translate>{item?.title}</h1>
         <p class="listing-number" data-detail-market><span>Listing ID</span> <span data-detail-id data-no-translate>{item?.id}</span></p>
-        <p class="detail-price">{dynamic ? <span data-detail-price></span> : <Price amount={data.priceCny} />}</p>
+        <p class="detail-price">{dynamic ? <span data-detail-price></span> : <Price amount={item?.priceCny ?? data.priceCny} item={item} />}</p>
         <p class="muted small" data-detail-price-note hidden={!dynamic && data.priceCny == null} title={exchangeDate}>Prices are estimates based on exchange rates.</p>
         <div class="purchase-area">
           <a class="button buy-button" data-detail-buy href={buy} hidden={!buy} target="_blank" rel="sponsored noopener">Open PonyBuy listing</a>

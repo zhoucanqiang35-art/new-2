@@ -154,16 +154,9 @@ function detailPhotos(product) {
 
 function render(product, photos) {
   document.title = product.name + ' | LoloBuy Findslist';
-  const buy = external('', '', 'button dark');
-  const updatePurchase = () => {
-    const destination = purchaseFor(shoppingOptions().agent, id, product.sourcePath);
-    buy.textContent = destination.name;
-    buy.href = destination.url;
-    buy.rel = destination.sponsored ? 'sponsored noopener' : 'noopener';
-  };
-  updatePurchase();
-  window.addEventListener('shopping-change', updatePurchase);
-  window.addEventListener('pageshow', updatePurchase);
+  const destination = purchaseFor('lolobuy', id, product.sourcePath);
+  const buy = external(destination.name, destination.url, 'button dark');
+  buy.rel = destination.sponsored ? 'sponsored noopener' : 'noopener';
   const save = element('button', {type: 'button', className: 'button outline'});
   const updateSaved = () => {
     const active = savedItems().includes(id);
@@ -182,7 +175,7 @@ function render(product, photos) {
     estimate.dataset.referencePrice = amount;
     estimate.textContent = priceFor(amount, shoppingOptions().currency);
   };
-  void mainReferencePrice(product.weidianId).then(yuan => {
+  void mainReferencePrice(product.weidianId, product.sourcePath).then(yuan => {
     if (yuan === null) return;
     basePrice = yuan;
     if (!optionHasPrice && estimate?.isConnected) setEstimate(basePrice);

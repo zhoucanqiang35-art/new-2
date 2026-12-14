@@ -55,7 +55,7 @@ const categories = Object.entries({
         <article class="card">
           <a href={detailUrl(product)}>
             <img src={product.image} alt="" loading="lazy" />
-            <div class="card-info"><strong>{product.name}</strong>{Number(product.price) > 0 && <span data-cny={product.price}>{money(product.price)}</span>}</div>
+            <div class="card-info"><strong>{product.name}</strong>{Number(product.price) > 0 && <span data-cny={product.price} data-main-catalog-path={product.path} data-main-catalog-id={product.id}>{money(product.price)}</span>}</div>
           </a>
         </article>
       ))}

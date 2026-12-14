@@ -56,7 +56,7 @@ export function agentUrl(agent, id, path) {
 }
 
 export function formatPrice(raw, currency, locale = 'en') {
-  const amount = Number(raw) * rates[currency];
+  const amount = currency === 'USD' ? Number(raw) / 7.26 : Number(raw) * rates[currency];
   return new Intl.NumberFormat(locale, {
     style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'CNY' ? 2 : undefined,
   }).format(amount);

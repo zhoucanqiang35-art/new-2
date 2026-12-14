@@ -24,7 +24,7 @@ const sellerUrl = product ? 'https://weidian.com/item.html?itemID=' + product.we
       <p>This item is outside the saved catalog.</p>
       {invalidId && <div class="row"><a class="button primary" href={buyUrl(invalidId)} rel="sponsored noopener">Check this Weidian item on OrientDig</a><a class="button outline" href={'/qc/?id='+invalidId}>Check warehouse QC</a></div>}
     </div>}
-    {product && <article id="product" data-weidian-id={product.weidianId}>
+    {product && <article id="product" data-weidian-id={product.weidianId} data-main-path={product.sourcePath}>
       <div class="product-layout">
         <section class="seller-gallery" aria-label="Seller photos">
           <a id="main-photo-link" href={photos[0]} target="_blank" rel="noopener" aria-label="Open product photo">
@@ -46,7 +46,7 @@ const sellerUrl = product ? 'https://weidian.com/item.html?itemID=' + product.we
           </header>
           <p id="item-price" class="item-price" data-price-cny={product.price ?? ""}>{priceLabel(product.price)}</p>
           <p class="small muted">Estimated item price in <span data-currency-code>USD</span>.</p>
-          <a class="button primary" id="buy-link" href={buyUrl(product.weidianId)} data-agent-product={product.weidianId} data-source-path={product.sourcePath} rel="sponsored noopener" target="_blank">Buy on OrientDig</a>
+          <a class="button primary" id="buy-link" href={buyUrl(product.weidianId)}  rel="sponsored noopener" target="_blank">Buy on OrientDig</a>
           <div class="purchase-actions">
             <details id="other-agents" class="purchase-agents">
               <summary class="control-button"><span>Other shopping agents</span><span class="control-caret" aria-hidden="true"></span></summary>

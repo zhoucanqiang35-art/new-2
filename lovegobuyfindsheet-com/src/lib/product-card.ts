@@ -15,7 +15,7 @@ export function productCard(product: Product, imageUrl?: string) {
   title.textContent = product.name;
   card.querySelector(".product-tag")!.textContent = categoryLabel(product.category);
   const amount = card.querySelector<HTMLElement>(".product-price span")!;
-  amount.dataset.priceCny = product.price;
+  Object.assign(amount.dataset,{priceCny:product.price,mainCatalogPath:product.sourcePath,mainCatalogId:product.weidianId});
   amount.dataset.i18nIgnore = "";
   amount.textContent = priceLabel(product.price);
   return card;

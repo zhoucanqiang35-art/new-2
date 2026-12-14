@@ -87,6 +87,11 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     <div class="footer-links"><Text as="a" id="spreadsheet" href="/spreadsheet/" /><Text as="a" id="buyingGuide" href="/how-to-buy/" /><Text as="a" id="faq" href="/faq/" /><Text as="a" id="seo" href="/seo/" /><a href="https://findspreadsheet.com/">Findspreadsheet.com</a></div>
   </div></footer>
 <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {formatPrice,currentShopping} from '../lib/shopping-data.mjs';
+  observeReferencePrices((node, yuan) => { node.dataset.priceAmount = String(yuan); node.textContent = formatPrice(yuan,currentShopping().currency,document.documentElement.lang); });
+</script>
 </body>
 </html>
 <script>

@@ -162,8 +162,11 @@ function label(cat) {return meta.categories.find(([key])=>key===cat)?.[1]??'Othe
 function name(p) {return names[p.weidianId]||p.name;}
 function cover(p) { return meta.local.includes(p.id)?'/featured/'+p.id+'.webp':p.image; }
 function moneyAmount(amount, code='USD') {
-  return new Intl.NumberFormat(language,{style:'currency',currency:code,currencyDisplay:code==='USD'?'narrowSymbol':'symbol'}).format(amount*meta.rates[code]);
+  return new Intl.NumberFormat(language,{style:'currency',currency:code,currencyDisplay:code==='USD'?'narrowSymbol':'symbol'}).format(code==='USD'?amount/7.26:amount*meta.rates[code]);
 }
+void import('/main-catalog-price-client.js').then(({observeReferencePrices}) => {
+  observeReferencePrices((node,yuan) => { node.textContent = moneyAmount(yuan); });
+});
 function money(p) {
   const amount=Number(p.price);
   return Number.isFinite(amount)&&amount>0?moneyAmount(amount):tr('Price on listing');
@@ -216,7 +219,7 @@ function card(p,photo=cover(p)) {
   return `<article class="card" data-rendered-product="${p.weidianId}"><div class="card-media">
     <a href="${href}"><img src="${esc(photo)}" width="320" height="320" alt="${title}" loading="lazy"></a>
     <button type="button" class="save" data-save="${p.weidianId}" aria-pressed="false">${icon('heart')}</button></div>
-    <div class="card-info"><p>${esc(tr(label(p.category)))}</p><h3><a href="${href}">${title}</a></h3><strong class="price">${esc(money(p))}</strong>${convertedPrice(Number(p.price))}
+    <div class="card-info"><p>${esc(tr(label(p.category)))}</p><h3><a href="${href}">${title}</a></h3><strong class="price" data-main-catalog-path="${esc(p.sourcePath)}" data-main-catalog-id="${esc(p.weidianId)}">${esc(money(p))}</strong>${convertedPrice(Number(p.price))}
     <div class="card-actions"><a class="btn outline" href="${href}">${text('View details')}</a>${link(buy(p.weidianId),'View on Superbuy',true)}</div></div></article>`;
 }
 function applyImageFallback(root) {
@@ -392,7 +395,7 @@ async function setupProduct() {
       </section>
       <section class="detail-panel detail-info">
         <h1>${title}</h1><p class="product-id">${esc(tr('Weidian item #{0}',product.weidianId))}</p>
-        <div class="product-price"><strong class="detail-price">${esc(money(product))}</strong>${Number(product.price)>0?' <span>USD</span>':''}${convertedPrice(Number(product.price))}</div>
+        <div class="product-price"><strong class="detail-price" data-main-catalog-path="${esc(product.sourcePath)}" data-main-catalog-id="${esc(product.weidianId)}">${esc(money(product))}</strong>${Number(product.price)>0?' <span>USD</span>':''}${convertedPrice(Number(product.price))}</div>
         <div class="detail-actions">${link(buy(product.weidianId),'View on Superbuy',true)}
           <div class="detail-secondary-actions">${agentPicker(product)}
             <button class="btn outline" type="button" data-copy-product>${text('Copy product link')}</button>

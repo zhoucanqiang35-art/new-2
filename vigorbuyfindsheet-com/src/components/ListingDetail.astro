@@ -39,7 +39,7 @@ const weidian = item ? 'https://weidian.com/item.html?itemID=' + item.id : '';
         <p class="eyebrow" data-category data-t={item && 'cat:' + item.category}>{item ? names[item.category] : ''}</p>
         <h1 id="listing-product-title" data-title>{item?.name}</h1>
         <p class="detail-id"><span data-t="itemNumber">Weidian item</span> <span data-item>{item?.id}</span></p>
-        <p class="detail-price" data-price hidden={!item || !price(item.price)}><span data-amount data-cny={item?.price}>{item ? price(item.price) : ''}</span> <small data-currency-code>USD</small></p>
+        <p class="detail-price" data-price hidden={!item || !price(item.price)}><span data-amount data-cny={item?.price} data-main-catalog-path={item?.path} data-main-catalog-id={item?.id}>{item ? price(item.price) : ''}</span> <small data-currency-code>USD</small></p>
         <a class="button primary detail-buy" data-buy href={item && buy(item.id)} target="_blank" rel="noopener" data-t="buy">Open on VigorBuy</a>
         <div class="detail-actions detail-purchase-tools">
           <AgentMenu id={item?.id} />

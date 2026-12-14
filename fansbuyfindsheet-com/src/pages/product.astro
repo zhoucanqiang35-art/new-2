@@ -55,6 +55,7 @@ import Site from '../layouts/Site.astro';
   <script id="product-seed" type="application/json" is:inline>null</script>
 </Site>
 <script>
+  import {refreshReferencePrice} from '../../../editorial/main-catalog-price-client.mjs';
   import agentOptions from '../data/agents.json';
   import { findspreadsheet, productPath } from '../lib/fansbuy.js';
   import { paintPrice, setLabel, translate } from '../lib/preferences.js';
@@ -74,6 +75,7 @@ import Site from '../layouts/Site.astro';
     if (String(product.price ?? '').trim()) paintPrice(price,product.price);
     else setCopy(price, 'Check the original listing for price.');
     document.getElementById('source').href = product.source;
+    void refreshReferencePrice(price, product.id, product.source, paintPrice);
     const buy = document.getElementById('buy');
     document.getElementById('buy-search').hidden = Boolean(product.buy);
     if (product.buy) {

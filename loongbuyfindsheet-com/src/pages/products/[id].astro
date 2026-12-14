@@ -37,7 +37,7 @@ const description = `Compare seller photos, reference price and purchase options
           <p class="eyebrow">{category}</p>
           <h1>{product.name}</h1>
           <p>Weidian item {product.weidianId}</p>
-          <p class="detail-price">{usd(product.price)} USD</p>
+          <p class="detail-price" data-main-catalog-path={product.sourcePath} data-main-catalog-id={product.weidianId}>{usd(product.price)} USD</p>
           <p>Reference price from the FindSpreadsheet catalog. Confirm the current price, options and availability on LoongBuy.</p>
           <div class="detail-links">
             <a class="button" href={buyUrl(product.weidianId)} target="_blank" rel="sponsored noopener">Buy on LoongBuy</a>

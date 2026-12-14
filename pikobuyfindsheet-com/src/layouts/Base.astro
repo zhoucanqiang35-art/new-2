@@ -85,6 +85,11 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
       <div class="container footnote">Registration uses a referral link. Purchases and shipping are handled on Pikobuy.</div>
     </footer>
   <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {formatPrice} from '../lib/shopping.mjs';
+  observeReferencePrices((node, yuan) => { node.dataset.cnyPrice = String(yuan); node.textContent = formatPrice(yuan); });
+</script>
 </body>
 </html>
 <script>

@@ -2,7 +2,9 @@
   "version": 1,
   "include": [
     "/product",
-    "/product/"
+    "/product/",
+    "/api/reference-price",
+    "/api/reference-price/"
   ],
   "exclude": []
 }

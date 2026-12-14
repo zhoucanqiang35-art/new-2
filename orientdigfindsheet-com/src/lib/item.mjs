@@ -6,7 +6,7 @@ import { showQc } from './qc.mjs';
 const product = document.querySelector('#product[data-weidian-id]');
 if (product) {
   const amount = product.querySelector("#item-price");
-  void refreshReferencePrice(amount, product.dataset.weidianId, (node, yuan) => {
+  void refreshReferencePrice(amount, product.dataset.weidianId, product.dataset.mainPath, (node, yuan) => {
     node.dataset.priceCny = String(yuan);
     node.textContent = priceLabel(String(yuan));
   });

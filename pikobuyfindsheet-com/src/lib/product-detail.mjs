@@ -1,3 +1,4 @@
+import {refreshReferencePrice} from '../../../editorial/main-catalog-price-client.mjs';
 import {sourceOrigin, itemId, sourceItem} from './platform.mjs';
 import {formatPrice, purchaseFor} from './shopping.mjs';
 import {showQc} from './qc-client.mjs';
@@ -41,9 +42,12 @@ export function setupDetail() {
   let qcId;
   let sellerOptions;
   let variantPrice;
+  const variantQuote = document.createElement("p");
+  variantQuote.setAttribute("aria-live","polite");
   const sellerDetails = select('#seller-details');
   const sellerDetailGrid = sellerDetails.querySelector('.detail-photo-grid');
   const productPrice = select('#find-price');
+  productPrice.after(variantQuote);
   const copy = select('#find-copy');
   const optionList = select('#find-options');
 
@@ -167,7 +171,8 @@ export function setupDetail() {
 
   function refreshPrice() {
     if (!product) return;
-    const price = variantPrice ?? product.price;
+    const price = product.price;
+    variantQuote.textContent = variantPrice == null ? "" : "Selected seller option: " + formatPrice(variantPrice);
     productPrice.hidden = price == null;
     productPrice.textContent = price == null ? '' : formatPrice(price);
 
@@ -193,6 +198,11 @@ export function setupDetail() {
       for (const link of others.querySelectorAll('[data-agent]')) link.href = purchaseFor(item, link.dataset.agent).href;
     }
     refreshOptions();
+    void refreshReferencePrice(productPrice,item.id,item.path,(_,yuan) => {
+      if (product?.path !== item.path || product.id !== item.id) return;
+      product = {...product, price:yuan};
+      refreshPrice();
+    });
     showGallery();
     showDetailPhotos([item.image, ...(item.gallery || []), ...(sellerOptions?.photos || [])]);
     const originalQc = select('#original-qc');

@@ -48,7 +48,7 @@ export function productDocument(html, path, indexable = false) {
     .replace('<div class="primary-frame" id="frame" hidden>', '<div class="primary-frame" id="frame">')
     .replace('<p class="note" id="item-id"></p>', () => product.id ? `<p class="note" id="item-id">Weidian item ${escapeHtml(product.id)}</p>` : '<p class="note" id="item-id"></p>')
     .replace('<p id="price"></p>', () => Number(product.price) > 0
-      ? `<p id="price" data-cny="${Number(product.price)}" title="Reference price">${money(product.price)}</p>`
+      ? `<p id="price" data-cny="${Number(product.price)}" data-main-catalog-path="${escapeHtml(path)}" data-main-catalog-id="${escapeHtml(product.id)}" title="Reference price">${money(product.price)}</p>`
       : '<p id="price">Check the original listing for price.</p>')
     .replace('<a id="buy" class="button purchase-button" hidden rel="nofollow"', () => product.buy ? `<a id="buy" class="button purchase-button" href="${escapeHtml(product.buy)}" rel="sponsored noopener"` : '<a id="buy" class="button purchase-button" hidden rel="nofollow"')
     .replace('<a id="source" href="https://findspreadsheet.com/"', () => `<a id="source" href="${escapeHtml(product.source)}"`)

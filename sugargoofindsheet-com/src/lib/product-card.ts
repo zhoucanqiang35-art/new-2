@@ -22,7 +22,7 @@ export function productCard(product: Product, photo = product.image) {
   title.dataset.productName = product.weidianId;
   const price = document.createElement('strong');
   price.textContent = priceLabel(product.price);
-  price.dataset.priceCny = product.price;
+  Object.assign(price.dataset,{priceCny:product.price,mainCatalogId:product.weidianId,mainCatalogPath:product.sourcePath});
   price.setAttribute('data-i18n-ignore', '');
   info.append(category, title, price);
   link.append(image, info);

@@ -27,7 +27,7 @@ export function productCard(product, photo = '') {
   link.translate=false;
   art.append(img,element('span','',categoryName(category)));
   const cost=element('strong','',price===null?'See source':formatPrice(price));
-  if(price!==null) {cost.dataset.cnyPrice=String(price);cost.translate=false;}
+  if(price!==null) {Object.assign(cost.dataset,{cnyPrice:String(price), mainCatalogPath:path, mainCatalogId:id||""});cost.translate=false;}
   meta.append(cost,element('span','',id?'Weidian':'FindSpreadsheet'));
   copy.append(link,meta);
   if (path) copy.append(saveButton(path));

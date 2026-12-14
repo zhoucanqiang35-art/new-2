@@ -109,7 +109,7 @@ function format(value) {
   const currencyLocale = lang() === 'zh' ? 'zh-CN' : lang();
   const amount = new Intl.NumberFormat(currencyLocale, {
     style:'currency', currency:code, currencyDisplay:'code'
-  }).format(Number(value) * rates[code]);
+  }).format(code === 'USD' ? Number(value) / 7.26 : Number(value) * rates[code]);
   return amount;
 }
 
@@ -169,3 +169,10 @@ fetch('https://api.frankfurter.dev/v2/rates?' + query, {
   sync();
 }).catch(() => {});
 })();
+
+void import('/main-catalog-price-client.js').then(({observeReferencePrices}) => {
+ observeReferencePrices((node,yuan) => {
+  node.dataset.cnyPrice = String(yuan);
+  node.textContent = window.joyCurrency?.format(yuan) || '$' + (yuan / 7.26).toFixed(2) + ' USD';
+ });
+});
