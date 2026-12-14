@@ -1,0 +1,29 @@
+---
+interface Props {
+  total: number;
+  pathForPage: (page: number) => string;
+}
+
+const { total, pathForPage } = Astro.props;
+const pages = Array.from({ length: Math.max(0, total - 1) }, (_, index) => index + 2);
+---
+{total > 2 && <details>
+  <summary>All pages</summary>
+  <ul>
+    {pages.map(page => <li><a href={pathForPage(page)}>Page {page}</a></li>)}
+  </ul>
+</details>}
+
+<style>
+  details { flex-basis: 100%; text-align: center; }
+  summary { cursor: pointer; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+    list-style: none;
+    padding: 0;
+  }
+  a { text-decoration: underline; }
+</style>

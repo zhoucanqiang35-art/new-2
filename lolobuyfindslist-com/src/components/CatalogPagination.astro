@@ -1,4 +1,5 @@
 ---
+import CategoryPageLinks from '../../../editorial/CategoryPageLinks.astro';
 import {collectionPagePath} from '../lib/catalog.mjs';
 const {base, page, total, id, showPageLinks = false} = Astro.props;
 ---
@@ -6,20 +7,9 @@ const {base, page, total, id, showPageLinks = false} = Astro.props;
   {page > 1 && <a class="button outline" href={collectionPagePath(base, page - 1)}>Previous page</a>}
   <span>Page {page} of {total}</span>
   {page < total && <a class="button outline" href={collectionPagePath(base, page + 1)}>Next page</a>}
-  {showPageLinks && page === 1 && total > 2 && <details>
-    <summary>All pages</summary>
-    <ul>
-      {Array.from({length: total - 1}, (_, index) => index + 2).map(number => (
-        <li><a href={collectionPagePath(base, number)}>Page {number}</a></li>
-      ))}
-    </ul>
-  </details>}
+  {showPageLinks && page === 1 && <CategoryPageLinks {total} pathForPage={number => collectionPagePath(base, number)} />}
 </nav>}
 
 <style>
   .pagination { flex-wrap: wrap; }
-  details { flex-basis: 100%; text-align: center; }
-  summary { cursor: pointer; }
-  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; list-style: none; padding: 0; }
-  li a { text-decoration: underline; }
 </style>
