@@ -30,7 +30,7 @@ const directoryUrl = '/spreadsheet/?category=' + encodeURIComponent(key);
       <div class="product-grid buyer-product-grid">
         <CatalogCards items={collectionItems(items, page)} />
       </div>
-      <CatalogPagination base={path} {page} total={numberOfPages(items)} />
+      <CatalogPagination base={path} {page} total={numberOfPages(items)} showPageLinks />
       {page === 1 && !hasQc && <p class="lead">Compare seller photos or use a Weidian item ID to look for warehouse QC.</p>}
     </section>
     {page === 1 && <section class="edit-section qc-reading" aria-labelledby="category-qc">

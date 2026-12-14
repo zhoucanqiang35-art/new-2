@@ -1,4 +1,5 @@
 ---
+import CategoryPageLinks from '../../../editorial/CategoryPageLinks.astro';
 import Layout from './Layout.astro';
 import { categories, itemUrl, priceLabel, buyUrl } from '../lib/catalog.mjs';
 import catalog from '../../public/data/catalog.json';
@@ -81,6 +82,7 @@ const picks = category && page === 1 ? [...new Map(
       <a id="category-prev" class="button outline" href={page > 1 ? categoryPageUrl(category, page - 1) : undefined} hidden={page === 1}>Previous</a>
       <span id="category-page">Page {page} of {pageCount}</span>
       <a id="category-next" class="button outline" href={page < pageCount ? categoryPageUrl(category, page + 1) : undefined} hidden={page === pageCount}>Next</a>
+      {page === 1 && <CategoryPageLinks total={pageCount} pathForPage={number => categoryPageUrl(category, number)} />}
     </nav>}
     <div class="row paging" id="catalog-paging" hidden><button class="button outline" id="catalog-prev">Previous</button><span id="catalog-page"></span><button class="button outline" id="catalog-next">Next</button></div>
     {picks.length > 0 && (

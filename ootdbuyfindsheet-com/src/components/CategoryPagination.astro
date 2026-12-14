@@ -1,4 +1,5 @@
 ---
+import CategoryPageLinks from '../../../editorial/CategoryPageLinks.astro';
 import {categoryPageCount, categoryPagePath} from '../lib/category-pagination.mjs';
 const {category, page = 1} = Astro.props;
 const total = categoryPageCount(category);
@@ -7,6 +8,7 @@ const total = categoryPageCount(category);
   {page > 1 && <a class="button outline" href={categoryPagePath(category, page - 1)}>Previous page</a>}
   <span>Page {page} of {total}</span>
   {page < total && <a class="button outline" href={categoryPagePath(category, page + 1)}>Next page</a>}
+  {page === 1 && <CategoryPageLinks {total} pathForPage={number => categoryPagePath(category, number)} />}
 </nav>}
 <style>
   .category-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin-top:24px; }

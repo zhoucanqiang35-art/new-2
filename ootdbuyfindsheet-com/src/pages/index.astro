@@ -1,5 +1,5 @@
 ---
-import { productPath } from '../lib/seo.mjs';
+import { categoryPath } from '../lib/seo.mjs';
 import { searchHint } from '../lib/languages.mjs';
 import Layout from '../layouts/Layout.astro';
 import OrderWalkthrough from '../components/OrderWalkthrough.astro';
@@ -9,7 +9,7 @@ import { priceLabel } from '../lib/settings.mjs';
 import { categoryCards, catalog } from '../lib/categories-at-build.mjs';
 const number = new Intl.NumberFormat('en').format(catalog.length);
 ---
-<Layout title="Ootdbuy Spreadsheet | Finds, QC Photos & Product Links">
+<Layout title="Ootdbuy Spreadsheet | Weidian Finds & Warehouse QC" description="Browse the Ootdbuy spreadsheet by category or search by Weidian item ID. See available warehouse photos and follow the illustrated guide to ordering and parcel tracking.">
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
@@ -37,8 +37,8 @@ const number = new Intl.NumberFormat('en').format(catalog.length);
       <a class="button outline" href="/categories/">Browse all categories</a>
     </div>
     <div class="category-grid">
-       {categoryCards.map(({name, image, price, productId}) =>
-        <a href={productPath(productId)} class="category-card">
+       {categoryCards.map(({key, name, image, price}) =>
+        <a href={categoryPath(key)} class="category-card">
           <img src={image} alt="" loading="lazy"><span>{name}<br><small>Example price <span data-price-cny={price}>{priceLabel(price)}</span></small></span>
         </a>)}
     </div>

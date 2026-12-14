@@ -4,7 +4,7 @@ export const officialOrder = help + '101.html';
 export const shippingEstimate = 'https://www.eastmallbuy.com/estimate';
 export const officialReturns = 'https://www.eastmallbuy.com/index/information/index/information_id/8.html';
 
-const exampleId = '7869431459';
+export const exampleId = '7869431459';
 export const buyingSteps = [
   {
     title: 'Find an item in the EastMallBuy spreadsheet',

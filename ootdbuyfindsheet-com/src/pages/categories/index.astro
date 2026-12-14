@@ -9,9 +9,9 @@ import { priceLabel } from '../../lib/settings.mjs';
     <p class="eyebrow"><a href="/">Home</a> / Categories</p>
     <h1>Browse by category</h1>
     <div class="category-list">
-      {categoryCards.map(({key, href, name, count, image, price, description}) =>
+      {categoryCards.map(({key, name, count, image, price, description}) =>
         <article class="category-detail" id={key}>
-          <a href={href} class="category-detail-image" aria-label={name}><img src={image} alt="" loading="lazy" decoding="async"></a>
+          <a href={categoryPath(key)} class="category-detail-image" aria-label={name}><img src={image} alt="" loading="lazy" decoding="async"></a>
           <div>
             <h2>{name}</h2>
             <p>{description}</p>

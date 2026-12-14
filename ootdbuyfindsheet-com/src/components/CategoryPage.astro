@@ -2,11 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import CategoryPagination from './CategoryPagination.astro';
 import {categoryPageProducts} from '../lib/category-pagination.mjs';
-import {itemUrl, coverUrl, priceLabel} from '../lib/settings.mjs';
+import {itemData} from '../lib/item-data-at-build.mjs';
+import {itemUrl, coverUrl, priceLabel, sampleQc} from '../lib/settings.mjs';
+import savedQc from '../../public/data/qc.json';
 const {category, page = 1} = Astro.props;
 const {items: rows, start, end, total} = categoryPageProducts(category, page);
-const title = category.name + ' | Ootdbuy Findsheet' + (page === 1 ? '' : ' | Page ' + page);
+const title = category.name + ' | Ootdbuy Spreadsheet' + (page === 1 ? '' : ' | Page ' + page);
 const description = page === 1 ? category.description : `Browse ${category.name} listings ${start}–${end} of ${total} on Ootdbuy Findsheet.`;
+const sample = page === 1 && savedQc[sampleQc]?.photos?.length ? itemData(sampleQc)?.product : undefined;
 ---
 <Layout {title} {description}>
   <section class="wrap tool-page">
@@ -20,6 +23,10 @@ const description = page === 1 ? category.description : `Browse ${category.name}
     </div>
     <section class="section">
       <h2>{page === 1 ? 'Product picks' : 'More listings'}</h2>
+      {sample?.category === category.key && <p>
+        See <a href={itemUrl(sample.weidianId)}>a crewneck with saved warehouse photos</a>.
+        Use the close-ups to compare the neckline, cuffs and printed details with the seller photos for the variant you plan to order.
+      </p>}
       <div class="product-grid">
         {rows.map(product=><a class="product-card" href={itemUrl(product.weidianId)}>
           <span class="product-media"><img src={coverUrl(product)} alt="" loading="lazy"></span>
