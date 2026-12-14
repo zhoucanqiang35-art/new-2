@@ -10,8 +10,29 @@ export function parseCatalog(html){
  const pag=html.match(/<div class="pagination">([\s\S]*?)<\/div>/)?.[1]||'';
  return {products,pages:[...pag.matchAll(/href="([^"]+)"[^>]*>([^<]+)</g)].map(m=>({href:m[1],label:m[2]}))};
 }
-export function productCards(products){return '<div class="products-grid">'+products.map(p=>{const price=priceFor(p,get_officialSnapshots(),usdRate,getProductIndex()[p.id]);return '<article class="listing-card"><a href="/product/?source='+encodeURIComponent(p.source)+'"><div class="listing-image"><img loading="lazy" src="'+esc(new URL(p.image,'https://findspreadsheet.com').href)+'" alt="'+esc(p.title)+'"></div><h3 data-product-title data-original-title="'+esc(p.title)+'" data-product-category="'+esc(p.source.split('/')[1])+'" data-product-id="'+esc(p.id)+'">'+esc(p.title)+'</h3><div class="card-price"><span data-price-usd="'+(price?.amount||'')+'" data-price-from="'+!!price?.from+'" data-price-cny="'+(price?.origin==='Converted USD estimate'?Number(p.sourcePrice||getProductIndex()[p.id]?.sourcePrice)||'':'')+'">'+dollarLabel(price)+'</span></div><small class="card-price-note">'+esc(price?.origin||'Check purchase page')+'</small><span class="listing-action">View product →</span></a></article>'}).join('')+'</div>';}
+export function productCards(products, refreshPrices=true) {
+ return '<div class="products-grid">'+products.map(p=>{
+  const usd=mainCatalogUsd(p.sourcePrice??getProductIndex()[p.id]?.sourcePrice);
+  const refresh=refreshPrices?' data-main-price-item="'+esc(p.id)+'"':'';
+  return '<article class="listing-card"><a href="/product/?source='+encodeURIComponent(p.source)+'"><div class="listing-image"><img loading="lazy" src="'+esc(new URL(p.image,'https://findspreadsheet.com').href)+'" alt="'+esc(p.title)+'"></div><h3 data-product-title data-original-title="'+esc(p.title)+'" data-product-category="'+esc(p.source.split('/')[1])+'" data-product-id="'+esc(p.id)+'">'+esc(p.title)+'</h3><div class="card-price"><span data-price-usd="'+(usd??'')+'"'+refresh+'>'+dollarLabel(usd)+'</span></div><small class="card-price-note">FindSpreadsheet reference price</small><span class="listing-action">View product →</span></a></article>';
+ }).join('')+'</div>';
+}
 export async function sourceFetch(path){const r=await fetch('https://findspreadsheet.com'+path,{headers:{Accept:'text/html'},cf:{cacheTtl:120,cacheEverything:true},signal:AbortSignal.timeout(5000)});if(!r.ok)throw new Error('Source catalog returned '+r.status);return r.text();}
+export async function referencePrices(ids) {
+ const catalog=getProductIndex();
+ const uniqueIds=[...new Set(ids)].slice(0,4);
+ const prices=await Promise.all(uniqueIds.map(async id=>{
+  const item=catalog[id];
+  if(!item)return null;
+  try{
+   const live=parseCatalog(await sourceFetch(new URL(item.source,'https://findspreadsheet.com').pathname))
+     .products.find(product=>product.id===id);
+   const usd=mainCatalogUsd(live?.sourcePrice);
+   return usd===null?null:[id,usd];
+  }catch{return null;}
+ }));
+ return Object.fromEntries(prices.filter(Boolean));
+}
 export async function renderCatalog(slug,page,categories){
  const c=slug==='AllProducts'?{id:42,slug:'AllProducts'}:categories.find(c=>c.slug===slug);if(!c)throw new Error('Unknown category');
  const path=page===1?'/'+c.slug+'/':'/'+c.slug+'/list_'+c.id+'_'+page+'/';
@@ -21,7 +42,7 @@ export async function renderCatalog(slug,page,categories){
  const pages=data.pages.map(p=>{const n=p.href.match(/list_\d+_(\d+)/)?.[1]||(p.href==='/'+c.slug+'/'?'1':null);return n?'<a class="register" href="'+base+'?page='+n+'">'+esc(p.label)+'</a>':''}).join('');
  const directPages=page===1&&slug!=='AllProducts'?cachedCategoryPages(slug,get_snapshot().pages):[];
  const pageLinks=directPages.length?'<details><summary>All pages</summary><ul>'+directPages.map(number=>'<li><a href="'+base+'?page='+number+'">Page '+number+'</a></li>').join('')+'</ul></details>':'';
- return '<div class="catalog-toolbar"><strong>'+data.products.length+' products on this page</strong><span>Page '+page+' · '+(cached?'Main-site snapshot · '+get_snapshot().updated.slice(0,10):'Live from the main catalog')+'</span></div>'+productCards(data.products)+'<nav class="catalog-pages" aria-label="Product pages">'+(page>1?'<a class="register" href="'+base+'?page='+(page-1)+'">Previous</a>':'')+pages+'</nav>'+pageLinks+'<p class="source-note">Prices exclude shipping. Final payment is confirmed on USFans.</p>';
+ return '<div class="catalog-toolbar"><strong>'+data.products.length+' products on this page</strong><span>Page '+page+' · '+(cached?'Main-site snapshot · '+get_snapshot().updated.slice(0,10):'Live from the main catalog')+'</span></div>'+productCards(data.products,cached)+'<nav class="catalog-pages" aria-label="Product pages">'+(page>1?'<a class="register" href="'+base+'?page='+(page-1)+'">Previous</a>':'')+pages+'</nav>'+pageLinks+'<p class="source-note">Prices exclude shipping. Final payment is confirmed on USFans.</p>';
 }
 export async function renderProduct(source,categories){
  const path=new URL(source,'https://findspreadsheet.com');

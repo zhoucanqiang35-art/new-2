@@ -57,6 +57,33 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
   </footer>
   <script>
     import {priceFor, shoppingOptions} from '../lib/shopping.mjs';
+    import {refreshReferencePrice} from '../lib/main-reference-price.mjs';
+    const selector = '[data-catalog-price][data-main-weidian-id]';
+    const observed = new WeakSet<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (!(target instanceof HTMLElement) || !target.isConnected) continue;
+        void refreshReferencePrice(target, target.dataset.mainWeidianId, target.dataset.mainPath, (node: HTMLElement, yuan: number) => {
+          node.dataset.referencePrice = String(yuan);
+          node.textContent = priceFor(yuan, shoppingOptions().currency);
+        });
+      }
+    });
+    function observePrices(root: Node) {
+      if (!(root instanceof Element)) return;
+      const prices = root.matches(selector) ? [root] : root.querySelectorAll(selector);
+      for (const price of prices) {
+        if (observed.has(price)) continue;
+        observed.add(price);
+        observer.observe(price);
+      }
+    }
+    observePrices(document.body);
+    new MutationObserver(records => {
+      for (const record of records) record.addedNodes.forEach(observePrices);
+    }).observe(document.body, {childList: true, subtree: true});
     function updateDisplayedPrices() {
       const {currency} = shoppingOptions();
       for (const node of document.querySelectorAll<HTMLElement>('[data-reference-price]')) {

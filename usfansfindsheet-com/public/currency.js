@@ -14,7 +14,7 @@
     panel.append(button);
   }
   function render() {
-    const rate = data?.rates?.[selected];
+    const rate = selected === 'USD' ? 1 : data?.rates?.[selected];
     document.getElementById('current-currency').textContent = selected;
     panel.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.currency === selected)));
     if (!(rate > 0)) return;
@@ -26,7 +26,7 @@
       const from = el.dataset.priceFrom === 'true' ? (window.siteI18n?.translate('From') || 'From') + ' ' : '';
       const label = from + (selected === 'USD' ? '' : '≈ ') + formatter.format(usd * rate) + ' ' + selected;
       if (el.textContent !== label) el.textContent = label;
-      el.title = data.status === 'saved' ? 'Estimated conversion using saved exchange rates' : 'Estimated conversion. Final price is confirmed on the purchase platform.';
+      el.title = data?.status === 'saved' ? 'Estimated conversion using saved exchange rates' : 'Estimated conversion. Final price is confirmed on the purchase platform.';
     }
   }
   function setCurrency(code) {
