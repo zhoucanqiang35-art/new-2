@@ -33,6 +33,7 @@ export function referencePrice(amount) {
 export function card(product, matchedPhoto) {
   const primary = productImage(product);
   const price = referencePrice(product.price);
+  if (price) Object.assign(price.dataset, {catalogPrice: '', mainWeidianId: product.weidianId, mainPath: product.sourcePath});
   const image = element('img', {src: matchedPhoto || primary, alt: product.name, translate: false, loading: 'lazy', width: 350, height: 280});
   if (matchedPhoto && matchedPhoto !== primary) image.addEventListener('error', () => { image.src = primary; }, {once: true});
   return element('a', {href: productUrl(product.weidianId), className: 'product-card'}, [

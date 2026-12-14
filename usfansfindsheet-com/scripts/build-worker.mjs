@@ -11,7 +11,6 @@ if (!cloudflare) walk('dist');
 const details=fs.readFileSync('data/product-details.json','utf8');
 const officialSnapshots=fs.readFileSync('data/usfans-purchase-images.json','utf8');
 const mainQc=fs.readFileSync('data/main-qc-snapshot.json','utf8');
-const rate=fs.readFileSync('data/usd-rate.json','utf8');
 const exchangeSnapshot=fs.readFileSync('data/exchange-rates.json','utf8');
 // Leave catalog parsing and individual asset decoding until a request needs them.
 const data = {mainQc, officialSnapshots, details, snapshot};
@@ -38,7 +37,6 @@ const code = `function lazyJson(json) {
 }
 ${datasets}
 const exchangeRateSnapshot = ${exchangeSnapshot};
-const usdRate = ${rate};
 const buyingAgents = ${fs.readFileSync('data/agents.json','utf8')};
 let productIndex;
 function getProductIndex() {
@@ -66,7 +64,12 @@ if (route === '/api/health') {
   if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: { ...headers, allow: 'GET' } });
   return Response.json({ status: 'ok', ...release }, { headers });
 }
-if(route==='/api/qc-image'){const item=getProductIndex()[u.searchParams.get('product')];const wanted=u.searchParams.get('path')||'';if(!item||wanted.length>1024||!wanted.startsWith('/')||wanted.includes('..'))return new Response('Invalid image reference',{status:400});let image;try{const qc=await mainQcData(item.productId,10000);image=qc?.images.find(i=>new URL(i.display).pathname===wanted)?.display}catch{}if(!image)return new Response('The QC image source is temporarily unavailable. Open the product page to check current photos.',{status:404,headers:{'cache-control':'no-store'}});return new Response(null,{status:302,headers:{location:image,'cache-control':'public, max-age=120'}})}if(route==='/api/exchange-rates'){if(request.method!=='GET')return new Response('Method not allowed',{status:405});try{return Response.json(await exchangeRates(u.searchParams.get('refresh')==='1'),{headers:{'cache-control':u.searchParams.has('refresh')?'no-store':'public, max-age=300'}})}catch{return Response.json({base:'USD',rates:{USD:1},status:'unavailable'},{status:503})}}if(route==='/api/search'){if(request.method!=='GET')return new Response('Method not allowed',{status:405});return Response.json(searchApi(u),{headers:{'cache-control':'public, max-age=60'}})}if(!route.includes('.')&&!route.endsWith('/'))return Response.redirect(u.origin+route+'/'+u.search,301);let asset=assets[route];let body;
+if(route==='/api/qc-image'){const item=getProductIndex()[u.searchParams.get('product')];const wanted=u.searchParams.get('path')||'';if(!item||wanted.length>1024||!wanted.startsWith('/')||wanted.includes('..'))return new Response('Invalid image reference',{status:400});let image;try{const qc=await mainQcData(item.productId,10000);image=qc?.images.find(i=>new URL(i.display).pathname===wanted)?.display}catch{}if(!image)return new Response('The QC image source is temporarily unavailable. Open the product page to check current photos.',{status:404,headers:{'cache-control':'no-store'}});return new Response(null,{status:302,headers:{location:image,'cache-control':'public, max-age=120'}})}if(route==='/api/exchange-rates'){if(request.method!=='GET')return new Response('Method not allowed',{status:405});try{return Response.json(await exchangeRates(u.searchParams.get('refresh')==='1'),{headers:{'cache-control':u.searchParams.has('refresh')?'no-store':'public, max-age=300'}})}catch{return Response.json({base:'USD',rates:{USD:1},status:'unavailable'},{status:503})}}if(route==='/api/reference-prices'){
+ if(request.method!=='GET')return new Response('Method not allowed',{status:405,headers:{allow:'GET'}});
+ const ids=(u.searchParams.get('ids')||'').slice(0,60).split(',').filter(id=>/^\\d{1,10}$/.test(id));
+ const prices=await referencePrices(ids);
+ return Response.json(prices,{headers:{'cache-control':Object.keys(prices).length?'public, max-age=60':'no-store'}});
+}if(route==='/api/search'){if(request.method!=='GET')return new Response('Method not allowed',{status:405});return Response.json(searchApi(u),{headers:{'cache-control':'public, max-age=60'}})}if(!route.includes('.')&&!route.endsWith('/'))return Response.redirect(u.origin+route+'/'+u.search,301);let asset=assets[route];let body;
 if (${cloudflare}) {
   const template = await env.ASSETS.fetch(request);
   const headers = new Headers(template.headers);
