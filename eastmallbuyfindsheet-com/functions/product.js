@@ -1,5 +1,5 @@
 import {parseId} from '../src/lib/catalog.mjs';
-import {isShopItem} from '../src/lib/landing-paths.mjs';
+import {isShopItem, retiredItemDestination} from '../src/lib/landing-paths.mjs';
 
 export async function onRequest({request, env, next}) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
@@ -12,6 +12,9 @@ export async function onRequest({request, env, next}) {
     if (target.hostname === 'www.eastmallbuyfindsheet.com') target.hostname = 'eastmallbuyfindsheet.com';
     return Response.redirect(target, 301);
   }
+
+  const destination = retiredItemDestination(id);
+  if (destination) return Response.redirect('https://eastmallbuyfindsheet.com' + destination, 302);
 
   const page = await env.ASSETS.fetch(new URL('/404.html', url));
   if (!page.ok) return new Response(request.method === 'HEAD' ? null : 'This item is unavailable in our Weidian store catalog.', {

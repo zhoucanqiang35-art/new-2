@@ -20,7 +20,7 @@
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[data-product-purchase][href]');
     if (!link || link.protocol !== 'https:' || link.origin === location.origin) return;
-    gtag('event', 'product_outbound_click', { agent_host: link.hostname });
+    gtag('event', 'product_outbound_click', {agent_host: link.hostname, product_id: link.dataset.purchaseItem || undefined});
   });
 
   const tag = document.createElement('script');

@@ -10,7 +10,7 @@ const retryAfter = new Map();
 function unavailable(reason, status = 502, wait = 0) {
   const headers = {'Cache-Control': 'no-store'};
   if (wait > 0) headers['Retry-After'] = String(wait);
-  return Response.json({error: 'Product media currently unavailable', reason}, {status, headers});
+  return Response.json({error: 'Product data currently unavailable', reason}, {status, headers});
 }
 
 function imageUrl(value, allowed) {
@@ -27,15 +27,17 @@ export async function onRequestGet({request, waitUntil}) {
   const {searchParams} = new URL(request.url);
   const id = searchParams.get('id');
   const type = searchParams.get('type');
-  if (!/^\d{5,18}$/.test(id ?? '') || !['qc', 'styles'].includes(type)) {
+  const path = searchParams.get('path') ?? '';
+  if (!/^\d{5,18}$/.test(id ?? '') || !['qc', 'styles', 'price'].includes(type) ||
+      (type === 'price' && !/^\/[\w-]+\/[\w-]+-\d+\.html$/.test(path))) {
     return Response.json({error: 'Invalid item or media type'}, {status: 400});
   }
 
   if (!store.has(id)) return Response.json({error: 'Item unavailable in this store'}, {status: 404});
 
-  const cache = type === 'styles' ? globalThis.caches?.default : undefined;
+  const cache = type !== 'qc' ? globalThis.caches?.default : undefined;
   const cacheUrl = new URL('/api/product-media', request.url);
-  cacheUrl.search = new URLSearchParams({type, id, version: '1'}).toString();
+  cacheUrl.search = new URLSearchParams({type, id, version: '2', ...(type === 'price' ? {path} : {})}).toString();
   const cached = await cache?.match(cacheUrl.href).catch(() => undefined);
   if (cached) return cached;
 
@@ -46,8 +48,10 @@ export async function onRequestGet({request, waitUntil}) {
   const timeout = setTimeout(() => controller.abort(), 8000);
   let failure = 'source-connection';
   try {
-    const endpoint = type === 'qc' ? source + '/qcradar-qc.php?item=' : 'https://weidian.com/item.html?itemID=';
-    const response = await fetch(endpoint + id, {
+    const endpoint = type === 'price' ? source + path : type === 'qc'
+      ? source + '/qcradar-qc.php?item=' + id : 'https://weidian.com/item.html?itemID=' + id;
+    const response = await fetch(endpoint, {
+      ...(type === 'price' ? {redirect: 'error'} : {}),
       headers: {
         Accept: type === 'qc' ? 'application/json' : 'text/html',
         'User-Agent': 'EastMallBuy Findsheet (+https://eastmallbuyfindsheet.com/)',
@@ -66,6 +70,17 @@ export async function onRequestGet({request, waitUntil}) {
       throw new Error('Source unavailable');
     }
     failure = 'source-response';
+    if (type === 'price') {
+      const listingId = path.match(/-(\d+)\.html$/)[1];
+      const html = await response.text();
+      const button = [...html.matchAll(/<button\b[^>]*\bdata-cart-add\b[^>]*>/g)].find(([tag]) =>
+        tag.includes('data-cart-id="' + listingId + '"') && tag.includes('data-cart-weidian="' + id + '"'));
+      const price = Number(button?.[0].match(/\bdata-cart-price="([\d.]+)"/)?.[1]);
+      if (!Number.isFinite(price) || price <= 0) return unavailable('source-price-unavailable', 503);
+      const result = Response.json({id, price}, {headers: {'Cache-Control': 'public, max-age=300'}});
+      if (cache) waitUntil(cache.put(cacheUrl.href, result.clone()).catch(() => {}));
+      return result;
+    }
     if (type === 'styles') {
       const media = publicShopMedia(await response.text(), id);
       const result = Response.json(media, {headers: {'Cache-Control': 'public, max-age=300, s-maxage=86400'}});

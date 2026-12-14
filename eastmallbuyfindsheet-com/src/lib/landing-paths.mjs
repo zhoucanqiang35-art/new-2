@@ -16,3 +16,9 @@ export const hasProductLanding = (id) => isShopItem(id);
 export const categorySlug = (key) => Object.hasOwn(categorySlugs, key) ? categorySlugs[key] : '';
 export const categoryLanding = (key) => categorySlug(key) ? '/categories/' + categorySlug(key) + '/' : '';
 export const categoryFinds = (key) => '/spreadsheet/?category=' + encodeURIComponent(key);
+
+const retiredItemCategories = new Map([
+  ['7405460467', 'hoodies-sweaters'],
+  ['7403509728', 'ShortSets'],
+]);
+export const retiredItemDestination = (id) => categoryLanding(retiredItemCategories.get(id));
