@@ -34,8 +34,7 @@ svg { flex: none }
 .header { background: var(--paper); border-bottom: 1px solid var(--line) }
 .header-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 34px; min-height: 65px }
 .brand { display: inline-flex; align-items: center; gap: 9px; width: fit-content; font-weight: 800; font-size: 1.02rem; line-height: 1.08; white-space: nowrap }
-.brand img { border-radius: 7px }
-.brand-sub { display: block; margin-top: 3px; color: var(--muted); font: 600 .72rem/1 'DM Sans', Arial, sans-serif }
+.brand img { display: block; width: 120px; height: auto }
 .header nav { display: flex; align-self: stretch; align-items: center; gap: 5px; overflow-x: auto }
 .header nav a { padding: 7px 10px; border-radius: 7px; white-space: nowrap; color: #484046; font-size: .87rem; font-weight: 700 }
 .header nav a:hover,.header nav [aria-current] { color: var(--hot-dark); background: var(--rose) }
@@ -198,7 +197,7 @@ summary { cursor: pointer; font-weight: 700 }
   .header-inner { grid-template-columns: 1fr auto; gap: 1px; min-height: 0; padding-top: 7px }
   .header nav { grid-row: 2; grid-column: 1 / -1; padding-block: 4px; scrollbar-width: thin }
   .header nav a { padding: 5px 6px; font-size: .8rem }
-  .header .brand img { width: 28px; height: 28px }
+  .header .brand img { width: 100px }
   .header .join { min-height: 34px; padding: 4px 9px; font-size: .8rem }
   .showroom { padding-block: 34px 27px }
   .showroom-heading { margin-bottom: 14px; text-align: left }
