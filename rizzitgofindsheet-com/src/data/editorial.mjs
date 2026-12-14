@@ -18,12 +18,13 @@ export default {
       title: 'Match a RizzitGO goodsId to the Original Weidian Listing',
       description: 'Try a real listing and verify that its RizzitGO product page points to the intended item before selecting a variant.',
       sources: ['guide'],
-      links: [['Inspect Findsheet item 7872190238', '/products/7872190238/'], ['Open the illustrated RizzitGo buying guide', '/how-to-buy/']],
+      links: [['Inspect Findsheet item 7872190238', '/products/7872190238/'], ['Compare a listing with saved warehouse photos', '/products/7321418559/'], ['Open the illustrated RizzitGo buying guide', '/how-to-buy/']],
       related: ['write-a-rizzitgo-order-enquiry', 'narrow-an-image-search'],
       sections: [
         ['Follow the numeric identifier', 'Open item 7872190238 in the Findsheet. Its original seller URL uses itemID=7872190238. The RizzitGO buying link uses the same number in goodsId. Copy each link into your order notes. This helps when two catalog entries have similar names or pictures.'],
         ['Check the actual option in the RizzitGO bag', 'Open the agent product and choose one option. When labels are in the seller’s language, retain the original string and compare the option picture. Choose size and quantity, then use the bag to recheck the line, seller delivery and payable amount.'],
         ['Keep the identifiers available after checkout', 'Save the RizzitGO purchase order and seller link together. You can give the order number to support while using the seller ID to find reference warehouse photos. Compare the photos for your own order once the warehouse receives it.'],
+        ['Use the same ID when moving from seller photos to QC', 'The saved warehouse gallery is on item 7321418559, separate from the 7872190238 link example. Check the number beside the gallery before drawing conclusions about an option. Saved warehouse images show a previous inspection. Use the RizzitGO warehouse record to check the size tag and number of pieces in your own order.'],
       ],
     },
     {

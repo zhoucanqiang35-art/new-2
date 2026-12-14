@@ -1,0 +1,32 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Card from '../../../../components/Card.astro';
+import { categorySlug } from '../../../../lib/shared.js';
+import { categories, categoryPageSize, categoryPath, categoryRoutes } from '../../../../lib/category-pages.js';
+
+export function getStaticPaths() {
+  return categoryRoutes.map(({ key, label, page }) => ({
+    params: { category: categorySlug(key), page: String(page) },
+    props: { key, label, page },
+  }));
+}
+const { key, label, page } = Astro.props;
+const { items, total } = categories.find(entry => entry.key === key);
+const offset = (page - 1) * categoryPageSize;
+const listings = items.slice(offset, offset + categoryPageSize);
+const title = `${label} | RizzitGo Spreadsheet | Page ${page}`;
+const description = `View ${label.toLowerCase()} listings ${offset + 1}–${offset + listings.length} of ${items.length}. Open each listing to compare seller photos and Weidian IDs before ordering through RizzitGo.`;
+---
+<Base {title} {description}>
+  <div class="wrap section">
+    <p><a href={categoryPath(key)}>All {label}</a></p>
+    <h1>{label} · Page {page}</h1>
+    <p>{description}</p>
+    <div class="cards">{listings.map(item => <Card {item} />)}</div>
+    <nav class="pagination" aria-label="Category pages">
+      <a href={categoryPath(key, page - 1)}>Previous page</a>
+      <span>Page {page} of {total}</span>
+      {page < total && <a href={categoryPath(key, page + 1)}>Next page</a>}
+    </nav>
+  </div>
+</Base>

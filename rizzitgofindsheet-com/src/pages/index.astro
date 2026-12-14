@@ -15,9 +15,9 @@ const seasonalIds = [
   '7854232197', '7872207856', '7853393101', '7851408954', '7873360294',
 ];
 const featured = seasonalIds.map((id) => catalog.find((item) => item.id === id)).filter(Boolean);
-const description = 'Search the RizzitGo spreadsheet for Findspreadsheet products by keyword, Weidian ID, or image. Browse categories, compare USD prices, and check available QC photos.';
+const description = 'Browse the RizzitGo spreadsheet by category, image or Weidian ID. Follow a real product to match its RizzitGO goodsId with the seller listing before ordering.';
 ---
-<Base title="RizzitGo Spreadsheet | Product Finds, Image Search & QC Photos" description={description} structured={{'@context':'https://schema.org','@type':'WebSite',name:'RizzitGo FindSheet',url:String(Astro.site),description}}>
+<Base title="RizzitGo Spreadsheet | Verify Weidian Links & QC" description={description} structured={{'@context':'https://schema.org','@type':'WebSite',name:'RizzitGo FindSheet',url:String(Astro.site),description}}>
   <div class="home-page">
     <section class="hero">
       <div class="wrap hero-grid">
@@ -41,6 +41,7 @@ const description = 'Search the RizzitGo spreadsheet for Findspreadsheet product
       </section>
       <section class="home-block">
         <div class="section-head"><h2>Product finds</h2><a href="/spreadsheet/">Browse all finds ↗</a></div>
+        <p><a href="/seo-articles/match-rizzitgo-goodsid-to-weidian/">Check a RizzitGO link against its Weidian listing</a></p>
         <div class="cards featured-grid">{featured.map((item) => <Card item={item} />)}</div>
       </section>
     </div>
