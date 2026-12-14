@@ -41,7 +41,7 @@ export function priceFor(amount, currency = 'USD') {
   if (!formats.has(currency)) {
     formats.set(currency, new Intl.NumberFormat('en-US', {style: 'currency', currency, currencyDisplay: 'symbol'}));
   }
-  return formats.get(currency).format(Number(amount) * exchange.rates[currency]);
+  return formats.get(currency).format(currency === 'USD' ? Number(amount) / 7.26 : Number(amount) * exchange.rates[currency]);
 }
 
 export function purchaseFor(agentId, itemId, sourcePath) {

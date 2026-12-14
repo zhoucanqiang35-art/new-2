@@ -249,9 +249,10 @@ function savedControl() {
 function render(product, photos, purchaseMedia) {
   const buy = external('Buy on EastMallBuy', purchaseUrl(id), 'button dark');
   buy.rel = 'sponsored noopener';
+  buy.dataset.purchaseItem = id;
   const [otherAgents, agentDialog] = shoppingDialog(product);
   const estimate = referencePrice(product.price);
-  void refreshReferencePrice(estimate, product.weidianId, (node, yuan) => {
+  void refreshReferencePrice(estimate, product.weidianId, product.sourcePath, (node, yuan) => {
     node.dataset.referencePrice = String(yuan);
     node.textContent = priceFor(yuan, shoppingOptions().currency);
   });

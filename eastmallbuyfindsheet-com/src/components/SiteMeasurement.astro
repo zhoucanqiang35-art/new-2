@@ -25,6 +25,12 @@ const {home = false} = Astro.props;
       page_referrer: referrer ? referrer.origin : '',
     });
 
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest?.('a[data-purchase-item]');
+      if (!link || !/^\d+$/.test(link.dataset.purchaseItem)) return;
+      gtag('event', 'product_outbound_click', {product_id: link.dataset.purchaseItem, agent_host: link.hostname});
+    });
+
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'origin';

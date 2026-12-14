@@ -12,19 +12,15 @@ function bindProductOptions(root, skus) {
    const selected = [...root.querySelectorAll('[data-variant-value][aria-pressed="true"]')].map(option => option.dataset.variantValue);
    const matches = skus.filter(sku => selected.every(value => sku.valueIds?.includes(value)) && sku.stock !== 0);
    const prices = matches.map(sku => Number(sku.convertedDiscountPrice) > 0 ? Number(sku.convertedDiscountPrice) : Number(sku.convertedPrice)).filter(price => price > 0);
-   const price = document.querySelector('.detail-price [data-price-usd]');
-   if (price && prices.length) {
-    price.dataset.priceUsd = String(Math.min(...prices));
-    price.dataset.priceFrom = String(new Set(prices).size > 1);
-    price.textContent = (new Set(prices).size > 1 ? 'From ' : '') + '$' + Math.min(...prices).toFixed(2) + ' USD';
-   }
+   const variantPrice = prices.length ? ' USFans option price: ' +
+    (new Set(prices).size > 1 ? 'from ' : '') + '$' + Math.min(...prices).toFixed(2) + ' USD.' : '';
    root.querySelectorAll('.variant-group').forEach(other => {
     const otherSelections = selected.filter(value => !value.startsWith(other.dataset.property + ':'));
     other.querySelectorAll('[data-variant-value]').forEach(option => {
      option.disabled = !skus.some(sku => sku.stock !== 0 && sku.valueIds?.includes(option.dataset.variantValue) && otherSelections.every(value => sku.valueIds?.includes(value)));
     });
    });
-   root.querySelector('.variant-status').textContent = matches.length ? 'Selected options previewed. Confirm this style and size on USFans before buying.' : 'This combination is currently unavailable. Choose another option.';
+   root.querySelector('.variant-status').textContent = matches.length ? 'Selected options previewed. Confirm this style and size on USFans before buying.' + variantPrice : 'This combination is currently unavailable. Choose another option.';
   });
  });
 }
@@ -105,14 +101,6 @@ async function loadPurchaseDetails() {
   const status = document.createElement('p'); status.className = 'variant-status'; status.setAttribute('aria-live','polite');
   status.textContent = 'Select options to preview. Confirm your selection on USFans.'; root.append(status); note.replaceWith(root);
   const skus = data.skuList || [];
-  const amounts = skus.filter(sku => sku.stock !== 0).map(sku => Number(sku.convertedDiscountPrice) > 0 ? Number(sku.convertedDiscountPrice) : Number(sku.convertedPrice)).filter(amount => amount > 0);
-  const price = document.querySelector('.detail-price [data-price-usd]');
-  if (price && amounts.length) {
-   const minimum = Math.min(...amounts);
-   price.dataset.priceUsd = String(minimum);
-   price.dataset.priceFrom = String(Math.max(...amounts) > minimum);
-   price.textContent = (Math.max(...amounts) > minimum ? 'From ' : '') + '$' + minimum.toFixed(2) + ' USD';
-  }
   bindProductOptions(root,skus);
  } catch {
   if (note) note.textContent = 'Choose the available style and size on the USFans purchase page.';

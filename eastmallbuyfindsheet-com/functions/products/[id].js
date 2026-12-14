@@ -1,4 +1,4 @@
-import {isShopItem} from '../../src/lib/landing-paths.mjs';
+import {isShopItem, retiredItemDestination} from '../../src/lib/landing-paths.mjs';
 
 export async function onRequest({params, next, request, env}) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
@@ -9,6 +9,9 @@ export async function onRequest({params, next, request, env}) {
     url.pathname = '/products/' + params.id + '/';
     return Response.redirect(url, 301);
   }
+  const destination = retiredItemDestination(params.id);
+  if (destination) return Response.redirect('https://eastmallbuyfindsheet.com' + destination, 302);
+
   const page = await env.ASSETS.fetch(new URL('/404.html', request.url));
   const body = request.method === 'HEAD' ? null : page.ok ? page.body : 'This item is unavailable in our Weidian store catalog.';
   return new Response(body, {
