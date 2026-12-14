@@ -16,7 +16,7 @@ export async function onRequest({request, params, env, next}) {
   const canonical = origin + '/products/' + params.id + '/';
   const fields = new Headers(asset.headers);
   for (const name of ['etag','content-length','x-robots-tag']) fields.delete(name);
-  const fragment = `<a href="/spreadsheet/">Browse spreadsheet</a><h1>${escape(item.name)}</h1>
+  const fragment = `<a href="/catalog/">Browse spreadsheet</a><h1>${escape(item.name)}</h1>
     <img src="${escape(item.image)}" alt="${escape(item.name)}" width="620" height="620">
     <p>Weidian item ${escape(params.id)}</p>
     <a class="btn" href="${escape(item.buy)}" rel="sponsored noopener" target="_blank">Buy on Joyagoo</a>`;

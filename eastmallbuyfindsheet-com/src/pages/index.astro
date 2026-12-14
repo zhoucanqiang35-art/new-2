@@ -5,6 +5,8 @@ import Card from '../components/Card.astro';
 import CategoryGrid from '../components/CategoryGrid.astro';
 import {categoryEntries, listingCount} from '../lib/categories.mjs';
 import {storeCatalog as catalog} from '../lib/store-catalog.mjs';
+import {indexedProductPath} from '../lib/landing-paths.mjs';
+import {exampleId} from '../lib/buying-help.mjs';
 import qc from '../../public/data/qc-featured.json';
 import BuyingWalkthrough from '../components/BuyingWalkthrough.astro';
 import BuyingFaq from '../components/BuyingFaq.astro';
@@ -15,7 +17,7 @@ const preferred = selected.map((id) => catalog.find((item) => item.id === id)).f
 const featured = [...new Set([...preferred, ...catalog])].slice(0, 12);
 const number = new Intl.NumberFormat('en-US');
 ---
-<Layout title="EastMallBuy Spreadsheet | Browse Finds & Warehouse QC" description="Explore shoes, streetwear and accessories in the EastMallBuy spreadsheet. Browse 11 Findspreadsheet categories, search by image, and check available warehouse QC photos." page="home">
+<Layout title="EastMallBuy Spreadsheet | Weidian Store Finds & Buying Guide" description="Find shoes, clothing and accessories from one verified Weidian shop. Compare seller photos and see how to open the matching listing on EastMallBuy and estimate shipping." page="home">
   <section class="catalog-hero">
     <div class="wrap catalog-hero-content">
       <p class="catalog-kicker">The Findspreadsheet catalog</p>
@@ -48,7 +50,7 @@ const number = new Intl.NumberFormat('en-US');
 
   <section class="wrap home-section">
     <div class="home-section-head">
-      <div><h2>Popular finds</h2><p>Selected from frequently viewed listings on Findspreadsheet category pages. Open an item to compare seller photos and options.</p></div>
+      <div><h2>Popular finds</h2><p>These finds come from one verified Weidian shop. Use <a href={indexedProductPath(exampleId)}>the listing from the EastMallBuy buying guide</a> to see where the item ID and seller photos appear before you open the purchase page.</p></div>
       <a class="section-link" href="/spreadsheet/">Open the spreadsheet</a>
     </div>
     <div class="product-grid home-products">{featured.map((product) => <Card product={product} hasQc={Boolean(qc[product.weidianId]?.status === 'available')} />)}</div>
