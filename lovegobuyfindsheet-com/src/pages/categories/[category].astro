@@ -1,0 +1,45 @@
+---
+import { readFileSync } from 'node:fs';
+import Layout from '../../components/Layout.astro';
+import { categoryLandings } from '../../lib/category-landings.mjs';
+import { detailsUrl, type Product } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  const products = JSON.parse(readFileSync('public/data/catalog.json', 'utf8')) as Product[];
+  return categoryLandings.map(category => ({
+    params: { category: category.slug },
+    props: {
+      category,
+      items: products.filter(product => product.category === category.key && /^\d{5,20}$/.test(product.weidianId)).slice(0, 24),
+    },
+  }));
+}
+
+const { category, items } = Astro.props;
+const title = category.label + ' | LoveGoBuy Spreadsheet';
+const description = 'Browse ' + category.label.toLowerCase() + ' in the LoveGoBuy spreadsheet. ' + category.check;
+const filter = '/browse/?category=' + encodeURIComponent(category.key) + '#catalog';
+---
+<Layout {title} {description}>
+  <section class="shell section">
+    <a href="/">LoveGoBuy Spreadsheet</a>
+    <h1>{category.label}</h1>
+    <p>{category.check}</p>
+    <a class="button" href={filter}>Search and filter this category</a>
+    <h2>Weidian listings</h2>
+    <ul class="category-listings">
+      {items.map((item: Product) => (
+        <li><a translate="no" href={detailsUrl(item.weidianId)}>{item.name}</a></li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .category-listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .75rem 2rem;
+  }
+  .category-listings a { text-decoration: underline; }
+</style>

@@ -1,4 +1,5 @@
 ---
+import CatalogCaseLinks from '../../../editorial/CatalogCaseLinks.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Product from '../components/Product.astro';
@@ -30,7 +31,7 @@ const guides = [
   ['truck', '/guides/shipping/', 'Pikobuy order and shipping guide', 'Compare international routes after inspection. Confirm the parcel contents, quote and address before you pay.'],
 ];
 ---
-<Base title="PikoBuy Spreadsheet | Weidian Item & Warehouse QC Lookup" description="Look up a Weidian item by ID, link or photo in the PikoBuy spreadsheet. Compare seller listings and available warehouse QC before ordering.">
+<Base title="PikoBuy Spreadsheet | Verify Weidian Imports and QC" description="Find a Weidian product by ID, link or photo. Compare the seller listing with its PikoBuy import, then review the exact variant and any available warehouse photos.">
   <section class="showcase">
     <div class="container showcase-grid">
       <div class="showcase-copy">
@@ -145,4 +146,6 @@ const guides = [
       ))}
     </div>
   </section>
+
+  <CatalogCaseLinks siteKey="piko" />
 </Base>

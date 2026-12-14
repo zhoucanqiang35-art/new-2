@@ -1,5 +1,6 @@
 ---
 import ProductCard from './ProductCard.astro';
+import CategoryPageLinks from '../../../editorial/CategoryPageLinks.astro';
 import { categoryPageSize, categoryPageUrl } from '../lib/catalog.js';
 
 const { slug, products, page = 1 } = Astro.props;
@@ -13,6 +14,7 @@ const total = Math.ceil(products.length / categoryPageSize);
   {page > 1 && <a class="text-link" href={categoryPageUrl(slug, page - 1)}>Previous</a>}
   <span>Page {page} of {total}</span>
   {page < total && <a class="text-link" href={categoryPageUrl(slug, page + 1)}>Next</a>}
+  {page === 1 && <CategoryPageLinks {total} pathForPage={number => categoryPageUrl(slug, number)} />}
 </nav>}
 <style>
   .category-pagination {

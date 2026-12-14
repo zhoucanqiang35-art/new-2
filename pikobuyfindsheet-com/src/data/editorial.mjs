@@ -1,4 +1,5 @@
-export default {
+import { addCatalogCase } from '../../../editorial/catalog-cases.mjs';
+export default addCatalogCase('piko', {
   brand: 'PikoBuy',
   faqPath: '/faq/',
   sources: {
@@ -144,4 +145,4 @@ export default {
       ],
     },
   ],
-};
+});

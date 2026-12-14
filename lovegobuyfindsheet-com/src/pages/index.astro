@@ -1,4 +1,6 @@
 ---
+import { categoryPath } from '../lib/category-landings.mjs';
+import CatalogCaseLinks from '../../../editorial/CatalogCaseLinks.astro';
 import {readFileSync} from "node:fs";
 import Layout from "../components/Layout.astro";
 import SearchHints from "../components/SearchHints.astro";
@@ -18,7 +20,7 @@ const selections = homeCategories.flatMap(([key, label, id]) => {
   return photo ? [{key, label, photo}] : [];
 });
 ---
-<Layout compactHome>
+<Layout compactHome title="LoveGoBuy Spreadsheet | Weidian Finds and Rehearsal Packing" description="Find Weidian listings and compare seller and warehouse photos. Follow a real sneaker example to compare LoveGoBuy packing choices and parcel quotes.">
   <section class="home-banner" aria-labelledby="home-title">
     <div class="hero shell">
       <div class="hero-copy">
@@ -42,11 +44,13 @@ const selections = homeCategories.flatMap(([key, label, id]) => {
   <section class="section shell category-section" aria-labelledby="category-title">
     <div class="section-heading"><div><h2 id="category-title">Browse by category</h2><p>Start with a style or explore the full spreadsheet.</p></div><a class="inline-arrow" href="/browse/">View all finds <Icon name="arrow" size={17}/></a></div>
     <div class="category-grid">
-      {selections.map(({key,label,photo}) => <a class="category-card" href={"/browse/?category=" + key + "#catalog"}><img src={photo} alt="" width="240" height="190" loading="lazy" /><span>{label}<b aria-hidden="true">↗</b></span></a>)}
+      {selections.map(({key,label,photo}) => <a class="category-card" href={categoryPath(key)}><img src={photo} alt="" width="240" height="190" loading="lazy" /><span>{label}<b aria-hidden="true">↗</b></span></a>)}
     </div>
   </section>
   <Catalog home />
   {example && <ProductIntroduction product={example} />}
   <BuyingGuide home />
   <Faq home />
+
+  <CatalogCaseLinks siteKey="lovegobuy" />
 </Layout>

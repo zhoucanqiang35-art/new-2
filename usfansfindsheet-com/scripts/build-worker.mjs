@@ -6,8 +6,7 @@ const cloudflare = pages || process.argv.includes("--cloudflare");
 const files={};function walk(dir){for(const x of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,x.name);if(x.isDirectory())walk(p);else {const relative=p.slice(5);const key=relative.endsWith('index.html')?'/'+relative.slice(0,-10):'/'+relative;const compress=key.startsWith('/image-index/');files[key]={body:(compress?gzipSync(fs.readFileSync(p)):fs.readFileSync(p)).toString('base64'),...(compress?{encoding:'gzip'}:{}),type:p.endsWith('.html')?'text/html; charset=utf-8':p.endsWith('.png')?'image/png':p.endsWith('.webp')?'image/webp':p.endsWith('.jpg')||p.endsWith('.jpeg')?'image/jpeg':p.endsWith('.css')?'text/css':p.endsWith('.js')?'application/javascript':p.endsWith('.json')?'application/json':p.endsWith('.xml')?'application/xml; charset=utf-8':'text/plain'};}}}
 const source=fs.readFileSync('src/lib/pricing.mjs','utf8').replaceAll('export ','')+'\n'+fs.readFileSync('server/purchase-images.mjs','utf8').replaceAll('export ','')+'\n'+fs.readFileSync('server/catalog.mjs','utf8').replaceAll('export ','')+'\n'+fs.readFileSync('server/search.mjs','utf8').replaceAll('export ','')+'\n'+fs.readFileSync('server/exchange-rates.mjs','utf8').replaceAll('export ','')+'\n'+fs.readFileSync('server/seo.mjs','utf8').replaceAll('export ','');const cats=fs.readFileSync('src/all-categories.json','utf8');
 const snapshot=fs.readFileSync('data/catalog-snapshot.json','utf8');
-fs.writeFileSync('dist/sitemap.xml', sitemapBody(JSON.parse(cats),
-  Object.values(JSON.parse(snapshot).pages).flatMap(page => page.products)));
+fs.writeFileSync('dist/sitemap.xml', sitemapBody(JSON.parse(cats), JSON.parse(snapshot).pages));
 if (!cloudflare) walk('dist');
 const details=fs.readFileSync('data/product-details.json','utf8');
 const officialSnapshots=fs.readFileSync('data/usfans-purchase-images.json','utf8');

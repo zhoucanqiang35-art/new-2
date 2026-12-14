@@ -1,4 +1,5 @@
 ---
+import CatalogCaseLinks from '../../../editorial/CatalogCaseLinks.astro';
 import Layout from '../components/Layout.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -21,7 +22,7 @@ const shoppingTools = [
   { href: '/how-to-buy/', icon: 'box', title: 'guideTitle', description: 'guideLead' },
 ];
 ---
-<Layout title="Hipobuy Spreadsheet | Product Finds & QC Photos" description="Browse Weidian finds, search products by photo and check available warehouse QC on Hipobuy Findsheet.">
+<Layout title="HipoBuy Spreadsheet | Weidian Finds and Custom Orders" description="Find Weidian products by keyword or photo, check saved inspection images, and see how to carry a seller option into a HipoBuy Custom Order.">
   <section class="hero-wrap">
     <div class="container hero">
       <div class="hero-copy">
@@ -59,6 +60,8 @@ const shoppingTools = [
   </section>
   <Guide />
   <Faq />
+
+  <CatalogCaseLinks siteKey="hipobuy" />
 </Layout>
 
 <script>

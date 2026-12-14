@@ -1,4 +1,5 @@
 ---
+import CatalogCaseLinks from '../../../editorial/CatalogCaseLinks.astro';
 import { readFileSync } from "node:fs";
 import Layout from "../components/Layout.astro";
 import Catalog from "../components/Catalog.astro";
@@ -12,7 +13,7 @@ const products: Product[] = JSON.parse(readFileSync("public/data/catalog.json", 
 const sample = products.find((product) => product.id === "7978")!;
 ---
 
-<Layout compactHome>
+<Layout compactHome title="Kakobuy Spreadsheet | Compare Weidian Finds and QC" description="Browse Weidian finds in the Kakobuy spreadsheet. Compare near-identical seller photos using the listing ID, variant and available warehouse QC.">
   <section class="directory-hero" aria-labelledby="directory-title">
     <div class="shell directory-hero-inner">
       <div class="directory-intro">
@@ -51,6 +52,8 @@ const sample = products.find((product) => product.id === "7978")!;
     <div class="section-heading"><h2 id="faq-title">Kakobuy spreadsheet FAQ</h2><a href="/faq/" class="inline-arrow">See all FAQs ↗</a></div>
     <Faq home />
   </section>
+
+  <CatalogCaseLinks siteKey="kakobuy" />
 </Layout>
 
 <script>

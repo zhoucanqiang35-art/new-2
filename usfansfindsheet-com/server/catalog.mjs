@@ -19,7 +19,9 @@ export async function renderCatalog(slug,page,categories){
  if(!data.products.length)throw new Error('No readable products returned by the source catalog');
  const base=slug==='AllProducts'?'/spreadsheet/':'/categories/'+slug+'/';
  const pages=data.pages.map(p=>{const n=p.href.match(/list_\d+_(\d+)/)?.[1]||(p.href==='/'+c.slug+'/'?'1':null);return n?'<a class="register" href="'+base+'?page='+n+'">'+esc(p.label)+'</a>':''}).join('');
- return '<div class="catalog-toolbar"><strong>'+data.products.length+' products on this page</strong><span>Page '+page+' · '+(cached?'Main-site snapshot · '+get_snapshot().updated.slice(0,10):'Live from the main catalog')+'</span></div>'+productCards(data.products)+'<nav class="catalog-pages" aria-label="Product pages">'+(page>1?'<a class="register" href="'+base+'?page='+(page-1)+'">Previous</a>':'')+pages+'</nav><p class="source-note">Prices exclude shipping. Final payment is confirmed on USFans.</p>';
+ const directPages=page===1&&slug!=='AllProducts'?cachedCategoryPages(slug,get_snapshot().pages):[];
+ const pageLinks=directPages.length?'<details><summary>All pages</summary><ul>'+directPages.map(number=>'<li><a href="'+base+'?page='+number+'">Page '+number+'</a></li>').join('')+'</ul></details>':'';
+ return '<div class="catalog-toolbar"><strong>'+data.products.length+' products on this page</strong><span>Page '+page+' · '+(cached?'Main-site snapshot · '+get_snapshot().updated.slice(0,10):'Live from the main catalog')+'</span></div>'+productCards(data.products)+'<nav class="catalog-pages" aria-label="Product pages">'+(page>1?'<a class="register" href="'+base+'?page='+(page-1)+'">Previous</a>':'')+pages+'</nav>'+pageLinks+'<p class="source-note">Prices exclude shipping. Final payment is confirmed on USFans.</p>';
 }
 export async function renderProduct(source,categories){
  const path=new URL(source,'https://findspreadsheet.com');

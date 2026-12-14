@@ -11,6 +11,13 @@ export const productUrl = p => '/products/'+p.id+'/';
 export const categoryPageSize = 24;
 export const categoryPageUrl = (slug, page = 1) =>
   '/categories/' + slug + '/' + (page > 1 ? 'page/' + page + '/' : '');
+const productsByCategory = Object.groupBy(products, product => product.category);
+export const categoryPaginationRoutes = Object.entries(categoryNames).flatMap(([slug, name]) => {
+  const matches = productsByCategory[slug] ?? [];
+  return Array.from({ length: Math.max(0, Math.ceil(matches.length / categoryPageSize) - 1) }, (_, index) => ({
+    slug, name, matches, page: index + 2,
+  }));
+});
 export const hasSeller = p => /^\d+$/.test(String(p.weidianId));
 export const safeImages = images => [...new Set(images)].filter(u=>typeof u==='string' && u.startsWith('https://'));
 export const sourceImages = p => safeImages([p.image,...(galleries[p.id]||[])]);

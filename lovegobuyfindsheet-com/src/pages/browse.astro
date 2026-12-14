@@ -3,6 +3,7 @@ import Layout from "../components/Layout.astro";
 import SearchHints from "../components/SearchHints.astro";
 import Catalog from "../components/Catalog.astro";
 import Icon from "../components/Icon.astro";
+import { categoryLandings, categoryPath } from '../lib/category-landings.mjs';
 ---
 <Layout title="Browse LoveGoBuy Finds | Weidian Product Catalog" description="Search and filter Weidian finds by name, product ID, category or reference photo.">
   <section class="shell utility-heading content-heading" aria-labelledby="browse-title">
@@ -16,6 +17,23 @@ import Icon from "../components/Icon.astro";
       <button class="button" type="submit">Search <Icon name="arrow" size={17} /></button>
     </form>
       <SearchHints />
+      <details class="browse-category-directory">
+        <summary>Browse all categories</summary>
+        <ul>{categoryLandings.map(({key, label}) => <li><a href={categoryPath(key)}>{label}</a></li>)}</ul>
+      </details>
   </section>
   <Catalog />
 </Layout>
+
+<style>
+  .browse-category-directory { margin-top: 1rem; }
+  .browse-category-directory summary { cursor: pointer; }
+  .browse-category-directory ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .browse-category-directory a { text-decoration: underline; }
+</style>

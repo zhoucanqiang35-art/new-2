@@ -1,4 +1,5 @@
 ---
+import CatalogCaseLinks from '../../../editorial/CatalogCaseLinks.astro';
 import Site from '../layouts/Site.astro';
 import Categories from '../components/Categories.astro';
 import FaqTopics from '../components/FaqTopics.astro';
@@ -28,7 +29,7 @@ const steps = [
   ['Plan your parcel', 'Compare routes for your destination, size and weight when you’re ready to submit your parcel.', '/how-to-buy/#shipping']
 ];
 ---
-<Site title="Fansbuy Spreadsheet | Shop Weidian Finds & Plan Your Order" description="Find Fansbuy-ready products, browse the FindSpreadsheet catalog, check QC photos, and learn how to place your first order.">
+<Site title="FansBuy Spreadsheet | Weidian Finds and DIY Ordering" description="Browse Weidian products in the FansBuy spreadsheet. Compare item photos and available QC, and use a two-piece set to prepare a precise FansBuy DIY order.">
   <section class="guide-hero" aria-labelledby="hero-title">
     <div class="shell hero-layout">
       <div class="hero-content">
@@ -86,4 +87,6 @@ const steps = [
     </div>
     <FaqTopics compact />
   </section>
+
+  <CatalogCaseLinks siteKey="fansbuy" />
 </Site>

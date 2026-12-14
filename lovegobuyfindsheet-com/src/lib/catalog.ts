@@ -1,3 +1,5 @@
+import { categoryLandings } from './category-landings.mjs';
+
 export interface Product {
   id: string;
   weidianId: string;
@@ -10,12 +12,7 @@ export interface Product {
 
 export const registration = "https://www.lovegobuy.com/?invite_code=HR595U";
 export const upstream = "https://findspreadsheet.com";
-export const categories = [
-  ["shoes", "Shoes"], ["hoodies-sweaters", "Hoodies & sweaters"], ["jackets", "Jackets"],
-  ["t-shirts", "T-shirts"], ["pants-shorts", "Pants & shorts"], ["accessories", "Accessories"],
-  ["jersey", "Jerseys"], ["headwear", "Headwear"], ["ShortSets", "Sets"],
-  ["electronics", "Electronics"], ["other-stuff", "Other finds"],
-];
+export const categories = categoryLandings.map(({ key, label }) => [key, label]);
 
 export const highlighted = ["4509", "7366", "7980", "7653", "8573", "8510", "8324", "6837"];
 export const featuredImage = (product: Product) => highlighted.includes(product.id) ? "/featured/" + product.id + ".webp" : product.image;

@@ -1,23 +1,13 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import CategoryProducts from '../../../../components/CategoryProducts.astro';
-import { categoryNames, categoryPageSize, categoryPageUrl, products } from '../../../../lib/catalog.js';
+import { categoryPaginationRoutes, categoryPageSize, categoryPageUrl } from '../../../../lib/catalog.js';
 
 export function getStaticPaths() {
-  const byCategory = new Map();
-  for (const product of products) {
-    if (!byCategory.has(product.category)) byCategory.set(product.category, []);
-    byCategory.get(product.category).push(product);
-  }
-
-  return Object.entries(categoryNames).flatMap(([slug, name]) => {
-    const matches = byCategory.get(slug) ?? [];
-    const total = Math.ceil(matches.length / categoryPageSize);
-    return Array.from({ length: Math.max(0, total - 1) }, (_, index) => ({
-      params: { slug, page: String(index + 2) },
-      props: { slug, name, matches, page: index + 2 },
-    }));
-  });
+  return categoryPaginationRoutes.map(route => ({
+    params: { slug: route.slug, page: String(route.page) },
+    props: route,
+  }));
 }
 
 const { slug, name, matches, page } = Astro.props;

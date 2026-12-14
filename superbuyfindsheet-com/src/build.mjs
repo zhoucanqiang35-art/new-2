@@ -3,6 +3,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { officialGuide, demo, estimate, tracking, signup, guide, faq, moreFaq, topics, checks } from './editorial.mjs';
 import { superbuy } from '../../editorial/findsite-collections.mjs';
+import { catalogCase } from '../../editorial/catalog-cases.mjs';
+const paymentExample = catalogCase('superbuy');
 import { staticArticles } from '../../editorial/static-articles.mjs';
 import { writeFindsiteLocales } from '../../editorial/static-findsite-locales.mjs';
 
@@ -193,13 +195,14 @@ function productIntroContent() {
   </div>`;
 }
 
-page({path:'index.html',indexable:true,title:'Superbuy Spreadsheet – Weidian Finds & QC Photos',description:'Browse Weidian finds by category, search by item ID or photo, compare reference prices and see available warehouse QC. Follow the illustrated Superbuy buying guide.',active:'/',kind:'home',body:
+page({path:'index.html',indexable:true,title:'Superbuy Spreadsheet | Verify Weidian Finds and Order Costs',description:'Browse Weidian finds by ID, category or photo. Use a real listing to see how the Superbuy item payment, warehouse check and international parcel cost fit together.',active:'/',kind:'home',body:
   `<header class="home-intro" id="home-banner"><div class="wrap home-intro-inner"><div class="home-intro-copy"><h1>${t("Superbuy Spreadsheet")}</h1><p>${t(homeIntro)}</p>
   <div class="home-actions"><a class="btn primary" href="/spreadsheet/">${t('Browse finds')}</a><a class="btn outline" href="/image-search/">${t('Search by image')}</a></div></div>
   </div></header>
   <div class="wrap home-content">${catalog({home:true})}
   ${section('product-details',detailIntroHeading,productIntroContent(),'/products/','View all products')}
   ${section('guide',guidesTitle,homeGuide(),'/guide/','Open buying guide')}
+  <p><a class="text-link" href="${escape(paymentExample.guidePath)}">${escape(paymentExample.guideLabel)}</a> · <a class="text-link" href="${escape(paymentExample.productPath)}">${escape(paymentExample.productLabel)}</a></p>
   ${section('faq',faqTitle,faqContent(),'/faq/','See all FAQs')}</div>`});
 const featuredProductLinks = '<section class="home-section" aria-labelledby="featured-listings">'
   + '<h2 id="featured-listings">Selected product listings</h2><ul class="directory">'

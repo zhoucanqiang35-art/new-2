@@ -1,6 +1,7 @@
+import { addCatalogCase } from '../../../editorial/catalog-cases.mjs';
 import { faqSources } from './faq.js';
 
-export default {
+export default addCatalogCase('fansbuy', {
   brand: 'FansBuy',
   faqPath: '/faq/',
   sources: {
@@ -136,4 +137,4 @@ export default {
       ],
     },
   ],
-};
+});

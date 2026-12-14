@@ -1,4 +1,5 @@
 ---
+import CatalogCaseLinks from '../../../editorial/CatalogCaseLinks.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -11,7 +12,7 @@ const collections = [
   { name: 'Accessories', slug: 'accessories', products: ['7869696051','7869686129','7872654808'] },
 ];
 ---
-<Base title="VigorBuy Spreadsheet | Product Finds & QC Photos" description="Browse Weidian products in the VigorBuy spreadsheet. Search by item, photo, or category, and see available warehouse QC from Findspreadsheet." active="/">
+<Base active="/" title="VigorBuy Spreadsheet | Weidian Finds and Parcel Planning" description="Browse Weidian finds by category, product name or photo. Use a real listing and the VigorBuy estimate to compare packaging, weight and eligible routes.">
   <section class="wrap showroom">
     <div class="showroom-heading">
       <h1>VigorBuy<span> Spreadsheet</span></h1>
@@ -75,4 +76,6 @@ const collections = [
       ))}
     </section>
   </div>
+
+  <CatalogCaseLinks siteKey="vigor" />
 </Base>

@@ -1,4 +1,5 @@
 ---
+import CatalogCaseLinks from '../../../editorial/CatalogCaseLinks.astro';
 import { existsSync } from 'node:fs';
 import { catalogPhotoUrl } from '../lib/search-catalog.js';
 import Shell from '../layouts/Shell.astro';
@@ -35,7 +36,7 @@ const categoryTiles = categories.flatMap(([slug, title]) => {
   return [{ slug, title, count, cover }];
 });
 ---
-<Shell title="PonyBuy Spreadsheet | Product Finds, Image Search & Guides" description="Browse PonyBuy finds from the Findspreadsheet catalog, search by listing link or ID, and search with a photo.">
+<Shell title="PonyBuy Spreadsheet | Weidian Finds and Order Tracking" description="Browse the PonyBuy spreadsheet by category, item ID or image. Follow a catalog example to keep domestic tracking separate from international parcel tracking.">
   <div class="home-intro">
     <section class="wrap storefront-hero" aria-labelledby="hero-title">
       <div class="storefront-copy">
@@ -108,4 +109,6 @@ const categoryTiles = categories.flatMap(([slug, title]) => {
       ))}
     </div>
   </section>
+
+  <CatalogCaseLinks siteKey="ponybuy" />
 </Shell>

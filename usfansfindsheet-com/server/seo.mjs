@@ -87,16 +87,26 @@ function crawlerResponse(request, url) {
   return null;
 }
 
-export function sitemapBody(categoryList, products) {
+export function sitemapBody(categoryList, pages) {
+  const products = Object.values(pages).flatMap(page => page.products);
   const productPaths = products.filter(product => productSourcePattern.test(product.source))
     .map(product => '/product/?source=' + encodeURIComponent(product.source));
-  const urls = [...new Set([...indexRoutes(categoryList), ...productPaths])];
+  const categoryPaths = categoryList.flatMap(({slug}) =>
+    cachedCategoryPages(slug, pages).map(page => '/categories/' + slug + '/?page=' + page));
+  const urls = [...new Set([...indexRoutes(categoryList), ...categoryPaths, ...productPaths])];
   return '<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls.map(path => '  <url><loc>' + siteOrigin + path.replaceAll('&', '&amp;') + '</loc></url>').join('\n')
     + '\n</urlset>\n';
 }
 
+function cachedCategoryPages(slug, pages) {
+  return Object.entries(pages).flatMap(([key, page]) => {
+    const [category, number] = key.split(':');
+    const index = Number(number);
+    return category === slug && Number.isSafeInteger(index) && index > 1 && page.products.length ? [index] : [];
+  }).sort((a, b) => a - b);
+}
 
 function addProductionIntegrations(html) {
   return html.replace('<!--PRODUCTION-INTEGRATIONS-->',

@@ -1,6 +1,7 @@
 import * as published from './platform-articles.mjs';
 import companionGuides from './site-guides.mjs';
 import topics from './research/topics.mjs';
+import { addCatalogCase } from './catalog-cases.mjs';
 
 const read = {
   joyagoo: ['joyagoofindlist.com', 'Keep the seller item ID next to your saved Findsheet row when comparing a replacement.', 'Before you combine a parcel, compare the order status and the selected item with the JoyaGoo warehouse record.'],
@@ -117,13 +118,13 @@ function collection(key) {
   if (articles.length !== 10 || new Set(articles.map(({slug}) => slug)).size !== 10) {
     throw Error('Expected ten distinct article URLs for ' + key);
   }
-  return {
+  return addCatalogCase(key, {
     ...profile,
     articles: articles.map((article, i) => ({
       ...article,
       related: [articles[(i + 1) % articles.length].slug, articles[(i + 3) % articles.length].slug],
     })),
-  };
+  });
 }
 
 export const eastmallbuy = collection('eastmallbuy');
