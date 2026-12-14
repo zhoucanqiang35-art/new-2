@@ -1,3 +1,4 @@
+import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
 import { languages, translateCopy } from './locales.js';
 import { currencies, price } from './shared.js';
 
@@ -134,3 +135,5 @@ new MutationObserver((changes) => {
 paintControls();
 document.querySelectorAll('[data-price-cny]').forEach(applyPrice);
 void selectLanguage(localStorage.getItem('rizzitgo-language') || 'en');
+
+observeReferencePrices((node,yuan) => { node.dataset.priceCny = String(yuan); applyPrice(node); });

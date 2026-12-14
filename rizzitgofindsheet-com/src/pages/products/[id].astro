@@ -46,7 +46,7 @@ const seller = 'https://weidian.com/item.html?itemID=' + item.id;
         <span class="tag">{categoryNames[item.category]}</span>
         <h1 data-catalog-copy>{item.name}</h1>
         <p class="detail-id"><span>Weidian item</span> <strong>{item.id}</strong></p>
-        <div class="detail-price" data-price-cny={item.price}>{price(item.price)}</div>
+        <div class="detail-price" data-price-cny={item.price} data-main-catalog-path={item.path} data-main-catalog-id={item.id}>{price(item.price)}</div>
         <a class="button detail-buy" href={buy(item.id)} target="_blank" rel="noopener">Buy on RizzitGO</a>
         <div class="detail-actions">
           <AgentMenu id={item.id} />

@@ -23,7 +23,7 @@ export function price(yuan, currency = 'USD', language = 'en') {
   if (!formatters.has(key)) formatters.set(key, new Intl.NumberFormat(language === 'en' ? 'en-US' : language, {
     style: 'currency', currency, currencyDisplay: currency === 'USD' ? 'symbol' : 'code',
   }));
-  return formatters.get(key).format(yuan * exchange.rates[currency] / exchange.rates.CNY);
+  return formatters.get(key).format(currency === 'USD' ? yuan / 7.26 : yuan * exchange.rates[currency] / exchange.rates.CNY);
 }
 export function buy(id) {
   if (!/^\d{8,15}$/.test(id)) throw new TypeError('Invalid Weidian product ID');

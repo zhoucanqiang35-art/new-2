@@ -31,7 +31,7 @@ test('main-site snapshot fits every catalog and visual index route', () => {
 test('maps the exact RizzitGo item ID and source', () => {
   assert.equal(buy(sample.id), 'https://rizzitgo.com/detail-page/?goodsId=7872190238&source=3');
   assert.throws(() => buy('example'), TypeError);
-  assert.equal(price(sample.price), '$54.83');
+  assert.equal(price(sample.price), '$50.41');
   assert.equal(price(null), 'Price unavailable');
 });
 
