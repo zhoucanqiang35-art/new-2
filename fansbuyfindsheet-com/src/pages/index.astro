@@ -67,7 +67,7 @@ const steps = [
       {finds.map(product => <article class="card featured-card">
         <a href={detail(product)}>
           <img src={art(product)} alt="" loading="lazy" width="360" height="270"/>
-          <div class="card-info"><strong>{product.name}</strong><span data-cny={product.price}>{money(product.price)}</span></div>
+          <div class="card-info"><strong>{product.name}</strong><span data-cny={product.price} data-main-catalog-path={product.path} data-main-catalog-id={product.id}>{money(product.price)}</span></div>
         </a>
       </article>)}
     </div>

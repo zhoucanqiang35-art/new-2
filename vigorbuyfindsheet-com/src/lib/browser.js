@@ -30,6 +30,7 @@ export function makeCard(item) {
   if (price(item.price)) {
     const amount = text('p', '', 'product-price');
     paintPrice(amount, item.price);
+    Object.assign(amount.dataset,{mainCatalogPath:item.path,mainCatalogId:item.id});
     body.append(amount);
   }
   card.append(media,body);

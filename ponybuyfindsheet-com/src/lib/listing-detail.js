@@ -1,3 +1,4 @@
+import {refreshReferencePrice} from '../../../editorial/main-catalog-price-client.mjs';
 import qc from '../data/qc.json';
 import { listingPhotoShard } from './listing-photos';
 import { photoThumbnail } from './catalog-photos';
@@ -84,6 +85,10 @@ export function loadListing(root) {
     price.dataset.priceValue = String(item.price);
     price.dataset.priceSource = 'CNY';
     refreshPrices(price);
+    void refreshReferencePrice(price,item.marketId,item.path,(node,yuan) => {
+      node.dataset.priceValue = String(yuan);
+      refreshPrices(node);
+    });
   }
 
   const original = sourceSite + item.path;

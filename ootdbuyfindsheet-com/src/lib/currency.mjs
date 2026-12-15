@@ -63,6 +63,6 @@ export function getCurrency() { return activeCurrency; }
 export function priceLabel(value, currency = activeCurrency) {
   const amount = Number(value);
   if (!Number.isFinite(amount) || amount <= 0) return 'Check seller price';
-  const converted = amount * perEuro[currency] / perEuro.CNY;
+  const converted = currency === 'USD' ? amount / 7.26 : amount * perEuro[currency] / perEuro.CNY;
   return new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: 'symbol' }).format(converted);
 }

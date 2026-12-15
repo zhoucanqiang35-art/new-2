@@ -6,8 +6,9 @@ const productAliases = {"5947": "5950", "5943": "5946", "5934": "5935", "5933": 
 let cached, currency, imageIndex, qcSnapshot;
 async function json(url) {const r = await fetch(url); if (!r.ok) throw Error('Could not load '+url+'. Please try again.'); return r.json();}
 const data = () => cached ??= json('/catalog.json').then(a => a.filter(p => /^\d+$/.test(p.weidianId) && !Object.hasOwn(productAliases,p.id)));
+
 const getCurrency = () => currency ??= json('/currency.json');
-let cnyPerUsd = 6.6642;
+const cnyPerUsd = 7.26;
 const usd = value => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'}).format(Number(value)/cnyPerUsd);
 let category='', query='', page=1, imageIds=null;
 const localizedName = product => window.siteI18n?.productName(product.id, product.name) ?? product.name;
@@ -17,11 +18,11 @@ document.addEventListener('site-language-changed', () => {
 });
 const perPage=24, grid=$('#products'), imagePage=!!$('#image-results');
 const productHref = id => '/products/' + encodeURIComponent(productAliases[id] || id) + '/';
-const card = (p,i,match) => `<article class="product-card"><a class="product-picture" href="${productHref(p.id)}"><img loading="lazy" src="${escapeHTML(match?.url || p.image)}" alt="${escapeHTML(p.name)}" ${match ? `data-image-fallback="${escapeHTML(p.image)}"` : ''}/><span class="product-number">${String(i+1).padStart(2,'0')}</span><span class="product-arrow"><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><div class="card-meta"><span>${escapeHTML(titles[p.category]||p.category)}</span><span>${match?.kind === 'qc' ? 'QC photos' : 'WEIDIAN'}</span></div><a class="product-name" data-product-title data-product-id="${escapeHTML(p.id)}" dir="auto" href="${productHref(p.id)}">${escapeHTML(p.name)}</a><div class="card-bottom"><strong>${usd(p.price)}</strong><a href="${escapeHTML(buy(p.weidianId))}" target="_blank" rel="noopener">Buy on LoongBuy <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>${match ? `<a class="matched-image-link" href="${escapeHTML(match.url)}" target="_blank" rel="noopener noreferrer">View matched image ↗</a>` : ''}</article>`;
+const card = (p,i,match) => `<article class="product-card"><a class="product-picture" href="${productHref(p.id)}"><img loading="lazy" src="${escapeHTML(match?.url || p.image)}" alt="${escapeHTML(p.name)}" ${match ? `data-image-fallback="${escapeHTML(p.image)}"` : ''}/><span class="product-number">${String(i+1).padStart(2,'0')}</span><span class="product-arrow"><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><div class="card-meta"><span>${escapeHTML(titles[p.category]||p.category)}</span><span>${match?.kind === 'qc' ? 'QC photos' : 'WEIDIAN'}</span></div><a class="product-name" data-product-title data-product-id="${escapeHTML(p.id)}" dir="auto" href="${productHref(p.id)}">${escapeHTML(p.name)}</a><div class="card-bottom"><strong data-main-catalog-path="${escapeHTML(p.sourcePath)}" data-main-catalog-id="${escapeHTML(p.weidianId)}">${usd(p.price)}</strong><a href="${escapeHTML(buy(p.weidianId))}" target="_blank" rel="noopener">Buy on LoongBuy <svg class="arrow-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>${match ? `<a class="matched-image-link" href="${escapeHTML(match.url)}" target="_blank" rel="noopener noreferrer">View matched image ↗</a>` : ''}</article>`;
 async function render() {
  if (!grid || (imagePage && !imageIds)) return;
  try {
-  const [products,rate] = await Promise.all([data(),getCurrency()]); cnyPerUsd=rate.cnyPerUsd;
+  const [products,rate] = await Promise.all([data(),getCurrency()]);
   const keyword = searchKey(query.trim());
   let rows = products.filter(product => {
    if (category && product.category !== category) return false;
@@ -477,14 +478,14 @@ function relatedProducts(product, products) {
 (async()=>{
  const root=$('#product-detail');if(!root)return;
  try {
-  const [products,rate]=await Promise.all([data(),getCurrency()]);cnyPerUsd=rate.cnyPerUsd;
+  const [products,rate]=await Promise.all([data(),getCurrency()]);
   const id = root.dataset.productId || new URLSearchParams(location.search).get('id');
   const p = products.find(x => x.id === (productAliases[id] || id));
   if (!p && root.dataset.productId) return;
   if(!p){root.innerHTML='<div class="section"><h1>Product not found</h1><a href="/#spreadsheet">Back to the spreadsheet →</a></div>';return;}
   if (!root.dataset.productId) { const target=new URL(productHref(p.id),location.origin); const lang=new URLSearchParams(location.search).get('lang'); if(lang)target.searchParams.set('lang',lang); location.replace(target.href); return; }
   document.title=p.name+' | LoongBuy Findsheet';
-  root.innerHTML=`<div class="detail-layout"><div class="product-media">${galleryMarkup(p)}</div><div class="detail-info"><p class="eyebrow">${escapeHTML(titles[p.category]||p.category)}</p><h1 data-product-title data-product-id="${escapeHTML(p.id)}" dir="auto">${escapeHTML(p.name)}</h1><p>Product ID ${escapeHTML(p.weidianId)}</p><p class="detail-price" id="detail-price">${usd(p.price)} USD</p><div class="detail-links"><a class="button" target="_blank" rel="noopener" href="${escapeHTML(buy(p.weidianId))}">Buy on LoongBuy</a><button class="outline" id="other-platforms">Other purchasing platforms</button><button class="outline" id="copy-product">Copy product link</button></div><section id="product-variants" aria-label="Product options"><p id="variant-status" role="status">Loading styles and sizes…</p><div id="variant-groups"></div></section><p class="data-note">Choose options here to preview this product. Confirm your final selection, price and availability on LoongBuy.</p><p class="data-note">Reference conversion · 1 USD = ${rate.cnyPerUsd} CNY · ${escapeHTML(rate.asOf)}.</p></div>${qcMarkup(p)}</div><dialog id="platform-dialog" aria-labelledby="platform-title"><button class="dialog-close" aria-label="Close platform selector">×</button><h2 id="platform-title">Other purchasing platforms</h2><div class="platform-list" id="platform-list"></div><p class="data-note">Open the same item with your preferred agent. Links may include referral parameters.</p></dialog>`;
+  root.innerHTML=`<div class="detail-layout"><div class="product-media">${galleryMarkup(p)}</div><div class="detail-info"><p class="eyebrow">${escapeHTML(titles[p.category]||p.category)}</p><h1 data-product-title data-product-id="${escapeHTML(p.id)}" dir="auto">${escapeHTML(p.name)}</h1><p>Product ID ${escapeHTML(p.weidianId)}</p><p class="detail-price" id="detail-price" data-main-catalog-path="${escapeHTML(p.sourcePath)}" data-main-catalog-id="${escapeHTML(p.weidianId)}">${usd(p.price)} USD</p><div class="detail-links"><a class="button" target="_blank" rel="noopener" href="${escapeHTML(buy(p.weidianId))}">Buy on LoongBuy</a><button class="outline" id="other-platforms">Other purchasing platforms</button><button class="outline" id="copy-product">Copy product link</button></div><section id="product-variants" aria-label="Product options"><p id="variant-status" role="status">Loading styles and sizes…</p><div id="variant-groups"></div></section><p class="data-note">Choose options here to preview this product. Confirm your final selection, price and availability on LoongBuy.</p><p class="data-note">Reference conversion · 1 USD = ${rate.cnyPerUsd} CNY · ${escapeHTML(rate.asOf)}.</p></div>${qcMarkup(p)}</div><dialog id="platform-dialog" aria-labelledby="platform-title"><button class="dialog-close" aria-label="Close platform selector">×</button><h2 id="platform-title">Other purchasing platforms</h2><div class="platform-list" id="platform-list"></div><p class="data-note">Open the same item with your preferred agent. Links may include referral parameters.</p></dialog>`;
   $('#copy-product').addEventListener('click',async()=>{
    const button=$('#copy-product');
    const original='https://weidian.com/item.html?itemID='+p.weidianId;
@@ -536,13 +537,6 @@ async function loadProductVariants(product, carouselReady, skuData) {
  const status=$('#variant-status');
  try {
   const data=await skuData;
-  const yuan = typeof data.price === 'number' || typeof data.price === 'string' ? Number(data.price) : NaN;
-  if (Number.isFinite(yuan) && yuan > 0) {
-   const price = $('#detail-price');
-   const catalogReference = $('[data-catalog-reference]');
-   price.textContent = usd(yuan) + ' USD';
-   if (catalogReference) catalogReference.textContent = 'CN¥' + yuan.toFixed(2) + ' / approximately ' + price.textContent;
-  }
   const attrs=data.specifications?.attrs?.filter(attr=>Array.isArray(attr.attr_values)&&attr.attr_values.length);
   if(!attrs?.length) {status.textContent='No style or size options are listed. Check availability on LoongBuy.';return;}
   const groups=$('#variant-groups');
@@ -577,10 +571,14 @@ async function loadProductVariants(product, carouselReady, skuData) {
    });
    if(selected.size===attrs.length){
     const match=skus.find(sku=>[...selected.values()].every(id=>skuIds(sku).includes(id)));
-    if(match && Number.isFinite(Number(match.price))) $('#detail-price').textContent=usd(match.price)+' USD';
+    if (match && Number.isFinite(Number(match.price))) $('#variant-status').textContent = 'Selected seller option: ' + usd(match.price) + ' USD';
    }
   });
  } catch {
   status.innerHTML='Style and size information is temporarily unavailable. <a href="'+escapeHTML(buy(product.weidianId))+'" target="_blank" rel="noopener">View options on LoongBuy</a>.';
  }
 }
+
+void import('/main-catalog-price-client.js').then(({observeReferencePrices}) => {
+ observeReferencePrices((node,yuan) => { node.textContent = usd(yuan) + (node.classList.contains('detail-price') ? ' USD' : ''); });
+});

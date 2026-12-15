@@ -36,7 +36,7 @@ function purchaseLink(product, className) {
 
 function listingPrice(product, tag) {
   const price = element(tag,{className:'catalog-price'},priceLabel(product.price));
-  price.dataset.priceCny = product.price ?? '';
+  Object.assign(price.dataset,{priceCny:product.price ?? '',mainCatalogPath:product.sourcePath,mainCatalogId:product.weidianId});
   return price;
 }
 

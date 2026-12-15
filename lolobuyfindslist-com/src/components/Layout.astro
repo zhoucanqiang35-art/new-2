@@ -84,5 +84,10 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
     updateDisplayedPrices();
   </script>
 <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {priceFor,shoppingOptions} from '../lib/shopping.mjs';
+  observeReferencePrices((node, yuan) => { node.dataset.referencePrice = String(yuan); node.textContent = priceFor(yuan,shoppingOptions().currency); });
+</script>
 </body>
 </html>

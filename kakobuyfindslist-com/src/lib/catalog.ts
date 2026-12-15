@@ -37,8 +37,8 @@ export function buyUrl(item: string) {
   return url.href;
 }
 
-// Wise reference rate for this preview snapshot, 2026-11-17.
-const cnyPerUsd = 6.665;
+// Match the FindSpreadsheet catalog USD conversion.
+const cnyPerUsd = 7.26;
 const usd = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
 
 export function usdPrice(price: string) {

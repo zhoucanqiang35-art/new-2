@@ -82,7 +82,7 @@ const serialized = JSON.stringify({product:p, pictures, warehouse}).replace(/</g
     const amount = document.querySelector<HTMLElement>("#detail-price")!;
     amount.dataset.priceCny = p.price;
     amount.textContent = priceLabel(p.price);
-    void refreshReferencePrice(amount, item, (node: HTMLElement, yuan: number) => {
+    void refreshReferencePrice(amount, item, p.sourcePath, (node: HTMLElement, yuan: number) => {
       node.dataset.priceCny = String(yuan);
       node.textContent = priceLabel(String(yuan));
     });

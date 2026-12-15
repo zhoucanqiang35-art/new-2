@@ -67,6 +67,11 @@ const siteSchema = schemaUrl?.pathname === '/' ? {
   <main id="main"><slot /></main>
   <footer class="site-footer"><div class="wrap footer-inner"><div><a class="footer-brand" data-i18n-ignore href="/">Sugargoo Finds List</a><p>Independent product directory by FindSpreadsheet.</p></div><nav class="footer-links" aria-label="Footer navigation">{links.map(([href,label]) => <a href={href}>{label}</a>)}</nav></div><p class="wrap affiliate-note">Reference prices exclude delivery and optional services. Some links are referral links.</p></footer>
 <FindsiteLanguage />
+<script>
+  import {observeReferencePrices} from '../../../editorial/main-catalog-price-client.mjs';
+  import {priceLabel} from '../lib/catalog';
+  observeReferencePrices((node, yuan) => { node.dataset.priceCny = String(yuan); node.textContent = priceLabel(String(yuan)); });
+</script>
 </body>
 </html>
 <script>

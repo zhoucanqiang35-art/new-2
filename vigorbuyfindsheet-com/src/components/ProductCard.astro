@@ -11,6 +11,6 @@ const photos = warehouse[item.id]?.length;
   <div class="product-copy">
     <div class="product-category" data-t={'cat:' + item.category}>{names[item.category] || 'Product'}</div>
     <h3>{item.name}</h3>
-    {price(item.price) && <p class="product-price" data-cny={item.price}>{price(item.price)}</p>}
+    {price(item.price) && <p class="product-price" data-cny={item.price} data-main-catalog-path={item.path} data-main-catalog-id={item.id}>{price(item.price)}</p>}
   </div>
 </a>

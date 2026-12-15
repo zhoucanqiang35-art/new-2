@@ -30,7 +30,7 @@ const sample = page === 1 && savedQc[sampleQc]?.photos?.length ? itemData(sample
       <div class="product-grid">
         {rows.map(product=><a class="product-card" href={itemUrl(product.weidianId)}>
           <span class="product-media"><img src={coverUrl(product)} alt="" loading="lazy"></span>
-          <span class="product-info"><strong translate="no">{product.name}</strong><span data-price-cny={product.price}>{priceLabel(product.price)}</span></span>
+          <span class="product-info"><strong translate="no">{product.name}</strong><span data-price-cny={product.price} data-main-catalog-path={product.sourcePath} data-main-catalog-id={product.weidianId}>{priceLabel(product.price)}</span></span>
         </a>)}
       </div>
       <CategoryPagination {category} {page} />

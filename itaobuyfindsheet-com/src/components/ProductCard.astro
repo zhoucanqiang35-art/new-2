@@ -8,7 +8,7 @@ const { product, category } = Astro.props;
     <div class="product-meta">
       <span class="muted small">{category}</span>
       <h3>{product.name}</h3>
-      <strong data-cny-price={product.price ?? undefined}>{formatPrice(product.price)}</strong>
+      <strong data-cny-price={product.price ?? undefined} data-main-catalog-path={product.mainPath} data-main-catalog-id={product.id}>{formatPrice(product.price)}</strong>
     </div>
   </a>
 </article>

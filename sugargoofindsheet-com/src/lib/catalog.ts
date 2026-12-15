@@ -49,7 +49,7 @@ export function priceLabel(price: string, currency = selectedCurrency()) {
   if (value === null) return 'Price on listing';
   const code = Object.hasOwn(currencyRates, currency) ? currency : 'USD';
   const locale = typeof document === 'undefined' ? 'en-US' : document.documentElement.lang || 'en-US';
-  return new Intl.NumberFormat(locale, {style:'currency', currency:code}).format(value * currencyRates[code]);
+  return new Intl.NumberFormat(locale, {style:'currency', currency:code}).format(code === 'USD' ? value / 7.26 : value * currencyRates[code]);
 }
 
 export function usdPrice(price: string) {

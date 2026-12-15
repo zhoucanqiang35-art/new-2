@@ -24,7 +24,7 @@ const firstPage = catalog.slice(0, pageSize);
         <div class="product-info">
           <span class="eyebrow">{categories[productCategory(product)] ?? 'Other finds'}</span>
           <strong translate="no">{product.name}</strong>
-          <span class="price" data-price-cny={product.price ?? ''}>{priceLabel(product.price)}</span>
+          <span class="price" data-price-cny={product.price ?? ''} data-main-catalog-path={product.sourcePath} data-main-catalog-id={product.weidianId}>{priceLabel(product.price)}</span>
         </div>
       </a>)}
     </div>

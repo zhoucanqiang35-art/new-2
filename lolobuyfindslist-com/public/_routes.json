@@ -1,1 +1,12 @@
-{"version":1,"include":["/api/listing-image","/api/warehouse-qc","/product","/product/"],"exclude":[]}
+{
+  "version": 1,
+  "include": [
+    "/api/listing-image",
+    "/api/warehouse-qc",
+    "/product",
+    "/product/",
+    "/api/reference-price",
+    "/api/reference-price/"
+  ],
+  "exclude": []
+}

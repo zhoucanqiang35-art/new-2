@@ -3,7 +3,7 @@ const root=document.querySelector('[data-catalog]'); if(!root)return;
 const kind=root.dataset.catalog; const params=new URLSearchParams(location.search); let data=[], page=1, n=24;
 const map={'shoes':'shoes','hoodies':'hoodies-sweaters','jackets':'jackets','pants':'pants-shorts','hats':'headwear','electronics':'electronics','t-shirts':'t-shirts','sets':'ShortSets','jersey':'jersey','accessories':'accessories','other':'other-stuff'};
 const labels={shoes:'Shoes',hoodies:'Hoodies & Sweaters',jackets:'Jackets',pants:'Pants & Shorts',hats:'Headwear',socks:'Socks',electronics:'Electronics',watches:'Watches',belts:'Belts',slippers:'Slippers','t-shirts':'T-Shirts',sets:'Short Sets',jersey:'Jersey',accessories:'Accessories',other:'Other'};
-const usd=v=>Number.isFinite(Number(v))&&String(v).trim()!==''?'$'+(Number(v)/6.6753).toFixed(2)+' USD':'Price unavailable';
+const usd=v=>Number.isFinite(Number(v))&&String(v).trim()!==''?'$'+(Number(v)/7.26).toFixed(2)+' USD':'Price unavailable';
 const normalizeSearch=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/\s+/g,' ').trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const findClass=(p,k)=>{const name=p.name.toLowerCase(); if(k==='socks')return /\bsocks?\b/.test(name);if(k==='watches')return /\bwatch(?:es)?\b/.test(name);if(k==='belts')return /\bbelts?\b/.test(name);if(k==='slippers')return /\b(slippers?|slides?|sandals?)\b/.test(name);return !map[k]||p.category===map[k]};
@@ -88,7 +88,7 @@ function details(p) {
    <section class="detail-info">
     <h1>${esc(p.name)}</h1>
     <p class="detail-id">Product ID: <strong>${esc(p.weidianId)}</strong></p>
-    <p class="detail-price" data-cny-price="${esc(p.price)}">${usd(p.price)}</p>
+    <p class="detail-price" data-cny-price="${esc(p.price)}" data-main-catalog-path="${esc(p.sourcePath)}" data-main-catalog-id="${esc(p.weidianId)}">${usd(p.price)}</p>
     ${valid ? `
      <a class="btn detail-buy" href="${esc(buy)}">Buy on Joyagoo ↗</a>
      <div class="detail-actions notranslate" translate="no">
@@ -216,12 +216,12 @@ function details(p) {
    if (!activePhoto || activePhoto === firstPhoto) activePhoto = images[0];
    drawThumbs();
    drawPhotoGrid('.detail-photos', photoUrls([...detailPhotos, ...sellerPhotos]));
-   drawOptions(seller.specifications, p.price, showPhoto);
+   drawOptions(seller.specifications, showPhoto);
   })
   .catch(() => {});
 }
 
-function drawOptions(specifications, basePrice, showPhoto) {
+function drawOptions(specifications, showPhoto) {
  const attrs = Array.isArray(specifications?.attrs) ? specifications.attrs : [];
  const groups = attrs.map(group => ({
   title: String(group.attr_title || '').trim(),
@@ -229,7 +229,8 @@ function drawOptions(specifications, basePrice, showPhoto) {
    .filter(option => option?.attr_id != null && String(option.attr_value || '').trim())
  })).filter(group => group.title && group.values.length);
  const container = root.querySelector('.detail-options');
- const price = root.querySelector('.detail-price');
+ const variantQuote = document.createElement('p');
+ variantQuote.setAttribute('aria-live','polite');
  const skus = Object.values(specifications?.skus || {}).filter(sku => sku?.attr_ids);
  const chosen = new Map();
  const priceFor = ids => skus.find(sku => {
@@ -269,16 +270,17 @@ function drawOptions(specifications, basePrice, showPhoto) {
     }
     if (image) showPhoto(image);
     const amount = chosen.size === groups.length ? priceFor([...chosen.values()]) : null;
-    const next = amount != null && Number(amount) > 0 ? amount : basePrice;
-    price.dataset.cnyPrice = next;
-    price.textContent = window.joyCurrency?.format(next) || usd(next);
+    variantQuote.textContent = amount != null && Number(amount) > 0
+     ? 'Selected seller option: ' + (window.joyCurrency?.format(amount) || usd(amount))
+     : '';
    });
    tiles.append(tile);
   }
   container.append(field);
  }
+ if (groups.length) container.append(variantQuote);
 }
-function draw(){if(kind==='detail'){const p=data.find(x=>String(x.id)===(root.dataset.catalogItem||params.get('id')));if(p)details(p);else root.innerHTML='<p>Product not found in this catalogue snapshot.</p>';return}const q=(root.querySelector('input')?.value||'').trim().toLowerCase(),sort=root.querySelector('select')?.value;let arr=data.filter(p=>p.id!=='6250'&&/^\d+$/.test(String(p.weidianId||''))&&findClass(p,kind)&&(!q||normalizeSearch(`${p.name} ${p.id} ${p.weidianId} ${p.category}`).includes(normalizeSearch(q))));if(sort==='price-low')arr.sort((a,b)=>Number(a.price)-Number(b.price));else if(sort==='price-high')arr.sort((a,b)=>Number(b.price)-Number(a.price));else arr.sort((a,b)=>Number(b.id)-Number(a.id));let total=Math.max(1,Math.ceil(arr.length/n));page=Math.min(page,total);let out=arr.slice((page-1)*n,page*n);root.querySelector('[data-status]').textContent=`${arr.length.toLocaleString()} products · page ${page} of ${total}`;root.querySelector('[data-grid]').innerHTML=out.map(p=>`<article class="catalog-card"><a href="/product/?id=${encodeURIComponent(p.id)}"><div class="catalog-image"><img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}"></div><div class="product-info"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><div class="product-bottom"><span data-cny-price="${esc(p.price)}">${usd(p.price)}</span><b>View details ↗</b></div></div></a></article>`).join('')||'<p>No matching products in this snapshot.</p>';root.querySelector('[data-prev]').disabled=page===1;root.querySelector('[data-next]').disabled=page>=total}
+function draw(){if(kind==='detail'){const p=data.find(x=>String(x.id)===(root.dataset.catalogItem||params.get('id')));if(p)details(p);else root.innerHTML='<p>Product not found in this catalogue snapshot.</p>';return}const q=(root.querySelector('input')?.value||'').trim().toLowerCase(),sort=root.querySelector('select')?.value;let arr=data.filter(p=>p.id!=='6250'&&/^\d+$/.test(String(p.weidianId||''))&&findClass(p,kind)&&(!q||normalizeSearch(`${p.name} ${p.id} ${p.weidianId} ${p.category}`).includes(normalizeSearch(q))));if(sort==='price-low')arr.sort((a,b)=>Number(a.price)-Number(b.price));else if(sort==='price-high')arr.sort((a,b)=>Number(b.price)-Number(a.price));else arr.sort((a,b)=>Number(b.id)-Number(a.id));let total=Math.max(1,Math.ceil(arr.length/n));page=Math.min(page,total);let out=arr.slice((page-1)*n,page*n);root.querySelector('[data-status]').textContent=`${arr.length.toLocaleString()} products · page ${page} of ${total}`;root.querySelector('[data-grid]').innerHTML=out.map(p=>`<article class="catalog-card"><a href="/product/?id=${encodeURIComponent(p.id)}"><div class="catalog-image"><img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}"></div><div class="product-info"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><div class="product-bottom"><span data-cny-price="${esc(p.price)}" data-main-catalog-path="${esc(p.sourcePath)}" data-main-catalog-id="${esc(p.weidianId)}">${usd(p.price)}</span><b>View details ↗</b></div></div></a></article>`).join('')||'<p>No matching products in this snapshot.</p>';root.querySelector('[data-prev]').disabled=page===1;root.querySelector('[data-next]').disabled=page>=total}
 if(kind!=='detail'){root.innerHTML=`<div class="catalog-notice">FindSpreadsheet snapshot: 19 Oct 2026. Listings shown have a Weidian ID and open on Joyagoo. Displayed prices are estimates. Confirm the current price and availability on Joyagoo.</div><div class="catalog-controls"><label>Search <input type="search" placeholder="Try sneakers, hoodie, or a Weidian item ID…"></label><label>Sort <select><option value="latest">Latest ID</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div><p data-status>Loading products…</p><div class="catalog-grid" data-grid></div><div class="catalog-pages"><button data-prev>← Previous</button><button data-next>Next →</button></div>`;root.querySelector('input').value=params.get('q')||'';root.querySelector('input').addEventListener('input',()=>{page=1;draw()});root.querySelector('select').addEventListener('change',()=>{page=1;draw()});root.querySelector('[data-prev]').onclick=()=>{page--;draw();root.scrollIntoView()};root.querySelector('[data-next]').onclick=()=>{page++;draw();root.scrollIntoView()}}
 fetch('/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d.products;draw()}).catch(()=>root.innerHTML='<p>Unable to load the catalogue. Please try again.</p>');
 })();

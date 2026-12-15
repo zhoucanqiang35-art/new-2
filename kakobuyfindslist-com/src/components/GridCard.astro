@@ -15,7 +15,7 @@ const item = product?.weidianId;
   <div class="browse-card-info">
     <span class="product-tag">{product && categoryLabel(product.category)}</span>
     <h3><a data-product-name={item} href={item && detailsUrl(item)}>{product?.name}</a></h3>
-    <p class="product-price">{product && priceLabel(product.price)}</p>
+    <p class="product-price" data-main-catalog-path={product?.sourcePath} data-main-catalog-id={product?.weidianId}>{product && priceLabel(product.price)}</p>
     <div class="browse-card-actions">
       <a class="button grid-details" href={item && detailsUrl(item)}>View details</a>
       <a class="button grid-buy" href={product && defaultCatalogAgent.url(product)} target="_blank" rel="sponsored noopener"><span>View on Kakobuy</span><Icon name="arrow" size={14} /></a>

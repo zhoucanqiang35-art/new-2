@@ -101,7 +101,9 @@ export function setupBrowseGrid(template: HTMLTemplateElement, refresh: (resetPa
     title.dataset.productName = product.weidianId;
     const imageLink = element.querySelector<HTMLAnchorElement>(".browse-image-link")!;
     imageLink.setAttribute("aria-label", "View details");
-    element.querySelector(".product-price")!.textContent = localizedPrice(product.price);
+    const amount = element.querySelector<HTMLElement>(".product-price")!;
+    amount.textContent = localizedPrice(product.price);
+    Object.assign(amount.dataset,{mainCatalogPath:product.sourcePath,mainCatalogId:product.weidianId});
     const buy = element.querySelector<HTMLAnchorElement>(".grid-buy")!;
     buy.href = agent.url(product);
     buy.querySelector("span")!.textContent = "View on " + agent.label;

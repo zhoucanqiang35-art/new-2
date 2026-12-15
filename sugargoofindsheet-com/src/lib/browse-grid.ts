@@ -109,7 +109,7 @@ export function setupBrowseGrid(template: HTMLTemplateElement, refresh: (resetPa
     imageLink.setAttribute("aria-label", "View details");
     const price = element.querySelector<HTMLElement>(".product-price")!;
     price.textContent = localizedPrice(product.price);
-    price.dataset.priceCny = product.price;
+    Object.assign(price.dataset,{priceCny:product.price,mainCatalogId:product.weidianId,mainCatalogPath:product.sourcePath});
     const buy = element.querySelector<HTMLAnchorElement>(".grid-buy")!;
     buy.href = agent.url(product);
     buy.querySelector("span")!.textContent = "View on " + agent.label;

@@ -1,3 +1,4 @@
+import { mainReferencePrice } from './main-catalog-price-client.js';
 import {normalizeOptions, safeImage} from './source-options.js';
 import {findSpreadsheetProductUrl, oopbuyProductUrl, weidianItemUrl} from './oopbuy-links.js';
 
@@ -189,8 +190,8 @@ import {findSpreadsheetProductUrl, oopbuyProductUrl, weidianItemUrl} from './oop
  function updatePrice() {
    const price = root.querySelector('.product-price-usd');
    if (!price || !item) return;
-   const value = Number(item.priceUsd);
-   price.textContent = item.priceUsd != null && item.priceUsd !== '' && Number.isFinite(value)
+   const value = Number(item.price) / 7.26;
+   price.textContent = Number.isFinite(value) && value > 0
      ? (window.oopFormatPrice?.(value) || '≈ $' + value.toFixed(2) + ' USD')
      : '—';
  }
@@ -256,6 +257,13 @@ import {findSpreadsheetProductUrl, oopbuyProductUrl, weidianItemUrl} from './oop
    const id = String(item.weidianId);
    const sellerUrl = weidianItemUrl(id);
    const sourceUrl = findSpreadsheetProductUrl(item.sourcePath);
+   const renderedItem = item;
+   void mainReferencePrice(item.weidianId, sourceUrl).then(yuan => {
+     if (yuan !== null && item === renderedItem && Number(item.price) !== yuan) {
+       item.price = yuan;
+       updatePrice();
+     }
+   });
    if (sourceUrl) {
      const source = make('a', 'product-secondary', 'FindSpreadsheet ↗');
      source.href = sourceUrl;

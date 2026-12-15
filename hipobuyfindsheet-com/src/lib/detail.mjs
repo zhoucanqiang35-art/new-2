@@ -1,3 +1,4 @@
+import {refreshReferencePrice} from '../../../editorial/main-catalog-price-client.mjs';
 import { sourceOrigin, productUrl } from './catalog.mjs';
 import { currentShopping, agentUrl, ratesDate, formatPrice } from './shopping-data.mjs';
 import { readJson, parseId, element, external, localize, ui, qcLookup, renderQc, imageLink, favoriteButton, referencePrice } from './browser-data.mjs';
@@ -112,11 +113,9 @@ function showDetails(product, savedPhotos, agents) {
   const price = product.price ? element('p', {className: 'detail-price'}, [
     referencePrice('span', product.price, 'detail-value'), ui('small', 'referenceRate', {}, ratesDate),
   ]) : ui('p', 'missingPrice');
-  const {agent} = currentShopping();
+  const agent = agents.find(candidate => candidate.id === 'hipobuy');
   const primary = external('', agentUrl(agent, product.weidianId, product.sourcePath), 'button button-orange detail-buy');
   primary.rel = 'nofollow noopener noreferrer';
-  primary.dataset.agentItem = product.weidianId;
-  primary.dataset.sourcePath = product.sourcePath;
   primary.append(ui('span', 'buy'));
   const facts = element('p', {className: 'detail-item-id'}, [
     ui('span', 'itemId'), element('span', {textContent: product.weidianId}),
@@ -180,14 +179,12 @@ function showDetails(product, savedPhotos, agents) {
     references.replaceChildren(ui('p', 'qcError'));
     showFallbackPhotos();
   });
+  void refreshReferencePrice(price?.querySelector('[data-price-amount]'), product.weidianId, product.sourcePath, (amount, yuan) => {
+    amount.dataset.priceAmount = String(yuan);
+    amount.textContent = formatPrice(yuan, currentShopping().currency, document.documentElement.lang);
+  });
   readJson(new URL('/api/Goods/getSkuData?weidian_id=' + product.weidianId, sourceOrigin).href).then((live) => {
     if (String(live?.weidian_id) !== product.weidianId) return;
-    const yuan = typeof live.price === 'number' || typeof live.price === 'string' ? Number(live.price) : NaN;
-    const amount = price?.querySelector('[data-price-amount]');
-    if (amount?.isConnected && Number.isFinite(yuan) && yuan > 0) {
-      amount.dataset.priceAmount = String(yuan);
-      amount.textContent = formatPrice(yuan, currentShopping().currency, document.documentElement.lang);
-    }
     const livePhotos = Array.isArray(live.images) ? live.images : [];
     photos.addPhotos([...livePhotos, ...savedPhotos]);
     if (galleryFallback.isConnected) updateFallbackPhotos();

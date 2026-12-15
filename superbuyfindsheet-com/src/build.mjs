@@ -29,7 +29,7 @@ const sitemapUrls = [];
 const read = path => JSON.parse(readFileSync(join(output, path), 'utf8'));
 const records = read('data/catalog.json');
 const rateTable = read('data/rates.json');
-const usd = rateTable.rates.USD;
+const usd = 1 / 7.26;
 const agents = [{id:'findspreadsheet',name:'FindSpreadsheet',logo:'/agent-icons/findspreadsheet.webp'}, ...read('data/agents.json').map(agent => ({ ...agent, logo:'/agent-icons/'+agent.id+'.webp' }))];
 const currencies = Object.keys(rateTable.rates).sort();
 const format = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -131,7 +131,7 @@ function staticCard(p) {
   const photo=local.has(p.id)?'/featured/'+p.id+'.webp':p.image;
   const name=escape(p.name);
   return `<article class="card" data-rendered-product="${p.weidianId}"><div class="card-media"><a href="${detail(p.weidianId)}"><img src="${escape(photo)}" alt="${name}" width="320" height="320" loading="lazy"></a><button class="save" type="button" aria-label="Save product" data-label="Save product" data-save="${p.weidianId}" aria-pressed="false">${icon('heart')}</button></div>
-    <div class="card-info"><p>${t(categories.find(([id])=>id===p.category)?.[1]??'Other finds')}</p><h3><a href="${detail(p.weidianId)}">${name}</a></h3><strong class="price">${Number(p.price)>0?format.format(Number(p.price)*usd):t('Price on listing')}</strong>
+    <div class="card-info"><p>${t(categories.find(([id])=>id===p.category)?.[1]??'Other finds')}</p><h3><a href="${detail(p.weidianId)}">${name}</a></h3><strong class="price" data-main-catalog-path="${escape(p.sourcePath)}" data-main-catalog-id="${escape(p.weidianId)}">${Number(p.price)>0?format.format(Number(p.price)*usd):t('Price on listing')}</strong>
     <div class="card-actions"><a class="btn outline" href="${detail(p.weidianId)}">${t('View details')}</a>${external(purchase(p),'View on Superbuy',true)}</div></div></article>`;
 }
 function catalog({home=false,saved=false,productIndex=false}={}) {

@@ -6,7 +6,7 @@ const {product:p} = Astro.props;
  <div class="product-image"><img loading="lazy" decoding="async" src={p.image} alt={p.name} width="360" height="360"/></div>
  <div class="card-meta"><span data-home-category={p.category}>{categoryNames[p.category]}</span><span>#{p.id}</span></div>
  <h3 data-product-title={p.id}>{p.name}</h3>
- <div class="card-price"><span class="money" data-cny={p.price} data-usd={(Number(p.price)/7.26).toFixed(6)}>¥{Number(p.price).toFixed(2)} CNY</span></div>
+ <div class="card-price"><span class="money" data-cny={p.price} data-main-catalog-path={p.sourcePath} data-main-catalog-id={p.weidianId} data-usd={(Number(p.price)/7.26).toFixed(6)}>${(Number(p.price)/7.26).toFixed(2)} USD</span></div>
  <small class="price-caption" data-home-i18n="reference_price">Reference · excludes shipping</small>
  <p data-home-i18n="details">View details</p>
 </a>

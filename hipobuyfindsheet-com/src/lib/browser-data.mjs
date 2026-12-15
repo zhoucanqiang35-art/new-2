@@ -80,9 +80,10 @@ export function favoriteButton(product, className = 'favorite-icon') {
   return button;
 }
 
-export function referencePrice(tag, price, className) {
+export function referencePrice(tag, price, className, product) {
   const node = element(tag, {className, textContent: '¥' + price});
   node.dataset.priceAmount = price;
+  if (product) Object.assign(node.dataset, {mainCatalogPath:product.sourcePath, mainCatalogId:product.weidianId});
   return node;
 }
 
@@ -95,7 +96,7 @@ export function card(product, matchPhoto) {
     element('div', {className: 'product-info'}, [
       ui('span', 'category.' + product.category, {className: 'product-category'}),
       element('a', {href, className: 'product-name', textContent: product.name}),
-      ...(product.price ? [referencePrice('strong', product.price, 'product-price')] : []),
+      ...(product.price ? [referencePrice('strong', product.price, 'product-price', product)] : []),
     ]),
   ]);
 }

@@ -1,3 +1,4 @@
+import {mainCatalogPriceResponse} from '../../editorial/main-catalog-price.mjs';
 import lastChecks from './qc-last-checks.js';
 
 const qcOrigin = 'https://findspreadsheet.com';
@@ -80,6 +81,7 @@ async function queryQC(itemId) {
 export default {
  async fetch(request, env) {
   const url = new URL(request.url);
+  if (url.pathname.replace(/\/$/, '') === '/api/reference-price') return mainCatalogPriceResponse(request);
   if (url.pathname === '/api/sku') return querySKU(request, url);
   if (url.pathname !== '/api/qc') return env.ASSETS.fetch(request);
   if (request.method !== 'GET') return json({ status: 'unavailable' }, 405);

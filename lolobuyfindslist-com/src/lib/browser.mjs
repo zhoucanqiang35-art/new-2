@@ -13,17 +13,18 @@ export function element(tag, properties = {}, children = []) {
   return node;
 }
 
-export function referencePrice(amount) {
+export function referencePrice(amount, product) {
   const text = priceFor(amount, shoppingOptions().currency);
   if (!text) return null;
   const price = element('strong', {textContent: text, className: 'reference-price'});
   price.dataset.referencePrice = amount;
+  if (product) Object.assign(price.dataset, {mainCatalogPath:product.sourcePath, mainCatalogId:product.weidianId});
   return price;
 }
 
 export function card(product, matchedPhoto, hasQc = false) {
   const primary = productImage(product);
-  const price = referencePrice(product.price);
+  const price = referencePrice(product.price, product);
   const image = element('img', {src: matchedPhoto || primary, alt: product.name, translate: false, loading: 'lazy', width: 350, height: 280});
   if (matchedPhoto && matchedPhoto !== primary) image.addEventListener('error', () => { image.src = primary; }, {once: true});
   return element('a', {href: productUrl(product.weidianId), className: 'product-card'}, [

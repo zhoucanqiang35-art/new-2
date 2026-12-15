@@ -3,7 +3,9 @@
   "include": [
     "/product",
     "/product/",
-    "/api/sku"
+    "/api/sku",
+    "/api/reference-price",
+    "/api/reference-price/"
   ],
   "exclude": []
 }
