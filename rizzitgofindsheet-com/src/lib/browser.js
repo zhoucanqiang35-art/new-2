@@ -26,7 +26,7 @@ export function makeCard(item) {
   title.dataset.catalogCopy = '';
   title.textContent = item.name;
   const amount = card.querySelector('strong');
-  amount.dataset.priceCny = item.price;
+  Object.assign(amount.dataset, {priceCny:item.price, mainCatalogPath:item.path, mainCatalogId:item.id});
   amount.textContent = price(item.price);
   return card;
 }

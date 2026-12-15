@@ -8,7 +8,7 @@ const { item, eager = false } = Astro.props;
     <div class="card-text">
       <small>{categoryNames[item.category] || 'Finds'}</small>
       <h3 data-catalog-copy>{item.name}</h3>
-      <strong data-price-cny={item.price}>{price(item.price)}</strong>
+      <strong data-price-cny={item.price} data-main-catalog-path={item.path} data-main-catalog-id={item.id}>{price(item.price)}</strong>
     </div>
   </a>
 </article>

@@ -1,3 +1,5 @@
+import { mainCatalogPriceResponse } from './main-catalog-price.mjs';
+
 const source = 'https://findspreadsheet.com';
 const idPattern = /^\d{8,15}$/;
 const detailPath = /^\/[a-zA-Z0-9-]+\/[a-zA-Z0-9-]+\.html$/;
@@ -60,6 +62,7 @@ async function previewGallery(request, env, path) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.replace(/\/$/, '') === '/api/reference-price') return mainCatalogPriceResponse(request);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     if (request.method !== 'GET') return Response.json({ error: 'Use GET' }, { status: 405, headers: { Allow: 'GET' } });
     try {

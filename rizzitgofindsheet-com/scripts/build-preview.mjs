@@ -12,6 +12,7 @@ mkdirSync('dist/client');
 mkdirSync('dist/server');
 for (const name of outputs) {
   if (name === '_worker.js') renameSync('dist/' + name, 'dist/server/index.js');
+  else if (name === 'main-catalog-price.mjs') renameSync('dist/' + name, 'dist/server/' + name);
   else if (name === '_routes.json') rmSync('dist/' + name);
   else renameSync('dist/' + name, 'dist/client/' + name);
 }
