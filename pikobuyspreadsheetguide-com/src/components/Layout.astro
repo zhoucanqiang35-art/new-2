@@ -1,0 +1,48 @@
+---
+import '../styles/site.css';
+import {currencies, register, rateDate} from '../lib/site.mjs';
+import {bingVerification,indexable,measurementId,sitemapPaths} from '../lib/deployment.mjs';
+import {languages} from '../lib/languages.mjs';
+const {title='PikoBuy Spreadsheet Guide | Finds, QC Photos & Image Search', description='Browse PikoBuy finds sourced from FindSpreadsheet. Compare product prices, search by image and look up warehouse QC before ordering.', path='/'} = Astro.props;
+const links = [['/qc/','QC Finder'],['/spreadsheet/','Spreadsheet'],['/image-search/','Image Search'],['/how-to-buy/','Buying Guide'],['/faq/','FAQ'],['/seo-articles/','SEO Articles']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{indexable && measurementId && <>
+<script is:inline async src={'https://www.googletagmanager.com/gtag/js?id='+measurementId}></script>
+<script define:vars={{measurementId}}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', measurementId);
+</script>
+</>}
+<title>{title}</title><meta name="description" content={description}>
+<meta name="robots" content={!indexable ? 'noindex,nofollow' : sitemapPaths.includes(path) ? 'index,follow' : 'noindex,follow'}>
+{indexable && path==='/' && bingVerification && <meta name="msvalidate.01" content={bingVerification}>}
+<link rel="canonical" href={new URL(path,Astro.site)}><link rel="icon" href="/assets/pikobuy-icon.png" type="image/png">
+</head>
+<body>
+<header class="site-header">
+<div class="shell header-layout">
+<a class="brand" href="/" aria-label="PikoBuy Spreadsheet Guide home"><img src="/assets/pikobuy-logo.png" alt="PikoBuy" translate="no" width="110" height="32"><span data-t>Spreadsheet Guide</span></a>
+<nav aria-label="Main navigation">{links.map(([href,label])=><a href={href} aria-current={(href===path || href==='/seo-articles/' && path.startsWith(href))?'page':undefined} data-t>{label}</a>)}</nav>
+<div class="controls">
+<details class="picker"><summary aria-label="Website language"><span class="control-icon" aria-hidden="true">◎</span><span id="locale-label" translate="no">EN</span></summary><div class="picker-pop"><b data-t>Website language</b><div class="tile-grid">{languages.map(([code,label])=><button type="button" data-locale={code} lang={code} aria-pressed={code==='en'}>{label}</button>)}</div></div></details>
+<details class="picker"><summary aria-label="Currency"><span id="currency-label" translate="no">USD</span></summary><div class="picker-pop"><b data-t>Currency</b><div class="tile-grid">{currencies.map(code=><button type="button" data-currency={code} aria-pressed={code==='USD'}>{code}</button>)}</div><small><span data-t>Reference rates</span> · <time datetime={rateDate}>{rateDate}</time></small></div></details>
+<a href={register} class="button button-primary join" target="_blank" rel="sponsored noopener" data-t>Join PikoBuy</a>
+</div>
+</div>
+</header>
+<main><slot /></main>
+<footer><div class="shell footer-layout"><div><b data-t>PikoBuy Spreadsheet Guide</b><p data-t>Independent recommendation site powered by FindSpreadsheet.</p></div><div class="footer-links"><a href="https://findspreadsheet.com/" target="_blank" rel="noopener">FindSpreadsheet</a><a href="https://www.pikobuy.com/guide" target="_blank" rel="noopener" data-t>Official PikoBuy guide</a></div></div><div class="shell disclosure" data-t>Some outbound links may be referral links.</div></footer>
+<script>
+import {initializePreferences} from '../lib/preferences.mjs';
+import {initializeShortlist} from '../lib/shortlist.mjs';
+initializePreferences();
+initializeShortlist();
+</script>
+</body>
+</html>

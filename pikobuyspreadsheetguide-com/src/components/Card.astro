@@ -1,0 +1,12 @@
+---
+import {buyUrl, category, detail, formatPrice, imageUrl, legacyShortlistKey} from '../lib/site.mjs';
+const {item} = Astro.props;
+---
+<article class="product-card">
+  <a class="product-link" href={detail(item)}>
+    <img src={imageUrl(item.thumb || item.image)} alt="" width="240" height="240" loading="lazy">
+    <div class="product-info"><strong data-t data-product={item.path} data-product-category={category(item.category)}>{item.title}</strong><span class="price" data-cny-price={item.price}>{formatPrice(item.price)}</span></div>
+  </a>
+  <button type="button" class="save-item" data-save-item={item.path} data-legacy-save-item={legacyShortlistKey(item)} aria-pressed="false" aria-label="Save product">♡</button>
+  <a class="card-buy" href={buyUrl(item)} target="_blank" rel="sponsored noopener" data-t>Buy on PikoBuy</a>
+</article>

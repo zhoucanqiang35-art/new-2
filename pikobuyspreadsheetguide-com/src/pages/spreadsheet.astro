@@ -1,0 +1,78 @@
+---
+import Layout from '../components/Layout.astro';
+import Search from '../components/Search.astro';
+import {categories} from '../lib/site.mjs';
+import {brands,budgets,collections} from '../lib/discovery.mjs';
+---
+<Layout path="/spreadsheet/" title="PikoBuy Finds & Product Links | PikoBuy Spreadsheet">
+<div class="shell page">
+<h1 data-t>Spreadsheet</h1><p data-t>Search PikoBuy finds by product name, Weidian link or item ID.</p>
+<Search />
+<div class="catalog-toolbar">
+<label><span data-t>Categories</span><select id="category"><option value="" data-t>All categories</option>{categories.map(([slug,name])=><option value={slug} data-t>{name}</option>)}</select></label>
+<label><span data-t>Collections</span><select id="collection"><option value="" data-t>All collections</option>{collections.map(([slug,name])=><option value={slug} data-t>{name}</option>)}</select></label>
+<label><span data-t>Brands</span><select id="brand"><option value="" data-t>All brands</option>{[...brands].sort((a,b)=>a[1].localeCompare(b[1])).map(([slug,name])=><option value={slug} translate="no">{name}</option>)}</select></label>
+<label><span data-t>Budget</span><select id="budget"><option value="" data-t>Any price</option>{budgets.map(limit=><option value={limit}>Under USD {limit}</option>)}</select></label>
+<label><span data-t>Sort by</span><select id="sort"><option value="catalog" data-t>Catalog order</option><option value="newest" data-t>Newest</option><option value="popular" data-t>Most viewed</option><option value="low" data-t>Price low to high</option><option value="high" data-t>Price high to low</option></select></label>
+</div>
+<p id="catalog-status" role="status">Loading the FindSpreadsheet catalog…</p><div class="products" id="catalog-results"></div>
+<div class="pagination"><button class="button" id="previous" disabled data-t>Previous</button><span id="page-number"></span><button class="button" id="next" disabled data-t>Next</button></div>
+</div>
+<script>
+import {updateCopy} from '../lib/preferences.mjs';
+import {loadCatalog,renderCards} from '../lib/catalog-client.mjs';
+import {catalogSearchTerm,rankCatalogItems} from '../lib/catalog-search.mjs';
+import {inBrand,inBudget,inCollection} from '../lib/discovery.mjs';
+const params = new URLSearchParams(location.search);
+const query = params.get('q') ?? '';
+const searchBox=document.querySelector<HTMLInputElement>('.page .search input')!;
+searchBox.value = query;
+const category = document.querySelector<HTMLSelectElement>('#category')!;
+const sort = document.querySelector<HTMLSelectElement>('#sort')!;
+const collection = document.querySelector<HTMLSelectElement>('#collection')!;
+const brand = document.querySelector<HTMLSelectElement>('#brand')!;
+const budget = document.querySelector<HTMLSelectElement>('#budget')!;
+const filters = [category,collection,brand,budget,sort];
+for(const filter of filters) filter.value = params.get(filter.id) ?? '';
+if(!sort.value) sort.value='catalog';
+searchBox.form?.addEventListener('formdata',event=>{
+ for(const field of filters) if(field.value && field.value!=='catalog') event.formData.set(field.id,field.value);
+});
+const status = document.querySelector('#catalog-status')!;
+const results = document.querySelector('#catalog-results')!;
+const previous = document.querySelector<HTMLButtonElement>('#previous')!;
+const next = document.querySelector<HTMLButtonElement>('#next')!;
+const pageNumber = document.querySelector('#page-number')!;
+const pageSize = 77;
+const requestedPage = Number(params.get('page'));
+let page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+loadCatalog().then(({items})=>{
+ const matches = query ? rankCatalogItems(items,catalogSearchTerm(query)) : items;
+ function render() {
+   const filtered = matches.filter(item=>
+     (!category.value || item.category===category.value) &&
+     (!collection.value || inCollection(item,collection.value)) &&
+     (!brand.value || inBrand(item,brand.value)) &&
+     (!budget.value || inBudget(item,Number(budget.value)))
+   );
+   const comparators = {newest:(a,b)=>b.date-a.date,popular:(a,b)=>b.views-a.views,low:(a,b)=>(a.price??Infinity)-(b.price??Infinity),high:(a,b)=>(b.price??-Infinity)-(a.price??-Infinity)};
+   if (comparators[sort.value]) filtered.sort(comparators[sort.value]);
+   const total = Math.max(1,Math.ceil(filtered.length/pageSize));
+   page = Math.min(page,total);
+   renderCards(results,filtered.slice((page-1)*pageSize,page*pageSize));
+   updateCopy(status,filtered.length ? new Intl.NumberFormat('en-US').format(filtered.length)+(filtered.length===1?' product':' products')+' from FindSpreadsheet' : 'No matches. Try a different name, link or category.');
+   pageNumber.textContent = page+' / '+total;
+   previous.disabled=page===1;
+   next.disabled=page===total;
+   for(const [key,value] of [...filters.map(field=>[field.id,field.value==='catalog'?'':field.value]),['page',page===1?'':String(page)]]) {
+     if(value) params.set(key,value); else params.delete(key);
+   }
+   history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
+ }
+ for(const field of filters) field.addEventListener('change',()=>{page=1;render();});
+ previous.addEventListener('click',()=>{page--;render();results.scrollIntoView({block:'start'});});
+ next.addEventListener('click',()=>{page++;render();results.scrollIntoView({block:'start'});});
+ render();
+}).catch(()=>{updateCopy(status,'The catalog could not load. Reload the page to try again.');});
+</script>
+</Layout>

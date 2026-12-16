@@ -1,0 +1,36 @@
+---
+import Layout from '../components/Layout.astro';
+---
+<Layout path="/link-converter/" title="PikoBuy Link Converter for Weidian Items">
+  <div class="shell page prose">
+    <h1 data-t>PikoBuy link converter</h1>
+    <p data-t>Turn a Weidian product link or item number into a PikoBuy purchase link.</p>
+    <form class="search" id="converter">
+      <input id="converter-item" type="search" required maxlength="350" aria-label="Weidian link or item ID" placeholder="Weidian link or item ID">
+      <button class="button button-primary" data-t>Convert link</button>
+    </form>
+    <p id="converter-status" role="status"></p>
+    <div id="converter-output" class="quick-links" hidden>
+      <a id="converter-buy" href="https://www.pikobuy.com/" target="_blank" rel="sponsored noopener" data-t>Open on PikoBuy</a>
+      <a id="converter-search" href="/spreadsheet/" data-t>Find in spreadsheet</a>
+    </div>
+  </div>
+<script>
+import {updateCopy} from '../lib/preferences.mjs';
+import {itemId} from '../lib/platform.mjs';
+import {buyUrl} from '../lib/site.mjs';
+const form=document.querySelector('#converter');
+const input=document.querySelector<HTMLInputElement>('#converter-item')!;
+const status=document.querySelector('#converter-status');
+const output=document.querySelector<HTMLElement>('#converter-output')!;
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const id=itemId(input.value);
+ output.hidden=!id;
+ updateCopy(status,id?'Weidian item '+id:'Enter a valid Weidian product link or numeric item ID.');
+ if(!id) return;
+ document.querySelector<HTMLAnchorElement>('#converter-buy')!.href=buyUrl({id});
+ document.querySelector<HTMLAnchorElement>('#converter-search')!.href='/spreadsheet/?q='+encodeURIComponent(id);
+});
+</script>
+</Layout>

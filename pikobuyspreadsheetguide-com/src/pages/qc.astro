@@ -1,0 +1,23 @@
+---
+import Layout from '../components/Layout.astro';
+import QcLookup from '../components/QcLookup.astro';
+---
+<Layout path="/qc/" title="PikoBuy QC Finder | Warehouse Inspection Photos" description="Look up available FindSpreadsheet warehouse inspection photos using a Weidian item ID or a supported PikoBuy product link.">
+  <div class="shell page qc-page">
+    <nav class="page-trail" aria-label="Breadcrumb"><a href="/" data-t>PikoBuy Spreadsheet</a><span aria-hidden="true">/</span><span data-t>QC Finder</span></nav>
+    <h1 data-t>PikoBuy QC Finder</h1>
+    <p class="page-summary" data-t>Look up warehouse inspection photos with a Weidian item ID or a supported PikoBuy product link.</p>
+    <section class="qc-standalone-panel" aria-label="Warehouse photo lookup">
+      <QcLookup standalone />
+    </section>
+    <section class="section">
+      <div class="section-head"><h2 data-t>How to check QC photos</h2></div>
+      <ol class="qc-instructions">
+        <li><strong data-t>Find the source item ID</strong><p data-t>Check the numbered Weidian listing or copy the product link.</p></li>
+        <li><strong data-t>Run the photo lookup</strong><p data-t>Enter the ID or link to see available photos from FindSpreadsheet.</p></li>
+        <li><strong data-t>Compare the details</strong><p data-t>Check the variant and condition. For an order you place, review its own warehouse photos before shipping.</p></li>
+      </ol>
+      <div class="quick-links"><a href="/seo-articles/#pikobuy-qc-photos" data-t>Warehouse photo guide</a><a href="/spreadsheet/" data-t>Browse all products</a></div>
+    </section>
+  </div>
+</Layout>

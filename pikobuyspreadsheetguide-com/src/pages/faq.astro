@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro';
+import {faqGroups} from '../data/faq.mjs';
+---
+<Layout path="/faq/" title="PikoBuy Spreadsheet FAQ | Weidian Links, QC Finder, Shipping Calculator & Returns" description="Read all PikoBuy FAQ answers on one page, including Weidian lookup, image search, QC photos, warehouse orders, shipping estimates, tracking and returns.">
+<div class="shell page article-index editorial-page">
+  <h1 data-t>Pikobuy FAQ</h1>
+  <p data-t>Find answers about the PikoBuy spreadsheet, ordering, warehouse photos, international shipping and returns.</p>
+  <nav class="quick-links faq-jump" aria-label="FAQ topics">{faqGroups.map(({id,title})=><a href={'#'+id} data-t>{title}</a>)}</nav>
+  {faqGroups.map(({id,title,entries})=><section class="faq-group" id={id} aria-labelledby={id+'-title'}>
+    <h2 id={id+'-title'} data-t>{title}</h2>
+    {entries.map(([question,answer,href,label])=><article class="faq open-faq">
+      <h3 data-t>{question}</h3>
+      <p data-t>{answer}</p>
+      <p><a href={href} data-t>{label}</a></p>
+    </article>)}
+  </section>)}
+</div>
+</Layout>

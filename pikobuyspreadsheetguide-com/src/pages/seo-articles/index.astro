@@ -1,0 +1,21 @@
+---
+import Layout from '../../components/Layout.astro';
+import {articles} from '../../lib/articles.mjs';
+---
+<Layout path="/seo-articles/" title="PikoBuy Spreadsheet Guides | Weidian, Image Search, QC, Shipping & Returns" description="Read every PikoBuy guide on one page. Find Weidian products, use image search and QC Finder, compare shipping estimates, check sizing and understand returns.">
+<div class="shell page article-index editorial-page">
+  <h1 data-t>SEO Articles</h1>
+  <p data-t>PikoBuy guides for finding products, checking orders and planning international shipping.</p>
+  <nav class="editorial-toc" aria-labelledby="article-topics">
+    <h2 id="article-topics" data-t>Guide topics</h2>
+    <ul>
+      {articles.map(({slug,frontmatter})=><li><a href={'#'+slug} data-t>{frontmatter.title}</a></li>)}
+    </ul>
+  </nav>
+  {articles.map(({Content,slug,frontmatter})=><article id={slug} class="article-body long-guide" aria-labelledby={slug+'-title'}>
+    <h2 id={slug+'-title'} data-t>{frontmatter.title}</h2>
+    <p class="article-intro" data-t>{frontmatter.description}</p>
+    <Content />
+  </article>)}
+</div>
+</Layout>

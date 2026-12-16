@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+/public/assets/
+/public/data/
+/src/data/catalog.json
+/src/data/image-index/

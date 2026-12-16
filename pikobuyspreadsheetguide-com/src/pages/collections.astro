@@ -1,0 +1,13 @@
+---
+import Layout from '../components/Layout.astro';
+import DiscoveryLinks from '../components/DiscoveryLinks.astro';
+import {budgetGroups,collectionGroups} from '../lib/discovery-build.mjs';
+---
+<Layout path="/collections/" title="PikoBuy Spreadsheet Collections and Price Ranges">
+  <div class="shell page">
+    <h1 data-t>Collections</h1>
+    <p data-t>Browse product types and price ranges using FindSpreadsheet reference prices.</p>
+    <section class="section"><div class="section-head"><h2 data-t>Product types</h2></div><DiscoveryLinks groups={collectionGroups} /></section>
+    <section class="section"><div class="section-head"><h2 data-t>Price ranges</h2></div><DiscoveryLinks groups={budgetGroups} /></section>
+  </div>
+</Layout>

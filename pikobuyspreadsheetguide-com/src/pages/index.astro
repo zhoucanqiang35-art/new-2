@@ -1,0 +1,103 @@
+---
+import Layout from '../components/Layout.astro';
+import Card from '../components/Card.astro';
+import Search from '../components/Search.astro';
+import DiscoveryLinks from '../components/DiscoveryLinks.astro';
+import {catalogItems} from '../lib/catalog-build.mjs';
+import {brandGroups,budgetGroups,categoryGroups,collectionGroups} from '../lib/discovery-build.mjs';
+import {featuredPaths,register} from '../lib/site.mjs';
+const byPath = new Map(catalogItems.map(item=>[item.path,item]));
+const featured = featuredPaths.map(path=>byPath.get(path)).filter(Boolean);
+const homeCategories = [...categoryGroups,{label:'Browse all products',count:catalogItems.length,params:{}}];
+---
+<Layout>
+  <section class="finder-hero" aria-labelledby="home-title">
+    <div class="shell finder-layout">
+      <div>
+        <h1 id="home-title"><bdi translate="no">PikoBuy</bdi> <span data-t>Spreadsheet</span></h1>
+        <p data-t>Search by product name, item ID or Weidian link.</p>
+        <Search hero />
+        <div class="quick-links">
+          <a href="/spreadsheet/" data-t>Browse all products</a>
+          <a href="/image-search/" data-t>Image Search</a>
+          <a href="/qc/" data-t>QC Finder</a>
+        </div>
+      </div>
+      <dl class="finder-totals">
+        <div><dt data-t>Products with item IDs</dt><dd data-catalog-count={catalogItems.length}>{catalogItems.length.toLocaleString('en-US')}</dd></div>
+        <div><dt data-t>Categories</dt><dd data-catalog-count={categoryGroups.length}>{categoryGroups.length}</dd></div>
+        <div><dt data-t>Brand filters</dt><dd data-catalog-count={brandGroups.length}>{brandGroups.length}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="shell discovery-home">
+    <section class="section featured-section">
+      <div class="section-head"><h2 id="home-featured-title" data-t>Featured finds</h2><a href="/spreadsheet/" data-t>Explore the spreadsheet</a></div>
+      <div class="products" role="region" tabindex="0" aria-labelledby="home-featured-title">{featured.map(item=><Card item={item} />)}</div>
+    </section>
+
+    <section class="section home-guide-grid" aria-labelledby="first-haul-title">
+      <article class="home-guide-card home-guide-feature" aria-labelledby="first-haul-title">
+        <img src="/assets/guide/home-first-order.webp" alt="" width="900" height="600" loading="lazy">
+        <div class="home-guide-copy">
+          <h2 id="first-haul-title" data-t>Your first PikoBuy order</h2>
+          <p data-t>Six illustrated steps from finding an item to tracking your parcel.</p>
+          <a class="button" href="/how-to-buy/" data-t>Read the guide</a>
+        </div>
+      </article>
+      <article class="home-guide-card home-guide-buying" aria-labelledby="home-buying-title">
+        <img src="/assets/guide/home-buying-check-lilac.webp" alt="" width="720" height="480" loading="lazy">
+        <div class="home-guide-copy">
+          <h2 id="home-buying-title" data-t>How to buy on Pikobuy</h2>
+          <p data-t>Check the seller’s options, price and warehouse photos before shipping.</p>
+          <div class="quick-links">
+            <a href="/how-to-buy/" data-t>Buying Guide</a>
+            <a href="/seo-articles/#pikobuy-qc-photos" data-t>Warehouse photo guide</a>
+          </div>
+        </div>
+      </article>
+      <article class="home-guide-card home-guide-tools" aria-labelledby="home-tools-title">
+        <img src="/assets/guide/home-shopping-tools-lilac.webp" alt="" width="720" height="480" loading="lazy">
+        <div class="home-guide-copy">
+          <h2 id="home-tools-title" data-t>Shopping tools</h2>
+          <p data-t>Convert links, estimate shipping and check sizes before ordering.</p>
+          <div class="quick-links tools-links">
+            <a href="/link-converter/" data-t>Link converter</a>
+            <a href="https://www.pikobuy.com/shipping-cost" target="_blank" rel="noopener" data-t>Official shipping estimate</a>
+            <a href="/seo-articles/#pikobuy-shoes-and-clothing" data-t>Sizing guide</a>
+            <a href="/faq/" data-t>FAQ</a>
+            <a href="/seo-articles/" data-t>SEO Articles</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="home-directory">
+      <section class="section home-categories" aria-labelledby="browse-categories">
+        <div class="section-head"><h2 id="browse-categories" data-t>Categories</h2></div>
+        <DiscoveryLinks groups={homeCategories} variant="categories" />
+      </section>
+      <div class="discovery-pair">
+        <section class="discovery-panel">
+          <div class="section-head"><h2 data-t>Popular product types</h2><a href="/collections/" data-t>All collections</a></div>
+          <DiscoveryLinks groups={collectionGroups.slice(0,8)} variant="chips" />
+        </section>
+        <section class="discovery-panel">
+          <div class="section-head"><h2 data-t>Price ranges</h2></div>
+          <DiscoveryLinks groups={budgetGroups} variant="chips" />
+        </section>
+      </div>
+      <section class="section home-brands">
+        <div class="section-head"><h2 data-t>Browse by brand</h2><a href="/brands/" data-t>All brands</a></div>
+        <DiscoveryLinks groups={brandGroups.slice(0,14)} />
+        <p class="brand-note" data-t>Brand filters match names in listing titles.</p>
+      </section>
+    </div>
+
+    <section class="join-panel">
+      <div><h2 data-t>Order through PikoBuy</h2><p data-t>Register on PikoBuy to place orders, manage warehouse items and submit parcels.</p></div>
+      <a class="button button-primary" href={register} target="_blank" rel="sponsored noopener" data-t>Join PikoBuy</a>
+    </section>
+  </div>
+</Layout>

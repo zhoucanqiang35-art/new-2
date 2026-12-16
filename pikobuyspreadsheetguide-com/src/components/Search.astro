@@ -1,0 +1,12 @@
+---
+const {query = '', hero = false} = Astro.props;
+---
+<form action="/spreadsheet/" class:list={['search', { 'hero-search': hero }]}>
+ <input type="search" name="q" maxlength="250" value={query} aria-label="Search products" placeholder="Try sneakers or 7872749666">
+ <button class="button button-primary" type="submit" data-t>Search</button>
+</form>
+{hero && <div class="search-examples">
+  <a href="/spreadsheet/?q=sneakers" data-t>Shoes</a>
+  <a href="/spreadsheet/?q=hoodie" data-t>Hoodies</a>
+  <a href="/spreadsheet/?q=7872749666">7872749666</a>
+</div>}

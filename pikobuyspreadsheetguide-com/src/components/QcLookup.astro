@@ -1,0 +1,49 @@
+---
+const {standalone = false} = Astro.props;
+---
+<div class="qc-lookup" data-qc-lookup data-standalone={standalone ? 'true' : 'false'}>
+  <form class="search" action="/qc/" method="get">
+    <input name="item" type="search" maxlength="250" placeholder="Paste a Weidian or PikoBuy product link, or an item ID" aria-label="Weidian or PikoBuy product link or item ID" required>
+    <button class="button button-primary" type="submit" data-t>Find QC photos</button>
+  </form>
+  <div class="qc-lookup-actions">
+    <button class="button" type="button" data-qc-example="7321418559" data-t>Try an example</button>
+    {!standalone && <a href="/qc/" data-t>Open QC Finder</a>}
+  </div>
+  <p class="qc-lookup-status" data-qc-status role="status"></p>
+  <div class="qc-grid" data-qc-results></div>
+</div>
+<script>
+import {itemId} from '../lib/platform.mjs';
+import {renderQc} from '../lib/qc.mjs';
+
+for (const lookup of document.querySelectorAll<HTMLElement>('[data-qc-lookup]')) {
+  const form = lookup.querySelector('form')!;
+  const input = form.querySelector('input')!;
+  const results = lookup.querySelector('[data-qc-results]')!;
+  const status = lookup.querySelector('[data-qc-status]')!;
+  const example = lookup.querySelector<HTMLButtonElement>('[data-qc-example]')!;
+  const standalone = lookup.dataset.standalone === 'true';
+
+  function run(value: string, updateHistory = false) {
+    if (standalone && updateHistory) {
+      const params = new URLSearchParams({item:value});
+      history.replaceState(null,'','/qc/?'+params);
+    }
+    void renderQc(itemId(value),results,status);
+  }
+
+  if (standalone) {
+    input.value = new URLSearchParams(location.search).get('item') ?? '';
+    if (input.value) run(input.value);
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    run(input.value,true);
+  });
+  example.addEventListener('click',()=>{
+    input.value = example.dataset.qcExample ?? '';
+    run(input.value,true);
+  });
+}
+</script>

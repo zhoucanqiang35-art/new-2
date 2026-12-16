@@ -1,0 +1,8 @@
+---
+import {articles} from '../../lib/articles.mjs';
+
+export function getStaticPaths() {
+  return articles.map(({slug})=>({params:{slug}}));
+}
+return Astro.redirect('/seo-articles/#'+Astro.params.slug,301);
+---

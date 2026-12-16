@@ -1,0 +1,28 @@
+---
+import Layout from '../components/Layout.astro';
+---
+<Layout path="/image-search/" title="PikoBuy Image Search | Find Similar Products">
+<div class="shell page" id="image-tool" data-image-version="pikoguide-coded-preview-3">
+  <h1 data-t>Image Search</h1>
+  <p data-t>Upload a product photo to find visually similar listings in the FindSpreadsheet catalog.</p>
+  <div class="upload-box">
+    <label class="upload-target" for="image-file">
+      <span class="upload-symbol" aria-hidden="true">↑</span>
+      <strong data-t>Drop a product photo here or choose a file</strong>
+      <span data-t>JPG, PNG or WebP · up to 15 MB</span>
+      <span class="button button-primary" data-t>Upload image</span>
+    </label>
+    <input id="image-file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload image">
+  </div>
+  <div class="image-search-feedback">
+    <button class="button" id="image-example" type="button" data-t>Try an example</button>
+    <img id="image-preview" width="110" height="110" alt="Uploaded product preview" hidden>
+    <div><p id="image-status" role="status">Choose a photo to start.</p><small id="image-coverage"></small></div>
+  </div>
+  <div class="products" id="image-results"></div>
+</div>
+<script>
+import {setupImageSearch} from '../lib/image-search.mjs';
+setupImageSearch(document.querySelector('#image-tool'));
+</script>
+</Layout>

@@ -1,0 +1,75 @@
+---
+import Layout from '../components/Layout.astro';
+const sample = '7872749666';
+const steps = [
+  {
+    id:'find', title:'Find a product on the spreadsheet',
+    body:'Open the spreadsheet and search by name, Weidian link or item ID. The example uses item 7872749666. Open the matching result and compare its title, reference price and source ID.',
+    action:'Search the example item', href:'/spreadsheet/?q='+sample,
+    image:'site-search', alt:'Actual homepage search field filled with Weidian item 7872749666',
+    caption:'Our preview. Enter the item ID, then select Search.', x:45, y:61, rotate:0,
+  },
+  {
+    id:'open', title:'Open the exact listing on PikoBuy',
+    body:'Confirm the Weidian ID on the detail page, then select Buy on PikoBuy. On the agent page, compare the title and seller options against your chosen listing. Create or sign in to your PikoBuy account before ordering.',
+    action:'Open the example product', href:'/product/?item=8777',
+    image:'site-detail', alt:'Actual product detail with a reference price, Weidian ID and Buy on PikoBuy button',
+    caption:'Our preview. Use the green purchase button for this item.', x:76, y:44, rotate:90,
+  },
+  {
+    id:'order', title:'Choose the variant and pay for the item',
+    body:'On PikoBuy, select the seller’s size, color or model and set the quantity. Check the variant-specific price and any domestic freight on the order screen before submitting the first payment. Save the selected options for your warehouse check.',
+    action:'Open the official shopping guide', href:'https://www.pikobuy.com/guide',
+    image:'official-step-3', alt:'Official PikoBuy product form displaying variants, quantity and a note field',
+    caption:'PikoBuy official example. Choose a variant first, then confirm quantity.', x:28, y:52, rotate:-90,
+  },
+  {
+    id:'qc-check', title:'Check warehouse photos before shipping',
+    body:'When your order reaches the warehouse, review the photos in your PikoBuy account. Check the label, color, measurements and visible condition. Use our QC Finder to browse available photos from previous orders by source ID. For a mismatch, keep the item out of the parcel and contact the agent through the order.',
+    action:'Try the QC photo example', href:'/qc/?item=7321418559',
+    image:'site-qc', alt:'Actual QC Finder results with warehouse pictures, a size label and product measurements',
+    caption:'Our preview. Example photos for another item, Weidian ID 7321418559.', x:34, y:55, rotate:90,
+  },
+  {
+    id:'ship', title:'Choose a shipping route and submit the parcel',
+    body:'Pick the warehouse items to include and check the destination address. Use the packed weight and dimensions to compare eligible routes. Review the parcel total before paying for international shipping, which is separate from the initial item payment.',
+    action:'Open the official shipping estimate', href:'https://www.pikobuy.com/shipping-cost',
+    image:'official-step-5', alt:'Official PikoBuy shipping example comparing routes and showing actual, volumetric and chargeable weights',
+    caption:'PikoBuy official example. Compare the available routes and billable weight; shown prices are examples.', x:42, y:48, rotate:180,
+  },
+  {
+    id:'track', title:'Track the parcel after dispatch',
+    body:'Open the parcel section in your PikoBuy account and check its status. Once dispatched, open the parcel details for the international carrier and tracking number. It can take time for the carrier to register its first scan.',
+    action:'Read the official delivery steps', href:'https://www.pikobuy.com/guide',
+    image:'official-step-6', alt:'Official PikoBuy parcel interface with dispatch filters and parcel status',
+    caption:'PikoBuy official example. Select Shipped or open the relevant parcel details.', x:59, y:46, rotate:180,
+  },
+];
+---
+<Layout path="/how-to-buy/" title="How to Buy on PikoBuy | 6 Illustrated Steps" description="A six-step PikoBuy shopping guide with actual FindSpreadsheet preview captures and official PikoBuy examples for ordering, warehouse QC, paying shipping and tracking parcels.">
+  <div class="shell page walkthrough">
+    <nav class="page-trail" aria-label="Breadcrumb"><a href="/" data-t>PikoBuy Spreadsheet</a><span aria-hidden="true">/</span><span data-t>Buying Guide</span></nav>
+    <h1 data-t>How to buy on Pikobuy</h1>
+    <p class="page-summary" data-t>Six steps from finding an item to tracking your first parcel.</p>
+    <nav class="quick-links guide-jump" aria-label="Guide steps">{steps.map((step,i)=><a href={'#'+step.id}>{i+1}. <span data-t>{step.title}</span></a>)}</nav>
+    <ol class="walkthrough-steps">
+      {steps.map((step,i)=><li id={step.id}>
+        <div class="walkthrough-copy">
+          <span class="step-number" aria-hidden="true">{i+1}</span>
+          <h2 data-t>{step.title}</h2>
+          <p data-t>{step.body}</p>
+          <a class="button" href={step.href} target={step.href.startsWith('https:')?'_blank':undefined} rel={step.href.startsWith('https:')?'noopener':undefined} data-t>{step.action}</a>
+        </div>
+        <figure>
+          <a class:list={['guide-visual',step.image==='site-search' && 'guide-search-crop']} href={'/assets/guide/'+step.image+'.webp'} target="_blank" rel="noopener">
+            <img src={'/assets/guide/'+step.image+'.webp'} alt={step.alt} loading="lazy">
+            <span class="guide-pointer" aria-hidden="true" style={`--pointer-x:${step.x}%;--pointer-y:${step.y}%;--pointer-angle:${step.rotate}deg`}></span>
+          </a>
+          <figcaption data-t>{step.caption}</figcaption>
+        </figure>
+      </li>)}
+    </ol>
+    <p class="guide-credit" data-t>Steps 3, 5 and 6 show examples from the official PikoBuy shopping guide.</p>
+    <a class="text-link" href="https://www.pikobuy.com/guide" target="_blank" rel="noopener" data-t>Official PikoBuy guide</a>
+  </div>
+</Layout>

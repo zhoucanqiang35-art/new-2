@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "astro": "7.5.1"
+  },
+  "name": "pikobuyspreadsheetguide-com",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "prebuild": "node scripts/unpack-assets.mjs",
+    "predev": "node scripts/unpack-assets.mjs"
+  },
+  "type": "module"
+}

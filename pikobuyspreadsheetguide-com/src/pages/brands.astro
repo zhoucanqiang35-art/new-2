@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro';
+import DiscoveryLinks from '../components/DiscoveryLinks.astro';
+import {brandGroups} from '../lib/discovery-build.mjs';
+---
+<Layout path="/brands/" title="Browse PikoBuy Spreadsheet Finds by Brand">
+  <div class="shell page">
+    <h1 data-t>Browse by brand</h1>
+    <p data-t>Counts are based on brand names found in FindSpreadsheet listing titles.</p>
+    <DiscoveryLinks groups={brandGroups} />
+  </div>
+</Layout>

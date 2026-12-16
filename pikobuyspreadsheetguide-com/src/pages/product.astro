@@ -1,0 +1,192 @@
+---
+import Layout from '../components/Layout.astro';
+import agents from '../lib/agents.json';
+const platforms = agents.filter(agent=>agent.id !== 'pikobuy' && agent.template);
+---
+<Layout path="/product/" title="PikoBuy Product Detail | PikoBuy Spreadsheet">
+<div class="shell page product-page">
+<nav class="page-trail" aria-label="Breadcrumb">
+  <a href="/spreadsheet/" data-t>Spreadsheet</a><span id="product-trail-divider" hidden aria-hidden="true">/</span><a id="product-trail-category" data-t hidden></a>
+</nav>
+<p id="detail-status" role="status" data-t>Loading product…</p>
+<article id="product" hidden>
+  <div class="product-layout">
+    <div class="product-media">
+      <div class="listing-photos">
+        <h1 id="product-title" data-t></h1>
+        <img id="product-image" width="650" height="405" alt="">
+      </div>
+      <div id="product-gallery-controls" hidden>
+        <div class="gallery-controls">
+          <button id="previous-photo" class="button gallery-arrow" type="button" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+          <div id="product-thumbs" class="thumbs"></div>
+          <button id="next-photo" class="button gallery-arrow" type="button" aria-label="Next photo"><span aria-hidden="true">›</span></button>
+        </div>
+        <p id="photo-position" class="photo-position" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="offer">
+      <span id="product-category" class="label"></span>
+      <p id="product-id"></p>
+      <div id="product-price" class="price product-price"></div>
+      <a id="buy" class="button button-primary" target="_blank" rel="sponsored noopener" data-t>Buy on PikoBuy</a>
+      <div class="offer-actions">
+        <details class="picker agent-picker">
+          <summary><span data-t>Other shopping agents</span></summary>
+          <div class="picker-pop"><b data-t>Other shopping agents</b><div class="tile-grid">
+            {platforms.map(agent=><a translate="no" data-agent={agent.id} data-template={agent.template} target="_blank" rel="sponsored noopener"><img src={agent.logo} alt="" width="24" height="24" loading="lazy">{agent.name}</a>)}
+          </div></div>
+        </details>
+        <button id="copy-product-link" type="button" class="button" data-t>Copy product link</button>
+      </div>
+      <input id="copy-link-field" class="copy-link-field" type="url" aria-label="Weidian product link" readonly hidden>
+      <p id="copy-product-status" role="status" data-t></p>
+      <div id="offer-previews" hidden>
+        <h2 data-t>Listing previews</h2>
+        <div id="offer-swatches" class="thumbs offer-swatches"></div>
+      </div>
+      <div class="offer-notes">
+        <p data-t>Reference product price from FindSpreadsheet.</p>
+        <p data-t>Confirm the available color, size, stock and final price on PikoBuy.</p>
+        <div class="source-links">
+          <a id="source" target="_blank" rel="noopener" data-t>View on FindSpreadsheet</a>
+          <a id="seller" target="_blank" rel="noopener" data-t>Open Weidian listing</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section product-photo-section" aria-labelledby="product-photos-heading">
+    <div class="section-head"><h2 id="product-photos-heading" data-t>Product photos</h2></div>
+    <div id="listing-photo-grid" class="qc-grid listing-photo-grid"></div>
+  </section>
+  <section class="section product-photo-section" aria-labelledby="qc-photos-heading">
+    <div class="section-head"><h2 id="qc-photos-heading" data-t>Warehouse QC photos</h2></div>
+    <p id="qc-status" role="status"></p><div class="qc-grid" id="qc-photos"></div>
+  </section>
+</article>
+</div>
+<script>
+import {element,loadCatalog} from '../lib/catalog-client.mjs';
+import {applyPreferences,updateCopy} from '../lib/preferences.mjs';
+import {buyUrl,category,imageUrl,itemKey,origin} from '../lib/site.mjs';
+import {renderQc} from '../lib/qc.mjs';
+
+const get = selector => document.querySelector(selector);
+const query = new URLSearchParams(location.search);
+const requested = query.get('item');
+const requestedSource = query.get('source');
+const status = get('#detail-status');
+
+function setupGallery(item) {
+  const image = get('#product-image');
+  const images = [...new Set([item.image,...(item.gallery ?? [])].filter(Boolean))].map(imageUrl);
+  if (!images.length) images.push(imageUrl(item.thumb));
+  image.alt=item.title;
+  image.dataset.productAlt=item.path;
+  image.addEventListener('error',()=>{
+    const fallback=imageUrl(item.thumb);
+    if (image.getAttribute('src')!==fallback) image.src=fallback;
+  });
+  const groups = [get('#product-thumbs'),get('#offer-swatches')];
+  const buttons = groups.map(group=>images.map((url,index)=>{
+    const button=element('button');
+    button.type='button';
+    button.setAttribute('aria-label','View image '+(index+1));
+    const thumbnail=element('img');
+    thumbnail.src=url;
+    thumbnail.alt='';
+    thumbnail.width=62;
+    thumbnail.height=62;
+    thumbnail.loading='lazy';
+    button.append(thumbnail);
+    button.addEventListener('click',()=>select(index,true));
+    group.append(button);
+    return button;
+  }));
+  let current=0;
+  function select(index, reveal=false) {
+    current=(index+images.length)%images.length;
+    image.src=images[current];
+    for (const group of buttons) group.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
+    get('#photo-position').textContent=(current+1)+' / '+images.length;
+    if (reveal) for (const group of buttons) {
+      const button=group[current];
+      const strip=button.parentElement;
+      const itemRect=button.getBoundingClientRect();
+      const stripRect=strip.getBoundingClientRect();
+      if(itemRect.left<stripRect.left || itemRect.right>stripRect.right) {
+        strip.scrollBy({left:itemRect.left-stripRect.left+(itemRect.width-stripRect.width)/2,behavior:'auto'});
+      }
+    }
+  }
+  get('#previous-photo').addEventListener('click',()=>select(current-1,true));
+  get('#next-photo').addEventListener('click',()=>select(current+1,true));
+  get('#product-gallery-controls').hidden=images.length<2;
+  get('#offer-previews').hidden=images.length<2;
+  const photos=images.map((url,index)=>{
+    const link=element('a');
+    link.href=url;
+    link.target='_blank';
+    link.rel='noopener';
+    const photo=element('img');
+    photo.src=url;
+    photo.alt='View image '+(index+1);
+    photo.loading='lazy';
+    link.append(photo);
+    return link;
+  });
+  get('#listing-photo-grid').replaceChildren(...photos);
+  select(0);
+}
+
+loadCatalog().then(({items})=>{
+  const item = requested
+    ? items.find(record=>itemKey(record)===requested && (requestedSource ? record.path===requestedSource : !record.routeHint))
+    : items.find(record=>record.id==='7872749666');
+  if(!item) {updateCopy(status,'Product unavailable. Open the spreadsheet to find another item.');return;}
+  const title=get('#product-title');
+  title.textContent=item.title;
+  title.dataset.product=item.path;
+  title.dataset.productCategory=category(item.category);
+  const trail=get('#product-trail-category');
+  trail.href='/spreadsheet/?'+new URLSearchParams({category:item.category});
+  trail.textContent=category(item.category);
+  trail.hidden=false;
+  get('#product-trail-divider').hidden=false;
+  get('#product-category').textContent=category(item.category);
+  get('#product-category').dataset.t='';
+  get('#product-price').dataset.cnyPrice=item.price ?? '';
+  get('#source').href=origin+item.path;
+  updateCopy(get('#product-id'),'Weidian ID '+item.id);
+  const seller='https://weidian.com/item.html?'+new URLSearchParams({itemID:item.id});
+  get('#seller').href=seller;
+  get('#buy').href=buyUrl(item);
+  for(const link of document.querySelectorAll('[data-agent]')) {
+    link.href=link.dataset.template.replaceAll('{productId}',encodeURIComponent(item.id));
+    link.addEventListener('click',()=>{link.closest('details').open=false;});
+  }
+  get('#copy-product-link').addEventListener('click',async()=>{
+    const feedback=get('#copy-product-status');
+    const field=get('#copy-link-field');
+    try {
+      await navigator.clipboard.writeText(seller);
+      field.hidden=true;
+      updateCopy(feedback,'Product link copied.');
+    } catch {
+      field.value=seller;
+      field.hidden=false;
+      field.focus();
+      field.select();
+      updateCopy(feedback,'Select and copy the product link.');
+    }
+  });
+  setupGallery(item);
+  get('#product').hidden=false;
+  status.hidden=true;
+  applyPreferences(get('.product-page'));
+  void renderQc(item.id,get('#qc-photos'),get('#qc-status'));
+}).catch(()=>{updateCopy(status,'The product could not load. Reload the page to try again.');});
+</script>
+</Layout>
