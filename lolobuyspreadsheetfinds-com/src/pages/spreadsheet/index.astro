@@ -1,0 +1,4 @@
+---
+import { products } from '../../data/products.js';
+---
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>LoloBuy Spreadsheet Finds</title></head><body><h1>LoloBuy Spreadsheet Finds</h1><p>Preview route. Search and full catalog will be wired to the Findspreadsheet live API after its contract is verified.</p><p><a href="/">Home</a> · <a href="/product/7869182083/">Sample product</a></p><ul>{products.map(p=><li><a href={`/product/${p.id}/`}>{p.title} — Weidian {p.id}</a></li>)}</ul></body></html>

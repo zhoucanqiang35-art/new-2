@@ -1,0 +1,7 @@
+---
+import { products } from '../../data/products.js';
+export function getStaticPaths(){return products.map(product=>({params:{productId:product.id},props:{product}}));}
+const {product:p}=Astro.props;
+const buy=new URL('https://www.lolobuy.com/productDetail/1783404849631986');buy.searchParams.set('url',p.weidianUrl);
+---
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>{p.title} | LoloBuy Finds</title><meta name="description" content={`View ${p.title}, product photos and QC status.`}/></head><body><p><a href="/">Home</a> / <a href="/spreadsheet/">Spreadsheet</a> / {p.category}</p><h1>{p.title}</h1><p>Weidian item {p.id}</p><strong>${p.priceUSD.toFixed(2)}</strong><p><a href={buy.toString()} target="_blank" rel="noopener">Buy on LoloBuy</a></p><h2>Product photos</h2>{p.images.map((src,i)=><img src={src} alt={`${p.title} photo ${i+1}`} width="180" loading="lazy"/>)}<h2>QC status</h2><p>{p.qcStatus} — sample record, no warehouse QC photos available.</p></body></html>
