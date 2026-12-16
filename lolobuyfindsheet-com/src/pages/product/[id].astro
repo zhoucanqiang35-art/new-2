@@ -52,11 +52,11 @@ const colorNames = {
      <summary data-i="manualOrderHelp">Manual order help</summary>
      <p data-i="manualOrderHint">If LoloBuy opens a manual order form, check the original Weidian link and enter the product name, variant and quantity. Use Copy product link if needed.</p>
      <div class="manual-order-data">
-      <img src={p.cover} alt={p.title} loading="lazy" />
+      <img src={p.cover} alt={p.title} data-product-alt={p.id} loading="lazy" />
       <div class="manual-order-fields">
-       <strong>{p.title}</strong>
+       <strong data-product-title={p.id}>{p.title}</strong>
        <span><span data-i="itemReference">Weidian item</span>: {p.id}</span>
-       {p.cny != null && <span>Reference price: CNY {Number(p.cny).toFixed(2)}</span>}
+       {p.cny != null && <span>CNY {Number(p.cny).toFixed(2)}</span>}
        <a href={original} target="_blank" rel="noopener" data-i="weidianListing">Open Weidian listing</a>
        {groups.length > 0 && <div class="manual-order-options">{groups.map(group => <p><strong data-i={groupNames[group.label.toLowerCase()]}>{group.label}:</strong> {group.entries.map(option => option.label).join(', ')}</p>)}</div>}
       </div>
