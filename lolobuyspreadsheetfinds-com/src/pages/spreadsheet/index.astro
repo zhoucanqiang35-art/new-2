@@ -1,4 +1,7 @@
 ---
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { products } from '../../data/products.js';
+const q=Astro.url.searchParams.get('q')||'';
+const filtered=products.filter(p=>!q||(p.title+' '+p.id+' '+p.category).toLowerCase().includes(q.toLowerCase()));
 ---
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,nofollow"><title>LoloBuy Spreadsheet Finds</title></head><body><h1>LoloBuy Spreadsheet Finds</h1><p>Preview route. Search and full catalog will be wired to the Findspreadsheet live API after its contract is verified.</p><p><a href="/">Home</a> · <a href="/product/7869182083/">Sample product</a></p><ul>{products.map(p=><li><a href={`/product/${p.id}/`}>{p.title} — Weidian {p.id}</a></li>)}</ul></body></html>
+<BaseLayout title="LoloBuy Spreadsheet Finds | Product Directory" description="Browse LoloBuy spreadsheet finds and Weidian product links."><main class="section container"><p class="muted"><a href="/">Home</a> / Spreadsheet</p><h1>LoloBuy Spreadsheet Finds</h1><form class="search" action="/spreadsheet/"><input name="q" value={q} placeholder="Search products or Weidian ID"><button class="primary">Search</button></form><p class="note">{filtered.length} sample record(s). Live catalog, complete sorting and pagination await verified Findspreadsheet API access.</p><div class="products">{filtered.map(p=><a class="card" href={`/product/${p.id}/`}><img src={p.images[0]} alt={p.title}><div class="meta"><strong>{p.title}</strong><span class="muted">Weidian {p.id}</span><div class="price">${p.priceUSD.toFixed(2)}</div></div></a>)}</div></main></BaseLayout>
