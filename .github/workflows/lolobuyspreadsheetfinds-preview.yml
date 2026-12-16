@@ -1,0 +1,28 @@
+name: LoloBuy Spreadsheet Finds Preview Build
+on:
+  push:
+    branches: [preview/lolobuyspreadsheetfinds-v1]
+    paths:
+      - "lolobuyspreadsheetfinds-com/**"
+      - ".github/workflows/lolobuyspreadsheetfinds-preview.yml"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lolobuyspreadsheetfinds-com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: lolobuyspreadsheetfinds-com/package-lock.json
+      - run: npm install
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lolobuyspreadsheetfinds-preview-dist
+          path: lolobuyspreadsheetfinds-com/dist/
+          if-no-files-found: error
