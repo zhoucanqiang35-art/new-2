@@ -1,0 +1,119 @@
+---
+import fs from 'node:fs'
+import content from '../content.json'
+import icons from '../icons.svg?raw'
+export function getStaticPaths(){
+return [undefined,'finds','image-search','how-to-buy','faq','blog','item','saved','picks/under-30','picks/with-qc',...content.posts.map(a=>'blog/'+a.slug),...content.oldSlugs.map(s=>'blog/'+s)].map(path=>({params:{path}}))
+}
+const path=Astro.params.path||'', home=!path, oldPost=content.oldSlugs.some(s=>'blog/'+s===path), post=content.posts.find(p=>'blog/'+p.slug===path)
+const nav=[['','Home'],['finds','All Finds'],['image-search','Image Search'],['how-to-buy','How to Buy'],['faq','FAQ'],['blog','Shopping Guides']]
+const heading=oldPost?'Shopping Guides':post?.title||nav.find(([p])=>p===path)?.[1]||({'saved':'Saved Finds','item':'Product Details','picks/under-30':'Under $30','picks/with-qc':'With QC Photos'})[path]
+const title=home?'KakoBuy Spreadsheet Picks | Curated Finds, USD Prices & QC Photos':heading+' | KakoBuy Spreadsheet Picks'
+const meta=JSON.parse(fs.readFileSync('public/meta.json','utf8')),products=JSON.parse(fs.readFileSync('public/data/catalog.json','utf8'))
+const data=new Map(products.map(p=>[p.weidianId,p]))
+const totals=new Map()
+for(const p of products)totals.set(p.category,(totals.get(p.category)||0)+1)
+const brands=['Nike','Gucci','ASICS','AMIRI','New Balance','Balenciaga','Essentials','Ralph Lauren']
+const I=(name)=>'<svg class="ic" aria-hidden="true"><use href="#i-'+name+'"/></svg>'
+const browse=home||['finds','saved','image-search'].includes(path)||path.startsWith('picks/')
+const tabs=[['top','sparkles','Top Picks'],['hot','flame','Trending'],['new','clock-3','New Arrivals'],['budget','tag','Under $30'],['qc','camera','With QC'],['shoes','shopping-bag','Shoes']]
+const L=content.labels
+const groups=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15,16],[17,18,19,20,21],[22,23,24,25]]
+const stepOrder=[1,0,2,7,8,3,4,5,6]
+const timeline=stepOrder.map(index=>index===2?['Check the color, style and accessories',content.steps[2][1]]:index<7?content.steps[index]:index===7?['Choose your size','Pick a size and check the measurements for that exact option. If the seller lists a range, check both ends before deciding.']:['Estimate shipping','Write down the item price and domestic postage. Add an international shipping estimate for your destination, then compare the total with your budget.'])
+const guidePics=['','spreadsheet-search','reference-qc','order','warehouse','estimate','tracking']
+const featuredPosts=['nike-football-boots-vs-jordan-sneakers','seasonal-layers','city-crossbody-and-messenger-bags'].map(slug=>content.posts.find(p=>p.slug===slug)!)
+const join="https://ikako.vip/r/wtqaa"
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content={post||oldPost||['saved','item'].includes(path)?'noindex,follow':'index,follow,max-image-preview:large'}/><link rel="canonical" href={'https://kakobuyspreadsheetpicks.com/'+(path?path+'/':'')}/><meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"/><script is:inline>
+if(location.hostname==='kakobuyspreadsheetpicks.com'){
+ window.dataLayer=window.dataLayer||[]
+ const gtag=function(){window.dataLayer.push(arguments)}
+ gtag('js',new Date())
+ gtag('config','G-LWSZJEYKBG')
+ const tag=document.createElement('script')
+ tag.async=true
+ tag.src='https://www.googletagmanager.com/gtag/js?id=G-LWSZJEYKBG'
+ document.head.appendChild(tag)
+}
+</script><meta name="description" content={path==='faq'?L[15]:post?.summary||'Explore KakoBuy spreadsheet picks by category, price and warehouse photos. Search the FindSpreadsheet catalog by name or image.'}/><title>{title}</title>{oldPost&&<meta http-equiv="refresh" content="0;url=/blog/"/>}{post&&<meta http-equiv="refresh" content={'0;url=/blog/#'+post.slug}/>}<link rel="icon" href="/favicon.ico" sizes="64x64" type="image/x-icon"/><link rel="stylesheet" href="/style.css"/><script is:inline defer src="/lang.js"></script></head>
+<body data-page={path}><svg style="display:none" set:html={icons}></svg>
+<header><div class="wrap bar"><button class="plain mobile" id="menu" aria-label="Menu" set:html={I('menu')}></button><a href="/" class="brand"><img src="/logo.png" alt="KakoBuy"/></a>
+<nav>{nav.map(([url,label])=><a href={'/'+(url?url+'/':'')} class:list={{active:path===url}}>{label}</a>)}</nav>
+<div class="actions"><div class="language"><button id="lang" type="button" aria-label="Language" aria-expanded="false" aria-controls="languages"><Fragment set:html={I('globe')}/><span data-no-translate>EN</span><Fragment set:html={I('chevron-down')}/></button><div id="languages" dir="ltr" data-no-translate hidden></div><div role="alert" id="lang-error" hidden></div></div>
+<button class="fxBtn" aria-label="Currency" aria-haspopup="dialog" aria-expanded="false"><span data-currency>USD</span><Fragment set:html={I('chevron-down')}/></button>
+<a href="/saved/" class="plain" aria-label="Saved finds" set:html={I('heart')}></a><a class="btn join" href={join} rel="sponsored noopener" target="_blank">Join KakoBuy</a></div></div></header>
+<dialog id="fx" aria-label="Currency"><div id="rates" dir="ltr"></div><a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener" translate="no">ExchangeRate-API · <time></time> ↗</a></dialog>
+<dialog id="finder" aria-label="Search products">
+<form action="/finds/" id="liveForm"><Fragment set:html={I('search')}/><input name="q" autocomplete="off" type="search" placeholder="Search products, brands or Weidian ID" aria-label="Search products"/><a href="/image-search/" aria-label="Image Search" set:html={I('camera')}></a><button type="button" aria-label="Close">×</button></form>
+<div id="resultsList"></div><a id="browseMore" href="/finds/"><span>View all finds</span> →</a>
+</dialog>
+<main>
+<div class:list={{hero:home,heroUnit:home}}><div class="wrap">
+{home&&<div class="stage">
+<div class="intro"><div class="kicker"><Fragment set:html={I('sparkles')}/> Curated by FindSpreadsheet</div>
+<h1>KakoBuy Spreadsheet <em>Picks<svg viewBox="0 0 150 13"><path d="M3 11 Q60 -2 147 6 Q67 5 3 13" fill="currentColor"/></svg></em></h1>
+<p>Explore 8,087 finds, compare prices and check real QC photos.</p></div>
+</div>}
+{!home&&!post&&!oldPost&&path!=='item'&&<div class="pagehead"><a href="/">Home</a> / <span>{heading}</span><h1>{path==='how-to-buy'?'How to Buy on KakoBuy':path==='faq'?'Frequently Asked Questions':heading}</h1></div>}
+{(home||path==='finds')&&<>
+<form class:list={['search',{raised:home}]} action="/finds/"><Fragment set:html={I('search')}/><input name="q" aria-haspopup="dialog" placeholder="Search products, brands or Weidian ID" aria-label="Search products" autocomplete="off"/><a href="/image-search/" aria-label="Image Search" title="Image Search" set:html={I('camera')}></a><button class="btn">Search</button></form>
+{home&&<div class="brandline"><strong><Fragment set:html={I('flame')}/><span>Trending brands</span></strong>{brands.map(b=><a translate="no" href={'/finds/?q='+encodeURIComponent(b)}>{b}</a>)}</div>}
+</>}
+{(home||path==='finds')&&<div class="ticket">
+<div class="stub" aria-hidden="true"><Fragment set:html={I('tag')}/><b>%</b></div>
+<div class="ticketbody">
+<div class="ticketmain">
+<div class="gift" aria-hidden="true"><i></i><b></b></div>
+<strong>Shipping coupons</strong>
+<div class="rates" dir="ltr"><b>10%</b><b>15%</b><b>20%</b></div>
+<a class="claim" href={join} rel="sponsored noopener" target="_blank">Join KakoBuy</a>
+</div>
+<details class="deals"><summary><span>Monthly sharing reward</span><Fragment set:html={I('chevron-down')}/></summary>
+<div class="wrap offergrid"><div><h3>Monthly sharing reward</h3><p>Your first eligible share each month can earn a shipping coupon after review. The discount applies to shipping, not the item price.</p><p>Keep your post online for at least three months after receiving a reward. See the official rules before sharing.</p></div><div><h3>New member offers</h3><p>Check the welcome offers shown in your account after signing up. Eligibility, amounts and expiry dates vary.</p></div></div></details>
+<a class="rules" href="https://www.kakobuy.com/activity/shareOrder" target="_blank" rel="noopener">View official rules</a>
+</div></div>}
+</div></div><div class="wrap">
+{(home||path==='finds')&&<>
+{home&&<div class="row catTitle"><h2>Categories</h2><a class="more" href="/finds/">View all finds</a></div>}<div class="cats"><a href="/finds/" data-cat=""><b set:html={I('grid-2x2')}></b><span>All Finds</span><small dir="ltr">{products.length.toLocaleString("en-US")}</small></a>{meta.cat.map(([key,name,img])=><a href={'/finds/?cat='+key} data-cat={key}><b><img src={img} alt=""/></b><span>{name}</span><small dir="ltr">{totals.get(key).toLocaleString("en-US")}</small></a>)}</div></>}
+{path==='image-search'&&<label id="drop"><input type="file" accept="image/*" hidden/><img hidden id="chosen" alt="Your search"/><Fragment set:html={I('upload-cloud')}/><strong>Choose a photo or drop it here</strong><span>Search 37,360 images on your device · Up to 12 MB</span><span class="btn">Choose image</span></label>}
+{browse&&<section class="catalog"><div class="row"><h2 id="results">{home?'Featured Finds':'Products'}</h2>{home?<a class="more" href="/finds/">View all finds</a>:<select id="sort" aria-label="Sort"><option value="default">Recommended</option><option value="new">Newest</option><option value="low">Price low to high</option><option value="high">Price high to low</option></select>}</div>
+{home&&<div class="tabs">{tabs.map(([id,icon,t])=><button data-filter={id} class:list={{on:id==='top'}}><Fragment set:html={I(icon)}/>{t}</button>)}</div>}
+<div id="info" role="status"></div>
+<div id="grid" class="grid">{home&&meta.picks.slice(0,12).map(id=>{let p=data.get(id);return <article data-pid={id}><a href={'/item/'+id+'/'}><img class="cover" src={meta.local[id]} alt={p.name}/><h3>{p.name}</h3><strong data-money={p.price}>${(p.price/7.26).toFixed(2)}</strong></a></article>})}</div>
+<button id="load" class="outline" hidden>Show more</button></section>}
+{path==='item'&&<section id="item" aria-live="polite">Loading product…</section>}
+{home&&<section class="buyFlow" aria-labelledby="flowTitle">
+<div class="flowHeading"><h2 id="flowTitle">How to Buy From KakoBuy Step by Step</h2><a href="/how-to-buy/"><span>Full guide</span> →</a></div>
+<ol>{timeline.map(([title,body],index)=><li>
+<h3><bdi dir="ltr">{index+1}.</bdi> <span>{title}</span></h3>
+<p>{body}</p>
+</li>)}</ol>
+<a class="btn firstOrder" href={join} target="_blank" rel="sponsored noopener"><span>Start your first KakoBuy order</span><b aria-hidden="true">→</b></a>
+</section>}
+{path==='how-to-buy'&&<section class="walk">
+<div class="walklist">{timeline.map(([t,b],n)=>{const i=stepOrder[n];return <div class="walkstep" data-hue={n%4}>
+<div class="copy"><h3><bdi dir="ltr">{n+1}.</bdi> <span>{t}</span></h3><p>{b}</p>{i>0&&i<7&&<p class="hint">{content.tips[i]}</p>}
+{i===1&&<a class="more" href="/finds/?q=7405460467">7405460467</a>}
+{i===2&&<a class="more" href="/item/7405460467/">With QC Photos</a>}
+</div>
+{i>=7?<div class="stepExtra"><Fragment set:html={I(i===7?'ruler':'wallet')}/><p>{content.extra[i-7]}</p><a class="more" href={i===7?'/finds/':'/faq/'}><span>{i===7?'All Finds':'FAQ'}</span> →</a></div>:i===0?<div class="joinexample"><div><img src="/logo.png" alt="KakoBuy"/><a class="btn" href={join} target="_blank" rel="sponsored noopener">Join KakoBuy</a></div><span>{content.tips[0]}</span></div>:
+<figure><a class="tutorialFrame" href={'/guide/'+guidePics[i]+'.webp'} target="_blank" rel="noopener" title={L[12]}><div class="tutorialBar"><Fragment set:html={I(['','search','camera','shopping-bag','package','truck','globe'][i])}/><bdi dir="ltr">0{n+1}</bdi><span></span><Fragment set:html={I('external-link')}/></div><span class="shot"><img src={'/guide/'+guidePics[i]+'.webp'} alt={t} loading="lazy"/>{[1,2].includes(i)&&<i class={'pointer mark'+i} aria-hidden="true"></i>}</span></a><figcaption>{i<3?L[10]:L[11]}</figcaption></figure>}
+</div>})}</div></section>}
+{(home||path==='faq')&&<section class="help">{home&&<div class="row"><h2>Frequently Asked Questions</h2><a class="more" href="/faq/">All FAQs</a></div>}
+{!home&&<><p>{L[15]}</p><input type="search" id="ask" placeholder={L[2]} aria-label={L[2]}/><p id="empty" hidden>{L[3]}</p></>}
+{(home?[[4,6,9,12,24]]:groups).map((indexes,g)=><div class="faqgroup">{!home&&<h3>{L[4+g]}</h3>}{indexes.map(i=><details id={'faq-'+i} data-terms={content.faq[i].join(' ')}><summary>{content.faq[i][0]}<Fragment set:html={I('plus')}/></summary><p>{content.faq[i][1]}</p><p>{content.faq[i][2]}</p>{i===10&&<a href="https://www.kakobuy.com/activity/shareOrder" class="more" target="_blank" rel="noopener">View official rules</a>}</details>)}</div>)}</section>}
+{home&&<section><div class="row"><h2>Shopping Guides</h2><a class="more" href="/blog/">All articles</a></div><div class="blog">{featuredPosts.map((p,i)=><a href={'/blog/#'+p.slug}><div class="outfit" data-hue={[0,1,2][i]}>{[p.products[0],p.products[1]].map(id=><img loading="lazy" src={meta.local[id]} alt=""/>)}</div><h3>{p.title}</h3><p>{p.summary}</p></a>)}</div></section>}
+{path==='blog'&&<div class="handbook">
+<aside id="contents"><h2>{L[0]}</h2>{content.posts.map((p,i)=><a href={'#'+p.slug}><b>{String(i+1).padStart(2,'0')}</b><span>{p.title}</span></a>)}</aside>
+<div class="chapters">{content.posts.map((p,i)=><section id={p.slug} class="chapter">
+<h2>{p.title}</h2><p class="lead">{p.summary}</p>
+<div class="shopExamples">{p.products.map((id,j)=>{const product=data.get(id);return <a href={'/item/'+id+'/'} data-pid={id}><div class="productMount" data-hue={(i+j)%4}><img loading="lazy" src={meta.local[id]} alt={product.name}/></div><span class="exampleTitle">{product.name}</span><strong data-money={product.price}>${(product.price/7.26).toFixed(2)}</strong></a>})}</div>
+{p.sections.map(([t,b])=><div><h3>{t}</h3><p>{b}</p></div>)}
+<div class="chapterfoot"><a href="#contents">{L[1]}</a><a class="more" href={'/finds/?cat='+data.get(p.products[0]).category}><span>{meta.cat.find(row=>row[0]===data.get(p.products[0]).category)[1]}</span> →</a></div>
+</section>)}</div></div>}
+{post&&<section><a class="more" href={'/blog/#'+post.slug}>{post.title}</a></section>}
+{(path==='blog'||path==='faq'||path==='how-to-buy')&&<section class="sources"><strong>Official resources</strong>{content.sources.map(([label,url])=><a href={url} target="_blank" rel="noopener">{label}</a>)}</section>}
+</div></main>
+<footer><div class="wrap"><a href="/"><img width="116" src="/logo.png" alt="KakoBuy"/></a><div class="buttons"><a href="/picks/under-30/">Under $30</a><a href="/picks/with-qc/">With QC Photos</a><a href="/how-to-buy/">How to Buy</a><a href="/faq/">FAQ</a></div><p>Independent shopping guide by FindSpreadsheet. We may earn a commission through referral links.</p><p>Price estimates exclude shipping. Confirm current prices and availability on KakoBuy.</p></div></footer>
+<script is:inline type="module" src="/app.js"></script></body></html>

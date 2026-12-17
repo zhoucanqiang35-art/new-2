@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "scripts": {
+    "build": "node unpack.mjs && astro build && node publish.mjs"
+  }
+}
