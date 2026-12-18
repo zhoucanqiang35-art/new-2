@@ -1,0 +1,8 @@
+---
+import {slugs,guides} from '../../model.js'
+export function getStaticPaths(){
+ return slugs.map((legacy,i)=>({params:{legacy},props:{title:guides[i]}}))
+}
+const dest='/blog/#'+Astro.params.legacy
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta http-equiv="refresh" content={'0;url='+dest}/><link rel="canonical" href={new URL('/blog/',Astro.site).href}/><title>{Astro.props.title}</title></head><body><a href={dest}>{Astro.props.title}</a></body></html>

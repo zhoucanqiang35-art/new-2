@@ -1,0 +1,8 @@
+---
+import {cats} from './model.js'
+const {path}=Astro.props
+const lines=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M2 13l2-7 4 2 2-2 6 6 5 2q2 1 1 5H2z M2 16h20 M11 8l-2 2m5 0-2 2','M8 6a4 4 0 1 1 8 0l5 3 1 10-4 1-2-8v10H8V12L6 20l-4-1L3 9z M8 6l4 3 4-3 M10 9v3m4-3v3m-4 5h4','M8 3q4 6 8 0l6 4-3 5-3-2v11H8V10l-3 2-3-5z','M8 4V2h8v2l5 4 1 12h-4l-2-9v11H8V11L6 20H2L3 8z M8 4l4 3 4-3 M12 7v15','M6 3h12l2 18h-6l-2-11-2 11H4z M6 6h12 M9 6l-3 4m9-4 3 4','M4 8h16l2 13H2z M8 10V6a4 4 0 1 1 8 0v4','M2 15V12a8 8 0 0 1 16 0v2l4 3q-1 3-8 1l-4-3H2Z M10 15l8-1 M8 14Q8 5 12 5','M3 14V11a9 9 0 1 1 18 0v3 M3 13h4v8H5q-2 0-2-2z M21 13h-4v8h2q2 0 2-2z','M8 3q4 6 8 0l6 4-3 5-3-2v11H8V10l-3 2-3-5z M11 10h2l-2 6','M5 3h14l2 16-7 1-2-8-2 8-7-1z M5 6h14 M12 6l-2 4m2-4 2 4','M4 12h.1M12 12h.1M20 12h.1']
+const order=['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','jersey','ShortSets','headwear','accessories','electronics','other-stuff','all']
+const entries=order.map(k=>({k,icon:Object.keys(cats).indexOf(k),name:k==='shoes'?'Sneakers':cats[k],route:k==='all'?'finds':k==='shoes'?'picks/sneakers':'category/'+k}))
+---
+<nav class="cats wrap">{entries.map(({k,icon,name,route})=><a class:list={{selected:path===route}} href={'/'+route+'/'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width={icon===11?3.6:1.6}><path d={lines[icon]}/></svg>{k==='shoes'||k==='all'?<span data-t>{name}</span>:<span data-cat={k}>{name}</span>}</a>)}</nav>

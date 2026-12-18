@@ -1,0 +1,8 @@
+---
+// 2027 picks informed by StockX 2026 trends and Cyber Weekend, Lyst Q3 2026 and catalog coverage.
+import {brands} from '../public/brands.js'
+---
+<div class="brands picks27">
+  <strong><b>2027</b> <span data-t>Popular brands</span></strong>
+  <div>{brands.map(b=><a data-brand={b} href={'/finds/?q='+encodeURIComponent(b)}>{b}</a>)}</div>
+</div>

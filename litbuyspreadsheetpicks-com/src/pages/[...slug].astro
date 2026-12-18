@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/manrope/index.css'
+import '../style.css'
+import {Globe,Heart,Camera,Search as Lens,Flame,LayoutGrid,List,Menu,ChevronDown,ShoppingBag,ImagePlus,SlidersHorizontal,Check,Star,Tag,Clock3} from 'lucide-astro'
+import {pages,by,picks,budget,en,cats,slugs,guides,qc,list,data} from '../model.js'
+import {card,pic,buy,url} from '../shared.js'
+import {readFileSync} from 'node:fs'
+import {productView} from '../../public/product.js'
+import Search from '../Search.astro'
+import '../litbuy.css'
+import '../sheet.css'
+import '@fontsource/anton/latin-400.css'
+import {Warehouse,Boxes,ShoppingBasket,PackageCheck} from 'lucide-astro'
+import How from '../How.astro'
+import Brands from '../Brands.astro'
+import {join,offerMarkup,ticketMarkup} from '../../public/offer.js'
+import Cats from '../Cats.astro'
+export function getStaticPaths(){return Object.keys(pages).map(k=>({params:{slug:k||undefined}}))}
+const path=Astro.params.slug||'', [area,key]=path.split('/'),home=!path,title=pages[path],isList=['category','finds','picks','qc','saved','compare'].includes(area),product=area==='product'?by[key]:null
+const gallery=product?[...new Set([pic(product),...(JSON.parse(readFileSync('public/g/'+(+product.id%40)+'.json','utf8'))[product.id]||[]).filter(u=>u!==product.image&&u.startsWith('https://'))])]:[]
+
+const nav=[['','Home'],['finds','All finds'],['image-search','Image search'],['how-to-buy','How to buy'],['faq','FAQ'],['blog','Buying guides']]
+const langs={en:'English',zh:'简体中文',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands',pl:'Polski',sv:'Svenska',fi:'Suomi',da:'Dansk',no:'Norsk',ro:'Română',cs:'Čeština',hu:'Magyar',el:'Ελληνικά',tr:'Türkçe',uk:'Українська',ja:'日本語',ko:'한국어',ar:'العربية'}
+const blocks=[['Popular picks','picks/popular',picks.map(i=>by[i])],['New arrivals','picks/new',list('picks/new').slice(0,12)],['Under $30','picks/under-30',list('picks/under-30').slice(0,12)],['QC photos','qc',list('qc')]]
+
+const policies=['shopping-guide','rapidship','returns-after-sales','save-on-shipping','index','shopping-guide','shipping-weight-refunds','returns-after-sales','delivery-times','save-on-shipping']
+const official='https://litbuy.com/static/no-redirect/guides/'
+const whyIcons=[ShoppingBasket,PackageCheck,Warehouse,Boxes]
+const route=new URL(Astro.url.pathname,Astro.site).href
+const desc=home?'Search LitBuy spreadsheet picks by name or photo, compare prices, check warehouse QC photos and browse finds under $30.':product?product.name+' · $'+product.usd.toFixed(2)+' USD. View product photos, check Weidian ID '+product.weidianId+' and open the LitBuy listing.':path==='blog'?'Read all ten LitBuy buying guides on one page, from searching Weidian products and checking QC photos to comparing shipping costs and tracking your parcel.':title+' | Search LitBuy spreadsheet picks, compare USD prices and review product photos before ordering.'
+const first=isList&&!['saved','compare'].includes(area)?list(path):[]
+const schema=home?{'@type':'WebSite',name:title,url:route}:path==='blog'?{'@type':'CollectionPage',name:title,url:route,hasPart:guides.map((headline,i)=>({'@type':'Article',headline,url:route+'#'+slugs[i]}))}:product?{'@type':'WebPage',name:title,mainEntity:{'@type':'Product',name:title,image:product.image,sku:product.weidianId}}:{'@type':'CollectionPage',name:title,url:route}
+---
+<!doctype html><html lang="en"><head>
+<meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
+<script is:inline>
+if (location.hostname === 'litbuyspreadsheetpicks.com') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());
+  window.gtag('config','G-J37EWCSTLQ');
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-J37EWCSTLQ';
+  document.head.appendChild(tag);
+}
+</script>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{home?'LitBuy Spreadsheet Picks | QC Photos & Finds Under $30':title+' | LitBuy Spreadsheet Picks'}</title><meta name="description" content={desc}/><link rel="canonical" href={route}/><link rel="icon" href="/icon.png"/>{['item','compare','saved','picks/weidian','picks/new','picks/sets'].includes(path)&&<meta name="robots" content="noindex,follow"/>}<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}/><script is:inline>if(location.pathname==="/finds/"&&new URLSearchParams(location.search).get("q"))document.documentElement.classList.add("queryPending");if(location.search&&location.pathname==='/finds/')document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex,follow">')</script></head>
+<body data-path={path}>
+<div class="seaMast">
+<header><div class="wrap bar"><button id="menu" aria-label="Menu"><Menu/></button><a href="/" class="logo"><img src="/logo.png" alt="LitBuy"/></a><nav id="nav">{nav.map(([k,n])=><a href={k?'/'+k+'/':'/'} class:list={{active:k===area}} data-t>{n}</a>)}</nav><div class="tools"><button id="lang" aria-controls="languages" aria-expanded="false"><Globe size={18}/><span>EN</span><ChevronDown size={14}/></button><div id="languages" hidden>{Object.entries(langs).map(([l,n])=><button lang={l} data-l={l}>{n}</button>)}</div><a href="/saved/" aria-label="Saved" class="saved"><Heart size={21}/><b hidden></b></a><a href={join} rel="sponsored noopener" target="_blank" class="join" data-t>Join LitBuy</a></div></div></header>
+
+{home&&<>
+ <div class="categoryBand"><Cats path={path}/></div>
+ <div class="seaCover"><section class="wrap discover">
+  <h1><b>LitBuy</b> <span data-t>Spreadsheet</span> <em data-t>Picks</em></h1>
+  <p data-t>Explore 8,087 finds, compare prices and check QC photos.</p>
+  <Search/>
+  <Brands/>
+  <div class="quick"><a href="/qc/"><Camera/><span data-t>With QC</span></a><a href="/picks/under-30/"><Tag/><span data-t>Under $30</span></a><a href="/picks/new/"><Clock3/><span data-t>New arrivals</span></a></div>
+ </section></div>
+</>}
+</div>
+<main>
+{home&&<div class="wrap perksBar" set:html={offerMarkup}></div>}
+{isList&&<div class="wrap introbar"><div class="listTitle"><nav><a href="/" data-t>Home</a> › <a href="/finds/" data-t>All finds</a></nav><h1 data-t data-cat={area==='category'?key:undefined}>{title}</h1></div><div class="directorySearch"><Search/><Brands/></div></div>}
+{isList&&<Cats path={path}/>}
+<div class="wrap">
+
+{path==="picks/sneakers"&&<a href="/category/shoes/" class="link" data-t>All shoes</a>}
+{home&&blocks.map(([n,k,rows],i)=><section class:list={['block','merch',{more:i===0}]}><div class="heading"><h2>{i===0&&<Flame fill="#ffc800" strokeWidth={1.8}/>}<span data-t>{n}</span>{k==='picks/new'&&<small class="season" data-t>Autumn & winter</small>}</h2><div class="group">{!i&&<div class="switch"><button class="chosen" aria-label="Grid" data-layout="grid"><LayoutGrid/></button><button aria-label="List" data-layout="rows"><List/></button></div>}<a class="view" href={'/'+k+'/'} data-t>View all</a></div></div><div class="grid" set:html={rows.map(p=>card(p,k==='qc'?qc[p.id][0].url:null,false,false)).join('')}/></section>)}
+{isList&&<section class="block"><div class="filters">{path==='picks/new'&&<small class="season" data-t>Autumn & winter</small>}<b id="total">{first.length} items</b><select id="order" aria-label="Sort"><option value="default" data-t>Latest arrivals</option><option value="asc" data-t>Price low to high</option><option value="desc" data-t>Price high to low</option></select><select id="limit" aria-label="Price"><option value="0">USD</option>{[10,20,30,50,100].map(n=><option value={n} data-t>Under ${n}</option>)}</select><label><input type="checkbox" id="only"/> <span data-t>With QC</span></label><div class="switch"><button class="chosen" aria-label="Grid" data-layout="grid"><LayoutGrid/></button><button aria-label="List" data-layout="rows"><List/></button></div></div>{area==='qc'&&<p data-t>Archived warehouse photos from FindSpreadsheet. Open an item to check the source agent and compare the listing with the warehouse photos.</p>}<div class:list={["grid",{comparison:area==="compare"}]} id="results" set:html={first.slice(0,36).map(p=>card(p,area==='qc'?qc[p.id][0].url:null)).join('')}/><p id="empty" hidden data-t>{area==="saved"?"No saved items yet. Tap a heart to save a product.":"No results"}</p><div id="pager"></div></section>}
+{area==='image-search'&&<section class="reading"><h1 data-t>Image search</h1><label class="drop" id="drop"><ImagePlus size={42}/><b data-t>Choose image</b><span>JPG · PNG · WebP</span><input type="file" id="upload" accept="image/jpeg,image/png,image/webp"/><img id="preview" hidden/></label><button id="sample"><img src="/photos/3594.webp" width="55" alt=""/><span data-t>Try a sample photo</span></button><p id="status" data-t role="status">Drop a photo here to search the catalogue. Your file stays in this browser.</p></section>}
+{area==='image-search'&&<><div class="grid" id="matches"></div><div id="pager"></div></>}
+{(product||area==='item')&&<div id="detail" set:html={product?productView(product,product.name,en.cats[product.category],gallery):'<div class="orderHead"><div></div>'+ticketMarkup+'</div>'}></div>}
+{home&&<section class="reasons"><div class="heading"><h2 data-t>Why choose LitBuy?</h2><a class="view" href={official+'index.html'} target="_blank" rel="noopener" data-t>LitBuy help centre</a></div>
+<div>{whyIcons.map((Icon,i)=><a href={official+['shopping-guide','returns-after-sales','warehouse-storage','save-on-shipping'][i]+'.html'} target="_blank" rel="noopener"><Icon size={24}/><strong data-t>{en.why[2*i]}</strong><span data-t>{en.why[2*i+1]}</span></a>)}</div></section>}
+{(home||area==='how-to-buy')&&<How home={home}/>}
+{(home||area==='faq')&&<section class="block faq"><div class="heading">{home?<h2 data-t>FAQ</h2>:<h1 data-t>FAQ</h1>}{home&&<a class="view" href="/faq/" data-t>View all</a>}</div>{en.faq.slice(0,home?5:21).map(([q,a],i)=><details><summary data-qa={i+'-0'}>{q}</summary><p data-qa={i+'-1'}>{a}</p></details>)}{!home&&<a class="link" href={official+"index.html"} data-t>LitBuy help centre</a>}</section>}
+{home&&<section class="orderPrompt" aria-labelledby="orderTitle">
+ <h2 id="orderTitle" data-t>Create a LitBuy account and order from the spreadsheet</h2>
+ <p data-t>Browse 8,087 products, then open your pick on LitBuy to choose a style and place your order.</p>
+ <div>
+  <a class="join" href={join} rel="sponsored noopener" target="_blank" data-t>Create LitBuy account</a>
+  <a href="/finds/" data-t>Open the spreadsheet</a>
+ </div>
+</section>}
+{path==='blog'&&<section class="handbook" id="contents">
+ <h1 data-t>Buying guides</h1>
+ <div class="reader">
+ <nav class="chapters" aria-label="Buying guides">{guides.map((g,i)=><a href={'#'+slugs[i]}><span>{String(i+1).padStart(2,'0')}</span><b data-t>{g}</b></a>)}</nav>
+ <div class="fulltext">{guides.map((g,i)=><article id={slugs[i]}>
+ <h2><span>{String(i+1).padStart(2,'0')}</span><b data-t>{g}</b></h2>
+ {en.posts[i].map((text,j)=><p data-post={i+'-'+j}>{text}</p>)}
+ <div class="references"><a href={official+policies[i]+'.html'} target="_blank" rel="noopener">LitBuy · <span data-t>Official policy</span></a>
+ <a href={['/finds/','/how-to-buy/','/qc/','/picks/under-30/','/image-search/','/product/8165/','/how-to-buy/','/picks/sneakers/','/faq/','/compare/'][i]} data-t>Open the guide</a>
+ <a href="#contents">↑ <span data-t>Buying guides</span></a></div>
+ </article>)}</div></div>
+</section>}
+</div></main>
+<footer><div class="wrap"><b>LitBuy <span data-t>Spreadsheet</span> <span data-t>Picks</span></b><nav>{[...nav,['compare','Compare'],['picks/under-10','Under $10'],['picks/under-20','Under $20'],['picks/sneakers','Sneaker picks'],['picks/sets','Matching sets'],['picks/weidian','Weidian finds']].map(([k,n])=><a href={k?'/'+k+'/':'/'} data-t>{n}</a>)}</nav><p data-t>Independent guide. We may earn a commission from referral links. USD estimates exclude international shipping. Confirm prices on LitBuy.</p></div></footer>
+<div id="notice" hidden role="status"></div><dialog><button aria-label="Close">×</button><img alt="Enlarged photo"/></dialog><dialog id="platforms"><button aria-label="Close">×</button><h3 data-t>Other buying agents</h3><p></p><div class="platformGrid"></div></dialog><script type="module" is:inline src="/app.js?v=33"></script></body></html>

@@ -1,0 +1,12 @@
+---
+import en from './en.json'
+import {ArrowDownLeft,ArrowDownRight,ArrowUpRight} from 'lucide-astro'
+const {home}=Astro.props
+const shots=[['search.jpg'],['item.jpg'],['lit5.webp','lit6.webp','lit7.webp'],['lit12.webp'],['lit13.webp'],['lit14.webp'],['lit15.webp']]
+const links=[['Try this search','/finds/?q=7868172389'],['Open example','/product/8165/']]
+---
+<section class="block how"><div class="heading">{home?<h2 data-t>How to buy</h2>:<h1 data-t>How to buy</h1>}{home&&<a class="view" href="/how-to-buy/" data-t>Full instructions</a>}</div>
+<div class:list={['walk',{full:!home}]}>{en.stepTitles.map((s,i)=><article id={'step-'+(i+1)}>
+{home?<button class="sqphoto" data-zoom={'/guide/'+shots[i][0]} aria-label={s}><img loading="lazy" src={'/guide/'+shots[i][0]} alt={s}/></button>:<div class="walk-media">{shots[i].map((src,j)=><button type="button" data-zoom={'/guide/'+src} class="walk-shot" aria-label={s+' '+(j+1)}><img loading="lazy" src={'/guide/'+src} alt={s}/>{i===0&&<ArrowDownRight/>}{i===1&&<ArrowDownLeft/>}</button>)}</div>}
+<div class="walk-body"><h3><b>{i+1}</b><span data-t>{s}</span></h3>{!home&&<p data-step={i}>{en.steps[i]}</p>}{!home&&i<2&&<a href={links[i][1]} data-t>{links[i][0]}</a>}</div>
+{home&&<a class="sqtitle" href={'/how-to-buy/#step-'+(i+1)} aria-label={s}></a>}</article>)}{home&&<a href="/how-to-buy/" class="allsteps"><ArrowUpRight size={36}/><strong data-t>Read all 7 steps</strong></a>}</div><a class="link" target="_blank" rel="noopener" href="https://litbuy.com/notice/HC_1902974843402932226">LitBuy · <span data-t>Official ordering guide</span></a></section>

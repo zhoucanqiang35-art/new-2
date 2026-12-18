@@ -1,0 +1,8 @@
+---
+import {Sheet,Search,ShoppingBasket,CreditCard,PackageCheck,Camera,Tags,Coins,Images,ScanSearch,Store,Link2,Package,Scale,Footprints,Ruler,Truck,MapPin,GalleryHorizontalEnd,ArrowLeftRight} from 'lucide-astro'
+const {index}=Astro.props
+const [Main,Mini,bg,accent]=[
+[Sheet,Search,'#ffefae','#ffa62e'],[ShoppingBasket,CreditCard,'#d7efec','#67d5bd'],[PackageCheck,Camera,'#dfe8ff','#95baff'],[Tags,Coins,'#ffe3d4','#ff9562'],[Images,ScanSearch,'#e6dffb','#bd9af8'],[Store,Link2,'#ffe2dc','#ff8976'],[Package,Scale,'#ffefae','#ffb331'],[Footprints,Ruler,'#d7efec','#64d6c1'],[Truck,MapPin,'#dfe8ff','#88b7ff'],[GalleryHorizontalEnd,ArrowLeftRight,'#e6dffb','#b59bea']
+][index]
+---
+<span class="cover" aria-hidden="true" style={'--paper:'+bg+';--accent:'+accent}><i><Main stroke-width={1.55}/></i><span><Mini stroke-width={2.1}/></span></span>
