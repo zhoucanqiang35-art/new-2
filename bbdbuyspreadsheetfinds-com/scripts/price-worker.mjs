@@ -5,10 +5,14 @@ async function readPrice(id,ctx){
  const url='https://findspreadsheet.com'+catalogPaths[id]
  const cache=globalThis.caches?.default
  const key=new Request('https://findspreadsheet.com/'+ 'bbd-verified-v1/'+id)
- const cached=await cache?.match(key)
+ const cached=await cache?.match(key).catch(()=>null)
  if(cached)return cached.json()
  if(Date.now()<retryAt)throw Error()
- const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000)})
+ // Identify the subsite explicitly. Pages requests without a User-Agent can be rejected.
+ const r=await fetch(url,{
+  redirect:'manual',signal:AbortSignal.timeout(10000),
+  headers:{'Accept':'text/html','User-Agent':'BBDBuySpreadsheetFinds/1.0 (+https://bbdbuyspreadsheetfinds.com/)'}
+ })
  if(r.status===429)retryAt=Date.now()+Math.max(60,Number(r.headers.get('Retry-After'))||0)*1000
  if(!r.ok)throw Error()
  const html=await r.text()
