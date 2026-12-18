@@ -34,7 +34,7 @@ const schema=home?{'@type':'WebSite',name:title,url:route}:path==='blog'?{'@type
 <!doctype html><html lang="en"><head>
 <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
 <script is:inline>
-if (location.hostname === 'litbuyspreadsheetpicks.com') {
+if (['litbuyspreadsheetpicks.com','www.litbuyspreadsheetpicks.com'].includes(location.hostname)) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){window.dataLayer.push(arguments)};
   window.gtag('js',new Date());
@@ -99,4 +99,4 @@ if (location.hostname === 'litbuyspreadsheetpicks.com') {
 </section>}
 </div></main>
 <footer><div class="wrap"><b>LitBuy <span data-t>Spreadsheet</span> <span data-t>Picks</span></b><nav>{[...nav,['compare','Compare'],['picks/under-10','Under $10'],['picks/under-20','Under $20'],['picks/sneakers','Sneaker picks'],['picks/sets','Matching sets'],['picks/weidian','Weidian finds']].map(([k,n])=><a href={k?'/'+k+'/':'/'} data-t>{n}</a>)}</nav><p data-t>Independent guide. We may earn a commission from referral links. USD estimates exclude international shipping. Confirm prices on LitBuy.</p></div></footer>
-<div id="notice" hidden role="status"></div><dialog><button aria-label="Close">×</button><img alt="Enlarged photo"/></dialog><dialog id="platforms"><button aria-label="Close">×</button><h3 data-t>Other buying agents</h3><p></p><div class="platformGrid"></div></dialog><script type="module" is:inline src="/app.js?v=33"></script></body></html>
+<div id="notice" hidden role="status"></div><dialog><button aria-label="Close">×</button><img alt="Enlarged photo"/></dialog><dialog id="platforms"><button aria-label="Close">×</button><h3 data-t>Other buying agents</h3><p></p><div class="platformGrid"></div></dialog><script type="module" is:inline src="/app.js?v=34"></script></body></html>

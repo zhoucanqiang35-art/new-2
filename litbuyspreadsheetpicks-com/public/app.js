@@ -302,7 +302,7 @@ start().catch(e=>{console.error(e);if(document.documentElement.classList.contain
  $('#results').replaceChildren();$('#total').textContent=t('Please try again');document.documentElement.classList.remove('queryPending')
 }notify(t('All finds')+' · '+t('Please try again'))})
 async function refreshDetail(p){
- if(location.hostname!=='litbuyspreadsheetpicks.com'&&!location.hostname.endsWith('.pages.dev'))return
+ if(!['litbuyspreadsheetpicks.com','www.litbuyspreadsheetpicks.com'].includes(location.hostname)&&!location.hostname.endsWith('.pages.dev'))return
  try{
  const d=await read('/api/item/'+p.id)
  if(Number(d.usd)>0&&Number(d.cny)>0){p.price=d.cny;p.usd=Number(d.usd);updateQuote(p,lang,t)}
