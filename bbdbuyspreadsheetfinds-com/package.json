@@ -1,0 +1,19 @@
+{
+  "name": "bbdbuyspreadsheetfinds-com",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "sh scripts/unpack.sh && astro build && node scripts/build-prices.mjs",
+    "dev": "sh scripts/unpack.sh && astro dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "^7.5.2",
+    "lucide-astro": "^0.556.0"
+  }
+}

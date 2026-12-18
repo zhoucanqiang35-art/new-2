@@ -1,0 +1,6 @@
+node_modules/
+.astro/
+dist/
+public/catalog.json
+public/albums.json
+public/locale.js

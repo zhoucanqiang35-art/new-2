@@ -1,0 +1,54 @@
+---
+import {ArrowRight,ChevronDown,Search} from 'lucide-astro'
+import topics from './faq.json'
+const {home}=Astro.props
+const refs=[
+ ['Beginner guide','daigou-guide&article=beginner-guide'],
+ ['Service fees','daigou-guide&article=service-fee'],
+ ['Top up','payment&article=topup'],
+ ['Storage policy','after-sale&article=storage-period'],
+ ['Return policy','daigou-guide&article=return-refund'],
+ ['Shipping estimate','/estimation'],
+ ['Shipping restrictions','delivery&article=restrictions'],
+ ['Customs and taxes','delivery&article=customs-taxes'],
+ ['Insurance and compensation','after-sale&article=insurance-compensation'],
+ ['After-sales policy','after-sale&article=after-sale-policy'],
+ ['Official help','daigou-guide&article=beginner-guide']
+].map(([name,path])=>({name,url:'https://www.bbdbuy.com'+(path.startsWith('/')?path:'/help?cat='+path)}))
+const all=topics.flatMap(t=>t.entries)
+const groups=home?[{name:'',entries:[9,18,24,21,32,39].map(n=>all.find(e=>e[0]===n))}]:topics
+---
+<section class="block answers">
+<div class="row">{home?<h2>Frequently Asked Questions</h2>:<h1>Frequently Asked Questions</h1>}
+{home?<a class="link" href="/faq/">All FAQ <ArrowRight size={17}/></a>:<a class="link" href="https://www.bbdbuy.com/help" target="_blank" rel="noopener">Official help ↗</a>}</div>
+<slot/>
+{!home&&<div id="faqTools">
+<label><Search size={19}/><input type="search" placeholder="Search questions" aria-label="Search questions"/><output aria-live="polite">{all.length}</output></label>
+<div><button type="button" aria-pressed="true">All topics</button>{topics.map(t=><button type="button" aria-pressed="false">{t.name}</button>)}</div>
+</div>}
+{groups.map(({name,entries})=><section class="answerGroup">
+{name&&<h2>{name}</h2>}
+{entries.map(([id,q,a,ref])=><details id={'question-'+id}><summary><span>{q}</span><ChevronDown size={18}/></summary><p>{a}</p>
+<a class="reference" href={refs[ref].url} target="_blank" rel="noopener">BBDBuy · <span>{refs[ref].name}</span> ↗</a>
+</details>)}
+</section>)}
+{!home&&<div id="noQuestions" hidden><p>No matching questions</p><button>Clear search</button></div>}
+</section>
+<style>
+.answers .row{gap:12px;flex-wrap:wrap}
+.answers h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.04em;line-height:1.15}
+#faqTools label,#faqTools>div{display:flex;gap:9px;align-items:center}
+#faqTools label{background:#faf9f7;border:1px solid #e7e4de;border-radius:12px;padding:13px 16px}
+#faqTools input{flex:1;min-width:0;cursor:text}
+#faqTools output{font-size:14px;color:#a04300;font-weight:800}
+#faqTools>div{flex-wrap:wrap;margin-top:14px}
+#faqTools button,#noQuestions button{border:1px solid #e5e4df;border-radius:10px;font-size:13px;font-weight:700;padding:8px 12px}
+#faqTools button[aria-pressed=true],#faqTools button:hover{background:#fff3e6;border-color:var(--bbd-orange);color:#a04300}
+.answerGroup h2{font-size:21px;margin:34px 0 4px;border-left:4px solid var(--bbd-orange);padding-left:12px;letter-spacing:-.02em}
+.answerGroup summary{gap:14px;line-height:1.55}
+.answerGroup details[open] summary,.reference{color:#a04300}
+.answerGroup details p{font-size:15px;line-height:1.8;color:#494949;max-width:86ch}
+.reference{display:inline-block;font-size:13px;font-weight:700;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
+#noQuestions{padding:25px 0;display:flex;gap:16px;align-items:center}
+@media(max-width:700px){#faqTools>div{gap:6px}#faqTools button{padding:7px 9px;font-size:12px}.answerGroup h2{margin-top:24px;font-size:18px}.answerGroup details p{font-size:14px}.answers .row a{font-size:13px}}
+</style>

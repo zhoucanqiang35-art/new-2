@@ -1,0 +1,19 @@
+---
+import {Clipboard,ArrowRight,Link2,X} from 'lucide-astro'
+---
+<dialog id="converter" aria-labelledby="convertTitle">
+ <button id="close" aria-label="Close"><X size={20}/></button>
+ <h2 id="convertTitle">Convert a link</h2>
+ <p>Agent, Taobao, Weidian or 1688 in. A BBDBuy link out.</p>
+ <button id="pasteLink"><i><Clipboard size={22}/></i><span><strong>Paste link</strong><small>From your clipboard</small></span></button>
+ <form><textarea rows="1" aria-label="Product link" required placeholder="…or type it here. Several links work too."></textarea><button aria-label="Convert link"><ArrowRight size={20}/></button></form>
+ <div id="converted" role="status"></div>
+ <p class="supported"><span>Works with links from</span> Kakobuy, CNFans, Oopbuy, AllChinaBuy, LitBuy, Sugargoo, USFans, Superbuy, OrientDig, Joyagoo, CSSBuy, Hipobuy.</p>
+ <button id="tryLink"><Link2 size={16}/><span>No link handy? Try an example</span></button>
+ <ol>
+ <li><strong>Copy the item link</strong> <span>from an agent, Taobao, Weidian or 1688.</span></li>
+ <li><strong>Paste it here.</strong> <span>Conversion happens in your browser.</span></li>
+ <li><strong>Open it on BBDBuy</strong> <span>or copy the link to share it.</span></li>
+ </ol>
+</dialog>
+<script is:inline defer src="/converter.js"></script>

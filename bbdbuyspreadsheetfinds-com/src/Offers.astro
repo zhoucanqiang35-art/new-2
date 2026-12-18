@@ -1,0 +1,28 @@
+---
+import {ArrowUpRight,PackageOpen,Gift,X} from 'lucide-astro'
+const {join}=Astro.props
+const deals=[
+ {name:'Holiday discount',image:'/holiday.jpg',amount:'30% off',dates:'November 1 – December 25',info:"The holiday banner advertised 30% off. Check whether the offer appears for your account and whether the discount is applied at checkout before paying.",start:'2026-11-01',end:'2026-12-25'},
+ {name:'Daily prize draw',image:'/advent.jpg',amount:'Coupons and prizes',dates:'December 17–23',info:"Check the BBDBuy homepage for Advent Spin. If it is missing, the draw may not be available for your account. A prize is not guaranteed.",start:'2026-12-17',end:'2026-12-23'},
+ {name:'Free storage',amount:'90 days of free storage',info:'Check the storage deadline for each item in your warehouse. Extra time may cost more.',url:'https://www.bbdbuy.com/help?cat=after-sale&article=storage-period'}
+]
+---
+<div class="offers" aria-label="BBDBuy offers">
+ <div class="promos" aria-live="polite">
+ {deals.map((d,i)=><button type="button" class="offer" data-start={d.start} data-end={d.end} hidden={i!==2} aria-haspopup="dialog">
+ {d.image?<img src={d.image} width="1672" height="941" alt={d.amount}/>:<span class="storageBadge"><PackageOpen size={30}/><strong>{d.amount}</strong></span>}
+ <span class="offercap"><span><span>{d.name}</span>{!d.start&&<small class="storePeriod">{d.amount}</small>}{d.start&&<small>Availability unconfirmed</small>}</span><ArrowUpRight size={15}/></span>
+ </button>)}
+ </div>
+
+ <dialog class="dealDetails" aria-labelledby="dealTitle">
+ <button class="exit" aria-label="Close"><X size={20}/></button>
+ <h2 id="dealTitle"><Gift size={22}/>BBDBuy offers</h2>
+ {deals.map(d=><section class="terms" hidden={!!d.start}>
+ <h3>{d.amount}</h3>{d.dates&&<strong>{d.dates}</strong>}
+ {d.start&&<small>Availability unconfirmed</small>}<p>{d.info}</p><a href={d.url||'https://www.bbdbuy.com/'} target="_blank" rel="noopener">{d.url?'Storage policy':'Official website'}<ArrowUpRight size={15}/></a>
+ </section>)}
+ <a class="cta" href={join} target="_blank" rel="sponsored noopener">{join.includes('inviteCode=')?<><span>Join with invite code</span> <b>aslyp4</b></>:'Join BBDBuy'}<ArrowUpRight size={16}/></a>
+ </dialog>
+</div>
+<script is:inline src="/offers.js" defer></script>

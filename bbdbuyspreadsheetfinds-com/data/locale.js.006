@@ -1,0 +1,149 @@
+सॉकोनी"],
+"Scuffers":["斯卡弗斯", "スカッファーズ", "스커퍼스", "สกัฟเฟอร์ส", "स्कफ़र्स"],
+"Sony":["索尼", "ソニー", "소니", "โซนี่", "सोनी"],
+"Sp5der":["蜘蛛", "スパイダー", "스파이더", "สไปเดอร์", "स्पाइडर"],
+"Stone Island":["石头岛", "ストーンアイランド", "스톤아일랜드", "สโตน ไอแลนด์", "स्टोन आइलैंड"],
+"Stüssy":["斯图西", "ステューシー", "스투시", "สตูซซี", "स्टूसी"],
+"Supreme":["苏普瑞姆", "シュプリーム", "슈프림", "ซูพรีม", "सुप्रीम"],
+"Swarovski":["施华洛世奇", "スワロフスキー", "스와로브스키", "สวารอฟสกี้", "स्वारोवस्की"],
+"Syna World":["西纳世界", "シナワールド", "시나 월드", "ไซนา เวิลด์", "साइना वर्ल्ड"],
+"The North Face":["北面", "ザ・ノース・フェイス", "노스페이스", "เดอะ นอร์ท เฟซ", "द नॉर्थ फेस"],
+"The Row":["蒂罗", "ザ・ロウ", "더 로우", "เดอะ โรว์", "द रो"],
+"Thom Browne":["汤姆·布朗", "トム ブラウン", "톰 브라운", "ทอม บราวน์", "थॉम ब्राउन"],
+"Timberland":["添柏岚", "ティンバーランド", "팀버랜드", "ทิมเบอร์แลนด์", "टिम्बरलैंड"],
+"Tom Ford":["汤姆·福特", "トム フォード", "톰 포드", "ทอม ฟอร์ด", "टॉम फोर्ड"],
+"Tommy Hilfiger":["汤米·希尔费格", "トミー ヒルフィガー", "타미 힐피거", "ทอมมี ฮิลฟิเกอร์", "टॉमी हिलफिगर"],
+"Trapstar":["陷阱之星", "トラップスター", "트랩스타", "แทรปสตาร์", "ट्रैपस्टार"],
+"Travis Scott":["特拉维斯·斯科特", "トラヴィス・スコット", "트래비스 스콧", "ทราวิส สก็อตต์", "ट्रैविस स्कॉट"],
+"UGG":["乌格", "アグ", "어그", "อักก์", "अग"],
+"Umbro":["茵宝", "アンブロ", "엄브로", "อัมโบร", "अम्ब्रो"],
+"Under Armour":["安德玛", "アンダーアーマー", "언더아머", "อันเดอร์ อาร์เมอร์", "अंडर आर्मर"],
+"Undercover":["高桥盾", "アンダーカバー", "언더커버", "อันเดอร์คัฟเวอร์", "अंडरकवर"],
+"Valentino":["华伦天奴", "ヴァレンティノ", "발렌티노", "วาเลนติโน", "वैलेंटिनो"],
+"Van Cleef":["梵克雅宝", "ヴァン クリーフ", "반클리프", "แวน คลีฟ", "वैन क्लीफ़"],
+"Vans":["范斯", "ヴァンズ", "반스", "แวนส์", "वैन्स"],
+"Versace":["范思哲", "ヴェルサーチェ", "베르사체", "เวอร์ซาเช่", "वर्साचे"],
+"Vetements":["维特萌", "ヴェトモン", "베트멍", "เวตมองต์", "वेटमॉं"],
+"Vivienne Westwood":["薇薇安·威斯特伍德", "ヴィヴィアン・ウエストウッド", "비비안 웨스트우드", "วิเวียน เวสต์วูด", "विवियन वेस्टवुड"],
+"Vlone":["维隆", "ヴィーロン", "브이론", "วีโลน", "वीलोन"],
+"Wales Bonner":["威尔士·邦纳", "ウェールズ・ボナー", "웨일스 보너", "เวลส์ บอนเนอร์", "वेल्स बॉनर"],
+"Yeezy":["椰子", "イージー", "이지", "ยีซี", "यीज़ी"],
+"Zegna":["杰尼亚", "ゼニア", "제냐", "เซนญา", "ज़ेग्ना"]
+}))
+const brandScripts=['zh-CN','ja','ko','th','hi']
+const brandLabel=name=>brandNames.get(name)?.[brandScripts.indexOf(lang)]||name
+const foldBrand=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.-]/g,'').replace(/\s+/g,' ')
+const brandSearch=new Map([...brandNames].map(([name,labels])=>[name,foldBrand([name,...labels].join(' '))]))
+const brandKeys=new Map([...brandNames.keys()].map(k=>[foldBrand(k),k]))
+const brandPattern=new RegExp('(?<![a-zA-Z0-9])('+[...brandNames.keys()].sort((a,b)=>b.length-a.length).map(n=>n.replaceAll('.','\\.').replace('’',"[’']")).join('|')+')(?![a-zA-Z0-9])','gi')
+function paintBrands(){
+ const formatter=new Intl.NumberFormat(lang)
+ for(const el of document.querySelectorAll('[data-brand]')){
+  const key=el.dataset.brand,label=brandLabel(key)
+  const node=el.querySelector('.brandName')
+  if(!node)continue
+  if(node.textContent!==label)node.textContent=label
+  const original=el.querySelector('.originalName')
+  original.hidden=label===key
+  const count=el.querySelector('[data-total]')
+  if(count){
+   const value=formatter.format(+count.dataset.total)
+   const text=lang==='en'||label!==key?value:translate('Products')+' · '+value
+   if(count.textContent!==text)count.textContent=text
+   el.setAttribute('aria-label',label+' · '+translate('Products')+' · '+value)
+  }
+ }
+}
+function localizedName(name,kind){
+ if(lang==='en')return name
+ const title=dict[lang][name]||name
+ const result=title.split(brandPattern).map((part,i)=>i%2?brandLabel(brandKeys.get(foldBrand(part))||part):dict[lang][name]?part:part.replace(pattern,(s,k)=>translate(lookup.get(k.toLowerCase())))).join('')
+ return result===name&&!dict[lang][name]?translate(types[kind]||'Product')+' · '+name:result
+}
+function variantLabel(value){
+ if(lang==='en')return value
+ return value.replace(/\b(black|white|gray|grey|green|blue|brown|pink|yellow|orange|red)\b/gi,word=>translate(word.toLowerCase()==='grey'?'Gray':word[0].toUpperCase()+word.slice(1).toLowerCase()))
+}
+const initialTitle=document.title
+function localizeTitle(){
+ const product=document.querySelector('h1[data-name]')
+ const label=product?.textContent||translate(initialTitle.split(' | ')[0])
+ const site='BBDBuy '+translate('Spreadsheet')
+ const title=!document.body.dataset.page?(lang==='en'?initialTitle:site+' – '+translate('All Finds')):label+' | '+site
+ if(document.title!==title)document.title=title
+}
+let previousUnit=currency==='EUR'?'USD':currency
+function repaint(){
+ const euro=document.querySelector('#toEuro b')
+ if(euro){
+  const label=currency!=='EUR'?translate('Convert to EUR'):previousUnit==='USD'?translate('Back to USD'):translate('Back to')+' '+previousUnit
+  if(euro.textContent!==label)euro.textContent=label
+ }
+ if(document.documentElement.lang!==lang)document.documentElement.lang=lang
+ let fmt=new Intl.NumberFormat(lang,{style:'currency',currency,currencyDisplay:currency==='USD'&&lang==='en'?'symbol':'narrowSymbol'})
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode()){
+  let n=walker.currentNode,raw=n.nodeValue.trim()
+  if(!raw||n.parentElement.closest('script,svg,#toEuro,.choices,.pref,[data-brand],.agentLinks,[data-money],[data-name],.cost'))continue
+  if(!sourceText.has(n))sourceText.set(n,n.nodeValue)
+  let s=sourceText.get(n),t=s.trim(),key=t.replace(/^← /,'').replace(/ ↗$/,'')
+  if(n.parentElement.closest('.variants')){const value=variantLabel(s);if(value!==n.nodeValue)n.nodeValue=value;continue}
+  if(dict.en&&Object.hasOwn(dict['zh-CN'],key)){let v=s.replace(key,()=>translate(key));if(v!==n.nodeValue)n.nodeValue=v}
+ }
+ for(let el of document.querySelectorAll('[placeholder],[aria-label]')){
+  let orig=attrs.get(el)||{}
+  for(let a of ['placeholder','aria-label'])if(el.hasAttribute(a)){orig[a]??=el.getAttribute(a);let key=el.hasAttribute('data-save')?(el.getAttribute('aria-pressed')==='true'?'Remove from saved':'Save find'):orig[a];el.setAttribute(a,translate(key))}
+  attrs.set(el,orig)
+ }
+ document.querySelectorAll('[data-money]').forEach(e=>{const raw=currency==='CNY'&&e.dataset.cny?Number(e.dataset.cny):+e.dataset.money*rates[currency];let v=fmt.format(raw)
+ if(e.dataset.priceId){
+  if(e.dataset.priceHint){e.title=translate(e.dataset.priceHint);v='≈ '+v}
+  else e.removeAttribute('title')
+ }
+ if(e.textContent!==v)e.textContent=v})
+ document.querySelectorAll('[data-name]').forEach(e=>{let label=localizedName(e.dataset.name,e.dataset.kind);if(e.textContent!==label)e.textContent=label;e.title=e.dataset.name;const img=e.closest('article,.frame')?.querySelector('.pic img,#big img');if(img)img.alt=label})
+ paintBrands()
+ localizeTitle()
+ for(const el of document.querySelectorAll('.variants [title],.variants img[alt],.lesson img[alt],.shot img[alt]')){
+   const a=el.hasAttribute('title')?'title':'alt',orig=attrs.get(el)||{}
+   orig[a]??=el.getAttribute(a)
+   el.setAttribute(a,el.closest('.variants')?variantLabel(orig[a]):translate(orig[a]))
+   attrs.set(el,orig)
+ }
+ document.querySelectorAll('[data-count]').forEach(e=>{let label=lang==='en'?e.dataset.count+' '+(e.dataset.count==='1'?'find':'finds'):translate('Products')+' · '+e.dataset.count;if(e.textContent!==label)e.textContent=label})
+ for(let [key,val] of [['language',lang],['currency',currency]]){
+ let ui=document.getElementById(key);ui.querySelector('strong').textContent=val.split('-')[0].toUpperCase()
+ document.getElementById(ui.getAttribute('aria-controls')).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===val))
+ }
+}
+function closePrefs(){document.querySelectorAll('.pop').forEach(p=>p.hidden=true);document.querySelectorAll('.pref').forEach(p=>p.setAttribute('aria-expanded','false'))}
+for(let [key,data] of [['language',languages],['currency',rates]]){
+ const btn=document.getElementById(key),pop=document.getElementById(btn.getAttribute('aria-controls'))
+ btn.onclick=()=>{let closed=pop.hidden;closePrefs();if(closed){pop.hidden=false;btn.setAttribute('aria-expanded','true');document.querySelector('nav').classList.remove('open');pop.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})}}
+ for(let [value,name] of Object.entries(data)){
+ let choice=document.createElement('button');choice.value=value;choice.textContent=key==='language'?name:value;choice.lang=key==='language'?value:'en'
+ choice.onclick=()=>{if(key==='language'){lang=value;localStorage.setItem('bbd-lang',value)}else{currency=value;localStorage.setItem('bbd-currency',value)}
+ closePrefs();repaint();btn.focus({preventScroll:true})}
+ pop.querySelector('.choices').append(choice)
+ }
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.prefs'))closePrefs()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePrefs()})
+repaint()
+const changes=new MutationObserver(()=>{changes.disconnect();repaint();watch()})
+function watch(){changes.observe(document.querySelector('main'),{childList:true,subtree:true})}
+watch()
+
+function syncPreferences(){
+ const next=localStorage.getItem('bbd-lang')||'en'
+ const unit=localStorage.getItem('bbd-currency')||'USD'
+ if(next===lang&&unit===currency)return
+ if(Object.hasOwn(languages,next))lang=next
+ if(Object.hasOwn(rates,unit)){
+  if(unit==='EUR'&&currency!=='EUR')previousUnit=currency
+  currency=unit
+ }
+ repaint()
+}
+window.addEventListener('pageshow',syncPreferences)
+window.addEventListener('storage',e=>{if(!e.key||e.key==='bbd-lang'||e.key==='bbd-currency')syncPreferences()})

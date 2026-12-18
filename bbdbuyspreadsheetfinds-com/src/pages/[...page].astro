@@ -1,0 +1,95 @@
+---
+
+import Converter from '../Converter.astro'
+import GuideJoin from '../GuideJoin.astro'
+import Offers from "../Offers.astro";
+import {Flame,Globe,Calculator,Link2,Check,Search,Camera,Heart,Menu,ArrowUpRight,ArrowRight,ChevronDown,LayoutGrid,Footprints,Shirt,Headphones,Watch,ShoppingBag,Bean,Flag,Crown,Layers,Package,SlidersHorizontal,ImagePlus,MoveRight,ChevronRight,ChevronLeft,X,ScanLine} from 'lucide-astro';
+import {readFileSync} from 'node:fs'
+export function getStaticPaths(){return [undefined,'finds','image-search','how-to-buy','faq','saved','product','guides'].map(page=>({params:{page}}))}
+const p=Astro.params.page||'',home=!p
+const nav=[['','Home'],['finds','All Finds'],['image-search','Image Search'],['how-to-buy','How to Buy'],['faq','FAQ'],['guides','Guides']]
+const cats=[['','All',LayoutGrid],['shoes','Shoes',Footprints],['hoodies-sweaters','Hoodies',Layers],['t-shirts','T-Shirts',Shirt],['pants-shorts','Pants',Bean],['jackets','Jackets',ShoppingBag],['accessories','Accessories',Watch],['electronics','Electronics',Headphones],['headwear','Headwear',Crown],['ShortSets','Sets',Package],['jersey','Jerseys',Flag],['other-stuff','Other',LayoutGrid]]
+const steps=[['Find your item','Search by name, paste a Weidian link or upload a clear photo. Open a result and compare the product ID with your source.'],['Choose your options','Use Buy on BBDBuy. Sign in, then check the color, size, seller price and domestic shipping before paying for the item.'],['Review warehouse photos','When BBDBuy receives the order, open your own inspection photos. Check the size label, color and condition against your selection.'],['Arrange delivery','Select the items to ship in your warehouse. Check the destination, parcel weight, available routes and total shipping charge before submitting.']]
+import FAQ from '../FAQ.astro'
+const picks=[2600,1807,3936,380,1816,5476,4781,1814,1330,1797,1900,4240,1780,950,1787,3806,1794,2090,1804,1779,1798,1710,7512,3196]
+const a=JSON.parse(readFileSync('public/catalog.json','utf8'))
+const tally=new Map()
+for(const x of a)for(const b of x.brands)tally.set(b,(tally.get(b)||0)+1)
+const brands=[...tally].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
+const tutorial=[["Find the jacket", "Type 7857789312 into the search box and open the orange jacket. You can also paste a Weidian link or use the camera to search with a photo."], ["Compare the options", "Browse the thumbnails and select a color and size to preview the style. Use Buy on BBDBuy to open the original product. You will confirm your choices again there."], ["Create an account or sign in", "Use the invitation link to register on BBDBuy. If you already have an account, sign in. Reopen the product link if the login screen interrupted your visit."], ["Confirm your order", "On BBDBuy, match the item number, select the exact variant and quantity, then choose Buy Now. To order several items together, use Add to Cart and check out from the cart."], ["Pay for the items", "Review the item total, shipping within China and any optional services. Pay on BBDBuy. The agent then orders from the seller. Use Order Inquiry if you need an update."], ["Check your warehouse photos", "Wait for your order to reach the warehouse. Compare the labels, color and measurements in your own inspection photos. Ask the agent about any mismatch before shipping."], ["Submit your parcel", "Open Warehouse and select the items to send together. Choose Submit Parcel, enter your delivery address and compare available routes, restrictions and extras."], ["Pay for shipping and track delivery", "Review the international shipping deposit and pay on BBDBuy. After dispatch, open the parcel details to find the tracking number. Check for any final shipping adjustment."]]
+const screens=['search','item','register','select','pay','inspect','warehouse','shipping']
+const agents=JSON.parse(readFileSync('public/agents.json','utf8'))
+const join=p==='product'?'https://www.bbdbuy.com/register':'https://www.bbdbuy.com/register?inviteCode=aslyp4'
+import guideTopics from '../faq.json'
+const answers=guideTopics.flatMap(t=>t.entries)
+const picksGuide=[["Compare jacket sizes", "Lay a jacket that fits you flat. Measure from armpit to armpit. If you get 55 cm, compare it with 110 cm around the chest on the seller\u2019s chart. Check the sleeve length too.", "/product/?id=7857789312", "Open the example", [2, 7]], ["Check a hoodie in QC photos", "Open the warehouse photos and zoom in on the print and neck label. If you ordered gray but the fabric looks black, ask for a daylight photo before shipping.", "/product/?id=7583195408", "Browse QC photos", [18, 27]], ["Estimate the total cost", "For a $40 pair of shoes, $3 domestic delivery and $18 international shipping bring the total to $61 before fees or taxes. Compare shipping estimates with and without the box.", "https://www.bbdbuy.com/estimation", "Shipping estimate", [9, 30]]] as [string,string,string,string,number[]][]
+const title=home?'BBDBuy Spreadsheet – Weidian Finds & QC Photos':(nav.find(x=>x[0]==p)?.[1]|| (p=='saved'?'Saved Finds':'Product'))+' | BBDBuy Spreadsheet'
+---
+<!doctype html><html lang="en"><head><meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"/><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>{p==="saved" ? <meta name="robots" content="noindex,follow"/> : p!=="product" && <link rel="canonical" href={"https://bbdbuyspreadsheetfinds.com/"+(p?p+"/":"")}/>}<meta name="description" content="Explore BBDBuy spreadsheet finds from Weidian. Compare prices, search by image and view available warehouse QC photos."/><title>{title}</title><link rel="icon" href="/favicon.ico"/><link rel="stylesheet" href="/style.css"/><link rel="preload" as="font" type="font/woff2" crossorigin href="/font.woff2"/><link rel="stylesheet" href="/v6.css"/><link rel="stylesheet" href="/theme.css"/><script is:inline>if(window!==window.parent&&new URLSearchParams(location.search).has("walkthrough"))document.documentElement.classList.add("walkthrough")</script><script is:inline>
+if(location.hostname==='bbdbuyspreadsheetfinds.com'&&window===window.top){
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-BG6EEH9HWJ');
+const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id=G-BG6EEH9HWJ';document.head.appendChild(tag)
+}
+</script></head>
+<body data-page={p}>
+<header><div class="wrap top"><a href="/" aria-label="BBDBuy home"><img class="logo" src="/logo.png" alt="BBDBuy"/></a><nav>{nav.filter(([url])=>url!=='guides').map(([url,name])=><a class:list={{active:p===url}} href={'/'+url}>{name}</a>)}<a class="miniSaved" href="/saved">Saved Finds</a></nav>
+<div class="tools"><div class="prefs">
+<button id="language" class="pref" aria-label="Language" aria-expanded="false" aria-controls="languages"><Globe size={15}/><strong>EN</strong><ChevronDown size={13}/></button>
+<button id="currency" class="pref" aria-label="Currency" aria-expanded="false" aria-controls="currencies"><strong>USD</strong><ChevronDown size={13}/></button>
+<div class="pop" id="languages" hidden><h3>Language</h3><div class="choices"></div></div>
+<div class="pop" id="currencies" hidden><h3>Currency</h3><div class="choices"></div><small>Reference rates <time>2026-12-16</time></small></div></div><a href="/saved" aria-label="Saved finds" class="saved"><Heart size={22}/><sup hidden></sup></a><a class="cta" href={join} target="_blank" rel="sponsored noopener">Join BBDBuy <ArrowUpRight size={17}/></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false"><Menu/></button></div></div></header>
+<main class="wrap v2">
+{(home||p=='finds')&&<section class:list={{hero:home,plain:!home}}>
+{home&&<svg class="flightLine" viewBox="0 0 1440 580" preserveAspectRatio="none" aria-hidden="true"><path d="M-30 330 Q 140 280 123 146 C107 44 19 167 166 140 Q350 100 418 -12 M1020 606 Q 1485 490 1395 163 Q1369 72 1276 85" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" fill="none"/><circle cx="166" cy="140" r="6" fill="currentColor"/><circle cx="1395" cy="163" r="6" fill="currentColor"/></svg>}
+{home&&<svg class="skyPlane" viewBox="0 0 764 211" aria-hidden="true" focusable="false">
+<defs><clipPath id="planeShape"><path d="M28 81L49 40L52 40L44 80L125 100Q93 67 137 38Q162 17 218 31L392 122L456 38L470 45L440 144L690 172L720 121L702 173L694 177L506 170L508 176L484 177L474 169L440 169Q460 174 441 198L364 209Q337 212 324 193L198 153L183 171L139 178Q105 176 107 143Q110 129 120 119L84 106L78 107L74 103L29 85Z"/></clipPath></defs>
+<image href="/hero-plane.webp" width="764" height="211" clip-path="url(#planeShape)"/>
+</svg>}
+<div class="intro">
+<h1>{home?<>BBDBuy <span>Spreadsheet</span></>:'All Finds'}</h1>
+{home&&<p>Search 8,086 Weidian products by keyword, link or photo.</p>}
+<form action="/finds/" class="search"><Search size={20}/><input name="q" aria-label="Search products" placeholder="Nike, hoodies, link or ID…"/><a href="/image-search/" aria-label="Search by image"><Camera size={22}/></a><button class="cta">Search</button></form>
+<Offers join={join}/>
+<div class="quick"><button id="convert"><Link2 size={16}/>Convert link</button><a href="https://www.bbdbuy.com/estimation" target="_blank" rel="noopener"><Calculator size={16}/>Shipping estimate</a></div>
+</div></section>}
+{(home||p=='finds')&&<Converter/>}
+<div class:list={{market:home||p=='finds'}}>
+{(home||p=='finds')&&<aside><h3>Categories</h3><div class="rail"><a class="hot" href="/finds/?sort=popular"><Flame size={16} fill="currentColor"/><span>Hot</span></a>{cats.map(([slug,name,Icon])=><a data-cat={slug} href={'/finds/?category='+slug} class:list={{chosen:!slug}}><span>{name}</span></a>)}</div>
+<div class="budget"><h3><SlidersHorizontal size={16}/>Price range</h3>{['Any price','Under','30–60','Over'].map((t,n)=><button data-tier={n} class:list={{on:n===0}}><Check size={14}/>{n==2?<><span data-money="30">$30</span> – <span data-money="60">$60</span></>:<>{t}{n>0&&<span data-money={n==1?30:60}>{n==1?'$30':'$60'}</span>}</>}</button>)}</div></aside>}
+{p=='image-search'&&<section class="plain"><h1>Image Search</h1><p>Match a photo against 37,359 catalog images. Your photo stays on this device.</p><Offers join={join}/><label id="drop"><ImagePlus size={42}/><strong>Choose a photo or drop it here</strong><span>JPG, PNG or WebP</span><input type="file" accept="image/jpeg,image/png,image/webp" id="upload"/><img hidden id="sample" alt="Your search"/></label></section>}
+{p=='saved'&&<div class="plain"><h1>Saved Finds</h1><p>Favorites saved in this browser.</p><Offers join={join}/></div>}
+{['','finds','saved','image-search'].includes(p)&&<section class="results"><div class="row"><h2 id="heading">{home?'Featured Finds':p=='finds'?'Products':''}</h2>
+{(home||p=='finds')&&<div class="sort"><label><input type="checkbox" id="qc"/> QC only</label><select aria-label="Sort finds" id="sort">{home&&<option value="featured">Featured</option>}<option value="latest">Latest</option><option value="popular">Most viewed</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select></div>}</div>
+<div id="status" role="status"></div>
+<div class="grid" id="cards">{home&&picks.map(n=>{const x=a[n];return <article><a href={'/product/?id='+x.id}><div class="pic">{x.qc.length>0&&<small class="qcTag"><ScanLine size={13}/>QC</small>}<img src={x.image} loading="lazy" alt={x.name}/></div><h3 data-name={x.name} data-kind={x.category}>{x.name}</h3><b data-money={x.usd}>${x.usd}</b></a><button data-save={x.id} aria-label="Save find"><Heart size={17}/></button></article>})}</div>
+{home&&<a class="more" href="/finds/">View all <ArrowRight size={17}/></a>}
+{p=='finds'&&<div class="pager" hidden><button id="prev"><ChevronLeft size={19}/> Previous</button><span id="count"></span><button id="next">Next <ChevronRight size={19}/></button></div>}</section>}</div>
+{p=='product'&&<><template id="agentTemplate">{agents.map(([name,logo,url])=><a href={url} target="_blank" rel="noopener sponsored"><img src={logo} width="22" height="22" alt=""/><span>{name}</span></a>)}</template><section id="product" class="plain"><p>Loading product…</p></section><Offers join={join}/></>}
+{home&&<section id="brands" class="block"><div class="row"><h2>Shop by brand</h2><input type="search" id="brandQuery" placeholder="Search brands" aria-label="Search brands"/></div>
+<div class="brandGrid">{brands.map(([name,count],i)=><a data-brand={name} href={'/finds/?brand='+encodeURIComponent(name)} hidden={i>=12}><span><span class="brandName">{name}</span><small class="originalName" hidden lang="en">{name}</small></span><small data-total={count}>{count}</small></a>)}</div>
+<p id="emptyBrands" hidden>No matching brands</p><button id="expandBrands" aria-expanded="false">All brands</button></section>}
+{p=='how-to-buy'&&<section class="lesson"><h1>How to Buy on BBDBuy</h1><Offers join={join}/>
+{tutorial.map(([h,t],i)=><div class="lessonRow">
+<div><b>0{i+1}</b><h2>{h}</h2><p>{t}</p>
+{i<4&&<a class="lessonLink" href={['/','/product/?id=7857789312',join,'https://www.bbdbuy.com/goods/WEIDIAN/7857789312?from=search'][i]} target="_blank" rel="noopener sponsored"><span>{['Go to search','Open the example','Join BBDBuy','Buy on BBDBuy'][i]}</span> ↗</a>}</div>
+{i<2?<div class:list={['demo',i?'itemDemo':'homeDemo']} inert><iframe src={i?'/product/?id=7857789312&walkthrough=item':'/?walkthrough=search'} title={h} tabindex="-1"></iframe></div>:
+<a class={'shot '+screens[i]} href={'/guide/'+screens[i]+'.webp'} target="_blank" rel="noopener"><img src={'/guide/'+screens[i]+'.webp'} alt={h} loading="lazy"/></a>}</div>)}
+<p>Sample screens from the BBDBuy tutorial. Prices, available routes and button labels may vary.</p>
+<a class="lessonLink" href="https://www.bbdbuy.com/help" target="_blank" rel="noopener">Official shopping guide</a><GuideJoin join={join}/></section>}
+{home&&<section class="block"><div class="row"><h2>How to Buy on BBDBuy</h2>{home&&<a class="link" href="/how-to-buy">Full guide <ArrowRight size={17}/></a>}</div><div class="steps">{steps.map(([h,t],n)=><div><b>0{n+1}</b><h3>{h}</h3><p>{t}</p></div>)}</div></section>}
+{(home||p=='faq')&&<FAQ home={home}>{!home&&<Offers join={join}/>}</FAQ>}
+{(home||p=='guides')&&<section class="block pickGuide">
+ <div class="row">{home?<h2>Shopping Guides</h2>:<h1>Shopping Guides</h1>}
+ {home&&<a class="link" href="/guides/">Full guide <ArrowRight size={16}/></a>}</div>
+ {!home&&<Offers join={join}/>}
+ <div class="guides">{picksGuide.map(([h,t,u,l,ids],i)=><div>
+ <b class="stepNo">0{i+1}</b><h3>{h}</h3><p>{t}</p>
+ {!home&&<section class="guideExtra">{ids.map(id=>answers.find(entry=>entry[0]===id)).map(entry=><><strong>{entry[1]}</strong><p>{entry[2]}</p></>)}</section>}
+ <a class="link" href={u} target={i===2?'_blank':undefined} rel={i===2?'noopener':undefined}>{l} <ArrowRight size={16}/></a>
+ </div>)}</div><GuideJoin join={join}/></section>}
+</main>
+<footer><div class="wrap"><img class="logo" src="/logo.png" alt="BBDBuy"/><p>Independent shopping guide by <a href="https://findspreadsheet.com">Findspreadsheet</a>{p==='product'?'.':'. We may earn a referral reward when you join. Prices are estimates. Confirm prices and availability on BBDBuy.'}</p>{p==='product'&&<p>Prices are estimates from a Findspreadsheet catalog snapshot. They exclude delivery and service charges. Check the final price of your chosen variant on BBDBuy.</p>}</div></footer>
+<script src="/locale.js" is:inline defer></script><script src="/prices.js" is:inline defer></script><script src="/app.js" is:inline defer></script></body></html>

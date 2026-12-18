@@ -1,0 +1,241 @@
+[
+  {
+    "name": "Finding the right item",
+    "entries": [
+      [
+        1,
+        "Is this website part of BBDBuy?",
+        "This is an independent Findspreadsheet catalog of Weidian products. Browse and compare here. Use your BBDBuy account for checkout, payment, order messages and shipping. If you need help with an existing purchase, open that order on BBDBuy so the agent can see its history.",
+        0
+      ],
+      [
+        2,
+        "How can I find the exact listing from a link?",
+        "Paste the Weidian link or item number into the search field. For example, search for 7857789312 and compare the number on the jacket page with the one on BBDBuy. A similar photo or translated title alone does not confirm the seller, batch or material.",
+        0
+      ],
+      [
+        3,
+        "Why does image search show several similar products?",
+        "It ranks catalog photos by visual similarity. Crop your photo to one item and remove busy backgrounds for a closer match. Compare stitching, labels, dimensions and the Weidian number before choosing. A visual match cannot establish authenticity or current stock.",
+        0
+      ],
+      [
+        4,
+        "Why is my brand missing from the brand list?",
+        "The catalog identifies names from listing titles and links. Generic titles, abbreviations and spelling differences can hide a match. Try the item number without a brand filter, search a shorter keyword, or browse the category with the price filter reset.",
+        0
+      ],
+      [
+        5,
+        "What should I do if BBDBuy opens a custom order form?",
+        "The agent may need to buy the item manually. Enter the original listing link, exact option, quantity and any purchasing instructions on BBDBuy. Include a size chart reference if needed. Ask the agent to confirm unclear prices or stock before you pay.",
+        10
+      ]
+    ]
+  },
+  {
+    "name": "Ordering and costs",
+    "entries": [
+      [
+        7,
+        "Will my selected size and color carry over to BBDBuy?",
+        "The spreadsheet lets you preview options. The purchase link identifies the item, so select the color, size and quantity again on BBDBuy. Compare the seller’s measurements with a garment you own. If an option is missing, ask the agent before choosing a substitute.",
+        0
+      ],
+      [
+        8,
+        "When should I use the cart instead of buying immediately?",
+        "For one item, check the option and use Buy Now. For several listings, add each variant separately to the cart, select the lines you want and review quantities at checkout. Buying together does not guarantee one delivery to the warehouse or one international parcel.",
+        0
+      ],
+      [
+        9,
+        "Why do I pay for shipping twice?",
+        "The first payment normally covers the item and delivery from the seller to the warehouse in China. International delivery is priced later when you select stored items, packing and a route. Compare the first receipt with the parcel quote before assuming a shipping charge was duplicated.",
+        1
+      ],
+      [
+        10,
+        "Does BBDBuy charge a purchasing fee?",
+        "The service fee guide lists standard purchasing as free and a CNY 10 fee per order for certain platforms, including Xianyu and Douyin. This is separate from delivery and optional services. Check how your listing is classified on the final order screen.",
+        1
+      ],
+      [
+        11,
+        "Why is the checkout total higher than the spreadsheet price?",
+        "The displayed price is a catalog reference. Check the chosen variant, quantity, local delivery, currency conversion and selected extras. For international shipment, the fee guide also lists CNY 8 for warehouse handling and CNY 10–30 for customs processing. Check the current breakdown for your route.",
+        1
+      ],
+      [
+        12,
+        "Where can I ask about a slow order?",
+        "Open the order on BBDBuy and use Order Inquiry. Include the order number, the variant and the last update. Ask whether the agent is waiting for stock, seller dispatch or warehouse processing. A seller delivery scan in China does not mean the parcel is on its way overseas.",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "Payment and account balance",
+    "entries": [
+      [
+        14,
+        "How do I add funds to my BBDBuy account?",
+        "Sign in on BBDBuy, open Personal Center and choose Recharge. Select a method available to your account and review the currency, total charge and credited amount before approving. The spreadsheet cannot receive payments or change your balance.",
+        2
+      ],
+      [
+        15,
+        "Which payment options should I expect?",
+        "BBDBuy lists international cards such as Visa, Mastercard and Discover, plus local options such as Apple Pay, Google Pay, iDEAL and Pix. Your region and checkout determine which appear. Check the actual options on the payment page before relying on a particular method.",
+        2
+      ],
+      [
+        16,
+        "My card was charged but my balance has not changed. What now?",
+        "Check the recharge record and whether the card charge is pending or completed. BBDBuy says card top-ups usually arrive promptly but may take one to five working days. Avoid repeating a pending payment. Give official support the transaction reference, amount, currency and date, without full card details or verification codes.",
+        2
+      ]
+    ]
+  },
+  {
+    "name": "Warehouse photos and storage",
+    "entries": [
+      [
+        18,
+        "Are the QC photos on this site photos of my order?",
+        "No. The warehouse photos here are archived examples for the listing. Other images may be seller photos. Sign in to BBDBuy and open your own stored item to check the exact unit you received. Match its order number before making a return or shipping decision.",
+        0
+      ],
+      [
+        19,
+        "How many inspection photos does BBDBuy provide?",
+        "The beginner guide describes three free photographs during warehouse inspection, along with weighing. Check the views in your order. If you need a particular measurement, an inner label or a close-up, ask the agent whether an extra photo is available and what it costs before shipping.",
+        0
+      ],
+      [
+        20,
+        "What should I check before I send a parcel?",
+        "Compare color, quantity and size labels with your confirmation. Zoom in on seams, fastenings, visible marks and accessories. For a shoe order, compare both size labels and the box label. If a measurement is unclear, request a photo with a ruler. Pause shipment until the agent answers.",
+        0
+      ],
+      [
+        21,
+        "How long can my items stay in the warehouse?",
+        "Standard free storage runs for 90 days from the Warehoused status. Each item can have a different start date. Open Warehouse and compare the earliest expiry with the expected arrival of any outstanding items. Arrange shipping or a paid extension before the deadline.",
+        3
+      ],
+      [
+        22,
+        "Can I wait beyond 90 days to consolidate my items?",
+        "Do not count on extra free time. The storage policy mentions a 28-day extension grace period but also warns of abandonment after 90 days without shipping or paid extension. Confirm the deadline shown for each item and contact support before it passes. The published maximum is 180 days.",
+        3
+      ]
+    ]
+  },
+  {
+    "name": "Returns and exchanges",
+    "entries": [
+      [
+        24,
+        "How long do I have to request a return or exchange?",
+        "For eligible items, apply within 120 hours of the order changing to Warehoused. For example, if it changes at 10 am on Monday, submit before 10 am on Saturday using the same time zone. Check the order deadline immediately. The 90-day storage period does not extend the return window.",
+        4
+      ],
+      [
+        25,
+        "Which items may be refused for return?",
+        "The seller must agree and the item must remain resellable. Keep the original packaging, hang tags and accessories. BBDBuy lists exclusions including second-hand goods, socks and underwear. Custom orders can require separate seller approval. Ask about eligibility before buying an item you may need to exchange.",
+        4
+      ],
+      [
+        26,
+        "Who pays for a change-of-mind return?",
+        "BBDBuy lists the seller’s original shipping cost, the warehouse return shipment and a CNY 5 service charge. The first delivery may be charged back even if the listing advertised free shipping. An exchange also adds delivery of the replacement. Request a breakdown before confirming and check your available balance.",
+        4
+      ],
+      [
+        27,
+        "What if the seller sent the wrong color or a damaged item?",
+        "Keep the item in the warehouse. Send Order Inquiry your order number, original selection and annotated inspection photos. Describe the difference precisely and request a return or exchange within the deadline. Seller faults are assessed separately from a change of mind, so ask who will cover shipping before accepting charges.",
+        4
+      ],
+      [
+        28,
+        "How much will be refunded if the seller agrees?",
+        "Use the amount actually paid for the item as your starting point. Review the agent’s proposed deductions for delivery and service costs. Ask for an itemized calculation if the figures differ. Save the approval message and compare it with the completed refund entry in your account.",
+        4
+      ]
+    ]
+  },
+  {
+    "name": "International shipping",
+    "entries": [
+      [
+        30,
+        "How can I estimate delivery costs before ordering?",
+        "Open Shipping estimate and enter the destination, expected packed weight and dimensions. Compare routes using the same measurements and check their restrictions. A bulky box can change the cost, so repeat the comparison once warehouse measurements are available and review the final parcel total.",
+        5
+      ],
+      [
+        31,
+        "How do I ship several purchases together?",
+        "In Warehouse, select items that have arrived and choose Submit Parcel. Check the delivery address, contact details, packing options and available routes. Compare the combined quote with separate parcels if a route disappears. Review each item before paying the international shipping charge.",
+        0
+      ],
+      [
+        32,
+        "Why is a shipping route disabled?",
+        "Check the reason shown next to the unavailable route. The destination, dimensions or a single restricted product may affect the whole parcel. Review the items separately to find the cause and ask support which permitted routes accept them. Keep the contents accurately described.",
+        6
+      ],
+      [
+        33,
+        "Why does a large item need its own parcel?",
+        "BBDBuy’s restrictions guide calls for separate packing when a side reaches 70 cm or more. Individual carriers can have additional limits. Ask for the packed dimensions and check the route before buying bulky items. Removing packaging can affect protection and return eligibility.",
+        6
+      ],
+      [
+        34,
+        "Does a customs processing fee cover all import charges?",
+        "Do not assume that a processing charge includes destination duties or taxes. Read the route terms and check current requirements with the destination customs authority. Keep the invoice and payment record. Use accurate descriptions and values and respond promptly to official requests for supporting documents.",
+        7
+      ]
+    ]
+  },
+  {
+    "name": "Tracking and delivery issues",
+    "entries": [
+      [
+        36,
+        "Which tracking number should I use after dispatch?",
+        "The seller’s tracking number covers the trip to the Chinese warehouse. For delivery to your address, open the international parcel record on BBDBuy. Check the carrier and any local tracking number. If several items were combined, look up the parcel instead of the original product order.",
+        0
+      ],
+      [
+        37,
+        "What should I do if tracking stops updating?",
+        "Save the last scan, its date and location, and check the local carrier for pickup notices. BBDBuy describes an investigation after more than seven working days without updates following last-mile pickup. Contact support with the parcel number to confirm which rule applies to your route. A delay alone does not guarantee compensation.",
+        8
+      ],
+      [
+        38,
+        "What evidence should I keep if a parcel arrives damaged?",
+        "Check the seal, box and apparent weight with the courier before signing. Record visible damage on the delivery paperwork where possible. Keep the outer box, tape, labels and all contents. Photograph each side and the damaged item, then contact BBDBuy with the parcel number, invoice and photos.",
+        9
+      ],
+      [
+        39,
+        "What if I discover missing contents after delivery?",
+        "BBDBuy asks customers who could not inspect with the courier to report the problem to the local post office within two days of recorded delivery. Request a damage report or case number, especially for postal shipments such as EMS. Send it with the invoice and photos to BBDBuy promptly.",
+        9
+      ],
+      [
+        40,
+        "Does insurance cover every delivery problem?",
+        "Coverage depends on the route, event, destination and service selected. Check the compensation rules before shipment and save the terms with your parcel receipt. An incorrect address, unreachable recipient or missed pickup may affect eligibility. Ask support about the specific event and required evidence before assuming a payout.",
+        8
+      ]
+    ]
+  }
+]

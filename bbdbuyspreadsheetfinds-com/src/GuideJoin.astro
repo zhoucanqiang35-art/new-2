@@ -1,0 +1,8 @@
+---
+import {ArrowUpRight} from 'lucide-astro'
+const {join}=Astro.props
+---
+<div class="guideJoin">
+ <a class="cta" href={join} target="_blank" rel="sponsored noopener"><span>Join BBDBuy</span><ArrowUpRight size={19}/></a>
+ <a class="joinURL" href={join} target="_blank" rel="sponsored noopener">{join}</a>
+</div>

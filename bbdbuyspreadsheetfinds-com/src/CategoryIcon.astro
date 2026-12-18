@@ -1,0 +1,19 @@
+---
+const {slug}=Astro.props
+const paths={
+ '':['M5 5h10v10H5z M21 5h10v10H21z M5 21h10v10H5z M21 21h10v10H21z','M10 5v10 M21 26h10'],
+ shoes:['M3 20l2-9 5 3 5-4 8 8 8 2q3 1 2 6H3z','M3 24h30 M15 17l3-3 M18 20l3-3 M6 17l5 2 2 5'],
+ 'hoodies-sweaters':['M12 10Q11 3 18 3q7 0 6 7l5 3 5 14-5 2-4-9v12H11V20l-4 9-5-2 5-14z','M12 10l6 4 6-4 M16 14v5 M20 14v4 M13 27l2-4h6l2 4 M11 29h14'],
+ 't-shirts':['M12 5a6 6 0 0 0 12 0l10 5-4 9-5-2v14H11V17l-5 2-4-9z','M12 5a6 6 0 0 0 12 0 M11 28h14 M19 15h4v4h-4z'],
+ 'pants-shorts':['M10 4h16l3 28h-8l-3-17-3 17H7z','M10 8h16 M15 8q0 5-6 6 M21 8q0 5 6 6 M8 29h7 M21 29h7'],
+ jackets:['M13 4h10l1 5 6 3 3 17-6 1-3-12 1 14H11l1-14-3 12-6-1 3-17 6-3z','M12 9l6 3 6-3 M18 12v20 M12 25l3-3 M24 25l-3-3 M13 7h10'],
+ accessories:['M10 13h16l4 18H6z M13 13V9a5 5 0 0 1 10 0v4z','M13 13v4 M23 13v4 M7 27h22'],
+ electronics:['M5 22V16a13 13 0 0 1 26 0v6h-3v-6a10 10 0 0 0-20 0v6z M5 19h6v12H7a4 4 0 0 1-4-4v-5q0-3 2-3z M31 19h-6v12h4a4 4 0 0 0 4-4v-5q0-3-2-3z','M8 19v12 M28 19v12'],
+ headwear:['M4 22V19Q4 7 16 7q12 0 12 14l6 5q-7 4-18-2z','M16 7q-6 7-4 16 M16 24l12-3 M14 5h4 M19 14h4'],
+ ShortSets:['M9 5q4 6 8 0l7 4-3 6-3-1v8H8v-8l-3 1-3-6z M16 18h15l2 13h-8l-1-5-1 5h-8z','M16 21h15 M24 21v3 M8 19h7'],
+ jersey:['M10 4h5l3 4 3-4h5l-1 6q0 4 4 5v16H7V15q4-1 4-5z','M14 14h4l-3 9 M20 14h3l-2 9 M7 28h22'],
+ 'other-stuff':['M18 3l14 8v14l-14 8-14-8V11z','M4 11l14 8 14-8 M18 19v14 M11 7l14 8v6']
+}
+const [body,detail]=paths[slug]
+---
+<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d={body} fill="var(--swatch)"/><path d={detail}/></svg>
