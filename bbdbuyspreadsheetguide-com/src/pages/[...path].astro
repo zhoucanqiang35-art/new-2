@@ -1,0 +1,149 @@
+---
+import ImageSearchGuide from '../ImageSearchGuide.astro';
+import Perks from '../Perks.astro';
+import Timeline from '../Timeline.astro';
+import Walk from '../Walk.astro';
+import content from '../content.json';
+import {bottoms} from '../bottoms.mjs';
+import rawGroups from '../categories.json';
+import fs from 'node:fs';
+export function getStaticPaths(){
+ return [undefined,...rawGroups.map(g=>g.slug),'finds','qc-photos','how-to-buy','guides','faq','saved','product','image-search','shipping',...Array.from({length:20},(_,i)=>'guides/'+(i+1))].map(path=>({params:{path}}))
+}
+const {path}=Astro.params;
+const items=JSON.parse(fs.readFileSync('public/catalog.json','utf8'));
+const groups=rawGroups.map(g=>g.slug==="pants-shorts"?bottoms(g,items):g);
+const {labels:L,steps,faq}=content;
+const timelines=[[["1", "Direct links", "The Weidian item ID travels with your link to BBDBuy. Check it against the listing here to tell similar designs apart."], ["7", "Agent support", "If two seller options look identical, send the agent the option names and a photo. Ask which one matches before paying."], ["8", "Order updates", "Follow the seller\u2019s shipment to the warehouse. If it shows delivered but has no inspection photos yet, check the storage status in your order."], ["9", "QC photos", "Your warehouse photos show the item you received. Check both shoe labels or a garment\u2019s seams while you can still ask about an exchange."], ["10", "Combined parcels", "Items from different sellers can wait at the warehouse. Compare shipping them together or separately before the earliest storage deadline."], ["10", "Shipping options", "Compare eligible routes using the same address, weight and box size. A bulky shoe box can change both the quote and the routes available."], ["12", "Parcel tracking", "Package Details groups the items in each parcel with its international tracking number. Use that number to follow the final delivery."]], [["1", "Find an item", "Paste a Weidian link or try item ID 7847292986. If you only have a picture, crop it to one item and use Image Search."], ["3", "Check the listing", "Compare the item ID, photos and size chart. Use the displayed price as a guide and check the exact variant price at checkout."], ["4", "Open BBDBuy", "Click Buy on BBDBuy and sign in. If you land on your account page, reopen the link here and confirm the same item ID appears."], ["7", "Choose options", "Select color, size and quantity again on BBDBuy. Use Buy Now for one item or add each variant to the cart for a combined checkout."], ["8", "Pay for the item", "Check the item subtotal, shipping within China and any extras. Pay for the order and save its number. International shipping comes later."], ["9", "Inspect the order", "Open your own warehouse photos and compare the labels, color and quantity. Report any mismatch through Order Inquiry before shipping."], ["10", "Ship and track", "Choose Submit Parcel in Warehouse. Confirm the address, route and packing, pay the shipping deposit, then track the parcel in Package Details."]]];
+const highlights=[7652, 7763, 7503, 6346, 6848, 4730, 6450, 1580, 8041, 2549, 6572, 6047, 5788, 187, 1793, 7557, 6603, 2591, 167, 5840, 2656, 2765, 211, 2707];
+const picks=highlights.slice(0,12);
+const covers:Record<string,string>={"shoes": "/edit/7704557256.webp", "shoes--qc": "/edit/7673417232-qc.webp", "hoodies-sweaters": "/edit/7855396542.jpg", "t-shirts": "/edit/7852765418.jpg", "jackets": "/edit/7857785242.jpg", "pants-shorts": "/edit/7868792191.webp", "women": "/edit/7854781299.jpg", "hat-scarf": "/edit/7681381899.webp", "underwear-socks": "/edit/7869696051.jpg", "jersey": "/edit/7869929026.jpg", "bags-belt": "/edit/7710203446.webp", "electronics": "/edit/7869184103.webp", "watch": "/edit/7866610063.jpg", "perfume": "/edit/7670704687.webp", "glasses": "/edit/7678602961.webp", "other-stuff": "/edit/7873372386.webp"};
+const featuredPhotos:Record<string,string>={"7652": "/edit/7680175664.webp", "7763": "/edit/7676219726.webp", "7503": "/edit/7680429557.webp", "6346": "/edit/7700216829.webp", "6848": "/edit/7691591544.webp", "4730": "/edit/7847303320.jpg", "6450": "/edit/7695766824.webp", "1580": "/edit/7869644040.jpg", "8041": "/edit/7670775597.webp", "2549": "/edit/7854533591.jpg", "6572": "/edit/7691910145.webp", "6047": "/edit/7703427767.webp", "5788": "/edit/7705013393.webp", "187": "/edit/7873275234.jpg", "1793": "/edit/7636701590.jpg", "7557": "/edit/7683295060.webp", "6603": "/edit/7691803285.webp", "2591": "/edit/7854820539.jpg", "167": "/edit/7870405605.jpg", "5840": "/edit/7705105867.webp", "2656": "/edit/7857812656.png", "2765": "/edit/7854232197.jpg", "211": "/edit/7873342518.jpg", "2707": "/edit/7854817865.png"};
+
+const briefs=[["Sneakers & slides", "运动鞋、休闲鞋和拖鞋"], ["Warehouse photos", "查看鞋款实拍和尺码标"], ["Knits & zip-ups", "针织衫与拉链卫衣"], ["Graphic & plain tees", "印花与纯色短袖"], ["Shells & coats", "防风外套与保暖夹克"], ["Pants & shorts", "牛仔裤、运动裤和短裤"], ["Tops & dresses", "女款上衣与连衣裙"], ["Caps & beanies", "棒球帽、毛线帽和围巾"], ["Everyday basics", "日常内搭与长短袜"], ["Team shirts & kits", "球队上衣与运动套装"], ["Bags & straps", "背包、挎包与腰带"], ["Audio & tech gear", "耳机与数码配件"], ["Dials & straps", "按表盘和表带选款"], ["Scents & sizes", "查看香型与瓶装容量"], ["Frames & shades", "光学镜框与太阳镜"], ["Jewelry & extras", "饰品与日用小物"]];
+const cards=picks.map(i=>items[i]);
+const group=groups.find(g=>g.slug===path);
+const page=group?'category':path?.split('/')[0]||'home'
+const titles={category:group?.title+' Finds',home:'BBDBuy Spreadsheet – QC Photos & Buying Guide',finds:'All Finds',saved:'Saved Finds',guides:'Shopping Guides',faq:'Frequently Asked Questions','qc-photos':'QC photos','how-to-buy':'How to Buy on BBDBuy','image-search':'Image Search',product:'Product details',shipping:'Shipping estimate'}
+const icon=(id)=>'<svg aria-hidden="true"><use href="/icons.svg#'+id+'"></use></svg>';
+const register="https://www.bbdbuy.com/register?inviteCode=aslyp4";
+const nav=[['/','Home'],['/finds/','All Finds'],['/image-search/','Image Search'],['/qc-photos/','QC photos'],['/guides/','Guides'],['/faq/','FAQ']];
+const photos=['register',null,null,null,'select','pay','inspect',null,'warehouse',null,'shipping',null];
+const lessons=[50,53,56,468,470,472,330,31,33,332,334,336,338,340,383,403,423,425,432,436]
+const sections=[[43,376,81],[399,403,416],[85,372,50],[33,379,403],[53,399,416],[45,383,421],[81,41,394],[43,85,372],[379,381,387],[376,379,387],[394,396,389],[47,403,416],[423,425,427],[432,434,436],[387,421,429],[399,416,412],[421,427,425],[427,429,421],[434,436,440],[434,438,440]]
+const shots=[null,'inspect',null,'select','inspect',null,'register',null,'select','select','pay','inspect','warehouse','shipping',null,'inspect','warehouse','shipping','shipping',null]
+const more:Record<string,string>={"41": "Use this site to compare listings. Check that the address bar shows www.bbdbuy.com before entering account details. The Join button contains an invitation link.", "43": "Try 7847292986. If no result appears, check that you copied the item number instead of a seller or order number. A listing may also be missing from our snapshot.", "45": "For example, switching USD to EUR changes the reference display. It does not select the payment currency on the agent\u2019s checkout page.", "47": "The grid below the carousel repeats the same photos in the same order. Tap a tile to see it in the large viewer. Look for the separate Warehouse QC heading for inspection images.", "81": "If the page opens a different product, stop and compare the digits after WEIDIAN in the address with the listing ID. Reopen the original listing before continuing.", "83": "Clearing site data or closing a private window may remove your list. Copy important product links before changing browsers or devices.", "85": "If comparison fails, try exporting the photo as a JPG. A screenshot containing several outfits often produces less useful results than a close crop.", "87": "Run one estimate with the box and one without it if repacking is allowed. Compare savings with the risk of losing protection or return packaging.", "372": "For sneakers, compare the outsole and heel as well as the side profile. Similar colorways can belong to different listings.", "376": "Write out the exact seller option instead of a phrase like \u201cthe second photo\u201d. The order of listing images can change.", "379": "For shoes, compare the size chart in centimeters. For clothing, check whether a chart gives flat width or full circumference.", "381": "Remove duplicate cart lines and check each quantity before submitting. Two sizes of the same design should appear separately.", "383": "Keep the purchase order number and the later parcel number. Use the one matching the charge when asking support for a breakdown.", "387": "Compare one unit in the same currency first. Then add the quantity and shipping charges one line at a time.", "389": "Include the last update date and ask for the next expected action. Avoid submitting a second purchase while the first is unresolved.", "394": "Check the billing currency and final amount before authorizing. If a method is missing, ask support which options apply to your account.", "396": "If your payment record shows a successful top-up, check whether it was applied to a pending order before reporting a missing balance.", "399": "A missing QC section means we have no archived set for that listing. It says nothing about whether your own order has arrived.", "403": "Check pairs and sets individually. A single group photo can hide a missing accessory or a different size on one shoe.", "412": "For eligible sellers the official guide specifies a five-day warehouse window. Check the deadline on your own order immediately after storage.", "414": "Ask for the net refund after deductions. For an exchange, confirm the replacement is in stock before returning the original.", "416": "A useful message includes the expected size, the received size and a close-up of the label. Keep all packaging while waiting.", "421": "Compare the quote with the final packed parcel. A deposit can be adjusted after the warehouse verifies weight and volume.", "423": "If one item is still in transit, compare waiting with shipping the ready items now. Check storage deadlines before deciding.", "425": "Changing the address or splitting a parcel can change the available routes. Recheck the allowed contents for each package.", "427": "Ask for the longest side after protective padding is added. Seller dimensions may describe the bare item only.", "429": "Keep parcel paperwork together with the order receipt so you can match each charge to its issuer.", "432": "If the label has just been created, wait for a carrier acceptance scan before interpreting the route history.", "434": "Check the address and any collection deadline in the official carrier record before travelling to a pickup point.", "436": "List missing items separately from damaged ones. Keep an unedited copy of your photos and any unboxing video until the claim is resolved."};
+const perks=[
+ ['tags','No standard buying fee',386,'daigou-guide','service-fee'],
+ ['camera','3 free QC photos',402,'daigou-guide','beginner-guide'],
+ ['box',L[289],406,'after-sale','storage-period']
+] as const;
+const help='https://www.bbdbuy.com/help?cat=daigou-guide&article=beginner-guide';
+const topics=[['Shopping on this site',[41,43,45,47,83,85,372]],['Orders and payments',[81,376,379,381,383,387,389,394,396]],['Inspection and returns',[399,403,412,414,416]],['Shipping and delivery',[87,421,423,425,427,429,432,434,436]]] as const;
+const lesson=Number(path?.split('/')[1])-1;
+if(lessons[lesson]||page==='how-to-buy'){
+ const fallback='/guides/'+(lessons[lesson]?'#topic-'+(lesson+1):'')
+ return new Response('<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Shopping Guides</title><script>location.replace("'+fallback+'"+('+Boolean(lessons[lesson])+'?"":location.hash))</script><noscript><meta http-equiv="refresh" content="0;url='+fallback+'"></noscript></head><body><a href="'+fallback+'">Shopping Guides</a></body></html>',{headers:{'Content-Type':'text/html'}})
+}
+
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{lessons[lesson]?L[lessons[lesson]]:titles[page]}{page!=='home'?' | BBDBuy Spreadsheet Guide':''}</title><meta name="description" content="Browse BBDBuy finds, compare warehouse QC photos and learn how to order, check sizes and estimate delivery costs."/>{page==="saved" && <meta name="robots" content="noindex"/>}<meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
+<script is:inline>
+if (['bbdbuyspreadsheetguide.com','www.bbdbuyspreadsheetguide.com'].includes(location.hostname)) {
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());
+  window.gtag('config','G-ZS3PWZGECL');
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id=G-ZS3PWZGECL';
+  document.head.append(tag);
+}
+</script><link rel="icon" href="/favicon.ico"/><link rel="stylesheet" href="/main.css"/><link rel="stylesheet" href="/edition.css"/><link rel="stylesheet" href="/desk.css"/><link rel="stylesheet" href="/departments.css"/><link rel="preload" href="/jakarta.woff2" as="font" type="font/woff2" crossorigin="anonymous"/><link rel="stylesheet" href="/look.css"/><link rel="stylesheet" href="/palette.css"/></head>
+<body data-page={page} data-dept={group?.slug}><header><div class="wrap bar">
+<button class="mobile" aria-label="Menu" set:html={icon('menu')}></button><a href="/" class="logo"><img src="/logo.png" alt="BBDBuy"/></a>
+<nav>{nav.filter(([url])=>url!=="/qc-photos/").map(([url,label])=><a class={Astro.url.pathname.replace(/\/$/,'')===url.slice(0,-1)?'active':''} href={url}>{label}</a>)}</nav>
+<div class="prefs"><button id="language" aria-expanded="false" aria-controls="settings" aria-label="Language" aria-haspopup="dialog"><Fragment set:html={icon("globe")}/><b id="lang">EN</b></button><button id="currency" aria-expanded="false" aria-controls="settings" aria-label="Currency" aria-haspopup="dialog"><b id="unit">USD</b></button></div>
+<a href="/saved/" class="saved" aria-label="Saved finds" set:html={icon('heart')}></a><a class="cta" href={register} target="_blank" rel="sponsored noopener">Join BBDBuy <Fragment set:html={icon('arrow-up-right')}/></a></div></header>
+<script is:inline>
+for(const trigger of document.querySelectorAll('.prefs button'))trigger.onclick=function(){this.dataset.requested="true"}
+</script>
+<main class="wrap">
+{page==='home'&&<section class="desk"><div class="intro"><small>8,086 WEIDIAN FINDS</small>
+<h1>BBDBuy <em>Spreadsheet</em></h1>
+<p>{L[32]}</p><div class="start"><a href="#browse">Browse finds <Fragment set:html={icon('arrow-down-right')}/></a><a href="/qc-photos/">Browse QC photos <Fragment set:html={icon('arrow-up-right')}/></a></div>
+<form action="/finds/"><Fragment set:html={icon('search')}/><input name="q" placeholder="Search by name, link or ID" aria-label="Search products"/><a href="/image-search/" aria-label="Image Search" set:html={icon('camera')}/><button class="cta">Search</button></form>
+<Perks {perks} {icon}/></div>
+<div class="outfit">
+<div class="fullLook">
+<div class="outfitPhoto"><img src="/look.webp" fetchpriority="high" alt="AJ1 Low, Lacoste hoodie and patchwork denim"/>
+<a class="outfitHood" href="/product/?id=7869292086" aria-label="Lacoste zip hoodie"></a>
+<a class="outfitPants" href="/product/?id=7869199783" aria-label="Print jeans"></a>
+<a class="outfitShoes" href="/product/?id=7847292986" aria-label="AJ1 Low"></a></div>
+<button type="button" id="openLook" aria-haspopup="dialog" aria-controls="drawer"><Fragment set:html={icon('shopping-bag')}/><strong>Shop the look</strong><Fragment set:html={icon('arrow-up-right')}/></button></div>
+{[[1710,'Zip hoodie','拉链卫衣'],[380,'Print jeans','印花牛仔裤'],[4781,'AJ1 Low','AJ1 Low']].map(([n,title,zh])=>{
+ const item=items[Number(n)]
+ return <a href={'/product/?id='+item.id} class="piece" data-piece={n}><div class="pieceImage"><img src={item.image} alt={item.name}/></div><div class="caption"><span data-local={zh}>{title}</span><b>{'$'+item.usd}</b></div></a>
+})}</div></section>}
+{page==='home'&&<div class="paths" id="bbdbuy-guide"><Timeline list={timelines[0]} buying={false}/></div>}
+{page==='home'&&<section id="departments" class="departments" aria-label="Categories"><div>{groups.map((g,i)=><a href={'/'+g.slug+'/'}><img src={covers[g.slug]} loading="lazy" width="104" height="70" alt=""/><span data-title={g.slug}>{g.title}</span><small data-brief={briefs[i][1]}>{briefs[i][0]}</small></a>)}</div></section>}
+{page==='qc-photos'&&<div class="rail"><a data-cat="" href="/qc-photos/">All</a>{groups.filter(g=>items.some(x=>x.qc.length&&x.section===g.slug)).map(g=><a href={'/qc-photos/?cat='+g.slug} data-cat={g.slug} data-title={g.slug}>{g.title}</a>)}</div>}
+{group&&<div class="rail">{groups.map(g=><a href={'/'+g.slug+'/'} aria-current={group===g?'page':undefined} data-title={g.slug}>{g.title}</a>)}</div>}
+{!group&&page!=='home'&&page!=='product'&&<div class="crumb"><a href="/">Home</a> / <span>{titles[page]}</span></div>}
+{!group&&page!=='home'&&page!=='product'&&<h1>{lessons[lesson]?L[lessons[lesson]]:titles[page]}</h1>}
+{page==='guides'&&<><link rel="stylesheet" href="/guide-page.css"/>
+<div class="jumpList"><a href="#step-1">Find your item</a><a href="#step-6">Create an account or sign in</a><a href="#step-9">Warehouse QC</a><a href="#step-10">Arrange delivery</a><a href="#topics">Shopping Guides</a></div>
+<Walk/>
+<section id="topics"><h2>Shopping Guides</h2>{lessons.map((key,i)=><details id={'topic-'+(i+1)}><summary><small>{String(i+1).padStart(2,'0')}</small>{L[key]}</summary>
+<div class="guideBody"><p>{L[key+1]}</p>
+{shots[i]&&<a href={'/guide/'+shots[i]+'.webp'} target="_blank" rel="noopener"><img loading="lazy" src={'/guide/'+shots[i]+'.webp'} alt={L[key]}/></a>}
+{sections[i].map(n=><><h3>{L[n]}</h3><p>{L[n+1]}</p></>)}
+{i===0&&<a class="cta" href="/finds/?q=7843577233">Try a sample ID</a>}{i===2&&<a class="cta" href="/image-search/">Image Search</a>}{[1,4,11,15].includes(i)&&<a class="cta" href="/qc-photos/">Browse QC photos</a>}</div>
+</details>)}</section>
+<script is:inline>
+function showGuideTopic(){const el=document.getElementById(location.hash.slice(1));if(el?.tagName==='DETAILS'){el.open=true;el.scrollIntoView({block:'start'})}}
+addEventListener('hashchange',showGuideTopic);addEventListener('load',showGuideTopic)
+</script></>}
+{page==='finds'&&<><link rel="stylesheet" href="/finds.css"/>
+<div class="catalogPanel">
+<div class="categoryBar"><button id="prevCats" aria-label="Previous categories" set:html={icon('chevron-left')}/><div id="catRow"><button data-dept-filter="">All</button>{groups.map(g=><button data-dept-filter={g.slug} data-title={g.slug}>{g.title}</button>)}</div><button id="nextCats" aria-label="Next categories" set:html={icon('chevron-right')}/></div>
+<div id="pantsTypes" hidden><button data-length="">All</button><button data-length="Pants">Pants</button><button data-length="Shorts">Shorts</button></div>
+<div class="brandBar"><strong>Brands</strong><div id="brandPicks"></div><button id="brandToggle" aria-expanded="false" aria-controls="brandPicker"><span>All brands</span><Fragment set:html={icon('chevron-down')}/></button></div>
+<div hidden id="brandPicker"><input id="brandQuery" type="search" placeholder="Search brands" aria-label="Search brands"/><div id="brandList"></div></div>
+</div>
+<script is:inline type="application/json" id="overlap" set:html={JSON.stringify(Object.fromEntries(groups.filter(g=>['women','shoes--qc','pants-shorts'].includes(g.slug)).flatMap(g=>g.slug==="pants-shorts"?[[g.slug,g.ids],["Pants",g.facets.Pants],["Shorts",g.facets.Shorts]]:[[g.slug,g.ids]])))}></script>
+<script is:inline src="/finds.js" defer></script></>}
+{group&&<div class="collection">
+<div class="trail"><a href="/">Home</a> › <a data-title={group.slug} href={'/'+group.slug+'/'}>{group.title}</a><span id="filterName"></span></div>
+<div class="cathead"><h1>BBDBuy <span>Spreadsheet</span> · <span data-title={group.slug}>{group.title}</span></h1><p>{group.desc}</p></div>
+<div class="facets"><a href={'/'+group.slug+'/'} data-filter="">All</a>{Object.keys(group.facets).map(k=><a data-filter={k} href={'/'+group.slug+'/?filter='+encodeURIComponent(k)}>{k}</a>)}</div>
+<div class="sorter"><div><span>Sort by</span>{group.slug==='pants-shorts'&&<button data-order="featured"><span>Featured</span><i></i></button>}{['Latest','Price','Popular'].map((k,i)=><button data-order={['latest','price','click'][i]}><span>{k}</span><i>↕</i></button>)}</div><span id="count">{group.ids.length} Products</span></div>
+<script is:inline>if(location.search){document.documentElement.classList.add("loading-list");setTimeout(()=>document.documentElement.classList.remove("loading-list"),5000)}</script><div id="cards" class="grid">{group.ids.slice(0,100).map(n=>items[n]).map(x=><article><a href={'/product/?id='+x.id+'&from='+group.slug}><div class="pic"><img loading="lazy" src={group.slug==='shoes--qc'?x.qc[0]:x.image} alt={x.name}/></div><strong>{x.name}</strong><b>${x.usd}</b><small>{x.views}</small></a></article>)}</div><div id="pager"></div>
+<section class="guidebox"><h2>Shopping Guides</h2><div><a href="/guides/#topic-2">How to read a QC photo</a><a href="/how-to-buy/">How to Buy on BBDBuy</a><a href="/shipping/">Shipping estimate</a></div></section>
+<section class="catInfo"><h2><span data-title={group.slug}>{group.title}</span> · <span>FAQ</span></h2><p><span>{group.desc}</span> <span>{L[157]}</span></p>{[group.q,L[45],L[group.slug==='shoes--qc'?399:47]].map((q,i)=><details><summary>{q}</summary><p>{[group.answer,L[46],L[group.slug==='shoes--qc'?400:48]][i]}</p></details>)}</section>
+<script type="application/json" id="group" is:inline set:html={JSON.stringify(group).replaceAll('<','\\u003c')}></script></div>}
+{page==='image-search'&&<label class="upload"><Fragment set:html={icon('cloud-upload')}/><strong>Choose a photo or drop it here</strong><span>JPG, PNG or WebP</span><input type="file" accept="image/*" id="file"/><img hidden id="sample"/></label>}
+{['finds','qc-photos','saved'].includes(page)&&<div class="filters"><form action={'/'+page+'/'}><Fragment set:html={icon('search')}/><input name="q" placeholder="Search by name, link or ID"/><a href="/image-search/" aria-label="Image Search" set:html={icon('camera')}/><button class="cta">Search</button></form>
+<select id="sort" aria-label="Sort by">{page==="finds"&&<option value="4">Featured</option>}{['Latest','Popular','Price ↑','Price ↓'].map((k,i)=><option value={i}>{k}</option>)}</select><label><input type="checkbox" id="qc"/> QC only</label><a href={'/'+page+'/'}>Clear filters</a></div>}
+{page==='product'&&<section id="detail">Loading product…</section>}
+{['home','finds','qc-photos','image-search','saved','product'].includes(page)&&<section class="section" id="browse">
+{page==='home'&&<div class="chips">{['Nike','Adidas','Air Jordan','Ralph Lauren','Dior','Prada','New Balance','Burberry'].map(k=><a href={'/finds/?brand='+encodeURIComponent(k)}>{k}</a>)}</div>}
+{page==='home'?<div class="tools"><div class="tabs">{['Featured','New arrivals','Most viewed'].map((k,i)=><button data-tab={i} class={i===0?'selected':''}>{k}</button>)}</div>
+<div class="switches"><button id="only"><Fragment set:html={icon('scan-line')}/> QC only</button><label><Fragment set:html={icon('sliders-horizontal')}/><select id="range" aria-label="Price range"><option value="0">Any price</option><option value="1">Under $30</option><option value="2">$30 – $60</option><option value="3">Over $60</option></select></label>
+<button id="tiles" aria-label="Grid view" class="selected" set:html={icon('layout-grid')}/><button id="rows" aria-label="List view" set:html={icon('list')}/></div></div>:<div class="line"><h2>{page==='product'?'Product photos':<span id="count"></span>}</h2></div>}
+<div class="grid" id="cards" data-photos={page==="home"?JSON.stringify(featuredPhotos):undefined} data-highlights={page==="home"?highlights.join(","):undefined}>{page==='home'&&cards.map(x=><article><a href={'/product/?id='+x.id}><div class="pic"><img loading="lazy" src={featuredPhotos[x.n]} alt={x.name}/></div><strong>{x.name}</strong><b data-usd={x.usd}>${x.usd}</b></a></article>)}</div><div id="pager"></div></section>}
+{page==='image-search'&&<ImageSearchGuide/>}
+{page==='home'&&<section><div class="line"><h2>Warehouse QC</h2><a href="/qc-photos/"><span>Browse QC photos</span> →</a></div><div id="warehouse" class="grid"></div></section>}
+{page==='shipping'&&<section><div class="read"><p>{L[473]}</p>{[383,421,425,429].map(k=><><h3>{L[k]}</h3><p>{L[k+1]}</p></>)}<a class="cta" href="/guides/#step-10">Full guide</a></div></section>}
+{page==='home'&&<div class="paths buyingPath"><Timeline list={timelines[1]} buying={true}/></div>}
+{['home','faq'].includes(page)&&<section class="questions"><div class="line">{page==='home'?<><h2>{L[39]}</h2><a href="/faq/"><span>All FAQ</span> →</a></>:<><input id="questionSearch" placeholder="Search questions" type="search" aria-label="Search questions"/><a href={help} target="_blank" rel="noopener">BBDBuy help center</a></>}</div>
+{topics.map(([topic,ids],i)=><div class="topic">{page==='faq'&&<h2>{topic}</h2>}{(page==='home'?[[43,45],[379,383],[399,416],[421,432]][i]:ids).map(k=><details id={'q'+k}><summary>{L[k]}</summary><p>{L[k+1]}</p><p>{more[k]}</p><a href={'/how-to-buy/#step-'+[1,7,9,10][i]}><span>How to Buy on BBDBuy</span> →</a></details>)}</div>)}<p id="noQ" hidden>No matching questions</p></section>}
+</main>
+{page==='product'&&<div hidden><Perks {perks} {icon}/></div>}
+{(page==='home'||page==='product')&&perks.map(([,title,desc,cat,article],i)=><dialog class="benefit" id={'benefit-'+i} aria-labelledby={'benefit-title-'+i}>
+<div class="line"><h2 id={'benefit-title-'+i}>{title}</h2><button type="button" aria-label="Close" set:html={icon('x')}/></div>
+<p>{L[desc]}</p><a target="_blank" rel="noopener" href={'https://www.bbdbuy.com/help?cat='+cat+'&article='+article}><span>{L[304]}</span> ↗</a>
+</dialog>)}
+<dialog id="settings" aria-label="Language / Currency"><div class="line"><h2></h2><button aria-label="Close" set:html={icon("x")}/></div><div class="options"></div></dialog><dialog id="picker"><div class="line"><h2></h2><button aria-label="Close" set:html={icon('x')}/></div><div class="options"></div><p class="notice"></p></dialog><dialog id="drawer"><div class="line"><h2 id="drawerTitle"></h2><button id="close" aria-label="Close" set:html={icon('x')}/></div><div id="entries"></div><div id="total"></div></dialog><button id="compare" hidden></button><footer><div class="wrap"><img src="/logo.png" alt="BBDBuy"/><div>{nav.map(([url,label])=><a href={url}>{label}</a>)}<a href="/shipping/">Shipping estimate</a><a href="/image-search/">Image Search</a></div><p><span>{L[59]}</span> Findspreadsheet<span>{L[60]}</span></p></div></footer>
+ {['home','guides','faq','category'].includes(page)&&<script is:inline define:vars={{guideLabels:Object.fromEntries([51,377,390,404,424,422,433,32,329,331,333,335,337,341,44,373,34,313,339,367,378,409,420,53,54,379,380,403,425,426,375,371,373,382,384,386,388,393,395,397,400,402,406,408,411,413,415,417,419,428,430,435,437,439,50,157,313,312,48,46,42,376,370,372].map(i=>[i,L[i]]))}}>window.guideLabels=guideLabels</script>}
+<script is:inline src="/locale.js"  defer></script><script is:inline defer src="/help-zh.js"></script><script is:inline defer src="/i18n.js"></script><script is:inline defer src="/names.js"></script><script is:inline defer src="/product.js"></script><script is:inline defer src="/departments.js"></script><script is:inline src="/client.js" defer></script><script is:inline defer src="/edition.js"></script></body></html>

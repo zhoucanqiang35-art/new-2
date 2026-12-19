@@ -1,0 +1,6 @@
+---
+const {perks,icon}=Astro.props
+---
+<div class="perks">{perks.map(([symbol,title],i)=><button type="button" aria-controls={'benefit-'+i} aria-haspopup="dialog">
+<Fragment set:html={icon(symbol)}/><span>{title}</span><Fragment set:html={icon('arrow-up-right')}/>
+</button>)}</div>

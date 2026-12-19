@@ -1,0 +1,1 @@
+{"name":"bbdbuy-guide","private":true,"type":"module","scripts":{"build":"node unpack.mjs && node prices.mjs && astro build && node sitemap.mjs"},"dependencies":{"@fontsource-variable/plus-jakarta-sans":"^5.3.1","@fontsource/anton":"^5.3.1","astro":"latest","lucide-static":"^1.94.0"}}

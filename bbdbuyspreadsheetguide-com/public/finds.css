@@ -1,0 +1,41 @@
+body[data-page=finds] .crumb{margin:20px 0 8px}
+body[data-page=finds] main>h1{font-size:clamp(28px,3.3vw,46px);letter-spacing:-.04em;margin:0 0 18px}
+.catalogPanel{--leaf:#496519;--wash:#f0f5e5;position:relative;margin:0 0 15px}
+.categoryBar,.brandBar,#catRow,#brandPicks,#brandToggle{display:flex;align-items:center;gap:6px;min-width:0}
+.categoryBar{padding:6px;background:#f6f6f1;border-radius:12px}
+.categoryBar>button{flex:none;padding:6px;display:grid;place-items:center}
+.categoryBar>button:disabled{opacity:.23;cursor:default}
+#catRow,#brandPicks{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:relative;overscroll-behavior-x:contain}
+#catRow button,#brandPicks button,#brandToggle,#brandList button{font-size:13px;white-space:nowrap;font-weight:650;border-radius:8px;padding:9px 11px;flex:none}
+#catRow button{color:#32392a;padding:10px}
+#catRow button:hover,#brandPicks button:hover,#brandList button:hover,#brandToggle:hover{background:#e6ecd8}
+#catRow button[aria-pressed=true]{background:#4a651b;color:white}
+.brandBar{margin-top:14px;gap:14px}
+.brandBar strong{font-size:15px}
+#brandPicks button,#brandToggle,#brandList button{border:1px solid #e4e6dd}
+#brandPicks button[aria-pressed=true],#brandList button[aria-pressed=true],#brandToggle[aria-expanded=true]{background:var(--wash);border-color:#a2b67d;color:var(--leaf)}
+#brandToggle svg{width:15px;height:15px}
+#brandPicker{margin-top:10px;border:1px solid #e3e7dc;padding:13px;border-radius:12px}
+#brandQuery{width:100%;padding:10px 12px;font-size:16px;border:1px solid #d5dacd;border-radius:7px;margin-bottom:10px}
+#brandList{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:6px;max-height:196px;overflow:auto;overscroll-behavior:contain}
+#brandList button{display:flex;align-items:center;text-align:left;white-space:normal;justify-content:space-between;gap:4px}
+#brandList small{color:#66725f}
+body[data-page=finds] .filters{gap:12px;padding:12px 0;border-block:1px solid #ecece6}
+body[data-page=finds] .filters form{border-radius:10px;padding:4px 5px 4px 14px}
+body[data-page=finds] .filters form input{min-width:0}
+body[data-page=finds] .filters .cta{border-radius:8px;padding:10px 17px}
+body[data-page=finds] #browse{margin-top:18px}
+body[data-page=finds] #count{font-size:19px}
+@media(max-width:700px){
+.categoryBar{gap:1px;padding:4px 1px}.categoryBar>button{padding:3px}.categoryBar svg{width:16px}
+.brandBar{flex-wrap:wrap;justify-content:space-between;gap:7px}#brandPicks{order:3;flex:0 0 100%}
+#catRow button,#brandPicks button,#brandToggle,#brandList button{font-size:12px;padding:8px 10px}
+#brandList{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-page=finds] .filters{gap:9px}
+body[data-page=finds] .filters form{flex-basis:100%;gap:6px}
+body[data-page=finds] .filters select{padding:8px}
+body[data-page=finds] .filters>a{margin-left:auto}
+}
+#pantsTypes:not([hidden]){display:flex;gap:6px;margin-top:10px}
+#pantsTypes button{border-radius:8px;padding:8px 14px;font-size:13px;font-weight:650;background:#f6f6f1}
+#pantsTypes button[aria-pressed=true]{background:#4a651b;color:white}

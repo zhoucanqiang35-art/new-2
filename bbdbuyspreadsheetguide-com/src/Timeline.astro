@@ -1,0 +1,7 @@
+---
+const {list, buying}=Astro.props
+---
+<section id={buying?'buying':'why'} class="pathList">
+<div class="pathHeading"><h2>{buying?'How to Buy on BBDBuy':'Why choose BBDBuy?'}</h2>{buying&&<a href="/how-to-buy/"><span>Full guide</span> →</a>}</div>
+<ol>{list.map(([step,title,desc],i)=><li><span class="ordinal" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div>{buying?<a href={'/how-to-buy/#step-'+step}><strong><span class="stepTitle">{title}</span></strong><span>{desc}</span></a>:<div><strong><span class="stepTitle">{title}</span></strong><span>{desc}</span></div>}</div></li>)}</ol>
+</section>

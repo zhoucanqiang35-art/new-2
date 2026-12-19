@@ -1,0 +1,57 @@
+---
+import content from './content.json'
+const L=content.labels
+const steps=[
+ [L[56],'/p/4781.webp',L[57]],
+ [L[76],'/guide/upload.jpg','Choose a clear photo. Search starts automatically. Tap a similar item to open its details.'],
+ [L[147],'/guide/detail.jpg',L[329]],
+ [L[129],'/guide/buttons.jpg',L[333]],
+ [L[334],'/guide/pay.webp',L[335]],
+ [L[336],'/guide/inspect.webp',L[337]]
+]
+---
+<section class="photoHelp" aria-labelledby="photoTitle">
+ <div class="line"><h2 id="photoTitle">How to shop with image search</h2>
+ <a href="/guides/"><span>{L[30]}</span> →</a></div>
+ <ol>
+ {steps.map(([title,image,description],i)=><li>
+  <button class="shot" type="button" data-file={image} aria-label={L[346]}><img loading="lazy" src={image} alt={title}/><span aria-hidden="true">↗</span></button>
+  <div class="photoCopy">
+   <h3><b aria-hidden="true">{String(i+1).padStart(2,'0')}</b><span>{title}</span></h3>
+   <p>{description}</p>
+   {i===0&&<button id="tryPhoto" class="cta" disabled type="button"><span>Search with this photo</span> →</button>}
+   {i===1&&<p>{L[86]}</p>}
+   {i===2&&<a href="/product/?id=7847292986"><span>{L[344]}</span> · 7847292986 ↗</a>}
+   {i===3&&<p>{L[380]}</p>}
+   {i===4&&<a href="/shipping/"><span>Shipping estimate</span> →</a>}
+   {i===5&&<a href="/guides/#step-10"><span>{L[37]}</span> →</a>}
+  </div>
+ </li>)}
+ </ol>
+ <h3>FAQ</h3>
+ {[372,399,383,416].map(i=><details><summary>{L[i]}</summary><p>{L[i+1]}</p></details>)}
+ <dialog id="zoom"><button aria-label="Close">×</button><div><img alt=""/></div><p></p></dialog>
+</section>
+<style>
+.photoHelp{margin:32px auto 48px;max-width:1180px}
+.photoHelp .line{flex-wrap:wrap;gap:10px}
+ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0 0 28px;gap:18px}
+li{border-radius:15px;background:white;border:1px solid var(--rule);overflow:hidden;display:flex;flex-direction:column}
+.photoHelp .shot{height:166px;background:white;padding:10px}
+.photoCopy{padding:17px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
+.photoCopy h3{display:flex;align-items:center;gap:10px;line-height:1.3;font-size:17px;margin:0;overflow-wrap:anywhere}
+.photoCopy b{border-radius:50%;background:var(--bright-orange);color:var(--button-text);display:grid;place-items:center;flex:none;width:31px;height:31px;font:700 13px monospace}
+.photoCopy a,.photoHelp .line a{font-weight:750;color:var(--accent)}
+.photoCopy a,.photoCopy .cta{margin-top:auto}
+p{margin:0;line-height:1.6}
+details p{padding-block:10px}
+#tryPhoto:disabled{opacity:.65;cursor:progress}
+@media(max-width:960px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .photoHelp{margin:22px auto 30px}
+ ol{grid-template-columns:1fr;gap:12px}
+ .photoHelp .shot{height:145px}
+ .photoCopy{padding:14px;gap:8px}
+ .photoCopy h3{font-size:16px}
+}
+</style>
