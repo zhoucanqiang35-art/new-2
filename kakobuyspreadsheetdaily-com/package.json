@@ -1,0 +1,11 @@
+{
+  "name": "kakobuyspreadsheetdaily-com",
+  "type": "module",
+  "scripts": {
+    "build": "sh scripts/restore.sh && astro build && DAILY_PRODUCTION=1 node scripts/pages.mjs && DAILY_PRODUCTION=1 node scripts/check-site.mjs && node scripts/verify-images.mjs",
+    "dev": "sh scripts/restore.sh && astro dev"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  }
+}
