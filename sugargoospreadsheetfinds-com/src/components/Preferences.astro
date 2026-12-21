@@ -1,0 +1,13 @@
+---
+import langs from '../lib/languages.json'
+import rates from '../../public/data/rates.json'
+const codes=[...new Set(['USD','EUR','GBP','CNY',...Object.keys(rates.rates)])]
+---
+<div class="prefs" translate="no">
+{[['language','EN',Object.entries(langs)],['currency','USD',codes.map(c=>[c,c])]].map(([key,initial,options])=>
+<details class="picker" id={key}>
+<summary title={key} aria-label={key}><span>{initial}</span></summary>
+<div role="group" aria-label={key} tabindex="0">{options.map(([key,label])=><button type="button" data-choice={key} aria-label={label}>{label}</button>)}</div>
+</details>)}
+</div>
+<script>import '../lib/prefs.js'</script>

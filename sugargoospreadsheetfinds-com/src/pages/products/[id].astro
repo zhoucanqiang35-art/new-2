@@ -1,0 +1,55 @@
+---
+import {titleMap} from '../../lib/title-map'
+import Layout from '../../components/Layout.astro'
+import products from '../../../public/data/catalog.json'
+import photos from '../../../public/data/qc-featured.json'
+import rates from '../../../public/data/rates.json'
+import agents from '../../lib/agents.json'
+import {agentTargets} from '../../lib/purchase-links.js'
+import {albums} from '../../lib/albums'
+import {categoryLabel,priceLabel,buyUrl,sourceUrl,sellerUrl} from '../../lib/catalog'
+export function getStaticPaths(){
+ const pools=Map.groupBy(products.filter(p=>p.id!=='5841'),p=>p.category)
+ for(const pool of pools.values())pool.sort((a,b)=>Number(b.image.startsWith('/covers/'))-Number(a.image.startsWith('/covers/'))||Number(a.price)-Number(b.price))
+ return products.map(p=>{
+  const pool=pools.get(p.category)!
+  const pos=pool.indexOf(p)
+  const related=Array.from({length:Math.min(6,pool.length-1)},(_,i)=>pool[(pos+i+1)%pool.length])
+  return {params:{id:p.weidianId},props:{p,related}}
+ })
+}
+const {p,related}=Astro.props,id=p.weidianId,images=photos[id]?.images||[],pics=albums.get(id)!,cat='/?category='+p.category+'#catalog'
+---
+<Layout title={p.name+' | Sugargoo Finds'} description={p.name+' · Weidian '+id+'. Compare product photos, available QC checks and '+categoryLabel(p.category).toLowerCase()+' before ordering on Sugargoo.'}>
+<article class="itemPage">
+<div class="crumb"><a href="/?category=#catalog">Spreadsheet</a> / <a href={cat}>{categoryLabel(p.category)}</a></div>
+<div class="itemBody">
+<section>
+<div class="frame"><h1 data-name={p.name} data-titles={titleMap(p.weidianId)} data-item={id}>{p.name}</h1>
+<a id="heroPhoto" href={pics[0]} target="_blank" rel="noopener"><img referrerpolicy="no-referrer" src={pics[0]} alt={p.name} fetchpriority="high"/></a></div>
+<div class="film"><button id="backPhoto" aria-label="Previous photo">‹</button><div id="thumbs">{pics.map((url,i)=><button data-picture={url} aria-pressed={String(!i)} aria-label={'Photo '+(i+1)}><img referrerpolicy="no-referrer" src={url} alt=""/></button>)}</div><button id="nextPhoto" aria-label="Next photo">›</button></div>
+<div id="count" aria-live="polite">1 / {pics.length}</div>
+</section>
+<section class="buyPanel">
+<a href={cat} class="pill">{categoryLabel(p.category)}</a>
+<p><span>Weidian item</span> <strong>{id}</strong></p>
+<div class="amount" data-price={p.price}>{priceLabel(p.price)}</div>
+<a class="order" rel="sponsored noopener" target="_blank" href={buyUrl(id)}>Buy on Sugargoo</a>
+<div class="actions">
+<details class="partners"><summary>Other purchasing platforms</summary>
+<div>{agents.filter(a=>a.key!=='sugargoo').map(a=><a target="_blank" rel="noopener" href={agentTargets(a.href,id).product} translate="no"><img src={'/agents/'+a.key+'.webp'} alt="" loading="lazy" width="26" height="26"/><span>{a.name}</span><span aria-hidden="true">↗</span></a>)}</div></details>
+<button id="copyLink" data-seller={sellerUrl(id)}>Copy product link</button></div>
+<div id="message" role="status"></div>
+<div id="options"></div>
+<p class="rate"><span>Findspreadsheet</span> · <span data-unit>USD</span> · <span>Reference rates</span> <time>{rates.date}</time><br/><span>Confirm style, size and final price on Sugargoo.</span></p>
+<div class="sources"><a href="/how-to-buy/">Buying guide</a><a href={sourceUrl(p)} target="_blank" rel="noopener">Original Findspreadsheet listing</a><a href={sellerUrl(id)} target="_blank" rel="noopener">Open Weidian listing</a></div>
+</section></div>
+<section class="shelf"><h2>Product photos</h2><div class="photoGrid">{pics.map((url,i)=><a href={url} target="_blank" rel="noopener"><img referrerpolicy="no-referrer" src={url} alt={'Product photo '+(i+1)} loading="lazy"/></a>)}</div></section>
+<section class="shelf"><h2>Warehouse QC photos</h2><p id="status" data-id={id}>{images.length?'Saved warehouse photos':'No saved photos. Check the source listing for updates.'}</p><div class="photoGrid" id="qc">{images.map(i=><a href={i.url}><img referrerpolicy="no-referrer" src={i.url} alt={'Warehouse check via '+i.agent} loading="lazy"/>{i.agent}</a>)}</div></section>
+<section class="shelf"><h2>Related products</h2><div class="showroom related">
+{related.map(r=><a class="pick" href={'/products/'+r.weidianId+'/'}>
+<img src={r.image} alt={r.name} referrerpolicy="no-referrer" loading="lazy" width="180" height="180"/>
+<span data-name={r.name} data-item={r.weidianId}>{r.name}</span><b data-price={r.price}>{priceLabel(r.price)}</b></a>)}
+</div></section>
+</article></Layout>
+<script>import '../../lib/details.js'</script>

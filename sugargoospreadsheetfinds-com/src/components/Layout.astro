@@ -1,0 +1,33 @@
+---
+import Preferences from "./Preferences.astro"
+import '@fontsource-variable/dm-sans/index.css'
+const home = Astro.url.pathname==='/'
+import {signup} from '../lib/catalog';
+const {title,description="Browse Sugargoo finds by category, search with a photo and check available warehouse QC pictures before opening a Weidian item on Sugargoo."}=Astro.props
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="robots" content={import.meta.env.PUBLIC_INDEXABLE==="true"?"index,follow":"noindex,nofollow"}/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/><link rel="icon" href="/favicon.ico"/><meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"/>
+<script is:inline>
+if(['sugargoospreadsheetfinds.com','www.sugargoospreadsheetfinds.com'].includes(location.hostname)){
+ window.dataLayer=window.dataLayer||[]
+ window.gtag=function(){window.dataLayer.push(arguments)}
+ window.gtag('js',new Date())
+ window.gtag('config','G-M810HNT3YP')
+ const tag=document.createElement('script')
+ tag.async=true
+ tag.src='https://www.googletagmanager.com/gtag/js?id=G-M810HNT3YP'
+ document.head.append(tag)
+}
+</script></head>
+<body class:list={{home}}><header><nav><a class="brand" href="/"><span><img src="/logo.png" alt=""/></span>Sugargoo</a><a href="/?category=#catalog">Spreadsheet</a><a href="/image-search/">Image search</a><a href="/?filter=qc#catalog">QC photos</a><a href="/how-to-buy/">How to buy</a><a href="/#collections">Categories ↓</a><a class="button" href={signup} rel="sponsored noopener" target="_blank">Sign up</a><Preferences/></nav></header>
+<main><slot/></main>
+<footer><div class="links"><strong>Sugargoo Spreadsheet Finds</strong><a href="/#collections">Categories</a><a href="/how-to-buy/">Buying guide</a><a href="/#faq">FAQ</a></div>Independent shopping guide by <a href="https://findspreadsheet.com/">Findspreadsheet</a>. We may earn a referral reward when you register. Prices exclude international shipping.</footer></body></html>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;color:#302920;background:#fffcf8;font:16px/1.55 system-ui,sans-serif}header{background:#332820;color:white}main,nav,footer{width:min(1200px,93%);margin:auto}nav,.row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}nav{padding:14px 0;font-weight:600}nav img{display:block}nav a:last-child{margin-left:auto}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,.button,input,select{border:1px solid #e7dccc;border-radius:12px;padding:12px 16px;font:inherit;max-width:100%}button,.button{display:inline-block;background:#ff962c;color:#301d08;font-weight:700;border:0;cursor:pointer}button:disabled{opacity:.55}[hidden]{display:none!important}h1,h2,h3{line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(33px,5vw,67px);margin:12px 0}h2{font-size:30px}em,b,small{color:#ad4900;font-style:normal}small{font-weight:750;letter-spacing:.11em}.hero,.tool-page,.detail{padding:clamp(20px,4vw,52px);background:#fff0db;border-radius:26px;margin:24px auto}.hero{text-align:center;background:radial-gradient(ellipse at top right,#ffdab1,transparent 52%),#fff1de}.hero input{width:min(590px,100%)}.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.products a{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;overflow-wrap:anywhere}.products img,.cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#eee9e3}.products b{margin-top:auto;font-size:18px}.row{gap:10px;justify-content:center;margin:20px 0}.detail{display:grid;grid-template-columns:40% 1fr;gap:5%}.detail h1{font-size:36px}.detail b{font-size:28px}.detail .button{margin:18px 0}footer,#guide{padding:32px 0;border-top:1px solid #e6dccc;margin-top:36px}footer{font-size:14px}.upload-panel{padding:22px;background:white;border:2px dashed #e59a4b;border-radius:18px}.image-dropzone{display:grid;cursor:pointer;margin-bottom:16px}figure img{max-width:180px}summary{cursor:pointer;font-weight:bold}details{margin:15px 0}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}nav{font-size:14px;gap:12px}}@media(max-width:620px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.detail{display:block}nav a:last-child{order:-1;margin-left:0}nav a:first-child{margin-right:14%}nav a:first-child{order:-2}nav{justify-content:space-between}nav img{width:120px;height:auto}.row{font-size:14px}select,button,.button{padding:10px}.hero{margin:14px auto;padding:18px 12px}.hero .row{margin:12px 0}.hero p{font-size:14px}.hero h1{font-size:29px}h2{font-size:24px}}
+</style>
+<style is:global>
+@import "../theme.css";
+@import "../platform.css";
+@import "../directory.css";
+@import "../shop.css";
+</style>

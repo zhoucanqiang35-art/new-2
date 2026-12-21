@@ -1,0 +1,186 @@
+---
+import {titleMap} from '../lib/title-map'
+
+import Layout from '../components/Layout.astro'
+import categoryPhotos from '../lib/category-photos.json'
+import products from '../../public/data/catalog.json'
+import {categories,detailsUrl,priceLabel,categoryLabel} from '../lib/catalog'
+import qc from '../../public/data/qc-featured.json'
+const byId=new Map(products.map(product=>[product.id,product]))
+function photosFor(key:string){
+ return categoryPhotos[key as keyof typeof categoryPhotos].map(id=>{
+  const product=byId.get(id)
+  if(!product || (key && product.category!==key))throw new Error('Invalid category product '+id)
+  return product
+ })
+}
+import {copy,groups} from '../lib/home-guide.json'
+import {signup} from '../lib/catalog'
+import {albums} from '../lib/albums'
+const spotlight=['8605', '4496', '8385', '4480', '8342', '4423', '8351', '4490', '8563', '1743', '8644', '4394', '8369', '4351', '601', '3284', '8586', '4505', '8398', '3945', '5254', '3184', '8548', '3963'].map(id=>products.find(p=>p.id===id)!)
+---
+<Layout title="Sugargoo Spreadsheet Finds 2026 | Shoes, Hoodies & QC Photos" description="Search Sugargoo finds by image, Weidian link or item ID. Browse shoes, hoodies and accessories, compare prices and check available warehouse QC photos.">
+<section class="showcase">
+<div class="lead">
+
+<span class="badge"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7h16M2 12h16M8 7v11"/></svg>Spreadsheet Finder</span>
+<h1>Sugargoo Spreadsheet Finds</h1>
+<p>Search {products.length.toLocaleString('en-US')} Sugargoo finds by name, photo or Weidian link. Compare prices and check available QC photos before you order.</p>
+<form action="/"><select name="category" id="scope" aria-label="Search category"><option value="">All</option>{categories.map(([slug,label])=><option value={slug}>{label}</option>)}</select>
+<input type="search" name="q" placeholder="Search products, paste a link or enter an ID" aria-label="Find products"/>
+<a href="/image-search/" title="Image search" aria-label="Image search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v11q0 1-1 1H3q-1 0-1-1V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg></a><button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</button></form>
+<div class="shortcuts">
+<a href="/?category=shoes#catalog">Shoes</a>
+<a href="/?category=hoodies-sweaters#catalog">Hoodies</a>
+<a href="/?filter=budget#catalog">Under $20</a>
+<a href="/?filter=qc#catalog">With QC photos</a>
+</div>
+</div></section>
+<section id="collections" aria-label="Browse by category">
+<h2>Browse by Category</h2>
+<div class="directory">{[...categories,['','All products']].map(([key,label],i)=>
+<a class="tile" href={'/?category='+key+'#catalog'}>
+<div class="picture">{photosFor(key).map(p=><img src={p.image} data-cover-id={p.weidianId} alt="" width="240" height="240" loading="eager" decoding="async"/>)}</div>
+<div class="caption"><span class="glyph" style={'--tone:'+['#d76b16','#008cc0','#158461','#6755b9','#3774ce','#ce405a'][i%6]}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d={[
+'M3 7v12h18v-3q0-3-6-4L9 6Q5 11 3 7ZM3 16h18M12 9l-2 2m5 0-2 2',
+'M7 6q5-9 10 0l5 3-3 10-3-1v3H8v-3l-3 1L2 9l5-3 5 4 5-4M9 18l1-3h4l1 3',
+'M8 3l-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4q-4 6-8 0Z',
+'M8 3l-4 3-2 13h4l2-8v10h8V11l2 8h4L20 6l-4-3-4 4-4-4h8M12 7v14',
+'M6 3h12l2 18h-6l-2-12-2 12H4ZM6 6h12',
+'M8 3l-6 4 3 4 2-1v11h10V10l2 1 3-4-6-4-4 4-4-4ZM10 10h4l-3 7',
+'M4 8h16l2 13H2ZM8 10V6a4 4 0 018 0v4',
+'M3 15V12a8 8 0 0116 0v3l3 3H11l-8-3h16M11 5q4 4 3 10',
+'M5 3L1 6l2 3 2-1v5h9V8l2 1 2-3-4-3q-4 4-9 0ZM10 16h11l1 6h-5l-1-3-1 3h-5Z',
+'M3 15v-3a9 9 0 0118 0v3M3 13h4v8H4l-1-2ZM21 13h-4v8h3l1-2Z',
+'M2 7l10-5 10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10M7 5l10 5',
+'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z'][i]}/></svg></span>
+<div><strong>{label}</strong><span>{(key?products.filter(p=>p.category===key).length:products.length).toLocaleString('en-US')} products</span></div><span aria-hidden="true">↗</span></div>
+</a>)}</div>
+</section>
+<section id="catalog" data-count={products.length}><h2 class="recommend">Sugargoo recommendations</h2><aside><h2>Categories</h2>
+<div class="tabs">{[['','All'],...categories].map(([k,label],idx)=><a href={'/?category='+k+'#catalog'} data-cat={k} aria-current={k===''?'true':'false'}>{['All finds','Shoes','Hoodies','T-shirts','Jackets','Pants','Jerseys','Accessories','Headwear','Sets','Electronics','Other'][idx]}<span>{(k?products.filter(p=>p.category===k).length:products.length).toLocaleString("en-US")}</span></a>)}</div></aside><div class="listing" data-qc={JSON.stringify(Object.keys(qc))}>
+<div class="bar"><h2 id="heading" aria-live="polite">Featured picks</h2><select id="sort" aria-label="Sort"><option value="">Default</option><option value="latest">Newest</option><option value="asc">Price ↑</option><option value="desc">Price ↓</option></select>
+<div class="switch"><button id="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h7v7H1zm11 0h7v7h-7zM1 12h7v7H1zm11 0h7v7h-7z"/></svg></button><button id="table" aria-label="Table view" title="Table view" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 2h18v3H1zm0 6h18v3H1zm0 6h18v3H1z"/></svg></button></div></div>
+<div id="labels" hidden><span>Product</span><span>Category</span><span>Weidian ID</span><span data-unit>USD</span></div>
+<div id="result" class="products" aria-busy="false"></div>
+<div class="row"><button id="all">Browse all products</button><button hidden id="prev">Previous</button><span id="page"></span><button hidden id="next">Next</button></div></div>
+</section>
+<section id="featured" class="homeBlock">
+<div class="blockHead"><h2>{copy[10]}</h2><a href="/?category=#catalog">All products →</a></div>
+<div class="showroom">{spotlight.map(p=><a class="pick" href={detailsUrl(p.weidianId)}>
+<img loading="lazy" decoding="async" width="220" height="220" src={p.image} data-alternates={JSON.stringify(albums.get(p.weidianId)?.filter(url=>url!==p.image))} alt={p.name} referrerpolicy="no-referrer"/>
+<span data-item={p.weidianId} data-name={p.name} data-titles={titleMap(p.weidianId)}>{p.name}</span><b data-price={p.price}>{priceLabel(p.price)}</b>
+</a>)}</div>
+</section>
+<section id="about" class="homeBlock">
+<article><h2>{copy[0]}</h2><p>{copy[1]}</p><p>{copy[2]}</p>
+<a class="joinLink" href={signup} rel="sponsored noopener" target="_blank"><span>Sign up</span> ↗</a></article>
+<article><h2>{copy[3]}</h2>
+{[4,6,8].map((n,i)=><div class="reason"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={['M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2','M3 6h5l2-3h4l2 3h5v15H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z','M2 7l10-5 10 5v10l-10 5-10-5ZM2 7l10 5 10-5M12 12v10M7 5l10 5'][i]}/></svg><div><h3>{copy[n]}</h3><p>{copy[n+1]}</p></div></div>)}</article>
+</section>
+<section id="guide" class="homeBlock"><div class="blockHead"><h2>{copy[21]}</h2><a href="/how-to-buy/"><span>Buying guide</span> →</a></div>
+<ol class="walk">{[11,13,15,17].map((n,i)=><li><span>0{i+1}</span><h3>{copy[n]}</h3><p>{copy[n+1]}</p></li>)}</ol>
+<div class="extras"><a href="/image-search/">Image search →</a><a href="/?filter=qc#catalog">QC photos →</a><a href="https://blog.sugargoo.com/estimate-international-shipping-costs-sugargoo/" target="_blank" rel="noopener">Shipping guide ↗</a></div>
+</section>
+<section id="faq"><h2>Sugargoo Spreadsheet FAQ</h2>
+{groups.map(g=><div class="faqSet"><h3><button class="faqToggle" aria-expanded="true">{g.title}</button></h3>{g.list.map(([title,answer])=><details name="faq"><summary>{title}</summary><p>{answer}</p></details>)}</div>)}</section>
+</Layout>
+<script>
+import {latest} from '../lib/latest.js'
+const narrow=matchMedia('(max-width:760px)')
+document.querySelectorAll<HTMLButtonElement>('.faqToggle').forEach(b=>{
+ const toggle=(show:boolean)=>{
+ b.setAttribute('aria-expanded',String(show))
+ b.closest('.faqSet')!.querySelectorAll('details').forEach(d=>d.hidden=!show)
+ }
+ const reset=()=>{toggle(!narrow.matches);b.disabled=!narrow.matches}
+ b.onclick=()=>toggle(b.getAttribute('aria-expanded')!=='true')
+ narrow.addEventListener('change',reset)
+ reset()
+})
+import {featuredOrder} from '../lib/featured-order.mjs'
+import {getData,categoryLabel,usdPrice,type Product} from '../lib/catalog'
+import {loadCatalog} from '../lib/local-catalog.js'
+import {productCard} from '../lib/product-card'
+import {itemFromInput,searchTerms,searchText} from '../lib/search-query.mjs'
+const el=(s:string)=>document.getElementById(s)! as HTMLInputElement
+const q=document.querySelector('input')!,params=new URLSearchParams(location.search),cat=document.querySelector<HTMLSelectElement>('#scope')!,sort=el('sort')
+q.value=params.get('q')||'';cat.value=params.get('category')||'';sort.value=params.get('sort')||''
+document.querySelectorAll<HTMLImageElement>('.pick img').forEach(img=>{
+ const choices=JSON.parse(img.dataset.alternates||'[]')
+ img.onerror=()=>{if(choices.length)img.src=choices.shift()
+ else{img.onerror=null;img.src='/unverified.svg'}}
+ if(img.complete&&!img.naturalWidth)img.dispatchEvent(new Event('error'))
+})
+let filter=params.get('filter')||(location.hash==='#warehouse'?'qc':'')
+const withQC=new Set<string>(JSON.parse(document.querySelector<HTMLElement>('.listing')!.dataset.qc||'[]'))
+let page=Math.max(1,Number.parseInt(params.get('page')||'1')||1)
+let lastRequest=0
+async function show(n=1){
+const request=++lastRequest
+el('result').setAttribute('aria-busy','true')
+el('result').replaceChildren()
+el('heading').textContent='…'
+el('page').textContent=''
+el('prev').hidden=el('next').hidden=el('all').hidden=true
+el("catalog").classList.add("open")
+try{
+const id=itemFromInput(q.value),words=searchTerms(q.value)
+const data=(await getData<Product[]>('finds-v9.json')).map(p=>({...p,price:latest(p.weidianId,p.price)}))
+if(data.length!==Number(el('catalog').dataset.count))throw new Error('Incomplete product list')
+const translations=words.length&&!id?await loadCatalog(document.documentElement.lang):{}
+if(request!==lastRequest)return
+const categoryNames=new Map(Array.from(cat.options,o=>[o.value,o.textContent]))
+let rows=data.filter(p=>{if(id)return String(p.weidianId)===id
+if(cat.value&&p.category!==cat.value)return false
+if(filter==='budget'&&Number((usdPrice(p.price)??Infinity).toFixed(2))>=20)return false
+if(filter==='qc'&&!withQC.has(p.weidianId))return false
+
+if(!words.length)return true
+const line=searchText([p.name,translations[p.weidianId],p.weidianId,categoryLabel(p.category),categoryNames.get(p.category)].join(' '))
+return words.every((w:string)=>line.includes(w))})
+if(!sort.value&&!cat.value&&!q.value.trim()&&filter!=='qc')rows=featuredOrder(rows)
+else if(sort.value==='latest')rows.sort((a,b)=>+b.id- +a.id)
+else if(sort.value)rows.sort((a,b)=>+a.price>0&&+b.price>0?(+a.price- +b.price)*(sort.value==='asc'?1:-1):Number(+b.price>0)-Number(+a.price>0))
+const count=Math.ceil(rows.length/30);page=Math.min(n,count||1)
+el('heading').textContent=rows.length?(filter==='budget'?'Under $20':filter==='qc'?'With QC photos':cat.value?categoryLabel(cat.value):'All finds')+' · '+rows.length.toLocaleString('en-US'):'No matches. Try another category or keyword.'
+el('result').replaceChildren(...rows.slice((page-1)*30,page*30).map(p=>productCard(p)))
+el('all').hidden=true;el('prev').hidden=page<=1;el('next').hidden=page>=count;el('page').textContent=count?page+' / '+count:''
+history.replaceState(null,'','/?'+new URLSearchParams({filter,q:q.value,category:cat.value,sort:sort.value,page:String(page)})+'#catalog')
+el('catalog').scrollIntoView()
+if(!rows.length){el('all').hidden=false;el('all').onclick=()=>{q.value='';cat.value='';filter='';mark();show()}}
+}catch{
+ if(request!==lastRequest)return
+ el('result').replaceChildren()
+ el('prev').hidden=el('next').hidden=true
+ el('page').textContent=''
+ el('heading').textContent='Catalog unavailable. Please retry.'
+ el('all').hidden=false
+ el('catalog').scrollIntoView()
+}finally{
+ if(request===lastRequest)el('result').setAttribute('aria-busy','false')
+}}
+document.querySelector<HTMLFormElement>('.lead form')!.onsubmit=e=>{e.preventDefault();filter='';if(itemFromInput(q.value))cat.value='';mark();show()}
+sort.onchange=el('all').onclick=()=>show()
+el('prev').onclick=()=>show(page-1);el('next').onclick=()=>show(page+1)
+const buttons=document.querySelectorAll<HTMLAnchorElement>('[data-cat]')
+function mark(){
+ buttons.forEach(a=>a.setAttribute('aria-current',String(a.dataset.cat===cat.value)))
+}
+buttons.forEach(a=>a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey)return
+ e.preventDefault();filter="";q.value="";cat.value=a.dataset.cat||'';mark();show()
+})
+mark()
+function view(table:boolean){
+ el('labels').hidden=!table
+ el('result').classList.toggle('sheet',table)
+ el('grid').setAttribute('aria-pressed',String(!table))
+ el('table').setAttribute('aria-pressed',String(table))
+ try{localStorage.setItem('finds-view',table?'table':'grid')}catch{}
+}
+el('grid').onclick=()=>view(false)
+el('table').onclick=()=>view(true)
+try{view(localStorage.getItem('finds-view')==='table')}catch{}
+if(filter||params.has('category')||params.has('q')||params.has('sort'))show(page)
+</script>

@@ -1,0 +1,128 @@
+{
+  "copy": [
+    "What is Sugargoo?",
+    "Sugargoo is a shopping agent in China. You choose an item and pay for the order on Sugargoo. The seller delivers it to a warehouse in China, where you can review inspection photos before arranging international shipping.",
+    "This independent spreadsheet helps you find Weidian listings by name, link or photo. Compare the item ID and reference price here, then confirm the exact size, color and total on Sugargoo.",
+    "Why choose Sugargoo?",
+    "Order by link",
+    "Open the Weidian item on Sugargoo and choose the exact version, color and size before paying.",
+    "Warehouse inspection",
+    "Compare the size tag, print and visible condition with your order while the item is still in China.",
+    "Combined shipping",
+    "Group eligible items into a parcel and compare shipping routes using the packed weight and dimensions.",
+    "Hoodies & sneakers",
+    "Place your order",
+    "Choose a listing, select Buy on Sugargoo and check the seller’s measurements, quantity and domestic shipping fee.",
+    "Seller dispatch",
+    "The seller ships to the warehouse in China. Follow the order status in Sugargoo and respond to any questions about your selection.",
+    "QC & weighing",
+    "Check your warehouse photos and recorded weight. If the label or color is wrong, contact support before you submit a parcel.",
+    "International delivery",
+    "Select the items to ship, confirm your address and compare available routes. Pay for shipping and track the parcel after dispatch.",
+    "These photos come from past orders recorded by Findspreadsheet across several agents. The style or size may differ from yours. Open a set to see who took each photo.",
+    "View product",
+    "How to buy on Sugargoo"
+  ],
+  "groups": [
+    {
+      "title": "Finding products",
+      "list": [
+        [
+          "What is the Sugargoo Spreadsheet?",
+          "It is an independent index of Weidian listings from Findspreadsheet. Browse photos in the grid or switch to the table to compare item IDs and reference prices."
+        ],
+        [
+          "Can I search with a Sugargoo link?",
+          "Paste a Sugargoo link that contains a Weidian item, the original Weidian URL or the numeric item ID. An ID search checks all categories."
+        ],
+        [
+          "How do I search by photo?",
+          "Choose the camera beside the search box. Crop the photo to one item, then compare the closest matches with the original listing."
+        ],
+        [
+          "How do I find budget items on the Sugargoo spreadsheet?",
+          "Choose Under $20 to see items with a saved price below US$20. Sort by price to compare listings. Shipping and optional services cost extra."
+        ],
+        [
+          "Where is the Weidian item ID?",
+          "Find the number beside the price on the product page or after itemID= in the original Weidian link. Two similar photos can lead to different item IDs."
+        ]
+      ]
+    },
+    {
+      "title": "Orders and payment",
+      "list": [
+        [
+          "Do I need a Sugargoo account?",
+          "You can search this spreadsheet as a guest. Sign in to Sugargoo to place an order, review your warehouse items and arrange delivery."
+        ],
+        [
+          "Are the prices live?",
+          "The spreadsheet shows saved prices. The seller may charge different amounts for each option. Check the current price on Sugargoo before paying."
+        ],
+        [
+          "Does changing the language change my currency?",
+          "No. Use the two separate menus at the top right. Your browser remembers both choices for the next product page."
+        ],
+        [
+          "How do I choose a hoodie size?",
+          "Lay a hoodie that fits you flat. Compare its chest width, shoulder width, sleeves and back length with the seller’s chart in the same units."
+        ],
+        [
+          "How do I compare sneaker sizes?",
+          "Use the size chart for that specific shoe. Compare foot length in centimeters if provided and check whether the chart lists foot length or insole length."
+        ],
+        [
+          "Can I compare other purchasing platforms?",
+          "Open Other purchasing platforms on a product page. Match the Weidian ID and variant before comparing the item price and delivery charges."
+        ],
+        [
+          "What if the purchase page is unavailable?",
+          "Open the original Weidian listing to check the ID and availability. If the seller removed it or Sugargoo cannot purchase it, choose another eligible listing."
+        ]
+      ]
+    },
+    {
+      "title": "Warehouse and QC",
+      "list": [
+        [
+          "How are seller photos different from QC photos?",
+          "Seller photos illustrate the listing. QC photos show an item received by a warehouse for a particular order. Your own inspection record is the best reference for your parcel."
+        ],
+        [
+          "Why are some QC photos missing?",
+          "Only a limited number of listings have saved inspection records. Missing photos do not establish anything about quality. Check your own order after it reaches the warehouse."
+        ],
+        [
+          "What should I check in warehouse photos?",
+          "Check the size label, color, quantity and visible damage. For shoes, compare both shoes and the box label. For a hoodie, check the print and seams."
+        ],
+        [
+          "What if the wrong item arrives?",
+          "Leave the item in the warehouse and contact Sugargoo with the order number and a photo of the problem. Check the seller’s after-sales deadline immediately."
+        ]
+      ]
+    },
+    {
+      "title": "Shipping and delivery",
+      "list": [
+        [
+          "Is international shipping included?",
+          "No. Budget separately for delivery to the warehouse, international shipping and any optional packing services."
+        ],
+        [
+          "Can I ship several purchases together?",
+          "Select eligible items that have arrived at the warehouse. Compare a combined parcel with separate parcels, especially if a bulky shoe box changes the available routes."
+        ],
+        [
+          "Why can a light parcel cost more to ship?",
+          "Some routes charge by volume as well as weight. Compare the packed dimensions and the billing rule for each route before selecting one."
+        ],
+        [
+          "How do I track my Sugargoo parcel?",
+          "After dispatch, open the parcel record in your Sugargoo account. Use the carrier and tracking number shown there to check the latest scan."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+import Layout from '../components/Layout.astro'
+import {copy,groups} from '../lib/home-guide.json'
+import {signup} from '../lib/catalog'
+const shots=[
+ ['SUGARGOO-Search-for-goods','Select-and-submit-goods','Pay-for-the-order'],
+ ['Accept-order-and-complete-purchase','Goods-shipped'],
+ ['Goods-undergo-inspection'],
+ ['Apply-for-outbound-shipping','Pay-shipping-fees']
+]
+const questions=[[[0,1],[1,3],[1,4]],[[1,5]],[[2,2],[2,3]],[[3,1],[3,3]]]
+---
+<Layout title="How to Buy on Sugargoo | Step-by-Step Shopping Guide" description="Follow the order process with Sugargoo screenshots, from selecting an item to reviewing warehouse QC photos and arranging international shipping.">
+<article class="manual">
+<h1>{copy[21]}</h1>
+<div class="steps">{shots.map((_,i)=><a href={'#step-'+i}>{i+1}. {copy[11+i*2]}</a>)}</div>
+{shots.map((files,i)=><section id={'step-'+i}>
+<div><h2><b>0{i+1}</b> {copy[11+i*2]}</h2><p>{copy[12+i*2]}</p>
+{questions[i].map(([g,k])=><details><summary>{groups[g].list[k][0]}</summary><p>{groups[g].list[k][1]}</p></details>)}
+{i===0&&<p><a href={signup} rel="sponsored noopener" target="_blank">Sign up</a> · <a href="/?category=#catalog">Spreadsheet</a></p>}
+</div>
+<div>{files.map((file,j)=><a class="shot" href={'/guide/'+file+'.png'} target="_blank" rel="noopener"><img loading={i+j?'lazy':'eager'} src={'/guide/'+file+'.png'} alt={copy[11+i*2]}/></a>)}</div>
+</section>)}
+<p>Sugargoo · <a href="https://blog.sugargoo.com/how-to-find-products-from-taobao-and-1688-using-sugargoo/">Buying guide</a> ↗</p>
+</article>
+</Layout>
+<style>
+.manual{max-width:1080px;margin:40px auto;overflow-wrap:anywhere}
+.manual b,.manual a{color:#ac4400}
+.manual h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.04em;line-height:1.12}
+.manual .steps{display:flex;flex-wrap:wrap;gap:10px 20px;background:#fff2e4;padding:16px;border-radius:12px;width:100%;height:auto}
+.manual section{display:grid;grid-template-columns:2fr 3fr;gap:28px;padding:30px 0;border-bottom:1px solid #ecdccc;align-items:start}
+.manual h2{margin:0;line-height:1.2}
+.manual summary{cursor:pointer;font-weight:650;padding:10px 0}
+.shot img{display:block;width:100%;border-radius:10px;border:1px solid #e6e3df;margin-bottom:12px}
+@media(max-width:760px){.manual section{grid-template-columns:1fr;gap:12px}.manual{margin:24px auto}}
+</style>
