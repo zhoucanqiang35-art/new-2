@@ -1,0 +1,23 @@
+---
+import Specs from '../../components/Specs.astro'
+import CategoryPills from '../../components/CategoryPills.astro'
+import Offer from '../../components/Offer.astro'
+import Layout from '../../components/Layout.astro'
+import {all,cats,advice,medians} from '../../data'
+import gallery from '../../gallery.json'
+export function getStaticPaths(){return all.map(x=>({params:{id:x.id},props:{x}}))}
+const {x}=Astro.props
+const photos=[x.i,...gallery[x.id]]
+---
+<Layout title={x.t+' · '+x.id+' | USFans Spreadsheet'} desc={x.t+' on USFans. Compare seller photos, check warehouse photo availability and verify Weidian listing '+x.id+'.'}><CategoryPills current={x.belt?'belts':x.c} detail/><div class="wrap inner single">
+<div class="crumb"><a href="/">Home</a> / <a href={'/category/'+x.c+'/'}>{cats[x.c]}</a> / {x.id}</div>
+<div class="detail"><div class="studio"><div class="stage"><img id="mainPic" src={x.i} alt={x.t} referrerpolicy="no-referrer"/><span id="origin">Seller photo</span></div>
+<div class="thumbs">{[...photos,...x.q].map((p,i)=><button class:list={['plain',{inspect:i>=photos.length}]} data-origin={i>=photos.length?'Warehouse QC':'Seller photo'} aria-pressed={i===0} data-photo={p}><img src={p} alt={i>=photos.length?'Warehouse QC '+(1+i-photos.length):'Seller photo '+(i+1)} referrerpolicy="no-referrer"/></button>)}</div></div>
+<div class="paper"><div class="itemMeta"><small>WEIDIAN · {x.id}</small><small class="viewCount"><img width="16" height="16" src="/icons/eye.svg" alt=""/><b>{x.v.toLocaleString('en-US')}</b><span>FindSpreadsheet views</span></small></div><h1>{x.t}</h1><div class="quote"><strong data-usd={x.d} data-cny={x.detail}>${x.d.toFixed(2)}</strong><p>Shipping not included</p>{x.d!==x.u&&<p><span>Listing price</span> <samp data-usd={x.u} data-cny={x.cn}>${x.u.toFixed(2)}</samp> · <span>Check your selected option on USFans before payment.</span></p>}</div>
+<Specs x={x}/>
+<div class="links"><a class="btn buy" href={'https://usfans.com/product/3/'+x.id} rel="noopener sponsored" target="_blank">Buy on USFans</a><button class="like" data-save={x.id} aria-label="Save item"></button><button class="plain" id="copy">Copy link</button></div><div class="links"><a href="/how-to-buy/">How to buy</a><a href={'https://findspreadsheet.com'+x.s} target="_blank" rel="noopener">Check source price</a></div>
+<Offer compact/><details><summary>Price comparison</summary><p class="context"><span>Category median</span> · <a href={'/category/'+x.c+'/'}>{cats[x.c]}</a> · <b data-usd={medians[x.c]}>${medians[x.c].toFixed(2)}</b></p></details><details><summary>What to check</summary><p>{advice[x.c]||'Compare the size chart with a garment that fits you. Confirm the color and check which pieces are included in your selected option.'}</p><p>{x.q.length?'The gold frames mark warehouse photos. These are linked to this item ID and may show other styles, colors or batches.':'Only seller images are available for this listing. Review your own inspection photos before international shipping.'}</p></details>
+</div></div>
+<div class="row"><h2>Warehouse QC photos</h2><div class="links"><a href={'https://findspreadsheet.com'+x.s+'#qcPhotosBadge'} target="_blank" rel="noopener">FindSpreadsheet QC ↗</a><a href="/qc-finder/">QC Finder</a>{x.qcState&&<a href={'/category/shoes-qc/?q='+x.id}>Shoes QC</a>}</div></div>
+{x.q.length?<div class="grid">{x.q.map(p=><a href={p} target="_blank"><img class="pic" src={p} loading="lazy" alt={'Inspection photo for '+x.id}/></a>)}</div>:<p><span>{x.qcState==='unknown'?'QC photos not verified':x.qcState==='none'?'No QC photos listed':'No warehouse photos in this snapshot for item'}</span> {x.id}.</p>}
+</div></Layout>

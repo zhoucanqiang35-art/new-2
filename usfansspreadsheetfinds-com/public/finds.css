@@ -1,0 +1,42 @@
+:root{--orange:#f4530b;--ink:#191919;--line:#eae9e6}
+body{background:white}.wrap{max-width:1420px;width:92%}
+.head nav{font-size:14px;gap:1.65vw}.head{height:78px;gap:3vw}.head .logo img{width:110px;height:auto}.head .btn{border-radius:10px}.head .pref button{border-color:var(--line);color:var(--ink)}
+header{border:0}.head nav .active:after{display:none}
+.runway{position:relative;border-radius:26px;background:#fff2e1 url(/runner.webp) right center/auto 100% no-repeat;isolation:isolate;display:flex;align-items:center;min-height:min(34vw,525px);margin:10px auto 0}
+.runway:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff2e1 0%,#fff2e1 34%,transparent 55%);border-radius:inherit;z-index:-1}
+.copy{width:64%;padding:3vw 0 3vw 4%}
+.eyeline,.hints{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:550}
+.eyeline i{background:var(--orange);width:8px;height:8px;border-radius:100%}.eyeline em{opacity:.35}.eyeline span,.hints{color:#61584e}
+.runway h1{font:800 clamp(48px,5.35vw,83px)/1.02 Inter,sans-serif;letter-spacing:-.065em;margin:20px 0 14px}.runway h1 span{margin-left:.05em;color:var(--orange)}
+.runway p{margin:0 0 24px;font-size:clamp(15px,1.23vw,19px);color:#50483e;max-width:95%}
+.runway .search{position:relative;z-index:5;border-radius:15px;width:92%;padding:7px 7px 7px 19px;box-shadow:0 7px 25px #8c490d15;border:1px solid #ecdcc9}
+.runway .search:focus-within{border-color:var(--orange)}.search .btn{border-radius:10px}
+.hints{margin-top:16px;gap:16px}.hints a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c3ad95}
+.market .aisles{box-shadow:none;border-bottom:1px solid var(--line);border-radius:0;padding:22px 0;grid-template-columns:repeat(11,minmax(85px,1fr));gap:4px}
+.market .aisles a span{width:clamp(50px,4.7vw,75px)}
+.market .row{margin:36px 0 18px}.market h2{font:750 clamp(24px,2.25vw,36px)/1.2 Inter;letter-spacing:-.045em}.market .feedTitle{margin:28px 0 0}
+.market .shelf{margin:14px 0 19px}.tabs button{font-size:15px;color:#635f59}.tabs button[aria-pressed=true]{color:#da4400}
+.tabs button[aria-pressed=true]:after{height:2px;left:0;width:100%}
+.market .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.grid article{box-shadow:none;border:1px solid var(--line);border-radius:14px}.grid article strong{color:#dc4700}
+.cardLinks{display:flex;gap:6px;padding:0 10px 10px}.cardLinks a{font-size:13px;padding:7px 3px;background:#fff1e7;color:#b83500;font-weight:650;text-align:center;flex:1;border-radius:8px}.cardLinks a:first-child{display:none}
+.cardLinks a:hover{background:var(--orange);color:white}
+.walkthrough,.aboutColumns{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.walkthrough img{border-radius:14px;border:1px solid var(--line);margin-bottom:10px;width:100%}.aboutColumns{grid-template-columns:repeat(3,1fr)}.aboutColumns a{color:#c54300}.aboutColumns h3{margin:0}.aboutColumns p{color:#655d54}
+.brands a,.journey,.checks a,.steps section,.posts a{border:1px solid var(--line)}.benefits{grid-template-columns:repeat(4,1fr)}
+.itemMeta,.viewCount{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.viewCount img{width:17px}.paper .viewCount{letter-spacing:0;text-transform:none}
+@media(max-width:1140px){.head nav{gap:12px;font-size:13px}.head,.actions{gap:10px}.market .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.runway p{max-width:80%}.runway{background-size:70% auto}.runway .search{width:94%}.runway .search input{font-size:14px}}
+@media(max-width:1020px){.head nav:not(.open){display:none}.head .mobile{display:flex}.head nav.open{display:grid;position:absolute;top:100%;left:0;width:100%;background:white;z-index:10;padding:20px 5%}.runway h1{font-size:5.35vw}.eyeline,.hints{font-size:12px}.runway .search{gap:6px}.runway .search button{padding:10px 14px}.benefits{grid-template-columns:1fr 1fr}.market .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+.wrap{width:94%}.head{height:62px}.head .logo img{width:78px}.head,.head .actions{gap:6px}.head .actions>a[href="/search/"]{display:none}.head .btn{font-size:12px;padding:8px 10px}.pref>button{padding:0 6px;font-size:12px;height:31px}.pref>button:after,.pref img{display:none}.head .plain{padding:0;width:23px}
+.runway{min-height:0;background-size:83% auto;background-position:right 0 top 8px;border-radius:18px;margin-top:2px}.runway:before{background:linear-gradient(90deg,#fff2e1 20%,transparent 58%),linear-gradient(0deg,#fff2e1 0%,#fff2e1 calc(100% - 40vw),transparent calc(100% - 34vw))}
+.copy{padding:5% 4% 4%;width:100%}.eyeline span,.eyeline em,.runway p{display:none}.eyeline{gap:6px;font-size:12px}
+.runway h1{font-size:7.35vw;margin:9px 0 17px;line-height:1.03}.runway h1 span{display:block}.runway .search{width:100%;padding:5px 5px 5px 12px;border-radius:12px}.runway .search input{font-size:14px}.runway .search>img{display:none}.runway .search a img{width:20px}.runway .search a{padding:3px}.hints{justify-content:space-between;gap:3px;font-size:12px;margin-top:12px}.market .aisles{padding:12px 0;grid-template-columns:repeat(11,19%)}.market .aisles a{font-size:12px}
+.market .row{margin:24px 0 12px}.market .feedTitle{margin:18px 0 0}.market .shelf{margin:10px 0;gap:8px}.market .tabs button{font-size:13px}.market .grid,.walkthrough{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.aboutColumns{grid-template-columns:1fr}.order{width:100%;justify-content:space-between}.aboutColumns p{margin:6px 0}
+}
+@media(max-width:370px){.head .logo img{width:62px}.head .btn{padding:7px}.hints b{display:none}}
+.pillbar{padding:32px 15px 23px;border-bottom:1px solid #dedede}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;max-width:1100px;margin:auto}
+.pills a,.brands a{background:#f8f9fa;border-radius:100px;padding:10px 26px;font-size:.86rem;font-weight:520;text-align:center;color:#272421;min-width:100px}
+.pills a:hover,.pills [aria-current],.brands a:hover{background:var(--orange);color:white;box-shadow:0 4px 12px #f4511226}
+@media(max-width:760px){.pillbar{padding:12px 8px}.pills{gap:5px}.pills a{min-width:auto;padding:6px 10px;font-size:12px}}
+.wrap.market{margin-top:0}.market .aisles{margin-top:0}:root{--gold:#ca4200;--muted:#675f59}.productSpecs dd[data-sizes] span{background:#fff4ea!important;border:1px solid #ffdec6!important}
+.thumbs .inspect{border:2px solid #eda622}.hints{flex-wrap:wrap}.runway h1{overflow-wrap:anywhere}@media(max-width:760px){.hints b{display:none}.hints{justify-content:flex-start;gap:12px}.runway h1 span{margin:0}}

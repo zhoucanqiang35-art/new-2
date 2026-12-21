@@ -1,0 +1,42 @@
+---
+import {materialLabels} from '../spec'
+import cached from '../sku.json'
+const {x}=Astro.props
+const source=cached[x.id]
+const materials=source?.materials.length?source.materials:materialLabels(x.t)
+const sizes=source?.sizes||[]
+const url='https://usfans.com/product/3/'+x.id
+---
+<dl class="productSpecs" data-item={x.id}>
+ <div><dt>Material</dt><dd data-material>{materials.length?materials.map(m=><span>{m}</span>):<span class="unspecified">Not specified</span>}</dd></div>
+ <div><dt>Sizes</dt><dd data-sizes>{sizes.length?sizes.map(s=><span>{s}</span>):<a href={url} target="_blank" rel="noopener sponsored">Check on USFans</a>}</dd></div>
+</dl>
+<script>
+ import {specs} from '../spec'
+ async function loadSpecs(box:HTMLElement){
+  const id=box.dataset.item
+  if(!id||!/^\d+$/.test(id))return
+  const response=await fetch('https://findspreadsheet.com/api/Goods/getSkuData?weidian_id='+id,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(14000)})
+  if(!response.ok)return
+  const result=specs(await response.json(),id)
+  if(!result)return
+  for(const [selector,values] of [['[data-material]',result.materials],['[data-sizes]',result.sizes]] as const){
+   if(!values.length)continue
+   box.querySelector(selector)?.replaceChildren(...values.map(v=>{const tag=document.createElement('span');tag.textContent=String(v);return tag}))
+  }
+ }
+ const box=document.querySelector<HTMLElement>('.productSpecs')
+ if(box)loadSpecs(box).catch(()=>{}) // Keep the build snapshot and seller link on connection errors.
+</script>
+<style>
+.productSpecs{display:grid;gap:11px;margin:14px 0;color:var(--ink);font-size:.85rem}
+.productSpecs>div{display:grid;grid-template-columns:minmax(85px,21%) 1fr;align-items:baseline;gap:10px}
+dt{font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+dd{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0;max-height:110px;overflow:auto;min-width:0}
+dd :global(span){overflow-wrap:anywhere}
+dd[data-sizes] :global(span){padding:5px 9px;border-radius:6px;background:#222620;border:1px solid #3d4436;font-weight:550;font-size:.8rem}
+dd[data-material] :global(span:not(:last-child)):after{content:" / ";color:#9ca28f}
+dd a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.unspecified{color:var(--muted)}
+@media(max-width:700px){.productSpecs{font-size:.79rem;gap:9px}.productSpecs>div{grid-template-columns:23% 1fr}dd[data-sizes] :global(span){font-size:.75rem;padding:4px 7px}}
+</style>

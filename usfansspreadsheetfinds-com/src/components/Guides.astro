@@ -1,0 +1,7 @@
+---
+import {guides,steps,faq} from '../content'
+const {type,limit=30}=Astro.props
+---
+{type==='guides'&&<div class="posts">{guides.slice(0,limit).map(([slug,title,body],i)=><a href={'/blog/'+slug+'/'}><img loading="lazy" src={'/pics/'+[1815,3820,1244,369,2610,1784][i]+'.webp'} alt=""/><div><b>{title}</b><p>{body}</p></div></a>)}</div>}
+{type==='faq'&&faq.slice(0,limit).map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+{type==='steps'&&<div class="steps">{steps.slice(0,limit).map(([img,title,copy])=><section id={img}><a href={'/images/guide/'+img+'.webp'} target="_blank"><img src={'/images/guide/'+img+'.webp'} alt={'USFans screen · '+title} loading="lazy"/></a><h3>{title}</h3><p>{copy}</p></section>)}</div>}

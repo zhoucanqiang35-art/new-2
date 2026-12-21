@@ -1,0 +1,1 @@
+{"name":"usfans-spreadsheet-finds","type":"module","private":true,"scripts":{"build":"node restore.mjs && astro build && node sitemap.mjs"},"dependencies":{"astro":"7.5.2"}}

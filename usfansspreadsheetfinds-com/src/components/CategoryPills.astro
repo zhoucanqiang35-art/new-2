@@ -1,0 +1,9 @@
+---
+import {lists} from '../data'
+const {current=''}=Astro.props
+const order=['shoes','shoes-qc','hoodies-sweaters','t-shirts','jackets','pants-shorts','shorts','shortsets','headwear','accessories','jersey','bags','belts','electronics','watches','glasses','other-stuff']
+---
+<div class="pillbar"><div class="pills">
+<a href="/spreadsheet/" aria-current={current==='spreadsheet'?'page':undefined}>All products</a>
+{order.map(k=><a href={'/category/'+k+'/'} aria-current={k===current?'page':undefined}>{lists['category/'+k][0]}</a>)}
+</div></div>

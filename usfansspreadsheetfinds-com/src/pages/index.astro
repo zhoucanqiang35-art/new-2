@@ -1,0 +1,88 @@
+---
+import Layout from '../components/Layout.astro'
+import {faq} from '../content'
+import {all,lists} from '../data'
+const number=(n)=>n.toLocaleString('en-US')
+const cheap=lists['under-30'][1]
+const qc=all.filter(x=>x.q.length)
+const tiles=[
+ ['shoes',0],['shoes-qc',all.find(x=>x.id==='7673417232').q[2]],['hoodies-sweaters',1],['t-shirts',2],
+ ['jackets',3],['pants-shorts',4],['shortsets',all[6134].i],['headwear',6],
+ ['accessories',all[950].i],['jersey',8],['bags',5],['belts',all[6180].i],
+ ['electronics',7],['watches',all[1426].i],['glasses',all[5207].i],['other-stuff',all[808].i]
+].map(([key,picture])=>({key,picture,title:lists['category/'+key][0]}))
+const reasons=[
+ ['Find the seller listing','USFans can buy from Chinese marketplaces such as Weidian, Taobao and 1688 on your behalf. The links in this directory point to Weidian listings. Opening one takes you to the corresponding USFans page, where you can check which sizes and colors the seller offers.','Which product number should you use?','/blog/item-number/'],
+ ['Warehouse inspection','A seller photo shows the style you chose. A warehouse photo shows what arrived for your order. Check the size tag, color and visible condition while the item is still in China. If the label looks wrong, contact support before you arrange international delivery.','How to read warehouse QC photos','/blog/check-qc/'],
+ ['Combine orders','A hoodie and a pair of shoes can reach the warehouse on different days. Once both arrive, check whether they can travel in the same parcel. Compare the combined quote with two separate shipments, especially if you plan to keep a bulky shoe box.','Prepare your parcel','/how-to-buy/#parcel-shipping'],
+ ['Compare delivery options','A lightweight puffer jacket can take up more space than a heavier pair of jeans. Enter your destination and compare the chargeable weight, delivery estimate, tracking and restrictions for each available route. The lowest rate per kilogram may cost more for your packed parcel.','How to compare USFans shipping options','/blog/shipping/']
+]
+const categories=[
+ ['shoes','USFans shoes and sneakers','For low-top sneakers, compare the side profile, toe shape and heel stitching. Check the insole length in centimeters against a pair you wear. Two sellers can use the same size number for different lengths.'],
+ ['hoodies-sweaters','USFans hoodies and knitwear','Separate zip-up hoodies from pullovers before comparing prices. Measure a favorite sweatshirt across the chest and from shoulder to hem. A flat chest width of 54 cm means roughly 108 cm around the garment.'],
+ ['jackets','Jackets and outerwear','Decide what you will wear underneath. Compare shoulder width and sleeve length with a jacket that fits over a sweater. For a padded coat, look at the seams and how evenly the filling sits across the front.'],
+ ['t-shirts','T-shirts and everyday tops','A cropped tee and a regular tee can share the same chest width. Compare body length and shoulder seams too. For team shirts, use the separate jersey category and check whether the selected option includes lettering.'],
+ ['pants-shorts','Pants and shorts','Check whether the waist measurement is taken flat, doubled or stretched. Compare inseam and rise with trousers you own. For a matching set, read the option name to see whether the price covers both pieces.'],
+ ['belts','Belts and accessories','Measure a belt from the buckle pin to the hole you use most often. Compare that distance with the seller’s size chart. Full strap length can include several centimeters beyond the last hole.']
+]
+const tasks=[
+ ['Search by product link, ID or photo.','USFans links usually contain a marketplace code and an item number. In usfans.com/product/3/7872202082, the searchable item ID is 7872202082. Paste the whole link or just those final digits into the product search.','Which product number should you use?','/blog/item-number/'],
+ ['USFans image search','If you only have a screenshot, crop it to one item. For a shoe, try the side view first, then a second image of the toe or heel. Save close matches and compare seller IDs. Similar photos can lead to different listings.','Find the right listing with a photo','/blog/find-by-photo/'],
+ ['USFans QC Finder','Use the QC filter to narrow the catalog to listings with warehouse photos. The current snapshot includes '+qc.reduce((n,x)=>n+x.q.length,0)+' photos across '+qc.length+' listings. Check the variant in each photo. An earlier buyer may have ordered another color or size.','Check QC','/qc-finder/'],
+ ['How to buy from USFans','Open the listing and choose the exact option. Review the item price and domestic delivery charge before paying. After your order reaches the warehouse, inspect your photos, choose a shipping route and confirm international delivery separately.','See the illustrated ordering guide','/how-to-buy/']
+]
+---
+<Layout home title="USFans Spreadsheet Finds | Product Links, QC Photos & Buying Guide" desc="Explore USFans spreadsheet finds for sneakers, hoodies, jackets and accessories. Learn how to search by photo, check QC images and compare item and shipping costs.">
+<div class="reading">
+<section class="opening">
+<div class="kicker"><span>Independent shopping guide</span></div>
+<h1>USFans Spreadsheet <em>Finds</em></h1>
+<p>Browse {number(all.length)} USFans product links for sneakers, hoodies, jackets and accessories. Search by photo, compare prices and check available warehouse QC photos before you order.</p>
+<a class="enter" href="/spreadsheet/"><span>View all products</span><span aria-hidden="true">→</span></a>
+<a class="jump" href="#why">Why choose USFans?</a>
+</section>
+<section class="browseTiles" aria-labelledby="tileTitle">
+<div class="tileTop"><h2 id="tileTitle">All categories</h2><a href="/spreadsheet/"><span>All products</span> →</a></div>
+<div class="tileGrid">
+{tiles.map(({key,picture,title})=><a href={'/category/'+key+'/'}>
+{typeof picture==='number'?<span aria-hidden="true" style={'background-position:'+((picture%5)*25)+'% '+(picture<5?0:100)+'%'}></span>:<img alt="" width="125" height="125" src={picture}/>}
+<b>{title}</b></a>)}
+</div></section>
+<div class="prose">
+<section class="definition">
+<h2>What is a USFans spreadsheet?</h2>
+<div><p>USFans Spreadsheet Finds is an independent directory by FindSpreadsheet. Each entry connects a product name and seller image to a price, a marketplace item number and a USFans purchase link. You can search the catalog without opening a separate spreadsheet.</p>
+<p>Start with a keyword if you know the style, an item ID if you have a link, or a screenshot if you only know what the item looks like. Save a shortlist in your browser, then compare the same size and color across sellers.</p>
+<p>{faq[0][1]}</p></div>
+</section>
+<section class="manual why" id="why">
+<h2>Why choose USFans?</h2>
+<p class="leadIn">USFans gives you a chance to review an order after it arrives at the warehouse and before you pay for international shipping. Here is how that works when you shop from several sellers.</p>
+{reasons.map(([title,body,label,url],i)=><div class="chapter"><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><div><p>{body}</p><a class="textLink" href={url}>{label}</a></div></div>)}
+<div class="sources"><a href="https://usfans.com/beginner-guide">Official beginner’s guide</a><a href="https://www.usfans.com/help/HCON_STATIC_047">USFans inspection scope</a></div>
+</section>
+<section class="manual" id="categories">
+<h2>USFans finds by category</h2>
+<p class="leadIn">Use the catalog counts below to decide where to start. They describe the saved FindSpreadsheet catalog. Stock and available sizes can change on the seller’s page.</p>
+<div class="topics">{categories.map(([slug,title,body])=><div><h3><a href={'/category/'+slug+'/'}>{title}</a></h3><small>{number(lists['category/'+slug][1].length)} products</small><p>{body}</p></div>)}</div>
+<a class="readmore" href="/spreadsheet/">View all products</a>
+</section>
+<section class="manual" id="guide">
+<h2>How to use the USFans spreadsheet</h2>
+{tasks.map(([title,body,label,url],i)=><div class="chapter"><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><div><p>{body}</p><a class="textLink" href={url}>{label}</a></div></div>)}
+</section>
+<section class="manual budgetText" id="budget">
+<h2>USFans finds under $30</h2>
+<p>In this catalog snapshot, {number(cheap.length)} listings have a displayed price below $30. For {cheap.filter(x=>x.d>=30).length} of them, the detail page shows $30 or more. The budget filter uses the listing price. Always select your size and color to see what you would pay.</p>
+<p>For example, if a hoodie costs $25.90 and your total budget is $30, you have $4.10 left for all other costs. Check domestic shipping first, then estimate international delivery, optional services and any taxes that apply.</p>
+<p>For two items in one parcel, compare the shipping quote with and without the second item. The difference tells you how much extra delivery costs for that find.</p>
+<a class="readmore" href="/under-30/">Browse items under $30</a>
+</section>
+<section class="questions" id="questions">
+<h2>Frequently asked questions</h2>
+{[2,4,6,7,8,11,12,13,15,16,17,18,19].map(i=><details><summary>{faq[i][0]}</summary><p>{faq[i][1]}</p></details>)}
+<a href="/faq/" class="readmore">All questions</a>
+</section>
+<div class="finish"><a class="enter" href="/spreadsheet/"><span>View all products</span><span aria-hidden="true">→</span></a></div>
+</div></div>
+<script is:inline src="/compact.js" defer></script></Layout>

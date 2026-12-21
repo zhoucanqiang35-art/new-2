@@ -1,0 +1,89 @@
+:root{--ink:#faf8f1;--line:#35322a;--orange:#ffda54;--gold:#ffda54;--muted:#c4c0b7;--surface:#171715;--button:linear-gradient(#ffe680,#ffca34);--icon:brightness(0) saturate(100%) invert(86%) sepia(76%) saturate(556%) hue-rotate(324deg) brightness(105%);color-scheme:dark;accent-color:var(--gold)}
+body,main,.detail,.aisles,.aisles a{background:#090909;color:var(--ink)}
+body>header,.head nav.open,footer{background:#070707;color:var(--ink);border-color:var(--line)}
+body>header{border-bottom:1px solid #44371b}
+.head nav{gap:clamp(18px,2.5vw,42px)}.head nav.open{gap:20px}
+.head .logo{position:relative;display:flex;align-items:center}
+.logo img{filter:brightness(0) invert(1)}
+.logo:after{content:"";position:absolute;inset:0;background:var(--gold);mask:url(/usfans.webp) left center/contain no-repeat;clip-path:inset(0 63% 0 0)}
+.head .plain img,.pref img,.journey img,#toggle img,.filterMenu summary img,#drop>img:first-child,.coupon img{filter:var(--icon)}
+.head .saved small,.like[aria-pressed=true],.like[aria-pressed=true]:before{color:#171300}
+.like[aria-pressed=true]:before{background:#171300}
+a:hover,summary:hover,.plain:hover,.head nav a.active,.head nav a:hover,.aisles a:hover,.aisles a[aria-current=true],.tabs button[aria-pressed=true],.order .all,.row>a,.story a:not(.btn),.paper .links a:not(.btn),.paper #copy,.inner .links a:not(.btn),.inner .plain,.brandIndex h2,footer b,.offer a,.sale,.crumb a:hover,.paper .quote strong,#previewBody strong,.inner .context a,.grid article strong,.grid article:not(.ledger article) strong,.detailLink,.posts a:hover b,.links a:hover,.order a:hover,.tabs button:hover{color:var(--gold)}
+.btn,.prefs button[aria-pressed=true],.pills a[aria-current],.pills a:hover,.brands a:hover,.selectionInfo button,#pages button:not(:disabled):hover{background:var(--button);color:#211700;border-color:#ffda54;box-shadow:none}
+.btn:hover,.search .btn:hover{color:#141000;background:#ffe688}
+.pref>button,.pop,.pop button,.pills a,.brands a,.filterMenu summary,.shop .filterMenu aside,#pages button,.paper .context,#peek,.market details,.narrow details,.grid article,.steps section,.journey,.checks a,.posts a,.inner section h3,.inner .filterMenu{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.pop,.shop .filterMenu aside{box-shadow:0 12px 38px #000b;border:1px solid #504630}
+.prefs button:hover,.prefs button[aria-expanded=true],.pills a:not([aria-current]):focus-visible,.grid article:hover,.market details[open],.narrow details[open]{background:#231e13;border-color:#947333;color:var(--gold)}
+.pop small,.note,.inner p,footer p,.checks p,.journey p,.market details p,.narrow details p,.story p,.row p,.posts p,.steps p,.paper small,.crumb,#status,.offer p,.market>.offer p,.quote p,.ledger .itemId,.ledger .photoInfo,.tabs button,.links a:not(.btn){color:var(--muted)}
+.inner h1,.market h2,.inner h2,.inner .story h2{color:#ffe18a}
+.grid article .name{color:#f7f5ef}.grid article:hover{box-shadow:0 8px 24px #0006}
+.grid article .pic,.previewPic,#mainPic{background:#f4f4f2;color:#272419}
+.grid article .badge,figcaption,#origin{background:#0b0a08ef;color:#ffe07b}
+.aisles a span{border-radius:50%;background-color:white;box-shadow:0 0 0 2px #383122}
+.aisles a:hover span,.aisles a[aria-current=true] span{box-shadow:0 0 0 2px var(--gold)}
+.offer,.paper .quote,#drop{background:linear-gradient(105deg,#261f10,#19160e);border:1px solid #655226;color:var(--gold)}
+.offer p,.inner .offer p,.paper .quote p{color:#e0d4b9}
+#drop{border-style:dashed}.single .stage,.pillbar,.market .journey a,.market .posts a,.market .checks a,.steps section,.narrow .posts a,.studio .thumbs button,.detail .like,.browse{border-color:var(--line)}
+.studio .thumbs button,.previews button{background:#181714}
+.studio .thumbs .inspect{border-color:var(--gold)}.studio .thumbs button[aria-pressed=true],.previews button[aria-pressed=true]{outline:2px solid #fff;outline-offset:-3px;border-color:var(--gold)}
+#peek::backdrop{background:#000b}
+select,.order select,.toolbar select{background-color:#1b1a17;color:var(--ink);background-image:linear-gradient(45deg,transparent 50%,#f8d56c 50%),linear-gradient(135deg,#f8d56c 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 16px) center,calc(100% - 11px) center;background-repeat:no-repeat;border-color:#443e31}
+.search,.inner .search,.directory #catalog>.search,#suggest{background:white;color:#251e10;box-shadow:none;border-color:#f5cc55;color-scheme:light}
+.search input{color:#161513}.search input::placeholder{color:#696661}
+.search a:hover,#suggest a:hover{background:#fff6d6;color:#171717}
+#suggest a{border-color:#eee9de}#suggest b,#suggest a:last-child{color:#875500}
+.pills a,.brands a{border:1px solid #353329}
+.brandIndex{width:min(100%,1260px);margin:0 auto 30px}
+.brandIndex h2{font-size:1.14rem;text-align:center;margin:2px 0 15px;letter-spacing:-.025em}
+.brandIndex .brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.brandIndex .brands a{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;min-width:0;padding:11px 15px;border-radius:10px;font-weight:560;font-size:.85rem;line-height:1.22;height:100%;overflow-wrap:anywhere}
+.brandIndex small{font-variant-numeric:tabular-nums;color:var(--gold);font-size:.77rem;font-weight:600}
+.brandIndex a:hover small{color:#211700}
+.pillbar{padding:22px 14px}.pills{gap:10px 12px}
+#pages button:disabled{opacity:.6}
+footer{border-top:1px solid var(--line)}
+@media(max-width:1000px){.brandIndex .brands{grid-template-columns:repeat(4,minmax(0,1fr))}.head nav.open{background:#151411}}
+@media(max-width:700px){.pillbar{padding:13px 8px}.pills{gap:6px}.brandIndex .brands{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.brandIndex .brands a{padding:8px 6px;font-size:.73rem;gap:4px}.brandIndex small{font-size:.66rem}.brandIndex{margin-bottom:15px}.brandIndex h2{font-size:1rem;margin:1px 0 10px}.aisles a span{width:min(12vw,54px)}}
+.inner .filterMenu{background:transparent}
+.filterMenu summary{border:1px solid var(--line)}
+@media(max-width:700px){.single .detail{padding-top:9px}.pillbar:has(+ .single) .pills{gap:6px 5px}.pillbar:has(+ .single) .pills a{padding-inline:8px;font-size:.71rem}}
+
+/* Use the buying guide's gutters without changing the full-bleed hero. */
+:root{--guide-width:min(91%,1440px)}
+@media(max-width:700px){:root{--guide-width:93%}}
+.wrap,.wrap.market,.wrap.inner.listing,.wrap.inner.single,.wrap.inner.narrow{width:var(--guide-width);max-width:none;margin-inline:auto}
+.single .detail,.single>.crumb,.brandIndex,.market .aisles{max-width:none;width:100%}
+.pillbar,.pillbar:has(+ .single){padding-inline:0}
+.pillbar .pills{width:var(--guide-width);max-width:none;margin-inline:auto}
+
+/* Homepage shopping sections */
+.market .aisles a{align-content:start;text-align:center}
+#pages a{background:var(--surface);border:1px solid var(--line);padding:9px 15px;border-radius:10px}
+#pages a:hover{border-color:var(--gold)}
+.market .row h2{line-height:1.25}
+.market .row h2 span:last-child,.aboutColumns a{color:var(--gold)}
+.market .benefits{background:none;padding:0;gap:14px}
+.market .benefits a{padding:20px;display:block;border:1px solid var(--line);border-radius:14px;background:linear-gradient(130deg,#211e14,#131312 80%)}
+.market .benefits img{display:block;margin-bottom:14px}
+.market .benefits p{margin:7px 0 0}
+.walkthrough{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;counter-reset:guide}
+.walkthrough a{background:var(--surface);border-radius:14px;border:1px solid var(--line);overflow:hidden;counter-increment:guide}
+.walkthrough img{display:block;width:100%;aspect-ratio:1.86;object-fit:contain;background:#f4f4f4}
+.walkthrough b{display:flex;padding:14px;gap:10px;align-items:center;font-size:.92rem;line-height:1.4}
+.walkthrough b:before{content:counter(guide,decimal-leading-zero);color:var(--gold)}
+.walkthrough a:hover,.market .benefits a:hover{border-color:#997538}
+.aboutColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:25px 0;border-block:1px solid var(--line)}
+.aboutColumns h3{font-size:1.04rem;margin:0}.aboutColumns p{font-size:.94rem;color:var(--muted);margin:9px 0 12px}
+.aboutColumns a,.footerPages a{font-size:.86rem}.aboutColumns a:hover{text-decoration:underline}
+.footerPages{display:flex;flex-wrap:wrap;gap:10px 24px;color:#efdfaf;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
+.market .posts a{background:var(--surface)}
+.steps section{scroll-margin-top:18px}
+@media(max-width:980px){.walkthrough,.market .benefits{grid-template-columns:repeat(2,minmax(0,1fr))}.aboutColumns{gap:17px}}
+@media(max-width:700px){
+ .market .row h2{font-size:1.18rem;overflow-wrap:anywhere}.market .row>a{font-size:.79rem;white-space:normal;max-width:34%;text-align:right}
+ .market .benefits,.walkthrough{gap:10px}.market .benefits a{padding:13px}.market .benefits img{width:22px;height:22px;margin:0 0 8px}
+ .walkthrough b{font-size:.79rem;padding:10px 8px;gap:6px}
+ .aboutColumns{grid-template-columns:1fr;padding:17px 0}.aboutColumns p{font-size:.86rem;margin:4px 0 7px}.aboutColumns h3{font-size:.94rem}
+ .footerPages{gap:9px 16px}
+}
