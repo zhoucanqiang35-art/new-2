@@ -1,0 +1,135 @@
+import { subscribeLocale } from './locale-state.js';
+import { catalog, makeCard } from './browser.js';
+import { translateProduct } from './product-copy.js';
+import { translateCopy } from './locales.js';
+import { categoryNames, under30, catalogPageSize, selectProducts } from './shared.js';
+
+const panel = document.querySelector('[data-catalog]');
+const reset = panel.querySelector('[data-reset]');
+const empty = panel.querySelector('[data-empty]');
+const form = panel.querySelector('form');
+const qcOnly=panel.querySelector('[data-qc-only]');
+const budget=panel.querySelector('[data-budget]');
+const query = form.elements.q;
+const category = form.elements.category;
+const sort = form.elements.sort;
+const results = panel.querySelector('[data-results]');
+const status = panel.querySelector('[data-status]');
+const pagination = panel.querySelector('[data-pagination]');
+const previous = pagination.querySelector('[data-previous]');
+const next = pagination.querySelector('[data-next]');
+const pageLabel = pagination.querySelector('[data-page]');
+const categoryLinks = document.querySelectorAll('[data-catalog-category]');
+let localizedName;
+let requestId = 0;
+let page = 1;
+let initialized = false;
+subscribeLocale(({language, dictionary}) => {
+  const names = new Map();
+  localizedName = language === 'en' ? undefined : item => {
+    if (!names.has(item.id)) names.set(item.id,translateProduct(item.name, language, translateCopy(categoryNames[item.category], dictionary), dictionary));
+    return names.get(item.id);
+  };
+  if (initialized && query.value.trim()) void render();
+});
+
+async function render(updateUrl = false) {
+  const currentRequest = ++requestId;
+  results.setAttribute('aria-busy', 'true');
+  try {
+    const { items } = await catalog();
+    if (currentRequest !== requestId) return;
+    const visible = items.filter(item => (!qcOnly.checked || item.qcCount > 0) && (!budget.checked || under30(item)));
+    const matches = selectProducts(visible, { query: query.value, localizedName, category: category.value, sort: sort.value });
+    reset.hidden=!(qcOnly.checked || budget.checked || query.value.trim() || sort.value!=='latest' || category.value!==panel.dataset.category || page>1);
+    empty.hidden=matches.length>0;
+    const pages = Math.max(1, Math.ceil(matches.length / catalogPageSize));
+    page = Math.min(pages, Math.max(1, page));
+    const start = (page - 1) * catalogPageSize;
+    results.replaceChildren(...matches.slice(start, start + catalogPageSize).map(makeCard));
+    status.textContent = matches.length === 1 ? '1 product' : matches.length ? matches.length.toLocaleString('en-US') + ' products' : 'No products found. Try another search or category.';
+    pagination.hidden = pages < 2;
+    previous.disabled = page <= 1;
+    next.disabled = page >= pages;
+    pageLabel.textContent = 'Page ' + page + ' of ' + pages;
+    for (const link of categoryLinks) {
+      const target = new URL(link.href);
+      if(budget.checked)target.searchParams.set('budget','30');else target.searchParams.delete('budget');
+      if(qcOnly.checked)target.searchParams.set('qc','1');else target.searchParams.delete('qc');
+      if (query.value.trim()) target.searchParams.set('q',query.value.trim()); else target.searchParams.delete('q');
+      if (sort.value !== 'latest') target.searchParams.set('sort',sort.value); else target.searchParams.delete('sort');
+      link.href=target.href;
+      if (link.dataset.catalogCategory === category.value) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.search = '';
+      if(qcOnly.checked)url.searchParams.set('qc','1');
+      if(budget.checked)url.searchParams.set('budget','30');
+      if (query.value.trim()) url.searchParams.set('q', query.value.trim());
+      if (category.value !== panel.dataset.category) url.searchParams.set('category', category.value);
+      if (sort.value !== 'latest') url.searchParams.set('sort', sort.value);
+      if (page > 1) url.searchParams.set('page', String(page));
+      if (url.href !== location.href) history.pushState(null, '', url);
+    }
+  } catch {
+    if (currentRequest === requestId) {
+      status.textContent = 'The catalog could not load. Select Search to retry.';
+      results.replaceChildren();
+      pagination.hidden = true;
+      empty.hidden=true;
+    }
+  } finally {
+    if (currentRequest === requestId) {
+      results.removeAttribute('aria-busy');
+      panel.removeAttribute('data-initial-filter');
+    }
+  }
+}
+
+function readUrl(initial = false) {
+  const params = new URLSearchParams(location.search);
+  qcOnly.checked=params.get('qc')==='1';
+  budget.checked=params.get('budget')==='30';
+  query.value = (params.get('q') || '').slice(0, 240);
+  category.value = params.get('category') ?? panel.dataset.category;
+  if (category.selectedIndex < 0) category.value = panel.dataset.category;
+  sort.value = params.get('sort') || 'latest';
+  if (!sort.value) sort.value = 'latest';
+  page = Number.parseInt(params.get('page'), 10) || 1;
+  if (initial && !qcOnly.checked && !budget.checked && !query.value.trim() && category.value === panel.dataset.category && sort.value === 'latest' && page === 1) {
+    panel.removeAttribute('data-initial-filter');
+    return;
+  }
+  void render();
+}
+function updateFilters() {
+  page = 1;
+  void render(true);
+}
+reset.addEventListener('click',()=>{
+  qcOnly.checked=budget.checked=false;
+  query.value='';
+  category.value=panel.dataset.category;
+  sort.value='latest';
+  updateFilters();
+  query.focus();
+});
+qcOnly.addEventListener('change',updateFilters);
+budget.addEventListener('change',updateFilters);
+form.addEventListener('submit', (event) => { event.preventDefault(); updateFilters(); });
+category.addEventListener('change', updateFilters);
+sort.addEventListener('change', updateFilters);
+async function goPage(delta) {
+  page += delta;
+  await render(true);
+  status.tabIndex=-1;
+  status.focus({preventScroll:true});
+  status.scrollIntoView?.({block:'start'});
+}
+previous.addEventListener('click', () => void goPage(-1));
+next.addEventListener('click', () => void goPage(1));
+window.addEventListener('popstate', () => readUrl());
+readUrl(true);
+initialized=true;

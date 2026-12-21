@@ -1,0 +1,110 @@
+---
+import { join, categoryNames, categorySlug } from '../lib/shared.js';
+import Preferences from '../components/Preferences.astro';
+import '../style.css';
+import '../findhub.css';
+import '../navigation-qc.css';
+import '../polish.css';
+
+const { title, description, path = Astro.url.pathname, noindex = false, structured, productCategory } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const isProductionBuild = process.env.SITE_PREVIEW === '0';
+const nav = [['/', 'Home'], ['/spreadsheet/', 'Spreadsheet'], ['/how-to-buy/', 'Buying Guide'], ['/blog/', 'Blog'], ['/faq/', 'FAQ']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
+  <script is:inline>
+    if (location.hostname === 'lovegobuyspreadsheetqc.com') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
+      gtag('js',new Date());
+      gtag('config','G-5WRESLZYBS',{page_location:location.origin + location.pathname});
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src='https://www.googletagmanager.com/gtag/js?id=G-5WRESLZYBS';
+      document.head.appendChild(tag);
+    }
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-product-name={productCategory}>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#c7192d" />
+  {(noindex || !isProductionBuild) && <meta name="robots" content="noindex, follow" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/brand/logo.png', Astro.site)} />
+  {structured && <script type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<', '\\u003c')} />}
+</head>
+<body class:list={{campaign: Astro.url.pathname === "/"}}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="LoveGoBuy Spreadsheet QC">
+        <img src="/brand/logo.png" width="200" height="37" alt="LoveGoBuy" />
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="category-trigger" type="button" popovertarget="category-list" aria-controls="category-list" aria-expanded="false">Categories</button>
+        <div popover="auto" id="category-list">
+          <a href="/spreadsheet/">All products</a>
+          {Object.entries(categoryNames).map(([key,label])=>{
+            const href='/categories/'+categorySlug(key)+'/';
+            return <a href={href} aria-current={Astro.url.pathname===href?'page':undefined}>{label}</a>
+          })}
+        </div>
+        {nav.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+        <button class="more-nav" type="button" popovertarget="more-menu">Menu</button>
+        <div id="more-menu" popover="auto">{nav.map(([href,label])=><a href={href}>{label}</a>)}</div>
+      </nav>
+      <div class="header-tools"><Preferences /><a class="button join" href={join} rel="sponsored noopener" target="_blank">Join LoveGoBuy</a></div>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="footer site-footer"><div class="wrap">
+    <strong data-catalog-copy>LoveGoBuy Spreadsheet QC</strong>
+    <p>An independent Findspreadsheet guide. We may earn a referral reward when you join through our link.</p>
+    <div><a href="/faq/">FAQ</a><a href="/sitemap.xml">Sitemap</a><a href="https://findspreadsheet.com/">Findspreadsheet.com</a></div>
+  </div></footer>
+  <script>
+    const more=document.getElementById('more-menu')!;
+    more.addEventListener('beforetoggle',()=>{
+      const anchor=document.querySelector('.more-nav')!.getBoundingClientRect();
+      more.style.top=(anchor.bottom+6)+'px';
+    });
+    const trigger = document.querySelector<HTMLButtonElement>('.category-trigger')!;
+    const list = document.getElementById('category-list')!;
+    function placeMenu() {
+      const rect = trigger.getBoundingClientRect();
+      const top = rect.bottom + 8;
+      list.style.top = top + 'px';
+      list.style.left = Math.max(10, Math.min(rect.left, document.documentElement.clientWidth - list.offsetWidth - 10)) + 'px';
+      list.style.maxHeight = 'min(420px, calc(100dvh - ' + (top + 12) + 'px))';
+    }
+    list.addEventListener('toggle', () => {
+      const open = list.matches(':popover-open');
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        placeMenu();
+        list.scrollTop = 0;
+        list.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+      }
+    });
+    window.addEventListener('resize', () => { if(list.matches(':popover-open')) placeMenu(); });
+    document.addEventListener('scroll', event => {
+      if (list.matches(':popover-open') && !list.contains(event.target as Node)) list.hidePopover();
+    }, true);
+    list.addEventListener('keydown', e => {
+      if(e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
+      e.preventDefault();
+      const links = [...list.querySelectorAll('a')];
+      const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+      links[(i + (e.key==='ArrowDown'?1:-1) + links.length)%links.length].focus();
+    });
+  </script>
+</body>
+</html>

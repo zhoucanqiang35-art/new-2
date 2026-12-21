@@ -1,0 +1,5 @@
+---
+import {groups} from '../data/articles.js';
+const {entries}=Astro.props;
+---
+<div class="reading">{entries.map(x=><a href={x.url}><small>{groups[x.group]}</small><h3>{x.title}</h3><p>{x.summary}</p><span>Read guide ↗</span></a>)}</div>

@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Reading from '../../components/Reading.astro';
+import {groups,articles} from '../../data/articles.js';
+import '../../reading.css';
+---
+<Base title="LoveGoBuy Blog | 20 Shopping Guides & Agent Comparisons" description="Explore guides to finding Weidian products, comparing agents, reading warehouse photos, checking sizes and estimating parcel costs.">
+<div class="wrap library4"><small>LoveGoBuy Spreadsheet</small><h1>Shopping guides &amp; reviews</h1>
+<div class="links4">{groups.map((g,i)=><a href={'#group-'+i}>{g}</a>)}</div>
+{groups.map((g,i)=><section id={'group-'+i}><h2>{g}</h2><Reading entries={articles.filter(a=>a.group===i)}/></section>)}</div>
+</Base>

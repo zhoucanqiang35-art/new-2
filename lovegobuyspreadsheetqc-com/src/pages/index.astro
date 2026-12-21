@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import {catalog,categoryNames} from '../lib/data.js';
+import {Camera, ArrowRight, Search, ScanLine, ArrowUpRight} from 'lucide-astro';
+import qc from '../../public/data/qc-preview.json';
+const items=new Map(catalog.map(x=>[x.id,x]));
+const picks='7848410801 7673417232 7870719468 7321418559 7870356119 7869184121 7851410916 7552531394 7855680533 7870776410 7705492134 7852362070'.split(' ');
+import {TicketPercent, Warehouse, BookOpen, Images, Table2, Tags, Package} from 'lucide-astro';
+import {articles,groups} from '../data/articles.js';
+
+import '../reading.css';
+import {join,under30} from '../lib/shared.js';
+import {guides,freight} from '../data/help.js';
+import '@fontsource-variable/inter';
+import '../campaign.css';
+import '../home.css';
+const stat=Object.values(qc).reduce((n,r)=>n+r.images.length,0);
+const why=[
+ [Search,'Start with a photo','Upload a screenshot to find similar items, even when you don’t know the product name.','/image-search/'],
+ [Images,'Check the details','Compare labels, seams and colors in earlier warehouse photos for the same Weidian ID.','/qc-photos/'],
+ [Tags,'Compare prices','Sort listings by price and switch currencies. Check shipping separately before ordering.','/spreadsheet/?budget=30&sort=price-low'],
+ [Table2,'See recent listings','Browse the newest entries in the catalog snapshot. Check the seller page for availability.','/spreadsheet/?sort=latest'],
+ [Package,'Plan your shipment','Separate domestic delivery from international transit and compare routes for your parcel.','/blog/shipping-time/'],
+ [BookOpen,'Review the order','Check the seller link, payment destination and return terms before you place an order.','/blog/safety/']
+];
+const faqHome=[
+ ['What can I find in this spreadsheet?','Search Weidian listings by product name, item ID or image. Each product has a reference price and a link to the same listing on LoveGoBuy.','spreadsheet-2026'],
+ ['What should I check before using LoveGoBuy?','Confirm the domain, seller and selected variant. Read the return terms before paying and inspect your own warehouse photos before shipping.','safety'],
+ ['When will my parcel arrive?','Add seller dispatch, delivery to the warehouse and inspection time to the international route estimate. Your destination, customs and local delivery can change the arrival date.','shipping-time'],
+ ['How do I save a link to the catalog?','Use Copy spreadsheet link above or bookmark the results after applying your filters. Save the individual product URL to return to one listing.','spreadsheet-link'],
+ ['Which payment methods can I use?','Check the options and currency displayed at LoveGoBuy checkout for your account. This directory does not collect payments.','payments'],
+ ['How do I compare LoveGoBuy with another agent?','Keep the seller ID, version, quantity, packaging and destination identical. Compare the full cost and service terms across agents.','vs-oopbuy'],
+ ['Which products should I shortlist?','Start with items that show the size information and views you need. Use earlier warehouse photos as a reference and check your own order separately.','best-finds'],
+ ['How current are the prices and QC photos?','This preview uses a saved Findspreadsheet catalog. It does not update on a fixed schedule. Check the live seller price before ordering. Archived photos cover only some items.','qc-finds']
+];
+const checked=Object.values(qc).filter(r=>r.images.length).length;
+---
+<Base title="LoveGoBuy Spreadsheet 2026 | Weidian Finds & QC Photos" description="Browse LoveGoBuy finds by category, compare warehouse QC photos and search Weidian products by image or item ID.">
+<section class="lead">
+<img src="/brand/hero-1600.webp" srcset="/brand/hero-820.webp 820w, /brand/hero-1600.webp 1600w" sizes="100vw" class="model" alt="" fetchpriority="high" />
+<div class="wrap"><div class="lead-copy">
+<span class="flag"><i></i>Findspreadsheet · 2026 Edition</span>
+<h1>LoveGoBuy<br/>Spreadsheet 2026</h1>
+<h2>Weidian Finds &amp; QC Photos</h2>
+<p>Browse shoes, streetwear and accessories. Compare prices and check warehouse photos before opening the exact listing on LoveGoBuy.</p>
+<div id="lookup" class="toolbox">
+<div class="modes">
+<button data-mode="catalog" aria-pressed="true"><Search size={16}/>Products</button>
+<button data-mode="qc" aria-pressed="false"><ScanLine size={17}/>QC Photos</button>
+<a href="/image-search/"><Camera size={17}/>Image Search</a>
+</div>
+<form class="lookup" action="/spreadsheet/">
+<Search size={21}/><input aria-label="Search products" name="q" type="search" placeholder="Search products, Weidian ID or link" maxlength="240"/>
+<button aria-label="Search"><span>Search</span><ArrowRight size={19}/></button>
+</form>
+<div class="suggest"><span>Try</span><a href="/spreadsheet/?q=sneakers">Sneakers</a><a href="/spreadsheet/?q=hoodie">Hoodies</a><a href="/spreadsheet/?q=headphones">Headphones</a></div>
+<div class="qc-hint" hidden>
+  <strong>Warehouse photos from previous orders</strong>
+  <ol><li>Paste a Weidian ID or product link</li><li>Check QC</li><li>Compare color, size and stitching</li></ol>
+  <a href="/qc-photos/">How to read warehouse QC photos</a>
+</div>
+<small class="qc-error" role="alert" hidden>Use a Weidian ID or a Weidian product link from Weidian or LoveGoBuy.</small>
+<a class="example" href="/qc-photos/?item=7321418559" hidden>Try 7321418559 · 12 QC photos <ArrowRight size={15}/></a>
+</div>
+<div class="figures">
+{[[catalog.length.toLocaleString('en-US'),'Products'],[Object.keys(categoryNames).length,'Categories'],[checked,'Listings with QC'],[stat,'QC photos']].map(([n,l])=><div><strong>{n}</strong><span>{l}</span></div>)}
+</div>
+</div></div></section>
+<div class="perks">
+  <div class="wrap perk-row">
+    <div><TicketPercent aria-hidden="true"/><strong>Shipping coupons for new users</strong></div>
+    <div><Warehouse aria-hidden="true"/><strong>60 days of free storage</strong></div>
+    <div><Camera aria-hidden="true"/><strong>3–5 free HD QC photos</strong></div>
+    <a href={join} rel="sponsored noopener" target="_blank">View offers on LoveGoBuy <ArrowUpRight size={17} aria-hidden="true"/></a>
+  </div>
+</div>
+<section class="about8" id="about-lovegobuy"><div class="wrap chunk overview8">
+<div class="intro-copy"><small class="tagline">The catalog</small><h2>What is LoveGoBuy?</h2><p>LoveGoBuy is a shopping agent in China. It buys items from sellers on your behalf and receives them at its warehouse. You can review inspection photos, combine orders into one parcel and choose an international shipping route.</p><div id="intro-rest"><p>It’s an independent directory of Weidian products from Findspreadsheet. Search a name or paste a product link to compare listings. For warehouse photos, choose QC Photos and enter the Weidian item ID.</p><p>New to the site? Start with the <a href="/how-to-buy/">illustrated buying guide</a> or <a href="/qc-photos/">browse earlier inspections</a>. Each product page links to the original seller and the matching LoveGoBuy listing.</p>
+</div><div class="links4"><button type="button" id="expand-intro" aria-controls="intro-rest" aria-expanded="false" hidden>Show more</button><button id="copySheet">Copy spreadsheet link</button></div><output id="copied" aria-live="polite"></output></div>
+<div><h2>Why use the LoveGoBuy Spreadsheet?</h2>
+<div class="thirds swipe-cards">{why.map(([Icon,name,copy,url])=><a href={url}><Icon size={27}/><h3>{name}</h3><p>{copy}</p><ArrowRight size={19}/></a>)}</div>
+</div></div></section>
+<div class="wrap chunk">
+
+<section class="shelf">
+<div class="line"><h2>Top picks</h2><a href="/spreadsheet/?sort=popular">View all <ArrowRight size={17}/></a></div>
+<div class="cards storefront-grid">{picks.map(id=><div class="pick4"><Card item={items.get(id)} image={'/featured/'+id+'.webp'}/>{under30(items.get(id))&&<small>Under US$30</small>}</div>)}</div>
+</section>
+<div class="links4"><a href="/spreadsheet/?qc=1">Listings with QC</a><a href="/spreadsheet/">All listings →</a><a href="/spreadsheet/?budget=30">{catalog.filter(under30).length.toLocaleString('en-US')} items under US$30 →</a></div>
+</div>
+<section class="wrap chunk walk4"><small class="tagline">Step by step</small><div class="line"><h2>How to buy</h2><a href="/how-to-buy/">Full buying guide <ArrowRight size={17}/></a></div>
+<div class="steps swipe-cards">{guides.map(([id,title,copy],index)=><a href={'/how-to-buy/#step-'+id}><strong>0{index+1}</strong><div><h3>{title}</h3><p>{copy}</p></div><ArrowUpRight size={18}/></a>)}</div><div class="links4"><a href={freight}><Package size={16}/> Shipping estimate</a></div></section>
+
+<section class="journal8"><div class="wrap chunk">
+  <div class="line"><h2>LoveGoBuy guides &amp; reviews</h2><a href="/blog/">All 20 articles →</a></div>
+  <div class="topics8" hidden>
+    {groups.map((group,i)=><button type="button" aria-controls={'topic-'+i} aria-pressed={i===0?'true':'false'}>{group}</button>)}
+  </div>
+  {groups.map((group,i)=><div id={'topic-'+i} class="stories8" role="group" aria-label={group}>
+    {articles.filter(article=>article.group===i).map(article=><a href={article.url}><h3>{article.title}</h3><p>{article.summary}</p><span>Read guide ↗</span></a>)}
+  </div>)}
+</div></section>
+<section class="wrap chunk faq3"><div class="line"><h2>Frequently asked questions</h2><a href="/faq/">All FAQs <ArrowRight size={17}/></a></div>{faqHome.map(([question,answer],i)=><details><summary>{question}</summary><p>{answer}</p></details>)}</section>
+</Base>
+<script>
+import {qcId} from '../lib/qc-id.js';
+document.querySelector<HTMLButtonElement>('#copySheet')!.onclick=async()=>{
+ const url=new URL('/spreadsheet/',location.origin).href;
+ const status=document.querySelector<HTMLOutputElement>('#copied')!;
+ try{await navigator.clipboard.writeText(url); status.value='Link copied'}catch{status.value=url}
+};
+
+const form=document.querySelector<HTMLFormElement>('.lookup')!;
+const input=form.querySelector('input')!;
+const buttons=document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+const hint='Search products, Weidian ID or link';
+const error=document.querySelector<HTMLElement>('.qc-error')!;
+const searchLabel=form.querySelector('button span')!;
+form.addEventListener('submit', event=>{
+ if(input.name!=='item') return;
+ const id=qcId(input.value);
+ if(id){input.value=id;return;}
+ event.preventDefault();
+ error.hidden=false;
+ input.setAttribute('aria-invalid','true');
+ input.focus();
+});
+input.addEventListener('input',()=>{error.hidden=true;input.removeAttribute('aria-invalid')});
+buttons.forEach(btn=>btn.onclick=()=>{
+ const qc=btn.dataset.mode==='qc';
+ input.maxLength=qc?2048:240;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ form.action=qc?'/qc-photos/':'/spreadsheet/';
+ input.name=qc?'item':'q';
+ input.placeholder=qc?'Paste a Weidian ID or product link':hint;
+ input.setAttribute('aria-label',qc?'Weidian item ID':'Search products');
+ input.required=qc;
+ input.inputMode='search';
+ error.hidden=true;
+ input.removeAttribute('aria-invalid');
+ searchLabel.textContent=qc?'Check QC':'Search';
+ form.querySelector('button')!.setAttribute('aria-label',qc?'Check QC':'Search');
+ document.querySelector<HTMLElement>('.qc-hint')!.hidden=!qc;
+ document.querySelector<HTMLElement>('.suggest')!.hidden=qc;
+ document.querySelector<HTMLElement>('.example')!.hidden=!qc;
+ input.focus()
+});
+
+const expand=document.getElementById('expand-intro')!;
+expand.hidden=false;
+expand.onclick=()=>{
+ const open=expand.getAttribute('aria-expanded')!=='true';
+ expand.setAttribute('aria-expanded',String(open));
+ expand.textContent=open?'Show less':'Show more';
+ document.getElementById('intro-rest')!.classList.toggle('expanded',open);
+};
+const topics = document.querySelector<HTMLElement>('.topics8')!;
+const filters = topics.querySelectorAll('button');
+function showTopic(active: HTMLButtonElement) {
+  for (const filter of filters) {
+    filter.setAttribute('aria-pressed', String(filter === active));
+    document.getElementById(filter.getAttribute('aria-controls')!)!.hidden = filter !== active;
+  }
+}
+filters.forEach(filter => filter.addEventListener('click', () => showTopic(filter)));
+showTopic(filters[0]);
+topics.hidden = false;
+</script>

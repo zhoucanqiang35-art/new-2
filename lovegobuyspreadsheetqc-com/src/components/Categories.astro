@@ -1,0 +1,18 @@
+---
+import { categoryNames, categorySlug } from '../lib/shared.js';
+const { id, showAll = false, activeCategory, icons = false } = Astro.props;
+const categories = Object.entries(categoryNames);
+if (showAll) categories.unshift(['', 'All categories']);
+---
+<div class:list={['categories', { 'category-tiles': icons }]} id={id}>
+  {categories.map(([key, label]) => (
+    <a href={key ? '/categories/' + categorySlug(key) + '/' : '/spreadsheet/'}
+      data-catalog-category={activeCategory === undefined ? undefined : key}
+      aria-current={activeCategory === key ? 'page' : undefined}>
+      {icons && <span class="category-icon" aria-hidden="true">
+        <img src={'/category-icons/' + (key ? categorySlug(key) : 'all') + '.png'} width="24" height="24" alt="" />
+      </span>}
+      <span>{label}</span>
+    </a>
+  ))}
+</div>
