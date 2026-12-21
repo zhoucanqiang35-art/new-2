@@ -12,17 +12,24 @@ let products
 export async function onRequestGet({request,env}){
  const url=new URL(request.url),id=url.searchParams.get('id')
  if(!/^\d{5,20}$/.test(id))return new Response(null,{status:400})
+ let row,reason='catalog'
  try{
   if(!products){
    const rows=await (await env.ASSETS.fetch(new URL('/data/catalog.json',url).href)).json()
-   products=new Map(rows.map(({weidianId,id,sourcePath})=>[weidianId,{id,sourcePath}]))
+   products=new Map(rows.map(({weidianId,id,sourcePath,price})=>[weidianId,{id,sourcePath,price}]))
   }
-  const row=products.get(id)
+  row=products.get(id)
   if(!row)return new Response(null,{status:404})
   const upstream=new URL(row.sourcePath,'https://findspreadsheet.com')
   if(upstream.origin!=='https://findspreadsheet.com')throw Error()
-  const res=await fetch(upstream.href,{redirect:'error',signal:AbortSignal.timeout(5500),cf:{cacheTtl:300,cacheEverything:true}})
+  reason='network'
+  const res=await fetch(upstream.href,{redirect:'manual',headers:{Accept:'text/html'},signal:AbortSignal.timeout(9000)})
+  reason='http-'+res.status
   if(!res.ok)throw Error()
-  return Response.json({id,price:parsePrice(await res.text(),id,row)},{headers:{'Cache-Control':'public, max-age=300'}})
- }catch{return new Response(null,{status:503})}
+  reason='no-match'
+  return Response.json({id,source:'listing',price:parsePrice(await res.text(),id,row)},{headers:{'Cache-Control':'public, max-age=300'}})
+ }catch{
+  if(Number(row?.price)>0)return Response.json({id,source:'snapshot',reason,price:Number(row.price)},{headers:{'Cache-Control':'no-store'}})
+  return new Response(null,{status:503})
+ }
 }
