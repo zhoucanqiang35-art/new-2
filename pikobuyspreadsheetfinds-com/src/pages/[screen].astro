@@ -1,0 +1,7 @@
+---
+import Page from './index.astro'
+export function getStaticPaths(){
+ return ['products','qc','categories','guides','faq','saved','search'].map(screen=>({params:{screen}}))
+}
+---
+<Page screen={Astro.params.screen}/>

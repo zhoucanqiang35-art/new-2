@@ -1,0 +1,113 @@
+---
+import routes from '../routes.json'
+const catLink=key=>'/'+Object.keys(routes).find(slug=>routes[slug].cat===key)+'/'
+import cats from '../categories.json'
+import icons from '../icons.json'
+import languages from '../lang.json'
+import '../style.css'
+import '../edition.css'
+import {readFileSync} from 'node:fs'
+
+const catalog=JSON.parse(readFileSync('public/catalog-data.json','utf8')).items
+import featured from '../featured.json'
+const categoryImages={"shoes": "/assets/catalog/retro-1-high-top-sneakers-4423.webp", "hoodies-sweaters": "/assets/catalog/embroidered-pullover-hoodie-yhh01-8648.webp", "jackets": "/assets/catalog/casual-apparel-31a8-19c-6275.webp", "t-shirts": "/assets/catalog/palm-print-crew-neck-t-shirt-6855.webp", "accessories": "/assets/catalog/metallic-flap-crossbody-bag-7977.webp", "electronics": "/assets/catalog/wireless-earbuds-gt610-8684.webp", "headwear": "/assets/catalog/flame-pattern-knit-beanie-8936.webp", "jersey": "/assets/catalog/football-training-top-and-trousers-set-01-8381.webp", "pants-shorts": "/assets/catalog/distressed-jeans-collection-wm57-wm96-8653.webp", "ShortSets": "/assets/catalog/football-jersey-and-shorts-set-8263.webp", "other-stuff": "/assets/catalog/lego-technie-1332.webp"}
+const qcCount=JSON.parse(readFileSync('public/data/qc-visual.json','utf8')).length
+const usd=x=>'$'+(x.price/7.26).toFixed(2)
+const summaries=['Sneakers, boots & more','Sweats & knitwear','Outerwear & layers','Graphic tees & basics','Bags, jewelry & extras','Audio & tech accessories','Caps & beanies','Football & teamwear','Denim, cargos & more','Matching tops & shorts','Other finds']
+const spot=["7844383691", "7868248009"].map(id=>catalog.find(x=>x.id===id))
+const join='https://www.pikobuy.com/register?invitedCode=KPNJVF&inviteUserId=1109716'
+const nav=[['/','Home'],['/products/','All products'],['/qc/','QC Photos'],['/guides/','Guides'],['/faq/','FAQ']]
+const steps=[
+['Choose a listing','Search here for 7854168601 or open a category. Compare the product photos and item ID before you follow a buying link.','/?q=7854168601','Try 7854168601',69,50],
+['Open the item on PikoBuy','Select Buy on PikoBuy. If the page opens without the item, copy the Weidian link from the listing and paste it into the search bar on PikoBuy.','https://www.pikobuy.com/','PikoBuy',68,51],
+['Check the variant and pay','Choose the style and size again on PikoBuy. Review the quantity, item cost and domestic shipping before making the first payment.','/product/7857789312/','AR Dream Batch',12,27],
+['Inspect your warehouse photos','Open the eye icon beside QC Reminder. Compare the color, labels and measurements with your order. Contact support about issues before submitting a parcel.','/qc/','QC Photos',42,84],
+['Choose a shipping route','Select the items to ship together. Compare the routes for your address, review the parcel weight and pay international shipping separately.','https://www.pikobuy.com/shipping-cost','Shipping calculator',29,83],
+['Track the parcel','Open your parcel orders and select the shipped parcel. Copy the tracking number when it appears. PikoBuy advises allowing up to three days for tracking to appear.','https://www.pikobuy.com/guide','PikoBuy guide',17,53]
+]
+import questions from '../faq.json'
+const fullFAQ=Astro.props.screen==="faq"
+const resources={
+ guides:['/guides/','How to buy'],contact:['https://www.pikobuy.com/contact','PikoBuy support'],
+ join:[join,'Join PikoBuy'],example:['/?q=7854168601','Search for 7854168601'],
+ forward:['https://www.pikobuy.com/protocol/shipping','PikoBuy forwarding terms'],
+ search:['/search/','Image search'],products:['/products/','All products'],
+ official:['https://www.pikobuy.com/guide','PikoBuy shopping guide'],
+ jacket:['/product/7857789312/','See the jacket example'],qc:['/qc/','QC Photos'],
+ returns:['https://www.pikobuy.com/protocol/returns','PikoBuy return policy'],
+ estimate:['https://www.pikobuy.com/shipping-cost','Shipping calculator']
+}
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{Astro.props.screen ? (nav.find(v=>v[0]==='/'+Astro.props.screen+'/')?.[1]||Astro.props.screen)+' | PikoBuy Spreadsheet' : 'PikoBuy Spreadsheet | Search Products by Name, ID or Image'}</title><meta name="description" content="Explore the PikoBuy spreadsheet, compare prices, search by photo and check warehouse QC pictures before ordering."/><link rel="icon" href="/assets/pikobuy-icon.png"/><link rel="preload" href="/assets/font.woff2" as="font" type="font/woff2" crossorigin/><link rel="preload" href="/assets/heading.woff2" as="font" type="font/woff2" crossorigin/></head>
+<body data-screen={Astro.props.screen||"home"}>
+<header class="wrap">
+<button id="menu" aria-label="Menu" set:html={icons.menu}/><a href="/" class="logo"><img src="/assets/pikobuy-logo.png" alt="PikoBuy"/></a>
+<nav>{nav.map(([url,t],i)=><a href={url}><Fragment set:html={icons[['layout-grid','shopping-bag','camera','book-open','bookmark'][i]]}/><span data-t>{t}</span></a>)}</nav>
+
+<section class="actions"><a href="/search/" id="openSearch" aria-label="Search" set:html={icons.search}/>
+<a href="/saved/" aria-label="Saved products" class="saved"><Fragment set:html={icons.heart}/><sup id="counter"></sup></a>
+<details><summary><Fragment set:html={icons.globe}/><span id="locale">EN</span><Fragment set:html={icons['chevron-down']}/></summary><div class="opts">{languages.map(([k,t])=><button data-lang={k}>{t}</button>)}</div></details>
+<details><summary><span id="money">USD</span><Fragment set:html={icons['chevron-down']}/></summary><div class="opts currencies">{['USD','CNY','EUR','GBP','CAD','AUD','JPY','BRL'].map(t=><button data-money={t}>{t}</button>)}</div></details>
+<a class="cta" href={join} target="_blank" rel="sponsored noopener"><span class="longJoin" data-t>Join PikoBuy</span><span class="shortJoin" data-t>Register</span><Fragment set:html={icons['arrow-up-right']}/></a></section>
+</header>
+<main class="wrap">
+<div class="feed">
+<div class="finder"><section id="hero">
+<div class="copy">
+<div class="intro"><i></i>{catalog.length.toLocaleString('en-US')} <span data-t>products</span></div>
+<h1><span>PikoBuy</span> <b data-t>Spreadsheet Finds</b></h1>
+<p data-t>Compare sneakers and hoodies, search by photo and check warehouse photos before you buy.</p>
+<div id="heroSearch"><div id="lookup"><h2 data-t>Search the spreadsheet</h2><form id="search" autocomplete="off" role="search" method="get" action="/"><Fragment set:html={icons.search}/><input type="search" name="q" aria-controls="suggest" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-label="Search" placeholder="Search sneakers, hoodies, item ID or link"/><button type="button" id="camera" aria-label="Image search" title="Image search" set:html={icons.camera}/><button class="cta" aria-label="Search"><span data-t>Search</span><Fragment set:html={icons['arrow-right']}/></button><div id="suggest" role="listbox" hidden></div></form><div class="searchExamples">{[['Sneakers','/pikobuy-shoes/'],['Hoodies','/pikobuy-hoodies/'],['Jackets','/pikobuy-jackets/'],['Under $30','/under-30/'],['New arrivals','/new-arrivals/']].map(([label,href])=><a href={href} data-t>{label}</a>)}</div><button id="uploadSearch" class="more"><Fragment set:html={icons.camera}/><span data-t>Image search</span></button></div></div>
+<div class="heroLinks"><a href="/products/" class="cta"><span data-t>Explore all finds</span><Fragment set:html={icons['arrow-right']}/></a><a href={join} rel="sponsored noopener" target="_blank"><span data-t>Join PikoBuy</span><Fragment set:html={icons['arrow-up-right']}/></a></div>
+<div class="features">{[['scan-search','Image search','#image'],['camera','QC Photos','/qc/'],['book-open','How to buy','/guides/'],['heart','Saved products','/saved/']].map(([icon,label,url])=><a href={url}><Fragment set:html={icons[icon]}/><span data-t>{label}</span></a>)}</div>
+<a href="#why" class="down" aria-label="Explore" set:html={icons['chevron-down']}/>
+</div>
+{spot.map(x=><a class="floatProduct" data-pick={x.path} href={'/product/'+x.id+'/'}><img fetchpriority="high" src={x.thumb} alt={x.title}/><b>{usd(x)}</b></a>)}
+</section></div>
+<section class="homeText" id="why"><div class="explain"><div><h2 data-t>What is PikoBuy?</h2><p data-t>PikoBuy is a shopping agent. It buys from sellers in China and receives your items at its warehouse. You review the photos, choose a shipping route and pay for international delivery separately.</p></div><div><h2 data-t>Why use PikoBuy?</h2><p data-t>You can check the size label and color before shipping, then combine eligible items into one parcel. Compare the estimated shipping cost before placing your order.</p></div></div>
+<div class="stats">{[[catalog.length.toLocaleString('en-US'),'products','/products/'],[cats.length-1,'Categories','#directory'],[qcCount,'QC Photos','/qc/'],[featured.length,'Featured finds','/pikobuy-finds/']].map(([n,t,u])=><a href={u}><b>{n}</b><span data-t>{t}</span>{t==='QC Photos'&&<small data-t>Warehouse photos for 17 products</small>}</a>)}</div></section>
+<section id="directory" class="homeText"><h2 data-t>Browse by category</h2></section>
+<div id="lookupDock"></div>
+<section class="homeText" id="collections">
+{cats.slice(1).map(([key,label],i)=><a href={catLink(key)}><div><img loading="lazy" decoding="async" src={categoryImages[key]} alt=""/></div><strong data-t>{label}</strong><small data-t>{summaries[i]}</small></a>)}
+<a href="/products/"><div><Fragment set:html={icons['layout-grid']}/></div><strong data-t>All products</strong><small data-t>Browse the spreadsheet</small></a>
+</section>
+<div id="cats" aria-label="Categories"></div>
+<section id="list">
+<div class="tools">
+
+<div class="limits"><button data-budget="0" data-t>Any price</button>{[15,30,50].map(n=><button data-budget={n}>&lt; ${n}</button>)}</div>
+</div>
+<div class="row"><div class="headline"><h2 data-t id="heading" aria-live="polite">Featured finds</h2><div class="switches"><a href="?all&sort=1" data-t>Latest</a><a href="?all&sort=2" data-t>Popular</a></div></div><a class="more" href="/products/"><span data-t>View all products</span><Fragment set:html={icons['arrow-right']}/></a>
+<select id="sort" aria-label="Sort by">{['Best match','Latest','Popular','Price low to high','Price high to low'].map((x,i)=><option value={i} data-t>{x}</option>)}</select></div>
+<div class="findLinks"><a href="/popular-finds/" data-t>Popular picks</a><a href="/new-arrivals/" data-t>New arrivals</a><a href="/under-30/" data-t>Under $30</a></div>
+<div id="grid">{featured.slice(0,12).map(path=>catalog.find(x=>x.path===path)).map(x=><div class="card"><a href={'/product/'+x.id+'/'}><div class="photo"><img loading="lazy" decoding="async" src={x.thumb} alt={x.title}/></div><b>{x.title}</b><span class="price">{usd(x)}</span></a></div>)}</div><div id="pages"></div>
+</section>
+<section id="curated"><div class="pickhead"><h2 data-t>Explore the rest</h2><div class="turn"><button data-turn="-1" aria-label="Previous selection" set:html={icons['chevron-left']}/><span id="issue" aria-live="polite">01 / 03</span><button data-turn="1" aria-label="Next selection" set:html={icons['chevron-right']}/></div></div><div id="picks">
+</div></section>
+<section class="homeText joinPanel"><div><h2 data-t>Join PikoBuy</h2><p data-t>Check your account for available coupons and their expiry dates before paying.</p><a href="/guides/" class="more"><span data-t>How to buy on PikoBuy</span><Fragment set:html={icons['arrow-right']}/></a></div><a class="cta" href={join} target="_blank" rel="sponsored noopener"><span data-t>Create a Pikobuy account</span><Fragment set:html={icons['arrow-up-right']}/></a></section>
+<section class="info homeText" id="guide"><h2 data-t>How to buy on PikoBuy</h2><div class="walk">{steps.map(([t,body,url,label,left,top],i)=><article><a class="operation" target="_blank" href={'/guide/'+(i+1)+'.png'}><img data-operation loading="lazy" width="1320" height="631" src={'/guide/'+(i+1)+'.png'} alt={t}/><i style={'left:'+left+'%;top:'+top+'%'}>↘</i></a><h3><em>0{i+1}</em><span data-t>{t}</span></h3><p data-t>{body}</p><a class="more" href={url}><span data-t>{label}</span> ↗</a></article>)}</div><a class="more source" href="https://www.pikobuy.com/guide" target="_blank"><span data-t>PikoBuy shopping guide</span> ↗</a></section>
+<section class="info homeText" id="faq">
+{fullFAQ?<h1 data-t>PikoBuy FAQ</h1>:<h2 data-t>PikoBuy FAQ</h2>}
+{fullFAQ&&<div class="helpTools">
+ <label><Fragment set:html={icons.search}/><input id="faqQuery" type="search" aria-label="Search questions and answers" placeholder="Search by item ID, QC, returns or shipping"/></label>
+ <div class="topics"><button data-topic="all" aria-pressed="true" data-t>All topics</button>{questions.map(({name},i)=><button data-topic={i} aria-pressed="false" data-t>{name}</button>)}</div>
+ <div class="helpStatus"><span data-t>Reviewed on 20 December 2026</span><output aria-live="polite">32 / 32</output></div>
+</div>}
+{questions.map(({name,rows},i)=><div class="helpGroup" data-group={i}>
+ {fullFAQ&&<h2 data-t>{name}</h2>}
+ {(fullFAQ?rows:rows.slice(0,1)).map(({key,link,q,a,b})=><details id={'faq-'+key}>
+ <summary><span data-t>{q}</span><Fragment set:html={icons['chevron-down']}/></summary>
+ <p data-t>{a}</p><p data-t>{b}</p>
+ <a class="more" href={resources[link][0]} rel={link==='join'?'sponsored noopener':undefined}><span data-t>{resources[link][1]}</span><Fragment set:html={icons['arrow-right']}/></a>
+ </details>)}
+</div>)}
+{fullFAQ?<div id="faqEmpty" hidden><p data-t>No results. Try a shorter search or choose another topic.</p><button data-t>Clear filters</button></div>:<a class="more fullHelp" href="/faq/"><span data-t>Read all 32 answers</span><Fragment set:html={icons['arrow-right']}/></a>}
+</section>
+</div></main>
+<section class="wrap" id="item" hidden></section>
+<footer><div class="wrap"><div class="footLinks">{[['Featured finds','/pikobuy-finds/'],['Sneakers','/pikobuy-shoes/'],['Hoodies','/pikobuy-hoodies/'],['Jackets','/pikobuy-jackets/'],['Under $30','/under-30/'],['Shopping guide','/guides/'],['FAQ','/faq/']].map(([label,href])=><a href={href} data-t>{label}</a>)}</div><span>© 2026 PikoBuy Spreadsheet Finds</span><a href="https://www.pikobuy.com/shipping-cost" target="_blank" data-t>Shipping calculator</a><a href="https://findspreadsheet.com">FindSpreadsheet</a><p data-t>Independent guide. We may earn a commission through referral links.</p></div></footer>
+<dialog id="image"><button class="close" aria-label="Close" set:html={icons.x}/><h2 data-t>Image search</h2><label id="drop"><Fragment set:html={icons['image-up']}/><b data-t>Choose a product photo</b><small>JPG · PNG · WEBP</small><input type="file" accept="image/*"/></label><p id="msg" role="status"></p></dialog>
+
+<script>import '../app.js'</script>
+</body></html>

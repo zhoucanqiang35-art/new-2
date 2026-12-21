@@ -1,0 +1,256 @@
+[
+  {
+    "name": "Getting started",
+    "rows": [
+      {
+        "key": "finds",
+        "link": "products",
+        "q": "How do I find sneakers and hoodies on PikoBuy Spreadsheet Finds?",
+        "a": "Choose a category or paste a product link in the search box. Use the camera icon to find similar items from a screenshot.",
+        "b": "Compare the item number and the photos before opening the listing on PikoBuy. Image matches can include other colors or models."
+      },
+      {
+        "key": "start",
+        "link": "guides",
+        "q": "How do I buy something I found here?",
+        "a": "Open a product and compare the pictures, Weidian item ID and displayed price. Choose Buy on PikoBuy. Check that the same item opens, then select your options and pay for the purchase there.",
+        "b": "When it reaches the warehouse, review your own inspection photos. Select the items to ship, choose a route and pay for international delivery. Keep the order number until the parcel arrives."
+      },
+      {
+        "key": "role",
+        "link": "contact",
+        "q": "Is PikoBuy Spreadsheet Finds the official store?",
+        "a": "This is an independent directory built from FindSpreadsheet listings. It helps you compare products and view available photos. Some links are referral links.",
+        "b": "PikoBuy handles purchases made through its checkout. For a payment issue, address change or refund, contact the platform that took your payment. This directory cannot edit orders."
+      },
+      {
+        "key": "account",
+        "link": "join",
+        "q": "Do I need an account to browse or save products?",
+        "a": "You can browse, search and save listings here without signing in. Tap the heart on a product card, then the heart in the header to see your list.",
+        "b": "Saved items stay in this browser. Clearing site data or switching devices can remove access to them. Save the Weidian link separately for important items. Use your PikoBuy account at checkout."
+      },
+      {
+        "key": "numbers",
+        "link": "example",
+        "q": "Which number should I use for search, support or tracking?",
+        "a": "Search with the Weidian item ID. For example, 7854168601 identifies a listing that multiple people can buy. It does not identify your purchase.",
+        "b": "Give support your PikoBuy order number for a purchase issue. For shipping, include the parcel number and any carrier tracking number. Keep those personal references out of public comments."
+      },
+      {
+        "key": "forwarding",
+        "link": "forward",
+        "q": "Can I use PikoBuy if I already paid the seller myself?",
+        "a": "That is a forwarding request. Get the current warehouse address from PikoBuy, give it to the sender and complete the forwarding form. Check the incoming parcel details before requesting international delivery.",
+        "b": "For a problem with a self-purchased item, contact the original seller or sender. PikoBuy describes its role here as handling the shipment and assisting with return transport. Do not place a second purchase order."
+      }
+    ]
+  },
+  {
+    "name": "Search and product links",
+    "rows": [
+      {
+        "key": "image",
+        "link": "search",
+        "q": "How do I find a product from a screenshot?",
+        "a": "Open Search, choose Image search and select a JPG, PNG or WebP picture. Crop to one item and remove captions, borders and nearby products. Matching runs in your browser against the catalog image index.",
+        "b": "Try another angle if the first matches are weak. Compare details such as seams, soles or hardware, then check the item ID. A similar picture alone cannot confirm the seller, model or authenticity."
+      },
+      {
+        "key": "link",
+        "link": "example",
+        "q": "Can I paste a Weidian link instead of a product name?",
+        "a": "Yes. Paste a Weidian item link containing itemID into the search field or enter just the digits after itemID=. For a quick test, search for 7854168601.",
+        "b": "If the URL is a shortened share link, first open the original listing and copy the full item link. A store name or order number may refer to something different."
+      },
+      {
+        "key": "missing",
+        "link": "products",
+        "q": "Why does a product search return no matches?",
+        "a": "Open All products to clear previous category and price filters. Search for the numeric item ID alone, or shorten a long title to one distinctive word. Try the image search if the seller changed the title.",
+        "b": "This directory covers indexed listings. A missing result does not establish that an item is sold out. Try the original listing link directly in PikoBuy before looking for a replacement."
+      },
+      {
+        "key": "broken",
+        "link": "official",
+        "q": "What if Buy on PikoBuy opens a blank or different item?",
+        "a": "Return to the product page and use Copy product link. This copies the Weidian listing. Paste it into the PikoBuy search box, then compare the item ID, photos and selected variant with the original.",
+        "b": "If a different product still appears, stop before paying. Send PikoBuy support the original link and a screenshot of the mismatch. Never substitute a similar-looking result without checking its details."
+      },
+      {
+        "key": "platform",
+        "link": "products",
+        "q": "What does Other purchasing platforms do?",
+        "a": "It opens a list of agent links for the same Weidian item ID. Each agent retrieves listing information separately, so one may display a product that another cannot load.",
+        "b": "Compare the item, options, fees and delivery terms on the platform you choose. Switching links will not transfer an existing cart, payment or order between agents."
+      }
+    ]
+  },
+  {
+    "name": "Prices and checkout",
+    "rows": [
+      {
+        "key": "finds-qc",
+        "link": "qc",
+        "q": "Does every PikoBuy find have QC photos?",
+        "a": "Look for the QC badge on the product card. Only items with warehouse photos have this badge.",
+        "b": "Seller photos show the listing. Check your own warehouse photos on PikoBuy before sending the parcel abroad."
+      },
+      {
+        "key": "payments",
+        "link": "official",
+        "q": "Why am I asked to pay twice?",
+        "a": "The purchase and international shipment are separate steps. At checkout, review the item price, quantity, domestic delivery and any listed charges. You choose an international route after the goods reach the warehouse.",
+        "b": "Compare the payment description and order number. If both requests refer to the same purchase and the first payment appears complete, check the order status and contact support before retrying."
+      },
+      {
+        "key": "price",
+        "link": "products",
+        "q": "Why is the checkout price different from the catalog price?",
+        "a": "The amount here is a FindSpreadsheet catalog price. A seller may change the listing, and the price of a particular style or size can differ from the starting price. Compare the same item ID and variant in the same currency.",
+        "b": "Check whether the amount is for one unit, a set or several items. Then review shipping and other charges separately. Use the total displayed by the payment platform before you confirm."
+      },
+      {
+        "key": "currency",
+        "link": "products",
+        "q": "Does changing currency change what I pay?",
+        "a": "The currency selector converts catalog prices for comparison. It does not change the seller’s price, set a payment exchange rate or select the currency on another website.",
+        "b": "If you compare two agents, note the original amount and compare each final checkout total in the same currency. Check any conversion costs displayed by your payment provider."
+      },
+      {
+        "key": "variants",
+        "link": "jacket",
+        "q": "Will my selected style and size carry over to PikoBuy?",
+        "a": "Selections here help you inspect the listing. The purchase link passes the item URL. Select the exact color, size and quantity again on PikoBuy, even if a default option appears selected.",
+        "b": "Some listings have photos but no structured size data. Compare the seller’s measurements with a garment you own. If a size chart is unclear, request clarification before placing the order."
+      },
+      {
+        "key": "stock",
+        "link": "contact",
+        "q": "What if a seller runs out of stock after payment?",
+        "a": "Check the purchase status and the seller or agent message. Confirm whether the unavailable option is one color, one size or the whole listing. PikoBuy’s guide says unavailable purchases are refunded.",
+        "b": "If a replacement is offered, compare its link and price before agreeing. If the refund is unclear, ask support to confirm the amount, destination and status using the original order number."
+      }
+    ]
+  },
+  {
+    "name": "Warehouse and QC photos",
+    "rows": [
+      {
+        "key": "photos",
+        "link": "qc",
+        "q": "Are the QC photos here pictures of my order?",
+        "a": "No. The QC section shows available warehouse photos matched to a listing’s item ID. A photo may show a different batch, size or color. Seller photos appear in a separate gallery.",
+        "b": "To inspect the item you actually bought, open your order on PikoBuy after warehouse check-in and view its QC photos. Match the order number, variant and quantity before shipping."
+      },
+      {
+        "key": "noqc",
+        "link": "qc",
+        "q": "Why can I see product pictures but no warehouse photos?",
+        "a": "A seller can publish a listing before any inspection images are available here. We show warehouse photos only where we have a match for that item ID. An empty QC section says nothing about the condition of the product.",
+        "b": "If you have already ordered, check your private order on PikoBuy. If it shows warehouse arrival but you cannot find the photos, ask support about that order."
+      },
+      {
+        "key": "inspect",
+        "link": "guides",
+        "q": "What should I check before submitting a parcel?",
+        "a": "Start with the order record. Count the pieces and compare the color, size label and accessories. For shoes, inspect both sides and soles. For clothing, check the seams, printing and any visible marks.",
+        "b": "If fit matters, look for a photo with the tape measure and both endpoints visible. If a detail is missing, ask whether another view is available before approving shipment."
+      },
+      {
+        "key": "extra",
+        "link": "contact",
+        "q": "How do I request a specific measurement or close-up?",
+        "a": "Tell PikoBuy exactly what you need to see. For example, ask for a jacket laid flat, zipped up, with a tape measure running from one underarm seam to the other. Include the order number and color.",
+        "b": "Ask whether extra photos cost anything and how soon they can be provided. A photo can document visible details, but it cannot establish performance, authenticity or fit on your body."
+      },
+      {
+        "key": "issue",
+        "link": "contact",
+        "q": "What if the warehouse photo shows a defect or wrong size?",
+        "a": "Pause parcel submission for that item. Save the product page, selected variant and inspection photos. Identify the exact difference, such as an order for XL with a warehouse label showing M.",
+        "b": "Open an after-sales request promptly. State whether you want clarification, an exchange or a return. Keep the original packaging and tags while the issue is reviewed."
+      }
+    ]
+  },
+  {
+    "name": "Returns and refunds",
+    "rows": [
+      {
+        "key": "deadline",
+        "link": "returns",
+        "q": "When does the five-day return period start?",
+        "a": "For an eligible purchase, PikoBuy counts 120 hours from the hour following the change to In Warehouse. Check the timestamp in your order as soon as the goods arrive. The clock is already running before overseas delivery.",
+        "b": "For example, if the status changes Monday at 14:20, counting begins at 15:00 and reaches 120 hours on Saturday at 15:00 in the same time zone. Follow the deadline shown on your order and apply early."
+      },
+      {
+        "key": "eligible",
+        "link": "returns",
+        "q": "Does every seller accept returns or exchanges?",
+        "a": "Eligibility depends on the seller’s terms, timing and whether the item can be resold. Customized goods, second-hand items and certain personal garments are among the exceptions listed by PikoBuy.",
+        "b": "Check the specific listing before paying. If a seller does not offer the guarantee, ask whether a negotiated return or size exchange is possible. Wait for confirmation before ordering a replacement."
+      },
+      {
+        "key": "cost",
+        "link": "returns",
+        "q": "Who pays the return shipping and service fee?",
+        "a": "For a change of mind, PikoBuy lists a CNY 5 service charge plus return freight. The original domestic delivery charge may also be billed, even for an item advertised with free delivery. Ask for an itemized quote.",
+        "b": "If a seller sent the wrong item or there is a defect, submit evidence under the correct reason. Responsibility depends on the review and seller response. Confirm costs before authorizing the return."
+      },
+      {
+        "key": "tags",
+        "link": "returns",
+        "q": "Can I remove tags or shoe packaging to reduce weight?",
+        "a": "Wait until you have inspected the goods and decided to keep them. Removing tags, accessories or packaging may affect eligibility. For new sneakers, keep any security fastener and tamper seal intact.",
+        "b": "If the box matters to you, specify that before packing. Compare potential freight savings with the risk of losing an option to return the item."
+      },
+      {
+        "key": "refund",
+        "link": "contact",
+        "q": "I submitted a return. How do I check the refund?",
+        "a": "Check the original order for seller approval, return shipment and refund status. Keep any return tracking number and compare the amount with the item price actually paid and the approved deductions.",
+        "b": "If the status is unclear, send support the order number, application time and payment reference. Ask where the refund was sent and when to follow up. Do not share card security codes or passwords."
+      }
+    ]
+  },
+  {
+    "name": "Shipping and tracking",
+    "rows": [
+      {
+        "key": "estimate",
+        "link": "estimate",
+        "q": "How can I estimate international shipping before buying?",
+        "a": "Open the PikoBuy shipping calculator. Select the destination and product type. Enter weight in kilograms and the packed length, width and height in centimeters. Use a realistic box size, especially for shoes or bulky clothing.",
+        "b": "If you do not yet know the packed size, compare two estimates and leave room in your budget. Recalculate with the warehouse measurements before choosing a route."
+      },
+      {
+        "key": "routes",
+        "link": "estimate",
+        "q": "Why can two routes show different prices for one parcel?",
+        "a": "Compare how each route calculates chargeable weight. Where a route uses volumetric weight, a light but bulky box can cost more than its scale weight suggests. Check the route’s own formula, rounding rules and limits.",
+        "b": "Use the same package dimensions and destination for both estimates. Review estimated transit time and item restrictions before choosing. A lower quote is useful only if that route accepts your parcel."
+      },
+      {
+        "key": "combine",
+        "link": "guides",
+        "q": "Should I ship several orders together or separately?",
+        "a": "If the items are in the warehouse, compare a combined parcel with separate shipments. Include boxes, protective padding and any requested packaging when estimating the final size.",
+        "b": "Combining can reduce repeated charges, but a larger box or a restricted item may change the available routes. Check the earliest return deadline before waiting for another order to arrive."
+      },
+      {
+        "key": "tracking",
+        "link": "official",
+        "q": "Why is there no tracking update after I paid for shipping?",
+        "a": "Check whether the parcel has actually been dispatched. Payment, preparation and carrier handover are different events. PikoBuy’s guide allows up to three days after dispatch for tracking information to appear.",
+        "b": "If no record appears after that, confirm the carrier and tracking number in your parcel order. Send support the dispatch date and a screenshot of the last status. This timing concerns the first tracking record, not delivery."
+      },
+      {
+        "key": "damage",
+        "link": "contact",
+        "q": "My parcel arrived damaged or incomplete. What should I save?",
+        "a": "Keep the outer packaging, shipping label and contents. Photograph all sides, the damaged area and the items received. If available, retain an unedited unboxing video and the original warehouse photos.",
+        "b": "Compare the packing list with each order. Report the issue promptly to PikoBuy and follow the carrier’s claim instructions. Ask for the applicable reporting deadline and evidence requirements for your route."
+      }
+    ]
+  }
+]

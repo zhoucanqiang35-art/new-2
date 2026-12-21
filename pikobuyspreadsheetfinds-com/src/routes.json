@@ -1,0 +1,49 @@
+{
+  "pikobuy-shoes": {
+    "cat": "shoes"
+  },
+  "pikobuy-hoodies": {
+    "cat": "hoodies-sweaters"
+  },
+  "pikobuy-jackets": {
+    "cat": "jackets"
+  },
+  "pikobuy-t-shirts": {
+    "cat": "t-shirts"
+  },
+  "pikobuy-accessories": {
+    "cat": "accessories"
+  },
+  "pikobuy-electronics": {
+    "cat": "electronics"
+  },
+  "pikobuy-headwear": {
+    "cat": "headwear"
+  },
+  "pikobuy-jersey": {
+    "cat": "jersey"
+  },
+  "pikobuy-pants-shorts": {
+    "cat": "pants-shorts"
+  },
+  "pikobuy-short-sets": {
+    "cat": "ShortSets"
+  },
+  "pikobuy-other-stuff": {
+    "cat": "other-stuff"
+  },
+  "pikobuy-finds": {
+    "featured": ""
+  },
+  "under-30": {
+    "usd": "30"
+  },
+  "new-arrivals": {
+    "all": "",
+    "sort": "1"
+  },
+  "popular-finds": {
+    "all": "",
+    "sort": "2"
+  }
+}

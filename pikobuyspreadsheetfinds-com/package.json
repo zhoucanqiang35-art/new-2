@@ -1,0 +1,12 @@
+{
+  "name": "pikobuyspreadsheetfinds-com",
+  "type": "module",
+  "scripts": {
+    "build": "sh scripts/restore.sh && PIKOBUY_PUBLIC=1 astro build && node scripts/check.mjs",
+    "dev": "astro dev",
+    "predev": "sh scripts/restore.sh"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  }
+}
