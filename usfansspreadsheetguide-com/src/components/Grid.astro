@@ -1,0 +1,5 @@
+---
+import {product} from '../data'
+const {items,photos=false}=Astro.props
+---
+<div class="grid">{items.map(x=><article><a href={product(x)}><div class="pic"><img src={photos?x.q[0]:x.i} loading="lazy" alt={x.t} referrerpolicy="no-referrer"/>{!!x.q.length&&<span class="badge">QC · {x.q.length}</span>}</div><div class="name">{x.t}</div><strong data-usd={x.u} data-cny={x.cn}>${x.u.toFixed(2)}</strong></a><button class="like" data-save={x.id} aria-label={'Save '+x.t}></button></article>)}</div>

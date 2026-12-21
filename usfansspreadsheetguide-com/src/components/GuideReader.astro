@@ -1,0 +1,67 @@
+---
+import {guides} from '../content'
+---
+<div class="guideReader">
+<div class="guideList">
+{guides.map(([slug,title],i)=><a href={'#'+slug} aria-controls={'topic-'+slug} aria-current={i===0?'true':'false'}><b>{'0'+(i+1)}</b><span>{title}</span></a>)}
+</div>
+<div class="guideBody" tabindex="0">
+{guides.map((g,i)=><div class="topic" id={'topic-'+g[0]} hidden={i!==0}>
+<h3>{g[1]}</h3><p>{g[2]}</p>
+{[3,5,7].map(j=><div class="part"><h4>{g[j]}</h4><p>{g[j+1]}</p></div>)}
+<a href={g[9]}>{g[10]}</a>
+</div>)}
+</div>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('.guideReader')
+ const links=[...root.querySelectorAll('.guideList a')]
+ function select(link){
+   root.querySelector(".guideBody").scrollTop=0
+   links.forEach(a=>{
+     a.setAttribute('aria-current',String(a===link))
+     document.getElementById(a.getAttribute('aria-controls')).hidden=a!==link
+   })
+ }
+ function sync(){
+   const link=links.find(a=>a.hash===location.hash)
+   select(link||links[0])
+   if(link && location.pathname==='/')root.scrollIntoView({block:'start'})
+ }
+ links.forEach(a=>a.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault()
+   select(a)
+   history.replaceState(null,'',a.hash)
+   if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'})
+ }))
+ window.addEventListener('hashchange',sync)
+ sync()
+})()
+</script>
+<style is:global>
+.guideReader{display:grid;grid-template-columns:minmax(255px,31%) minmax(0,1fr);gap:clamp(22px,4vw,66px);align-items:start;border-block:1px solid var(--line);padding:24px 0;scroll-margin-top:90px}
+.guideReader .guideList{display:grid;gap:6px}
+.guideReader .guideList a{display:flex;align-items:center;gap:14px;padding:14px 12px;border-radius:10px;line-height:1.35;font-size:.92rem;font-weight:600;overflow-wrap:anywhere;color:var(--muted)}
+.guideReader .guideList b{font-size:1.15rem;font-weight:750;font-variant-numeric:tabular-nums;color:var(--gold)}
+.guideReader .guideList a:hover{background:var(--surface)}
+.guideReader .guideList a[aria-current=true],.guideReader .guideList a[aria-current=true] b{background:var(--gold);color:#111509}
+.guideReader .topic[hidden]{display:none}
+.guideReader .topic{overflow-wrap:anywhere;max-width:76ch}
+.guideReader .topic h3{margin:0;padding:0;background:transparent;color:var(--ink);font-size:clamp(1.25rem,1.8vw,1.8rem);line-height:1.2;letter-spacing:-.035em}
+.guideReader .topic h4{color:var(--ink);font-size:1rem;margin:17px 0 0}
+.guideReader .topic p{margin:4px 0 0;color:var(--muted);font-size:.95rem;line-height:1.55}
+.guideReader .topic>a{display:inline-block;color:var(--gold);font-weight:600;font-size:.9rem;margin-top:16px}
+.guideReader .topic>a:after{content:' →'}
+@media(max-width:700px){
+.guideReader{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:14px 0}
+.guideReader .guideList{position:sticky;top:105px}
+.guideReader .guideList a{justify-content:center;background:var(--surface);padding:0;height:40px}
+.guideReader .guideList b{font-size:.9rem}
+.guideReader .guideList span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.guideReader .topic h3{font-size:1.03rem}
+.guideReader .topic h4{font-size:.88rem;margin-top:10px}
+.guideReader .topic p,.guideReader .topic>a{font-size:.8rem;line-height:1.4}
+}
+</style>

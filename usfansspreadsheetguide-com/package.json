@@ -1,0 +1,1 @@
+{"name":"usfans-independent-guide","type":"module","private":true,"scripts":{"build":"node unpack.mjs && astro build && node sitemap.mjs"},"dependencies":{"astro":"7.5.2"}}

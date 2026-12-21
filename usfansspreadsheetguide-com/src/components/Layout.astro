@@ -1,0 +1,28 @@
+---
+import Preferences from './Preferences.astro'
+import {reg} from '../data'
+const {title,desc='Browse USFans finds by photo, product number and price. Check available warehouse photos and follow practical ordering guides from FindSpreadsheet.',home=false}=Astro.props
+const nav=[['Home','/'],['Products','/spreadsheet/'],['QC Finder','/qc-finder/'],['How to Buy','/how-to-buy/'],['FAQ','/faq/']]
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}/><meta name="robots" content={['/search/','/saved/'].includes(Astro.url.pathname)?'noindex,follow':'index,follow,max-image-preview:large'}/><meta name="description" content={desc}/><title>{title}</title><link rel="icon" href="/favicon.png"/><link rel="stylesheet" href="/style.css"/><link rel="stylesheet" href="/market.css"/><link rel="stylesheet" href="/holiday.css"/><link rel="stylesheet" href="/festive.css"/><link rel="stylesheet" href="/midnight.css"/><link rel="stylesheet" href="/noel.css"/>{home&&<link rel="preload" as="image" href="/shipping-coupon.webp"/>}<link rel="preload" href="/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/><meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"/>
+<script is:inline>
+if(['usfansspreadsheetguide.com','www.usfansspreadsheetguide.com'].includes(location.hostname)){
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('js',new Date());
+ gtag('config','G-J8QBJEMRPB',{page_location:location.origin+location.pathname});
+ const tag=document.createElement('script');
+ tag.async=true;
+ tag.src='https://www.googletagmanager.com/gtag/js?id=G-J8QBJEMRPB';
+ document.head.appendChild(tag);
+}
+</script></head>
+<body><header class:list={{shopHead:home}}><div class="wrap head">{!home&&<button class="plain mobile" id="menu" aria-label="Menu" aria-expanded="false"><img src="/icons/menu.svg"/></button>}<a class="logo" aria-label="USFans Spreadsheet Guide home" href="/"><img src="/usfans.webp" alt="USFans" width="118" height="39"/></a><slot name="lookup"/>{!home&&<nav>{nav.map(([n,u])=><a href={u} class:list={{active:Astro.url.pathname===u||(u==="/spreadsheet/"&&/^\/(category|brands|product)\//.test(Astro.url.pathname))}}>{n}</a>)}</nav>}<div class="actions"><Preferences/>
+{!home&&<a class="plain" href="/search/" aria-label="Search"><img src="/icons/search.svg"/></a>}
+<a class="plain saved" href="/saved/" aria-label="Saved finds"><img src="/icons/heart.svg"/><small id="count"></small></a>
+<a class="btn" href={reg} target="_blank" rel="sponsored noopener">Join usfans</a></div></div></header>
+<main><slot/></main>
+<dialog id="peek" aria-label="Quick view"><button aria-label="Close quick view" class="plain" id="dismiss"><img src="/icons/x.svg" alt=""/></button><div id="previewBody"></div></dialog>
+<footer><div class="wrap"><div class="footerPages">{[['All products','spreadsheet'],['Shoes','category/shoes'],['Hoodies','category/hoodies-sweaters'],['T-Shirts','category/t-shirts'],['Jackets','category/jackets'],['Under $30','under-30'],['QC Finder','qc-finder'],['How to Buy','how-to-buy']].map(([label,path])=><a href={'/'+path+'/'}>{label}</a>)}</div><div class="row"><b>USFans Spreadsheet Guide</b><div class="links"><a href="/blog/">Guides</a><a href="/faq/">FAQ</a><a href="/about/">About & privacy</a><a href="https://findspreadsheet.com/">FindSpreadsheet</a></div></div>
+<p>Independent guide by FindSpreadsheet. We may earn a referral reward when you sign up. Prices are estimates in USD, excluding delivery.</p></div></footer>
+<script is:inline type="module" src="/app.js"></script></body></html>

@@ -1,0 +1,19 @@
+---
+import {cats} from '../data'
+const {current='',detail=false,home=false}=Astro.props
+const order=['shoes','hoodies-sweaters','jackets','belts','t-shirts','pants-shorts','headwear','shortsets','electronics','jersey','accessories','other-stuff']
+const departments=[['Shoes','shoes'],['Hoodies','hoodies-sweaters'],['Jackets','jackets'],['Belts','belts'],['T-Shirts','t-shirts'],['Pants','pants-shorts'],['Bags','bags'],['Hats','headwear'],['Electronics','electronics'],['Jerseys','jersey'],['Shorts','shorts'],[cats.shortsets,'shortsets'],[cats.accessories,'accessories'],[cats['other-stuff'],'other-stuff']]
+---
+{!detail?<div class:list={['departBar',{homeBar:home}]}>
+<nav class="wrap" aria-label="All categories">
+<div class="allSwitch">
+<button type="button" aria-expanded={home?'false':'true'} aria-controls="categoryLinks"><span>All products</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
+</div>
+<div id="categoryLinks" hidden={home}>
+<a href="/spreadsheet/" aria-current={current==='spreadsheet'?'page':undefined}>View all</a>
+{departments.map(([name,id])=><a href={'/category/'+id+'/'} aria-current={current===id?'page':undefined}>{id==='pants-shorts'?name:cats[id]||name}</a>)}
+</div>
+</nav></div>:<div class="pillbar"><div class="pills">
+<a href="/spreadsheet/" aria-current={current==='spreadsheet'?'page':undefined}>All products</a>
+{order.filter(k=>!detail||k!=='accessories').map(k=><a href={'/category/'+k+'/'} aria-current={k===current?'page':undefined}>{cats[k]}</a>)}
+</div></div>}

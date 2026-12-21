@@ -1,0 +1,141 @@
+---
+import {steps} from '../content'
+import Search from '../components/Search.astro'
+import Layout from '../components/Layout.astro'
+import Grid from '../components/Grid.astro'
+import Guides from '../components/Guides.astro'
+import CategoryPills from '../components/CategoryPills.astro'
+import {all,brandNames,slug,product} from '../data'
+const picks=all.filter(x=>x.rank!=null).sort((a,b)=>a.rank-b.rank).slice(0,21).map(x=>x.n)
+const benefits=[["scan-line", "Search by link or photo", "Paste a product link or use a photo to find similar items.", "/image-search/"], ["package-check", "Warehouse inspection", "Check your own order photos before you submit a parcel.", "/qc-finder/"], ["shopping-bag", "Combine orders", "Group eligible items from different sellers into one parcel.", "/how-to-buy/"], ["truck", "Compare delivery options", "Compare available routes, estimated costs and delivery times for your destination.", "/blog/#shipping"]]
+const highlights=[0,2,4,5].map(i=>steps[i])
+const examples=[[1777,1,'Check the position of the embroidery on the chest and sleeves.'],[1806,2,'Look at how the pattern lines up across the center zip.'],[1767,0,'Compare the lettering and the shape of the collar.']]
+---
+<Layout title="USFans Spreadsheet | Find Products, Check QC & Shop on USFans" home>
+<Fragment slot="lookup"><Search home/></Fragment>
+<CategoryPills home/>
+<section class="port winter noel"><div class="wrap"><div class="finder">
+<div class="findCount"><span>Independent shopping guide</span> · <b>{all.length.toLocaleString('en-US')} products</b></div>
+<h1><span>USFans</span> <span class="sheet">Spreadsheet</span></h1>
+<div class="points"><b>Shipping coupon</b><a href="https://www.usfans.com/notice/57" target="_blank" rel="noopener noreferrer"><span>Coupon details</span> ↗</a></div>
+<a class="ticketLink" aria-label="20% off international shipping" href="https://www.usfans.com/notice/57" target="_blank" rel="noopener noreferrer"></a>
+<div class="tools"><a class="earn" href="#catalog"><span>All products</span> →</a><a href="/qc-finder/"><img src="/icons/package-check.svg" alt=""/>QC Finder</a><a href="/how-to-buy/"><img src="/icons/book-open.svg" alt=""/>How to Buy</a></div>
+</div>
+</div></section>
+<div class="wrap market">
+<div class="row"><h2>Why choose USFans?</h2></div>
+<div class="journey benefits" id="benefits">{benefits.map(([icon,t,copy,url])=><a href={url}><img src={'/icons/'+icon+'.svg'} alt=""/><div><b>{t}</b><p>{copy}</p></div></a>)}</div>
+<section id="catalog" data-page="home" data-picks={picks.join(',')}>
+<div class="row feedTitle"><h2>USFans Finds</h2></div>
+<div class="shelf"><div class="tabs">{['For you','Most viewed','Under $30','With QC','New in'].map((t,i)=><button data-list={i} aria-pressed={i===0}>{t}</button>)}</div>
+<div class="order"><select id="sort" aria-label="Sort products"><option value="default">Sort by</option><option value="low">Price low to high</option><option value="high">Price high to low</option><option value="new">Newest</option><option value="popular">Most viewed</option></select><a class="all" href="/spreadsheet/">All products</a></div></div>
+<div class="selectionInfo" hidden><button id="resetAisle"></button><span id="status" role="status"></span></div>
+<div id="results"><Grid items={picks.map(n=>all[n])}/></div><div id="pages"></div>
+</section>
+<div class="row"><h2>How to order on USFans</h2><a href="/how-to-buy/">All 7 steps</a></div>
+<section id="guides" class="orderTour">
+<div class="tourText">
+<div class="tourMenu">{highlights.map(([,title],i)=><button type="button" aria-pressed={i===0}><span>{'0'+(i+1)}</span><b>{title}</b></button>)}</div>
+{highlights.map(([id,,copy],i)=><p hidden={i!==0}><a href={'/how-to-buy/#'+id}>{copy}</a></p>)}
+</div>
+<div class="tourWindow">
+<div class="tourTrack">{highlights.map(([id,title],i)=><a href={'/how-to-buy/#'+id} inert={i!==0}><img loading="lazy" src={'/images/guide/'+id+'.webp'} alt={title}/></a>)}</div>
+<button type="button" class="tourPlay" aria-label="Pause">Ⅱ</button>
+</div>
+</section>
+<div class="row"><h2>Real warehouse QC photos</h2><a href="/qc-finder/">QC Finder</a></div>
+<div class="checks">{examples.map(([n,j,tip])=><a href={product(all[n])}><div>{[all[n].i,all[n].q[j]].map((src,k)=><figure><img src={src} alt={all[n].t} loading="lazy"/><figcaption>{k?'Warehouse':'Seller'}</figcaption></figure>)}</div><p>{tip}</p></a>)}</div>
+<p class="note">Photos are matched by listing ID. Size, color and batch can vary between orders.</p>
+<div class="row"><h2>Popular brands</h2></div><div class="brands">{brandNames.map(b=><a href={'/brands/'+slug(b)+'/'}>{b}</a>)}</div>
+<div class="row"><h2>Shopping guides</h2><a href="/blog/">All guides</a></div><Guides type="guides"/>
+<section class="homeFaq" tabindex="0"><div class="row"><h2>Frequently asked questions</h2></div><Guides type="faq" limit={10}/><a href="/faq/">All questions</a></section>
+</div><style is:global>
+main .port.winter.noel{width:min(95%,1550px);margin:12px auto 0;border-radius:16px;padding:clamp(24px,2.7vw,46px) 0}
+main .noel .finder h1{font-size:clamp(2rem,4.8vw,5rem)}
+main .noel .finder .points{margin:9px 0 12px}
+main .noel .finder .tools{margin-top:12px}
+@media(max-width:700px){
+ main .port.winter.noel{width:96%;padding:5vw 0 10px;margin-top:7px;border-radius:10px;background-size:auto,auto 37vw,auto;background-position:center,83% 1vw,center}
+ main .noel .finder h1{font-size:6.15vw}
+ main .noel .finder .points{min-height:17vw;margin:1.6vw 0 0}
+ main .noel .finder .tools{margin-top:3vw}
+ main .noel .ticketLink{top:3vw;height:29vw}
+}
+.market .homeFaq{max-width:1000px;margin-inline:auto;text-align:center}
+.market .homeFaq .row{justify-content:center}
+.homeFaq summary{position:relative;padding-inline:26px}
+.homeFaq summary:after{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.market .homeFaq details p{max-width:750px;margin:auto;line-height:1.6;color:var(--muted)}
+.homeFaq>a{display:inline-block;color:var(--gold);font-weight:650;margin-top:20px}
+ 
+@media(max-width:700px){
+.market .row,.market .row.feedTitle{margin:20px 0 10px;align-items:center;gap:8px}
+.market .row h2{font-size:clamp(1rem,4.65vw,1.26rem);line-height:1.2}
+.market .row>a{font-size:.76rem}
+.market #results .grid,.market .checks,.market .brands,.market .journey.benefits{
+display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto;grid-auto-columns:80%;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#657143 #1e221b;padding:0 0 7px}
+.market :is(.checks,.brands,.benefits)>a,.market #results article{scroll-snap-align:start}
+.market #results .grid{grid-template-rows:repeat(2,auto);grid-auto-columns:44%;gap:8px}
+.market #results article strong{margin:4px 8px 9px;font-size:.78rem}
+.market #results article .name{font-size:.78rem}
+.market #pages{margin:9px auto;gap:6px}
+.market .checks p,.market .benefits p{font-size:.82rem;line-height:1.42;margin:4px 0 0}
+.market .checks{grid-auto-columns:min(77%,300px)}
+.market .checks a,.market .journey.benefits a{padding:10px}
+.market .note{font-size:.76rem;margin:3px 0}
+.market .brands{grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;justify-content:start}
+.market .brands a{padding:9px 13px;font-size:.8rem}
+.market .journey.benefits{grid-auto-columns:min(81%,320px)}
+.market .homeFaq details{padding-inline:10px;font-size:.85rem}
+.market .homeFaq summary{padding:12px 16px;line-height:1.35}
+.market .homeFaq>a{margin-top:12px;font-size:.85rem}
+body:has(.shopHead) footer{padding:18px 0;margin-top:24px}
+body:has(.shopHead) footer .row{margin:12px 0}
+body:has(.shopHead) footer p{margin:6px 0;line-height:1.4}
+}
+.orderTour{display:grid;grid-template-columns:36fr 64fr;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(14px,2vw,30px);background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.tourText,.tourWindow{min-width:0}
+.tourMenu{display:grid;gap:5px}
+.tourMenu button{display:flex;align-items:center;gap:14px;text-align:start;border:1px solid transparent;padding:12px;border-radius:10px;width:100%;color:var(--ink);background:transparent;font-size:clamp(.9rem,1.2vw,1.15rem);overflow-wrap:anywhere}
+.tourMenu span{font-size:.85em;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.tourMenu button:hover{background:#272c22}
+.tourMenu button[aria-pressed=true]{color:var(--gold);border-color:#657f24;background:#2a3519}
+.tourText p{margin:16px 12px 0;line-height:1.55;font-size:.92rem;color:var(--muted);min-height:6.2em}
+.tourWindow{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1.85;width:100%;background:white}
+.tourTrack{height:100%;transition:transform .75s ease-in-out}
+.tourTrack a,.tourTrack img{display:block;width:100%;height:100%;object-fit:contain}
+.tourPlay{position:absolute;right:10px;bottom:10px;border-radius:50%;border:1px solid #fff6;background:#10150eef;color:var(--gold);font-size:16px;font-weight:bold;width:36px;height:36px;padding:0}
+@media(max-width:800px){
+.orderTour{grid-template-columns:100%;gap:12px}
+.tourWindow{grid-row:1}
+.tourMenu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tourMenu button{font-size:.8rem;gap:7px;padding:8px 5px}
+.tourText p{font-size:.83rem;margin:10px 4px 0}
+}
+@media(prefers-reduced-motion:reduce){.tourTrack{transition:none}}
+</style>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('.orderTour'),track=root.querySelector('.tourTrack'),play=root.querySelector('.tourPlay')
+ const buttons=[...root.querySelectorAll('.tourMenu button')],notes=root.querySelectorAll('p')
+ let current=0,direction=1,visible=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer
+ function select(i){
+   current=i
+   if(i===0)direction=1
+   if(i===buttons.length-1)direction=-1
+   buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));notes[j].hidden=j!==i;track.children[j].inert=j!==i})
+   track.style.transform='translateY('+(-100*i)+'%)'
+ }
+ function schedule(){
+   clearInterval(timer)
+   play.textContent=paused?'▶':'Ⅱ'
+   play.setAttribute('aria-label',paused?'Play':'Pause')
+   if(visible&&!paused&&!document.hidden)timer=setInterval(()=>select(current+direction),6500)
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{paused=true;select(i);schedule()})
+ play.onclick=()=>{paused=!paused;schedule()}
+ root.onfocusin=e=>{if(e.target!==play){paused=true;schedule()}}
+ document.addEventListener('visibilitychange',schedule)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(root)
+})()
+</script></Layout>
