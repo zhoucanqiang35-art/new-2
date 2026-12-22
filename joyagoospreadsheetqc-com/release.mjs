@@ -1,6 +1,6 @@
 // Run after the regular build only for the custom domain. Previews remain noindex.
 import fs from 'node:fs'
-const origin='https://joyagoospreadsheetqc.com'
+const origin='https://www.joyagoospreadsheetqc.com'
 const read=p=>fs.readFileSync(p,'utf8')
 const products=JSON.parse(read('public/data/items.json'))
 const urls=[]
