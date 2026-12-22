@@ -1,0 +1,15 @@
+{
+  "name": "joyagoospreadsheetqc-com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node build-products.mjs",
+    "build:production": "npm run build && node release.mjs && node install-tags.mjs",
+    "prebuild": "node unpack.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bayon": "5.3.1",
+    "astro": "7.5.2",
+    "lucide": "1.94.0"
+  }
+}

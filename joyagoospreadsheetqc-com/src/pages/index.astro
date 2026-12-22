@@ -1,0 +1,106 @@
+---
+import * as icons from 'lucide'
+
+import '../style.css'
+const page=Astro.url.pathname.split('/')[1]
+const pageTitle={spreadsheet:'Joyagoo Spreadsheet',products:'All Products',qc:'QC Photos',guide:'How to Buy',faq:'FAQ',saved:'Saved Finds',product:'Product'}[page]
+const home=Astro.url.pathname==='/'
+const icon=(name)=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name].map(([tag,attr])=>'<'+tag+' '+Object.entries(attr).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('')+'</svg>'
+import {join} from '../offer.mjs'
+import {readFileSync} from 'node:fs'
+const products=JSON.parse(readFileSync('public/data/items.json','utf8'))
+const qcItems=products.filter(x=>x.qc.length)
+const num=n=>n.toLocaleString('en-US')
+const photoCount=qcItems.reduce((n,x)=>n+x.qc.length,0)
+import story from '../guide.json'
+const ui=story[0],steps=story.slice(1,12),faqs=story.slice(12),topics=ui.slice(8,12)
+const Header=home?'h2':'h1'
+const shots={1:['0.jpg',386],2:['1.jpg',500],3:['2.jpg',772],7:['5.png',510],9:['3.jpg',495]}
+const buttons={2:'DIY Orders',3:'Add to Cart / Buy Now',5:'Order Processing → Purchased → Seller Sent',6:'Stock Arrived → QC Completed',7:'Warehouse → Extend Storage',8:'Submit Parcel / Rehearsal',9:'Select Coupon',10:'Parcel → Tracking Details'}
+const help='https://mgt.joyagoo.com/help-center/'
+const official=help+'shopping-assistant-guidance/'
+const sources={0:help+'register-in-joyabuy/',1:official,6:official,7:help+'how-long-can-the-goods-be-stored-in-the-joyagoo-warehouse/',8:help+'the-products-which-bought-in-different-time-would-be-delivered-in-once-or-in-batches/',9:official,10:help+'how-to-check-logistics-information-after-the-package-was-sent-out/'}
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><meta name="description" content="Browse the Joyagoo spreadsheet to compare Weidian prices. Paste a product link or ID to find QC photos, check size tags and open the matching Joyagoo listing."/><title>{home?'Joyagoo Spreadsheet & QC Photos | Weidian Price & QC Finder':pageTitle+' | Joyagoo'}</title><link rel="icon" href="/icon.webp"/><link rel="preload" as="font" href="/inter.woff2" crossorigin/></head>
+<body class={home?"directory":""}>
+<header id="top"><div class="wrap top"><a href="/" aria-label="Joyagoo home"><img class="logo" src="/logo.svg" alt="Joyagoo"/></a>
+<nav id="mainNav"><a href="/" data-nav="home">Home</a><a href="/products/?scope=all" data-nav="products">All Products</a><a href="/qc/" data-nav="qc">QC Photos</a><a href="/guide/" data-nav="guide">How to Buy</a><a href="/faq/" data-nav="faq">FAQ</a></nav>
+<div class="tools"><button class="picker" aria-controls="options" id="lang" data-popup="languages" aria-expanded="false" aria-label="Language"><Fragment set:html={icon('Globe')}/><span>EN</span><Fragment set:html={icon('ChevronDown')}/></button><button class="picker" aria-controls="options" data-popup="currencies" id="currency" aria-label="Currency" aria-expanded="false"><span>USD</span><Fragment set:html={icon('ChevronDown')}/></button><a href="/saved/" aria-label="Saved products"><Fragment set:html={icon('Heart')}/></a><a class="lime join" rel="sponsored noopener" target="_blank" href={join}>Join Joyagoo <Fragment set:html={icon('ArrowUpRight')}/></a><button id="menu" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><Fragment set:html={icon('Menu')}/></button></div></div></header>
+<main>
+{home?<div>
+<section class="intro">
+<a class="campaign" href={join} target="_blank" rel="noopener sponsored">
+<img src="/joyagoo-coupons.webp" alt="" width="2172" height="724" fetchpriority="high"/>
+<span class="campaignText">
+<span>New user coupon pack</span>
+<bdi dir="ltr">¥1,200 <small>CNY</small></bdi>
+<strong><span>Sign up</span><Fragment set:html={icon('ArrowUpRight')}/></strong>
+</span>
+</a>
+<div class="discover">
+<h1>Joyagoo Spreadsheet <span>&amp; QC Photos</span></h1>
+<p>Compare Weidian prices and check warehouse photos before you order on Joyagoo.</p>
+<div class="modes"><a data-mode="sheet" href="/spreadsheet/">Joyagoo Spreadsheet</a><a data-mode="qc" href="/qc/">Joyagoo QC Photos</a></div>
+<form id="search" action="/spreadsheet/"><Fragment set:html={icon('Search')}/><input name="q" type="search" placeholder="Name, link or Weidian ID" aria-label="Search products"/><button type="button" id="camera" title="Search by image" aria-label="Search by image"><Fragment set:html={icon('Camera')}/></button><button class="lime go" aria-label="Search">Search <Fragment set:html={icon('ArrowRight')}/></button></form>
+</div>
+<aside class="indexLinks">
+{[['Spreadsheet view','/spreadsheet/',num(products.filter(x=>x.pick).length)],['QC Photos','/qc/',num(photoCount)],['How to Buy','/guide/',''],['FAQ','/faq/','']].map(([label,url,total],i)=><a href={url}><Fragment set:html={icon(['Table2','ScanLine','BookOpen','CircleQuestionMark'][i])}/><span>{label}</span>{total&&<small>{total}</small>}</a>)}
+</aside>
+</section>
+<div class="wrap"><div class="topics">{[['Sneakers','shoes'],['Hoodies & sweaters','hoodies-sweaters'],['T-shirts','t-shirts'],['Jackets','jackets'],['Pants & shorts','pants-shorts'],['Accessories','accessories'],['Electronics','electronics']].map(([name,slug])=><a href={'/products/?category='+slug}>{name}</a>)}</div>
+
+</div></div>:<section class="hero" id="hero" hidden><form id="search"><Fragment set:html={icon('Search')}/><input name="q" type="search" placeholder="Name, link or Weidian ID" aria-label="Search products"/><button type="button" id="camera" title="Search by image" aria-label="Search by image"><Fragment set:html={icon('Camera')}/></button><button class="lime go" aria-label="Search">Search <Fragment set:html={icon('ArrowRight')}/></button></form></section>}
+<div class="wrap">
+<div id="compact"></div><div id="status" role="status"></div><section id="productPage" hidden></section>
+{!home&&<section id="catalog" hidden={page==="product"||page==="guide"||page==="faq"}><div class="sectionHead">{['products','spreadsheet','qc','saved'].includes(page)?<h1 id="title">{pageTitle}</h1>:<h2 id="title">{pageTitle}</h2>}{(page==='products'||page==='spreadsheet')&&<div class="viewtools"><button id="qcOnly" aria-pressed="false"><Fragment set:html={icon('ScanLine')}/>With QC</button><div class="views"><button id="cards" aria-label="Grid view" title="Grid view" aria-pressed="true"><Fragment set:html={icon('LayoutGrid')}/></button><button id="rows" aria-label="Spreadsheet view" title="Spreadsheet view" aria-pressed="false"><Fragment set:html={icon('Table2')}/></button></div></div>}<a id="all" href="/products/">View all products <Fragment set:html={icon('ArrowUpRight')}/></a><select id="sort" aria-label="Sort products" hidden={!home}><option value="featured">Featured</option><option value="latest">Newest first</option><option value="popular">Most viewed</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select></div>
+{(page==='products'||page==='spreadsheet')&&<div id="range">
+<button data-scope="picks" aria-pressed="true"><span>Joyagoo Finds</span> <small>{num(products.filter(x=>x.pick).length)}</small></button>
+<button data-scope="all" aria-pressed="false"><span>All Products</span> <small>{num(products.length)}</small></button>
+</div>}
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div><div id="paging"></div></section>}
+{home&&<section class="qcNotes"><div><div class="kicker"><i></i> QC GUIDE</div><div class="coverage"><b>{qcItems.length}</b> <span>items with QC</span> · <b>{num(photoCount)}</b> <span>QC photos</span></div><h2>How to read Joyagoo QC photos</h2><p>Start with the Weidian ID. A matching product name alone can lead to the wrong listing. Then compare the exact color and size shown in the photos.</p><a href="/qc/">Browse items with QC photos ↗</a><br/><a href="/product/7704743931/?qc=1"><span>QC photos</span> · Weidian 7704743931 ↗</a></div><div>{[
+['Footprints','Sneakers','Check both size tags and compare the heel shape, toe box and sole from matching angles.','shoes'],
+['Shirt','Hoodies & sweaters','Look for a size label and a clear tape measure. Compare chest width with a sweatshirt you own.','hoodies-sweaters'],
+['Headphones','Electronics','Check the model number and included accessories. Photos alone cannot confirm battery life or sound quality.','electronics']
+].map(([symbol,title,desc,slug])=><a class="note" href={'/qc/?category='+slug}><div><strong>{title}</strong><p>{desc}</p></div>↗</a>)}</div></section>}
+{(home||page==='guide')&&<section id="guide" class:list={['learn',{brief:home}]}>
+<div class="learnTitle"><Header>{ui[0]}</Header><a href={home?'/guide/':official} target={home?undefined:'_blank'} rel="noopener"><span>{home?ui[5]:ui[2]}</span> ↗</a></div>
+<p class="introText">{ui[1]}</p>
+{!home&&<div class="jumpList">{steps.map(([title],i)=><a href={'#step-'+(i+1)}><b>{String(i+1).padStart(2,'0')}</b><span>{title}</span></a>)}</div>}
+<div class="lessonList">
+{steps.map(([title,body],i)=>{
+ const shot=shots[i]
+ if(home&&![1,3,7,9].includes(i))return null
+ return <article class:list={['lesson',{'withShot':shot}]} id={'step-'+(i+1)}>
+ <div class="instruction">
+ <h3><b>{String(i+1).padStart(2,'0')}</b><span>{title}</span></h3>
+ <p>{body}</p>
+ {!home&&buttons[i]&&<div class="platformLabel">{buttons[i]}</div>}
+ {!home&&i===0&&<a class="lime join" href={join} target="_blank" rel="noopener sponsored">Create a JoyaGoo account ↗</a>}
+ {!home&&i===6&&<a class="jumpExample" href="/product/7704743931/?qc=1"><span>{ui[12]}</span> ↗</a>}
+ {!home&&sources[i]&&<a class="helpRef" href={sources[i]} target="_blank" rel="noopener"><span>{ui[2]}</span> ↗</a>}
+ </div>
+ {shot&&<a class="operation" data-enlarge href={'/guide/'+shot[0]} target="_blank" rel="noopener">
+ <img loading="lazy" src={'/guide/'+shot[0]} alt={title} width="1024" height={shot[1]}/>
+ <span aria-hidden="true"><Fragment set:html={icon('ZoomIn')}/></span>
+ </a>}
+ </article>
+})}
+</div>
+<div class="learnBottom"><p>{ui[13]}</p><a href={home?'/guide/':'/faq/'}><span>{home?ui[5]:ui[4]}</span> →</a></div>
+</section>}
+{(home||page==='faq')&&<section id="faq" class="learn">
+<div class="learnTitle"><Header>Joyagoo Spreadsheet FAQ</Header><a href={home?'/faq/':'/guide/'}><span>{home?ui[6]:ui[3]}</span> ↗</a></div>
+{!home&&<div class="topicIndex">{topics.map((topic,i)=><a href={'#topic-'+i}>{topic}</a>)}</div>}
+{topics.map((topic,i)=><section id={'topic-'+i} class="qaGroup">
+<h3><span>{topic}</span>{home&&<button class="groupToggle" aria-controls={'answers-'+i} aria-expanded={i===0?'true':'false'}><span>{topic}</span><b>06</b><Fragment set:html={icon('ChevronDown')}/></button>}</h3>
+<div id={'answers-'+i}>{faqs.slice(i*6,i*6+6).map(([q,a],j)=><details id={'question-'+(i*6+j+1)}><summary><span>{q}</span></summary><p>{a}</p></details>)}</div>
+</section>)}
+<div class="learnBottom"><a href="/guide/"><span>{ui[5]}</span> →</a><a href="#top"><span>{ui[7]}</span> ↑</a></div>
+</section>}
+</div></main>
+<footer><div class="wrap"><img class="logo" src="/logo.svg" alt="Joyagoo"/><p>Independent shopping guide by Findspreadsheet. We may earn a referral reward when you sign up. Orders and payments take place on JoyaGoo.</p><a href="/guide/">How to Buy</a><a href="/faq/">FAQ</a></div></footer>
+<div id="options" hidden></div><dialog id="zoom"><button data-close aria-label="Close">×</button><img alt="Expanded product photo"/><a id="originalShot" target="_blank" rel="noopener" hidden><span>Photo</span> ↗</a></dialog>
+<input type="file" id="file" accept="image/*" hidden/>
+<template id="heart"><Fragment set:html={icon('Heart')}/></template><template id="qcicon"><Fragment set:html={icon('ScanLine')}/></template>
+<script src="../app.js"></script></body></html>
