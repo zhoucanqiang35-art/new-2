@@ -1,0 +1,97 @@
+#drop.photoPick{position:relative;flex-direction:row;gap:5px;padding:7px 10px;border:0;border-left:1px solid #e6e1da;border-radius:0;background:transparent;color:#252320;font-size:14px;font-weight:600;white-space:nowrap}
+#drop.photoPick img{width:21px;height:21px}
+#drop.photoPick input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#drop.photoPick:focus-within{outline:2px solid #991e34}
+.qcSummary{font-size:14px;color:#68635f;line-height:1.5;margin-bottom:15px}
+.qcSummary p{margin:4px 0}.qcSummary span{font-weight:620}
+#queryPreview:not([hidden]){display:flex;align-items:center;gap:12px;margin:12px 0}
+#queryPreview #sample{width:64px;height:64px;object-fit:contain}
+#queryPreview button{border-radius:10px;padding:8px 12px}
+body .badge.sellerTag{background:#fffe;color:#252320;font-size:12px;border:1px solid #e6e1da}
+#catalog .toolbar #status{overflow-wrap:anywhere;min-width:0}
+@media(max-width:760px){
+ .textHome .reading .opening{padding:31px 4%}
+ .textHome .opening h1{font-size:min(9.5vw,40px);margin:7px auto 8px}
+ .textHome .opening p{font-size:14px;line-height:1.35;margin-bottom:11px}
+ .textHome .opening .enter{padding:9px 16px}
+ .textHome .browseTiles{padding:12px 0}
+ .textHome .tileGrid a>span,.textHome .tileGrid img{max-width:56px}
+ .textHome .tileGrid a{padding:3px 2px;gap:3px}
+ .textHome .tileGrid{gap:5px}
+ .textHome .tileTop{margin:0 0 7px}
+ .textHome .prose section,.textHome .finish{padding:14px 0}
+ .textHome .prose h2{font-size:20px;margin-bottom:8px}
+ .textHome .prose p{font-size:14px;line-height:1.45;margin-top:5px}
+ .textHome .chapter,.textHome .topics>div{padding:9px 38px 9px 0;position:relative}
+ .textHome .chapter h3,.textHome .topics h3{font-size:16px;cursor:pointer;line-height:1.38}
+ .textHome .topics small{display:inline-block;margin:0 0 0 7px;font-size:12px}
+ .textHome .topics h3{display:inline}
+ .textHome .chapter div,.textHome .topics p{margin-right:-34px}
+ .textHome .moreCopy{position:absolute;top:1px;right:0;background:transparent;color:#952238;font-size:21px;width:38px;height:39px;display:grid;place-items:center;padding:0}
+ .textHome .questions summary{font-size:14px;line-height:1.35;padding:10px 0}
+ .textHome footer{padding:16px 0}.textHome footer p{margin:8px 0}
+ .inner .search:has(.photoPick){gap:5px;padding:5px 5px 5px 12px}
+ .inner .search:has(.photoPick)>img,#drop.photoPick span{display:none}
+ #drop.photoPick{padding:6px 9px}
+ .inner form.search:has(.photoPick) button{font-size:13px;padding:10px 12px}
+ #catalog .toolbar{flex-wrap:wrap;gap:8px}
+}
+@media(min-width:760.01px){.textHome .moreCopy{display:none}}
+@media(max-width:760px){
+ .textHome .foldText.folded{display:none}
+ .textHome :is(.definition,.budgetText) h2{position:relative;cursor:pointer;padding-right:35px}
+ .textHome h2 .moreCopy{top:-7px}
+}
+.inner.listing h1{overflow-wrap:anywhere}
+/* A single category rail shared with the catalog. */
+body .pillbar{padding:10px 12px;background:var(--frost);border-bottom:1px solid var(--line)}
+body .pillbar .pills{display:flex;flex-flow:row nowrap;align-items:center;justify-content:safe center;gap:6px;overflow-x:auto;max-width:1700px;padding:2px 1px 4px;scrollbar-width:thin;scrollbar-color:#c9afa9 transparent;overscroll-behavior-x:contain}
+body .pillbar .pills a{flex:none;white-space:nowrap;min-width:0;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:white;color:var(--ink)}
+body .pillbar .pills a:is(:hover,:focus-visible,[aria-current]){background:var(--berry);border-color:var(--berry);color:#fff}
+.catTrigger{position:relative;display:inline-flex;align-items:center;gap:2px}
+#categoryToggle{padding:8px 6px;background:transparent;display:grid;place-items:center;border-radius:6px}
+#categoryToggle[aria-expanded=true]{color:var(--berry);background:var(--frost)}
+#categoryToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#categoryBox{position:absolute;top:100%;left:-10px;width:224px;max-width:90vw;z-index:14;padding-top:9px}
+#categoryBox[hidden]{display:none}
+#categoryBox .pillbar{padding:7px;border:1px solid var(--line);border-radius:13px;background:var(--ice);box-shadow:0 10px 28px #25232020}
+#categoryBox .pills{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;max-height:min(60dvh,460px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:1px 4px 1px 1px;scrollbar-gutter:stable}
+html[lang] .textHome .head nav #categoryBox a{width:100%;max-width:none;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:14px;line-height:1.35;padding:9px 12px}
+.textHome nav.open{grid-template-columns:minmax(0,1fr);max-height:calc(100dvh - 72px);overflow-y:auto}
+.textHome nav.open .catTrigger{width:100%;flex-wrap:wrap;justify-content:space-between}
+.textHome nav.open #categoryBox{position:static;width:100%;min-width:0}
+.textHome nav.open #categoryBox .pillbar{box-shadow:none}
+.textHome nav.open #categoryBox .pills{max-height:min(44dvh,360px)}
+@media(max-width:760px){body .pillbar{padding:6px 8px}body .pillbar .pills a{font-size:12px;padding:7px 9px}}
+@media(min-width:1200px) and (max-width:1650px){
+ body .pillbar .pills{gap:3px}
+ body .pillbar .pills a{font-size:12px;padding-inline:clamp(4px,calc(2vw - 23px),9px)}
+}
+#shoeMatches p{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
+#shoeMatches .btn{font-size:13px;margin-left:auto;padding:8px 12px}
+/* Keep translated labels inside their controls. */
+html:not([lang=en]) :is(h1,h2,h3,summary,.name,.detail,.tileGrid b,.btn,.badge,.toolbar,.quote,.topics,.foot,.opening,.step,.textLink){overflow-wrap:anywhere}
+html:not([lang=en]) .head .btn{line-height:1.25;white-space:normal;text-align:center;justify-content:center;max-width:160px;padding:10px 14px}
+html:not([lang=en]) .head .logo b{font-size:16px}
+html:not([lang=en]) .tileGrid b{white-space:normal}
+html:not([lang=en]) .reading .opening h1{letter-spacing:-.035em}
+html:is([lang=zh-CN],[lang=ja],[lang=ko],[lang=hi],[lang=th]) .reading .opening :is(h1,em){letter-spacing:normal;font-style:normal}
+html:not([lang=en]) .search button{white-space:normal;line-height:1.22}
+html:not([lang=en]) #shoeViewer .row{gap:6px;flex-wrap:nowrap}
+@media(max-width:1100px){
+ html:not([lang=en]) .head .logo b{display:none}
+ html:not([lang=en]) .head .btn{padding:8px 10px;font-size:13px;max-width:124px}
+}
+@media(max-width:760px){
+ html:not([lang=en]) .head .btn{font-size:12px;padding:6px 8px;max-width:104px;min-height:34px}
+ html:not([lang=en]) .head .logo img{width:64px}
+ html:not([lang=en]) .head .actions{min-width:0;gap:4px}
+ html:not([lang=en]) .head .pref>button{padding:0 4px}
+ html:not([lang=en]) .head .prefs{gap:3px}
+ html:not([lang=en]) .head .logo{flex:0 0 auto}
+ html:not([lang=en]) .textHome .tileGrid a{min-width:0}
+ html:not([lang=en]) .inner .search button{max-width:38%;padding-inline:10px}
+ html:not([lang=en]) .prose .moreCopy{height:36px}
+ html:not([lang=en]) .reading .opening h1{font-size:clamp(25px,8.5vw,40px)}
+ html:not([lang=en]) .reading .opening .enter{max-width:100%}
+}

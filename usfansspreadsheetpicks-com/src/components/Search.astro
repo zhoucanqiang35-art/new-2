@@ -1,0 +1,4 @@
+---
+const {qc=false}=Astro.props
+---
+<form class="search" action="/search/"><img src="/icons/search.svg" alt=""/><input name="q" aria-label="Product search" placeholder={qc?'Paste a USFans link or item ID':'Search products, brands or paste a link…'} required/>{qc&&<label class="photoPick" id="drop" title="Search by image"><img src="/icons/camera.svg" alt=""/><span>Image Search</span><input type="file" accept="image/png,image/jpeg,image/webp" aria-label="Search by image"/></label>}<button class="btn">{qc?'Check QC':'Search'}</button>{qc&&<input type="hidden" name="qc" value="1"/>}</form>

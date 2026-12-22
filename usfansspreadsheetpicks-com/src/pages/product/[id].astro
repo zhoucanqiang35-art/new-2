@@ -1,0 +1,46 @@
+---
+import Layout from '../../components/Layout.astro'
+import {all,cats} from '../../data'
+import gallery from '../../gallery.json'
+import cached from '../../sku.json'
+import {ChevronLeft,ChevronRight,ChevronDown} from 'lucide-astro'
+export function getStaticPaths(){return all.map(x=>({params:{id:x.id},props:{x}}))}
+const {x}=Astro.props
+const photos=[...new Set([x.i,...gallery[x.id],...x.q].filter(Boolean))]
+const c=x.belt?'belts':x.c
+const buy='https://usfans.com/product/3/'+x.id
+---
+<Layout title={x.t+' · '+x.id+' | USFans Spreadsheet Picks'} desc={x.t+' on USFans. Weidian '+x.id+'.'}>
+<div class="product11" data-id={x.id}>
+<div class="path11"><a href="/spreadsheet/">Spreadsheet</a> / <a href={'/category/'+c+'/'}>{cats[c]}</a></div>
+<div class="split11">
+<div class="left11">
+<div class="box11"><h1>{x.t}</h1><div class="hero11"><img src={x.i} alt={x.t} referrerpolicy="no-referrer" fetchpriority="high"/></div></div>
+<div class="carousel11">
+<button aria-label="Previous"><ChevronLeft size={17}/></button>
+<div class="film11">{photos.map((p,i)=><button aria-pressed={i===0} data-qc={x.q.includes(p)?'1':'0'}><img src={p} referrerpolicy="no-referrer" alt={(x.q.includes(p)?'Warehouse QC ':'Seller photo ')+(i+1)}/></button>)}</div>
+<button aria-label="Next"><ChevronRight size={17}/></button>
+</div>
+<div aria-live="polite" class="counter11">1 / {photos.length}</div>
+</div>
+<div class="right11">
+<a class="tag11" href={'/category/'+c+'/'}>{cats[c]}</a>
+<div class="id11"><span>Weidian item</span> <b>{x.id}</b></div>
+<strong class="price11" data-usd={x.d} data-cny={x.detail} data-item-price={x.id}>${x.d.toFixed(2)}</strong>
+<a class="buy11" href={buy} rel="noopener sponsored" target="_blank">Buy on USFans</a>
+<div class="actions11"><div class="agentPref"><button id="agents11" aria-expanded="false" aria-controls="agentPanel"><span>Other purchasing platforms</span><ChevronDown size={16}/></button>
+<div id="agentPanel" class="agentMenu" hidden><b>Other purchasing platforms</b><div class="agentGrid11" translate="no"></div></div></div><button id="copy11">Copy product link</button></div>
+<h3>Style</h3>
+<div class="style11"><a href={buy} target="_blank" rel="noopener">Check on USFans</a></div>
+<h3>Size</h3>
+<div class="size11">{cached[x.id]?.sizes?.length?cached[x.id].sizes.map(s=><button aria-pressed="false">{s}</button>):<a href={buy} target="_blank" rel="noopener">Check on USFans</a>}</div>
+<div class="notes11"><p>Prices are estimates in US dollars from FindSpreadsheet. Check the selected option and conversion at checkout.</p>
+<div><a href={'https://findspreadsheet.com'+x.s} target="_blank" rel="noopener">Original Findspreadsheet listing</a><a href={'https://weidian.com/item.html?itemID='+x.id} target="_blank" rel="noopener">Open Weidian listing</a></div></div>
+</div></div>
+<section class="photos11"><h2>Product photos</h2><div class="tiles11"></div></section>
+
+</div>
+<script>
+import '../../product11.js'
+</script>
+</Layout>

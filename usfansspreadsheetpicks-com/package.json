@@ -1,0 +1,13 @@
+{
+  "name": "usfans-picks",
+  "type": "module",
+  "scripts": {
+    "build": "node server/restore.mjs && astro build && node server/production.mjs",
+    "dev": "node server/restore.mjs && astro dev"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "latest",
+    "astro": "7.5.3",
+    "lucide-astro": "latest"
+  }
+}

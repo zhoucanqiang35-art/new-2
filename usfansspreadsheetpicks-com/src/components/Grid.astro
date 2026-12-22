@@ -1,0 +1,5 @@
+---
+import {product} from '../data'
+const {items,photos=false,actions=false}=Astro.props
+---
+<div class="grid">{items.map(x=><article><a href={product(x)}><div class="pic"><img src={photos&&x.q.length?x.q[0]:x.i} loading="lazy" alt={x.t} referrerpolicy="no-referrer"/>{!!x.q.length&&<span class="badge">QC · {x.q.length}</span>}{photos&&!x.q.length&&<span class="badge sellerTag">Seller photo</span>}</div><div class="name">{x.t}</div><strong data-usd={x.d} data-cny={x.detail} data-item-price={x.id}>${x.d.toFixed(2)}</strong></a><button class="like" data-save={x.id} aria-label={'Save '+x.t}></button>{actions&&<div class="cardLinks"><a href={product(x)}>Product details</a><a href={'https://usfans.com/product/3/'+x.id} target="_blank" rel="noopener sponsored"><span>Open USFans</span> ↗</a></div>}</article>)}</div>

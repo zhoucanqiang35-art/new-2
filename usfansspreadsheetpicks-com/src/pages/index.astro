@@ -1,0 +1,284 @@
+---
+import {Pause,Play,BookOpen,ChevronUp,ChevronDown} from 'lucide-astro'
+import Layout from '../components/Layout.astro'
+import Guides from '../components/Guides.astro'
+import Grid from '../components/Grid.astro'
+import {all,product,cats} from '../data'
+import {steps} from '../content'
+import {Search,Camera,ArrowRight,ArrowUpRight,ChevronLeft,ChevronRight,PackageCheck,Boxes,TicketPercent} from 'lucide-astro'
+const dots17=[[[29,29],[60,63],[49,91]],[[31,44],[59,57],[69,86]],[[32,36],[45,70],[57,89]],[[33,36],[41,63],[56,90]]]
+const campaigns=[
+ ['Newbie Purchasing Guide','Beginner’s Guide Manual','/how-to-buy/'],
+ ['20% off shipping','Coupon details','https://www.usfans.com/notice/57'],
+ ['40% off shipping','Coupon details','https://usfans.com/page/activity21'],
+ ['Weight coupons','Coupon details','https://usfans.com/page/activity21']
+]
+const benefits=[["Warehouse inspection","Check your own order photos before you submit a parcel."],["Combine orders","Group eligible items from different sellers into one parcel."],["Shipping discounts","One coupon per parcel. Check availability in your USFans account."]]
+const descriptions=["A grey pullover with a hood, a front pouch and a small chest print. Wear it loose over faded jeans.", "These straight-leg jeans have a faded wash and distressed knees. Let the hems rest on the sneakers.", "Silver panels and black trim frame a chunky white sole. The low collar leaves the ankle free."]
+const fitNotes=[
+"Lay a similar top flat without stretching it. Measure from armpit to armpit, then from shoulder to hem. Use the same units and starting points as the seller.",
+"Compare waist, rise and inseam with a pair you own. Check the fabric and hem in a flat photo.",
+"Check the tongue label and compare the insole length with a pair you wear. Ask for both shoes in one frame to compare the heel height and toe shape."
+]
+const outfits=[
+ {name:'Streetwear',ids:['7852377842','7872188026','7848421845'],notes:descriptions},
+ {name:'Alpine trail',ids:['7857789312','7868565363','7846255955'],notes:['Layer orange over a thin fleece.','Keep cargo pockets clear of the knees.','Let the cuffs sit above the laces.']},
+ {name:'City classics',ids:['7855700301','7872001360','7854138505'],notes:['Wear the pale blue knit with wide-leg trousers.','Compare waist, rise and inseam with a pair you own. Check the fabric and hem in a flat photo.','Let the wide hems fall just above the beige loafers.']},
+ {name:'Varsity',ids:['7857826282','7872162212','7851386414'],notes:['Pair a black varsity jacket with light denim shorts.','Choose loose denim shorts that hit the knee.','Check the fit with socks.']}
+].map(o=>{
+ const looks=o.ids.map(id=>all.find(x=>x.id===id)!)
+ return {...o,looks,total:looks.reduce((sum,x)=>sum+x.d,0).toFixed(2),cny:looks.reduce((sum,x)=>sum+x.detail,0).toFixed(2)}
+})
+---
+<Layout home title="USFans Spreadsheet Picks | Sneakers, Streetwear & Accessories" desc="Browse USFans Spreadsheet Picks by category and budget. Find products by photo, compare prices and check available QC photos before ordering.">
+<div class="pickpage frame capsule quiet22">
+<section class="news22" aria-label="USFans">
+<button class="back17" aria-label="Previous"><ChevronLeft size={17}/></button>
+<div class="line22" aria-live="off">
+{campaigns.map(([title,action,path],i)=><div class="campaign17" hidden={i!==0}>
+{i===0?<a href={path}><BookOpen size={16}/><span>{title}</span><ArrowRight size={15}/></a>:<button aria-haspopup="dialog" data-coupon={i}><TicketPercent size={16}/><span>{title}</span><ArrowRight size={15}/></button>}
+</div>)}
+</div>
+<button class="next17" aria-label="Next"><ChevronRight size={17}/></button>
+<button class="cycle21" aria-label="Pause"><Pause size={13}/><Play size={13}/></button>
+</section>
+{campaigns.map(([title,action,path],i)=>i>0&&<dialog class="coupon22" id={'coupon-'+i} aria-labelledby={'promo-title-'+i}>
+<form method="dialog"><button aria-label="Close">×</button></form>
+<TicketPercent size={26}/><h2 id={'promo-title-'+i}>{title}</h2>
+{i>1&&<p><span>Limited availability</span> · <time>2026-12-31 23:59 UTC+8</time></p>}
+{i===3&&<div class="weights17">{['5 kg → −2 kg','8 kg → −3 kg','10 kg → −4 kg','15 kg → −7.5 kg'].map(v=><b>{v}</b>)}</div>}
+<p><span>One coupon per parcel. Check availability in your USFans account.</span>{i>1&&<> <span>Valid for 30 days after claiming.</span></>}</p>
+<a href={path} target="_blank" rel="noopener"><span>{action}</span><ArrowUpRight size={15}/></a>
+</dialog>)}
+<section class="search20">
+<h1>USFans Spreadsheet <em>Picks</em></h1>
+<p>Find sneakers, streetwear and accessories across <b>{all.length.toLocaleString('en-US')}</b> products.</p>
+<form action="/search/" class="finder"><Search size={21}/><input name="q" required aria-label="Product search" placeholder="Search products, brands or paste a link…"/><a href="/image-search/" aria-label="Image search" title="Image search"><Camera size={23}/></a><button>Search</button></form>
+<div class="jump16">{['shoes','hoodies-sweaters','jackets','pants-shorts','accessories'].map(c=><a href={'/category/'+c+'/'}>{cats[c]}</a>)}</div>
+</section>
+<section id="shop-the-look" aria-labelledby="look-title">
+<div class="lookHead"><h2 id="look-title">Shop the look</h2>
+<nav class="lookNav" aria-label="Shop the look">
+<button aria-label="Previous" class="prevLook"><ChevronLeft size={19}/></button>
+{outfits.map((o,k)=><button class="lookDot" aria-label={o.name} aria-controls={'look-'+k} aria-pressed={k===0}></button>)}
+<button aria-label="Next" class="nextLook"><ChevronRight size={19}/></button>
+</nav></div>
+<div class="lookViewport" aria-live="polite">
+{outfits.map((o,k)=>{const {looks,total,cny}=o
+return <div class="lookSlide" id={'look-'+k} hidden={k!==0}>
+<div class="lookBar"><b><i>0{k+1}</i> <span>{o.name}</span></b><div><span>3 items before shipping</span> <strong data-usd={total} data-cny={cny} data-outfit={looks.map(x=>x.id).join(',')}>${total}</strong></div></div>
+<div class="outfit">
+<div class="model17">
+<img src={'/wear17-'+k+'.webp'} alt={o.name} fetchpriority={k===0?'high':'low'}/>
+{looks.map((x,i)=><button class={'marker piece'+i} style={'left:'+dots17[k][i][0]+'%;top:'+dots17[k][i][1]+'%'} aria-pressed={i===0} aria-controls={'fit'+k+'-'+i} aria-label={x.t} data-item={x.id} title={x.t}>0{i+1}</button>)}
+<small>AI try-on</small>
+</div>
+<div class="outfitInfo">
+<div class="caption9"><span>Products</span><div>{looks.map((x,i)=><button aria-label={x.t} aria-controls={'fit'+k+'-'+i} aria-pressed={i===0}><img src={x.i} referrerpolicy="no-referrer" alt={x.t}/></button>)}</div></div>
+<div aria-live="polite">{looks.map((x,i)=><div id={'fit'+k+'-'+i} hidden={i!==0} class="fitItem">
+<h2><a href={product(x)}>{x.t}</a></h2>
+<div class="identity16"><span>{cats[x.c]}</span> · <span>Weidian item</span> {x.id}</div>
+<strong data-usd={x.d} data-cny={x.detail} data-item-price={x.id}>${x.d.toFixed(2)}</strong>
+<p>{o.notes[i]}</p>
+<div class="fitLinks"><a href={'https://usfans.com/product/3/'+x.id} rel="noopener sponsored" target="_blank"><span>Buy on USFans</span><ArrowUpRight size={17}/></a><a href={product(x)}><span>Product details</span><ArrowRight size={16}/></a></div>
+</div>)}</div>
+</div></div>
+<details class="notes22"><summary>Product details</summary><div class="lookNotes">{looks.map((x,i)=><article>
+<a class="noteTop" href={product(x)}><img loading="lazy" src={x.i} referrerpolicy="no-referrer" alt={x.t}/><div><small>0{i+1}　·　<span data-usd={x.d} data-cny={x.detail} data-item-price={x.id}>${x.d.toFixed(2)}</span></small><h3>{x.t}</h3></div><ArrowUpRight size={18}/></a>
+<p>{fitNotes[i]}</p>
+</article>)}</div></details>
+</div>})}</div>
+</section>
+<section class="fourPicks">
+<div class="sectionline"><h2>Featured picks</h2><a href="/spreadsheet/"><span>View all products</span><ArrowRight size={17}/></a></div>
+<Grid items={[369,3958,1780,1426,2610,4240,1330,1794,1769,1814,1506,1710,1816,73,1782,4522,3090,950,1808,3843,1282,1787,2939,1783,5207,5840,2566,3,1813,4222,1779,6134,1784,5000,7448,1797,8074,1771,2670,1804,3064,6650].map(n=>all[n])}/>
+<div class="more9 editLinks16">{[['Under $30','/under-30/'],['Trending Picks','/best-finds/'],['Warehouse QC photos','/qc-finder/?onlyqc=1']].map(([title,path])=><a href={path}><span>{title}</span><ArrowUpRight size={15}/></a>)}</div>
+</section>
+<section class="benefit16">
+<h2>Why choose USFans?</h2>
+<div>{benefits.map(([title,body],i)=>{const Icon=[PackageCheck,Boxes,TicketPercent][i];return <a href="/how-to-buy/"><Icon size={29} stroke-width={1.7}/><h3>{title}</h3><p>{body}</p></a>})}</div>
+</section>
+<section id="buy-guide" class="guide16">
+<div class="sectionline"><h2>How to buy on USFans</h2><a href="/how-to-buy/"><span>How to Buy</span><ArrowRight size={17}/></a></div>
+<div class="walk16"><div>{steps.map(([slug,title,copy],i)=><details open={i===0} name="walk16"><summary><b>0{i+1}</b><span>{title}</span><ChevronRight size={17}/></summary><p>{copy}</p></details>)}</div>
+<div class="guideScreen16">
+<div class="stepsWindow"><div class="stepsFilm">{steps.map(([slug,title],i)=><a inert={i!==0} aria-hidden={i!==0} href={'/how-to-buy/#'+slug}><img loading="lazy" src={'/images/guide/'+slug+'.webp'} alt={title}/></a>)}</div></div>
+<div class="guideControls">
+<button class="guideUp" aria-label="Previous"><ChevronUp size={17}/></button>
+<span class="guideIndex">01 / 07</span>
+<button class="guideDown" aria-label="Next"><ChevronDown size={17}/></button>
+<button class="guideToggle" aria-label="Pause"><Pause size={15}/><Play size={15}/></button>
+</div>
+</div>
+</div></section>
+<section class="faq16"><div><h2>USFans FAQ</h2><a href="/faq/">FAQ <ArrowRight size={17}/></a></div><div><Guides type="faq" limit={5}/></div></section>
+</div>
+<script>
+const banner=document.querySelector<HTMLElement>('.news22')!
+const pages=Array.from(banner.querySelectorAll<HTMLElement>('.campaign17'))
+const deadline=Date.parse('2027-01-01T00:00:00+08:00')
+const togglePromo=banner.querySelector<HTMLButtonElement>('.cycle21')!
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
+let page=0, promoTimer=0, stopped=calm.matches, inView=false, hovering=false, touching=false
+function schedulePromo(){
+ clearTimeout(promoTimer)
+ if(!stopped&&inView&&!document.hidden&&!hovering&&!touching&&!banner.querySelector('.line22 :focus')&&!document.querySelector('.coupon22[open]')){
+  promoTimer=window.setTimeout(()=>render17(page+1),5000)
+ }
+}
+function pausePromo(value:boolean){
+ stopped=value
+ togglePromo.dataset.stopped=String(stopped)
+ togglePromo.setAttribute('aria-label',stopped?'Play':'Pause')
+ schedulePromo()
+}
+function render17(n:number){
+ const from=page
+ const direction=n>from?1:-1
+ const count=Date.now()<deadline?4:2
+ page=(n+count)%count
+ pages.forEach((el,i)=>{
+ el.getAnimations().forEach(anim=>anim.cancel())
+ el.hidden=i>=count
+ el.inert=i!==page
+ el.setAttribute('aria-hidden',String(i!==page))
+ el.style.visibility=i===page?'visible':'hidden'
+ })
+ if(from!==page&&!calm.matches&&from<count){
+  const opts={duration:530,easing:'cubic-bezier(.22,.68,.2,1)'}
+  pages[from].animate([{visibility:'visible',transform:'translateX(0)',opacity:1},{visibility:'visible',transform:'translateX('+(-100*direction)+'%)',opacity:0}],opts)
+  pages[page].animate([{transform:'translateX('+(100*direction)+'%)',opacity:0},{transform:'translateX(0)',opacity:1}],opts)
+ }
+ schedulePromo()
+}
+banner.querySelectorAll<HTMLButtonElement>('[data-coupon]').forEach(b=>{
+ const dialog=document.querySelector<HTMLDialogElement>('#coupon-'+b.dataset.coupon)!
+ b.onclick=()=>{dialog.showModal();schedulePromo()}
+ dialog.onclose=schedulePromo
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+})
+render17(0)
+pausePromo(stopped)
+togglePromo.onclick=()=>pausePromo(!stopped)
+calm.addEventListener('change',()=>pausePromo(calm.matches))
+banner.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){hovering=true;schedulePromo()}})
+banner.addEventListener('mouseleave',()=>{hovering=false;schedulePromo()})
+banner.addEventListener('focusin',schedulePromo)
+banner.addEventListener('focusout',()=>queueMicrotask(schedulePromo))
+banner.addEventListener('touchstart',()=>{touching=true;schedulePromo()},{passive:true})
+for(const event of ['touchend','touchcancel'])banner.addEventListener(event,()=>{touching=false;schedulePromo()},{passive:true})
+document.addEventListener('visibilitychange',schedulePromo)
+new IntersectionObserver(([entry])=>{inView=entry.intersectionRatio>=0.2;schedulePromo()},{threshold:0.2}).observe(banner)
+function expire17(){
+ if(Date.now()>=deadline&& !pages[2].hidden)render17(page>1?0:page)
+}
+setInterval(expire17,1000)
+document.addEventListener('visibilitychange',expire17)
+banner.querySelector<HTMLButtonElement>('.back17')!.onclick=()=>render17(page-1)
+banner.querySelector<HTMLButtonElement>('.next17')!.onclick=()=>render17(page+1)
+banner.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();render17(page+(e.key==='ArrowRight'?1:-1))}}
+let point17:Touch|null=null
+banner.ontouchstart=e=>point17=e.touches[0]
+banner.ontouchend=e=>{
+ if(!point17)return
+ const dx=e.changedTouches[0].clientX-point17.clientX
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-point17.clientY))render17(page+(dx<0?1:-1))
+ point17=null
+}
+
+const walk=document.querySelector<HTMLElement>('.walk16')!
+const film=walk.querySelector<HTMLElement>('.stepsFilm')!
+const frames=Array.from(film.querySelectorAll('a'))
+const panels=Array.from(walk.querySelectorAll('details'))
+const toggle=walk.querySelector<HTMLButtonElement>('.guideToggle')!
+const indexLabel=walk.querySelector<HTMLElement>('.guideIndex')!
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let step=0, direction=1, paused=reduced.matches, visible=false, timer=0
+function scheduleGuide(){
+ clearTimeout(timer)
+ toggle.dataset.paused=String(paused)
+ const label=paused?'Play':'Pause'
+ if(toggle.dataset.label!==label){toggle.dataset.label=label;toggle.setAttribute('aria-label',label)}
+ if(visible&&!paused&&!document.hidden){
+  timer=window.setTimeout(()=>moveGuide(step+direction),5000)
+ }
+}
+function moveGuide(to:number){
+ step=Math.max(0,Math.min(frames.length-1,to))
+ if(step===0)direction=1
+ if(step===frames.length-1)direction=-1
+ panels.forEach((p,i)=>{if(p.open!==(step===i))p.open=step===i})
+ frames.forEach((frame,i)=>{
+  frame.inert=i!==step
+  frame.setAttribute('aria-hidden',String(i!==step))
+ })
+ film.style.transform='translateY(-'+(100*step)+'%)'
+ indexLabel.textContent=String(step+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0')
+ walk.querySelector<HTMLButtonElement>('.guideUp')!.disabled=step===0
+ walk.querySelector<HTMLButtonElement>('.guideDown')!.disabled=step===frames.length-1
+ scheduleGuide()
+}
+panels.forEach((panel,i)=>{
+ panel.querySelector('summary')!.onclick=e=>{e.preventDefault();moveGuide(i)}
+ panel.ontoggle=()=>{if(panel.open&&i!==step)moveGuide(i)}
+})
+walk.querySelector<HTMLButtonElement>('.guideUp')!.onclick=()=>moveGuide(step-1)
+walk.querySelector<HTMLButtonElement>('.guideDown')!.onclick=()=>moveGuide(step+1)
+toggle.onclick=()=>{paused=!paused;scheduleGuide()}
+film.addEventListener('focusin',()=>{paused=true;scheduleGuide()})
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;scheduleGuide()},{threshold:0.15}).observe(walk.querySelector('.guideScreen16')!)
+document.addEventListener('visibilitychange',scheduleGuide)
+reduced.addEventListener('change',()=>{paused=reduced.matches;scheduleGuide()})
+moveGuide(0)
+const root=document.querySelector<HTMLElement>('#shop-the-look')!
+const slides=Array.from(root.querySelectorAll<HTMLElement>('.lookSlide'))
+const dots=Array.from(root.querySelectorAll<HTMLButtonElement>('.lookDot'))
+let active=0
+function show(n:number){
+ const next=(n+slides.length)%slides.length
+ if(active===next)return
+ const dir=n>active?1:-1
+ active=next
+ slides.forEach((slide,i)=>{
+   slide.hidden=i!==active
+   dots[i].setAttribute('aria-pressed',String(i===active))
+ })
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)slides[next].animate([{opacity:.45,transform:'translateX('+dir*38+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:300,easing:'ease-out'})
+}
+dots.forEach((d,i)=>d.onclick=()=>show(i))
+root.querySelector<HTMLButtonElement>('.prevLook')!.onclick=()=>show(active-1)
+root.querySelector<HTMLButtonElement>('.nextLook')!.onclick=()=>show(active+1)
+root.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+ e.preventDefault()
+ show(active+(e.key==='ArrowLeft'?-1:1))
+ dots[active].focus({preventScroll:true})
+})
+slides.forEach(slide=>{
+ const choices=slide.querySelectorAll<HTMLButtonElement>('.outfit button')
+ const details=slide.querySelectorAll<HTMLElement>('.fitItem')
+ choices.forEach(button=>button.onclick=()=>{
+ const id=button.getAttribute('aria-controls')
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id)))
+ details.forEach(el=>el.hidden=el.id!==id)
+ })
+})
+const viewport=root.querySelector<HTMLElement>('.lookViewport')!
+let start:PointerEvent|null=null
+let ignoreUntil=0
+viewport.addEventListener('pointerdown',e=>{
+ start=e.isPrimary&&e.button===0?e:null
+})
+viewport.addEventListener('dragstart',e=>e.preventDefault())
+viewport.addEventListener('pointercancel',()=>start=null)
+window.addEventListener('pointerup',e=>{
+ if(!start||e.pointerId!==start.pointerId)return
+ const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY
+ start=null
+ if(Math.abs(dx)<48||Math.abs(dx)<1.4*Math.abs(dy))return
+ ignoreUntil=performance.now()+400
+ show(active+(dx<0?1:-1))
+})
+viewport.addEventListener('click',e=>{if(e.detail&&performance.now()<ignoreUntil){e.preventDefault();e.stopPropagation()}},true)
+</script>
+</Layout>

@@ -1,0 +1,53 @@
+---
+import stats from '../../public/image-index.json'
+import ShoePhotos from '../components/ShoePhotos.astro'
+import Offer from '../components/Offer.astro'
+import Layout from '../components/Layout.astro'
+import Grid from '../components/Grid.astro'
+import Search from '../components/Search.astro'
+import Guides from '../components/Guides.astro'
+import CategoryPills from '../components/CategoryPills.astro'
+import {cats,all,lists,slug,brandNames,reg} from '../data'
+import {guides} from '../content'
+export function getStaticPaths(){
+const pages={'how-to-buy':'How to buy on USFans',faq:'USFans FAQ',blog:'Shopping guides',about:'About this guide'}
+const entries=[...Object.entries(pages),...Object.entries(lists).map(([p,v])=>[p,v[0]]),...guides.map(g=>['blog/'+g[0],g[1]])]
+return entries.flatMap(([page,title])=>{
+ const count=page==="category/shoes-qc"?1:Math.max(1,Math.ceil((lists[page]?.[1]?.length||0)/42))
+ return Array.from({length:count},(_,i)=>({params:{page:i?page+'/page/'+(i+1):page},props:{page,title,count,current:i+1}}))
+})
+}
+const {page,title,current,count}=Astro.props
+const pathFor=(n)=>'/'+page+'/'+(n===1?'':'page/'+n+'/')
+const directory=page==='spreadsheet'||page.startsWith('category/')
+const g=guides.find(g=>'blog/'+g[0]===page),list=lists[page]?.[1],qc=page==='qc-finder',image=page==='image-search'
+---
+<Layout title={title+(current>1?' · '+current:'')+' | USFans Spreadsheet Picks'}>
+{directory&&<CategoryPills current={page.split('/').pop()}/>}
+<div class:list={['wrap','inner',{directory,listing:!!list},{narrow:g||['about','faq'].includes(page)}]}>
+<div class="crumb"><a href="/">Home</a> / {g&&<a href="/blog/">Guides / </a>}{title}</div>
+<h1>{title}</h1>
+{page==='spreadsheet'&&<section class="brandIndex" id="brands">
+<h2>Shop by brand</h2>
+<div class="brands">{brandNames.map(b=><a href={'/brands/'+slug(b)+'/'}><span>{b}</span><small>{lists['brands/'+slug(b)][1].length}</small></a>)}</div>
+</section>}
+{page==='category/shoes-qc'?<ShoePhotos items={list}/>:list&&<section id="catalog" data-page={page} data-current={current}>
+{qc&&<div class="qcSummary"><p>Search by link or photo</p><span>{all.length.toLocaleString('en-US')} products</span> · <span>{stats.indexedImages.toLocaleString('en-US')} images</span> · <span>{all.reduce((n,x)=>n+x.q.length,0)} QC photos</span><p>Only a portion of the catalog has warehouse photos. A missing set does not indicate whether an item passed inspection.</p></div>}
+{image?<label id="drop"><img src="/icons/image-up.svg" alt=""/><b>Choose, drop or paste a picture</b><span>JPG, PNG or WebP · Up to 25 MB · Matched on this device</span><input type="file" accept="image/png,image/jpeg,image/webp"/><img id="sample" hidden alt="Your search"/></label>:<Search qc={qc}/>}
+{qc&&<div id="queryPreview" hidden><img id="sample" alt="Your search" hidden/><span>Image Search</span><button id="removePhoto" type="button">Clear filters</button></div>}
+<div class:list={{shop:!image}}>
+{!image&&<details class="filterMenu"><summary><img src="/icons/sliders-horizontal.svg" width="16" alt=""/>Refine selection</summary><aside>
+<label>Item type<select id="kind"><option value="">All categories</option>{Object.entries(cats).map(([k,v])=><option value={k}>{v}</option>)}</select></label>
+<label>Budget<select id="budget"><option value="">Any price</option>{[10,20,30,50,100].map(n=><option value={n}>Under ${n}</option>)}</select></label>
+<label><input type="checkbox" id="withQC"/> With QC photos</label>
+<button class="plain" id="clear">Clear filters</button>
+<div class="browse"><a href="/best-finds/">Most viewed</a><a href="/under-30/">Under $30</a><a href="/new-arrivals/">New arrivals</a></div></aside></details>}
+<div class="output"><div class="row toolbar"><span id="status" role="status">{image?stats.indexedImages.toLocaleString('en-US')+' images':list.length.toLocaleString('en-US')+(list.length===1?' product':' products')}</span>{!image&&<div class="links"><button class="plain" id="toggle" aria-label="Change layout"><img src="/icons/rows-3.svg" alt=""/></button><select id="sort" aria-label="Sort products"><option value="default">Recommended</option><option value="popular">Most viewed</option><option value="new">Newest</option><option value="low">Price low to high</option><option value="high">Price high to low</option></select></div>}</div>
+<div id="results"><Grid items={list.slice((current-1)*42,current*42)} photos={qc}/></div><div id="pages">{count>1&&<>{current>1&&<a rel="prev" href={pathFor(current-1)}>Previous</a>}<span>{current} / {count}</span>{current<count&&<a rel="next" href={pathFor(current+1)}>Next</a>}</>}</div></div></div>
+</section>}
+{page==='how-to-buy'&&<><Offer/><p>From a seller link to your doorstep. Select a USFans screenshot to enlarge it.</p><div class="links"><a href={reg} rel="sponsored" class="btn">Join USFans</a><a href="https://usfans.com/beginner-guide">Official beginner’s guide</a></div><Guides type="steps"/></>}
+{page==='faq'&&<Guides type="faq"/>}
+{page==='blog'&&<Guides type="guides"/>}
+{g&&<div class="story"><p>{g[2]}</p>{[3,5,7].map(i=><><h2>{g[i]}</h2><p>{g[i+1]}</p></>)}<a class="btn" href={g[9]}>{g[10]}</a><p><a href="/how-to-buy/">See the illustrated ordering guide</a></p></div>}
+{page==='about'&&<div class="story"><h2>How we select listings</h2><p>FindSpreadsheet runs this independent shopping guide. The For you feed starts with editorial picks and continues in order of catalog views. View counts do not represent purchases. Brand tags describe listings and do not certify authenticity.</p><h2>Prices and photos</h2><p>Prices are based on FindSpreadsheet item pages, with selected items checked on 19 December 2026. Check the exact variant on USFans. Past inspection photos describe one warehouse delivery. The harbor and category illustrations are decorative. Product images come from catalog listings.</p><h2>Privacy and referrals</h2><p>Saved product numbers are stored in this browser. Photo matching runs on your device. Remote product photos may load from FindSpreadsheet. Sign-up links may earn us a referral reward. Orders and payments are handled on USFans.</p><a href="https://www.usfans.com/faq">USFans order support</a></div>}
+</div></Layout>

@@ -1,0 +1,59 @@
+---
+import {all,product} from '../data'
+const {items}=Astro.props
+const count=items.reduce((n,x)=>n+x.q.length,0)
+---
+<section id="shoeArchive">
+<form class="search" action="/category/shoes-qc/"><img src="/icons/search.svg" alt=""/><input name="q" aria-label="Product search" placeholder="Product, ID or link"/><button class="btn">Check QC</button></form>
+<div class="row shoeBar"><span role="status" id="shoeCount">{count} QC photos</span><div class="links"><a href="/category/shoes/">Shoes</a><a href="/qc-finder/">QC Finder</a></div></div>
+<p class="sourceNote">Check FindSpreadsheet for the latest warehouse photos.</p>
+<div class="qcTabs" hidden>
+<button class="plain" data-qc="ready" aria-pressed="true"><span>With QC photos</span><b>{items.length}</b></button>
+<button class="plain" data-qc="unknown" aria-pressed="false"><span>QC photos not verified</span><b>{all.filter(x=>x.qcState==='unknown').length}</b></button>
+<button class="plain" data-qc="none" aria-pressed="false"><span>No QC photos listed</span><b>{all.filter(x=>x.qcState==='none').length}</b></button>
+</div>
+<div id="shoeMatches"></div>
+<div id="latestQC" hidden>
+<div class="shoeTitle"><a></a><small></small></div>
+<div class="shoeGallery"></div>
+<template id="latestImage"><a target="_blank" rel="noopener noreferrer"><img loading="lazy" referrerpolicy="no-referrer" alt="Warehouse QC"/><span></span></a></template>
+</div>
+{items.map(x=><div class="shoeSet" data-id={x.id}>
+<div class="shoeTitle"><a href={product(x)}>{x.t}</a><small>{x.id}</small><strong data-usd={x.d} data-cny={x.detail} data-item-price={x.id}>${x.d.toFixed(2)}</strong></div>
+<div class="shoeGallery">{x.q.map((p,i)=><a href={p} target="_blank" rel="noopener"><img loading="lazy" decoding="async" src={p.replace('/media/qc/', '/media/shoe-previews/')} alt={'Inspection photo for '+x.t}/><span>QC {i+1}/{x.q.length}</span></a>)}</div>
+<div class="links"><a href={product(x)}>View full details</a><a href={'https://findspreadsheet.com'+x.s+'#qcPhotosBadge'} target="_blank" rel="noopener">FindSpreadsheet QC ↗</a></div>
+</div>)}
+<dialog id="shoeViewer"><button class="closeQC" aria-label="Close">×</button><a class="fullQC" target="_blank" rel="noopener" aria-label="Open full-size photo"><img alt="Warehouse QC"/></a><div class="row"><button aria-label="Previous">‹</button><span aria-live="polite"></span><button aria-label="Next">›</button></div></dialog>
+</section>
+<style>
+.qcTabs:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.qcTabs button{display:inline-flex;align-items:center;gap:8px;color:var(--ink);border:1px solid var(--line);background:white;padding:8px 12px;border-radius:20px;font-size:14px;cursor:pointer}
+.qcTabs button[aria-pressed=true]{color:var(--berry);border-color:currentColor}
+.qcTabs b{font-variant-numeric:tabular-nums}
+#shoeMatches :global(.qcRow){display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:14px}
+#shoeMatches :global(.qcRow a:first-child){flex:1 1 250px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+#shoeMatches :global(.qcRow a:last-child){color:var(--berry);font-weight:600}
+#shoeMatches :global(button){font-size:14px;color:var(--berry);padding:10px 0;text-decoration:underline;cursor:pointer}
+#latestQC[hidden],.shoeSet[hidden]{display:none}
+@media(max-width:640px){.qcTabs button{padding:7px 10px;font-size:12px}#shoeMatches :global(.qcRow){gap:6px 12px}#shoeMatches :global(.qcRow a:first-child){flex-basis:100%}}
+
+.sourceNote{font-size:.91rem;color:var(--muted);margin:0 0 12px}
+.shoeBar,.shoeTitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 10px}
+.shoeBar{justify-content:space-between}
+.shoeTitle a{font-size:19px;font-weight:700}.shoeTitle small{color:var(--muted)}.shoeTitle strong{color:var(--berry)}
+.shoeSet{border-top:1px solid var(--line);padding-bottom:18px}
+.shoeGallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.shoeGallery a{position:relative;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;border:1px solid var(--line)}
+.shoeGallery img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.shoeGallery span{position:absolute;bottom:7px;left:7px;border-radius:5px;background:#192542d9;color:white;padding:3px 6px;font-size:12px}
+.links{gap:16px;flex-wrap:wrap;color:#354f82;font-size:14px;font-weight:600}
+#shoeViewer{border:0;border-radius:14px;padding:8px;color:var(--ink);max-width:94vw;max-height:94dvh}
+#shoeViewer::backdrop{background:#10182acc}
+#shoeViewer .fullQC{display:block;cursor:zoom-in;touch-action:pan-y pinch-zoom}
+#shoeViewer img{display:block;max-height:78dvh;max-width:90vw;object-fit:contain;margin:auto}
+#shoeViewer button{background:var(--ice);font-size:25px;width:40px;height:40px;border-radius:50%}
+#shoeViewer .closeQC{position:absolute;right:12px;top:12px}
+#shoeViewer .row{display:flex;align-items:center;justify-content:space-between;margin:6px 0 0}
+#shoeViewer .fullQC:focus-visible{outline:2px solid var(--berry)}
+@media(max-width:760px){.shoeGallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shoeTitle{gap:7px}.shoeTitle a{width:100%}}
+</style>
