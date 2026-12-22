@@ -1,0 +1,18 @@
+{
+  "name": "hipobuyspreadsheetfinds-com",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "astro build && node scripts/metadata.mjs --live && node scripts/verify-prices.mjs && node scripts/check-live.mjs",
+    "build:live": "npm run build",
+    "sync:prices": "node scripts/sync-prices.mjs",
+    "build:preview": "astro build && node scripts/metadata.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "7.5.2",
+    "lucide": "^1.94.0"
+  }
+}

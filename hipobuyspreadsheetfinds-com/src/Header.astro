@@ -1,0 +1,9 @@
+---
+const reg='https://hipobuy.com/register?inviteCode=C6D50RQOY'
+const {inner=false,landing=false}=Astro.props
+---
+<header class:list={{withSearch:!landing}}>
+<div class="wrap bar"><a class="logo" href="/"><img src="/logo.png" alt="Hipobuy"/><b>Finds</b></a>
+{!landing&&<Fragment><form id="search" action="/finds/" method="get"><label><i data-lucide="search"/><input name="q" type="search" aria-label="Search finds" placeholder="Search Hipobuy finds, links or item IDs"/>{!inner&&<button type="button" id="camera" title="Search by image" aria-label="Search by image"><i data-lucide="camera"/></button>}</label><button class="primary" aria-label="Search finds"><i data-lucide="arrow-right"/></button></form>{!inner&&<input hidden type="file" accept="image/*" id="upload"/>}</Fragment>}
+<nav>{[['finds','Finds'],['guides','Guides'],['qc-photos','QC Photos'],['faq','FAQ'],['about','About'],['categories','All Categories']].map(([slug,label])=><a href={'/'+slug+'/'} aria-current={Astro.url.pathname==='/'+slug+'/'?'page':undefined}>{label}</a>)}</nav>
+<div class="controls"><a href="/saved/" aria-label="Saved finds" id="saved"><i data-lucide="heart"></i></a><div class="picker"><button id="language" aria-label="Language" aria-expanded="false"><i data-lucide="globe"/><span>EN</span><i data-lucide="chevron-down"/></button><div hidden class="options"></div></div><div class="picker"><button id="money" aria-label="Currency" aria-expanded="false"><span>USD</span><i data-lucide="chevron-down"/></button><div hidden class="options"></div></div><a class="primary" target="_blank" rel="sponsored noopener" href={reg}>Join Hipobuy <i data-lucide="arrow-up-right"/></a></div></div></header>

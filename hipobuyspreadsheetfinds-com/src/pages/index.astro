@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
+import '../style.css';
+import data from '../../public/data/catalog.json';
+import Coupon from '../Coupon.astro';
+import Header from '../Header.astro';
+const picks='3511 6005 8324 4039 8934 7288 4070 6470 8670 6026 4161 2989 3450 4547 8108 4089 7365 567 4041 7352 7990 4359 6041 8366 3589 8389 525 3696 8363 3566'.split(' ').map(id=>data.find(x=>x.id===id));
+import {cats,guide,faq} from '../content.js';
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Hipobuy Spreadsheet Finds | Sneakers, Hoodies &amp; QC Photos</title><meta name="description" content="Search Hipobuy Spreadsheet Finds for sneakers, hoodies and accessories. Compare prices and QC photos, search by image or Weidian ID and open direct Hipobuy product links."/><link rel="icon" href="/favicon.png"/><script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"Hipobuy Spreadsheet Finds",url:"https://hipobuyspreadsheetfinds.com/",inLanguage:"en",description:"A searchable Hipobuy spreadsheet of shoes, clothing and accessories with Weidian links, prices and available warehouse QC photos."})}/></head>
+<body class="textHome landing">
+<Header landing/>
+<main>
+<div class="intro">
+<div class="wrap">
+<h1>Hipobuy <em>Spreadsheet Finds</em></h1>
+<p class="sub">Search Hipobuy finds by name, Weidian ID or photo. Browse sneakers, hoodies and accessories, compare prices and check warehouse QC photos before you buy.</p>
+<form id="search" action="/finds/" method="get"><label><i data-lucide="search"/><input name="q" type="search" aria-label="Search finds" placeholder="Search Hipobuy finds, links or item IDs"/>{<button type="button" id="camera" title="Search by image" aria-label="Search by image"><i data-lucide="camera"/></button>}</label><button class="primary" aria-label="Search finds"><i data-lucide="arrow-right"/></button></form>{<input hidden type="file" accept="image/*" id="upload"/>}
+<p id="feedback" role="status"></p>
+<div class="quick"><a href="/finds/?all=1">Open full catalog <i data-lucide="arrow-right"/></a><a href="/qc-photos/">Warehouse QC Photos</a><a href="/guides/">How to Buy on Hipobuy</a></div>
+</div></div>
+<div class="wrap reader">
+<Coupon/>
+<section id="categories"><div class="indexTitle"><h2>Categories</h2><a href="/finds/?all=1">{data.length.toLocaleString('en-US')} <span>items</span></a></div>
+<div class="directory">{cats.map(([key,label])=><a href={key?'/finds/?cat='+key:'/finds/?all=1'}><span>{label}</span><small>{(key?data.filter(x=>x.category===key).length:data.length).toLocaleString('en-US')}</small><i data-lucide="arrow-up-right"/></a>)}</div></section>
+</div>
+<section id="showcase" aria-labelledby="showtitle">
+<div class="showHead wrap reader"><h2 id="showtitle">Handpicked finds</h2>
+<div class="showControls"><span id="showCount" translate="no"></span>
+<button id="showPrev" aria-label="Previous photo"><i data-lucide="chevron-left"/></button>
+<button id="showPlay"><span id="pauseLabel" aria-label="Pause"><i data-lucide="pause"/></span><span id="playLabel" aria-label="Play" hidden><i data-lucide="play"/></span></button>
+<button id="showNext" aria-label="Next photo"><i data-lucide="chevron-right"/></button></div></div>
+<div id="showTrack">{picks.map(x=><a class="tile" href={'/product/'+x.weidianId+'/'}>
+<span class="thumb"><img src={'/p/'+x.id+'.jpg'} alt={x.name} width="320" height="320" loading="lazy"/></span>
+<span class="name" data-product={x.name} data-category={x.category}>{x.name}</span>
+<span class="price" data-price={x.price}>{'$'+(+x.price/7.26).toFixed(2)}</span></a>)}</div>
+</section>
+<div class="wrap reader">
+<section id="guide"><div class="eyebrow">Shopping guide</div><h2>How to Buy on Hipobuy</h2><div class="steps">{guide.map(([t,d],i)=><article><b>0{i+1}</b><h3>{t}</h3><p>{d}</p></article>)}</div><a class="readMore" href="/guides/"><span>Read the illustrated guide</span> →</a></section>
+<section id="about"><div><div class="eyebrow">About this spreadsheet</div><h2>From a saved find to a checked order</h2></div><p class="sub">Hipobuy Spreadsheet Finds is an independent directory powered by FindSpreadsheet. Use the heart to shortlist products in this browser. Before ordering, match the Weidian ID, check the exact variant and confirm the total on Hipobuy.</p></section>
+<section id="faq"><div class="eyebrow">FAQ</div><h2>Frequently Asked Questions</h2>{[0,3,6,10,14,19].map(i=>faq[i]).map(([t,d])=><details><summary>{t}</summary><p>{d}</p></details>)}<a class="readMore" href="/faq/"><span>All questions</span> (24) →</a></section>
+<footer>Independent Hipobuy finds directory · Product data from <a href="https://findspreadsheet.com/">FindSpreadsheet</a> · Prices are estimates. We may earn a referral commission. <a href="https://hipobuy.com/estimation">Shipping estimator ↗</a></footer>
+</div></main>
+
+<script src="../home.js"></script>
+</body></html>

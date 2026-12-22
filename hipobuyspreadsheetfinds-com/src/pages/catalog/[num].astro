@@ -1,0 +1,21 @@
+---
+import '@fontsource-variable/inter';
+import '../../style.css';
+import Header from '../../Header.astro';
+import data from '../../../public/data/catalog.json';
+import local from '../../local';
+export function getStaticPaths(){
+ const count=Math.ceil(data.length/100)
+ return Array.from({length:count},(_,index)=>({params:{num:String(index+1)},props:{index,count}}))
+}
+const {index,count}=Astro.props
+const list=data.slice(index*100,(index+1)*100)
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Hipobuy Spreadsheet Finds | Product catalog {index+1}</title><meta name="description" content={'Browse Hipobuy finds '+(index*100+1)+'–'+(index*100+list.length)+' with photos, reference prices and Weidian IDs.'}/><link rel="icon" href="/favicon.png"/></head>
+<body data-page-title="Catalog pages"><Header/><main class="wrap staticList">
+<h1>Hipobuy Spreadsheet Finds</h1>
+{[0,1].map(i=><Fragment>
+<div class="directoryPager">{index>0&&<a rel="prev" href={'/catalog/'+index+'/'}>← {index}</a>}<a href="/finds/">Finds</a><span translate="no">{index+1} / {count}</span>{index+1<count&&<a rel="next" href={'/catalog/'+(index+2)+'/'}>{index+2} →</a>}</div>
+{i===0&&<div class="similar">{list.map(x=><a href={'/product/'+x.weidianId+'/'} class="tile"><span class="thumb"><img src={local.includes(x.id)?'/p/'+x.id+'.jpg':x.image} alt={x.name} loading="lazy"/></span><span class="name" data-category={x.category} data-product={x.name}>{x.name}</span><span data-price={x.price} class="price">{'$'+(+x.price/7.26).toFixed(2)}</span></a>)}</div>}
+</Fragment>)}
+<div class="pageJump" aria-label="Catalog pages">{Array.from({length:count},(_,n)=><a href={'/catalog/'+(n+1)+'/'} aria-current={n===index?'page':undefined}>{n+1}</a>)}</div></main><script src="../../home.js"></script></body></html>

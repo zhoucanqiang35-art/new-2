@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
+import '../style.css';
+import Header from '../Header.astro';
+import {cats,walkthrough,faq,topics} from '../content.js';
+import data from '../../public/data/catalog.json';
+import qc from '../../public/data/qc.json';
+export function getStaticPaths(){
+ return Object.entries({guides:'How to Buy on Hipobuy','qc-photos':'Warehouse QC Photos',faq:'Frequently Asked Questions',categories:'All Categories',about:'About this spreadsheet',saved:'Saved Finds'}).map(([section,title])=>({params:{section},props:{title}}))
+}
+const {title}=Astro.props
+const {section}=Astro.params
+const gallery=Object.entries(qc).map(([id,photos])=>({item:data.find(x=>x.weidianId===id),photos}))
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title} | Hipobuy Spreadsheet Finds</title><link rel="icon" href="/favicon.png"/></head>
+<body class="textHome standalone" data-page-title={title}>
+<Header landing/>
+<main class="wrap reader">
+<div class="crumb"><a href="/">Home</a> / <span>{title}</span></div>
+<h1>{title}</h1>
+{section==='guides'&&<div class="manual">
+<div class="tools"><a href="https://hipobuy.com/register?inviteCode=C6D50RQOY" rel="sponsored noopener" target="_blank">Join Hipobuy</a><a href="/finds/">Search the spreadsheet</a><a href="https://hipobuy.com/estimation" target="_blank" rel="noopener">Shipping estimator ↗</a><a href="https://hipobuy.com/notice/1739829963819945985" target="_blank" rel="noopener"><span>Official Hipobuy guide</span> ↗</a></div>
+{walkthrough.map(([title,body,images],i)=><article id={'step-'+(i+1)}><div class="manualText"><div class="stepNo">{String(i+1).padStart(2,'0')} / 12</div><h2>{title}</h2><p>{body}</p></div>
+<div class="shots">{images.map((src,j)=><a href={src} target="_blank" rel="noopener" data-zoom><img loading={i===0?'eager':'lazy'} src={src} alt={title}/><span><span>View full image</span> ↗</span></a>)}</div>
+</article>)}
+<a class="readMore" href="/faq/"><span>All questions</span> (24) →</a>
+<dialog id="lightbox"><div><a target="_blank" rel="noopener"><span>View full image</span> ↗</a><button type="button" autofocus>Close</button></div><img alt=""/></dialog>
+</div>}
+{section==='categories'&&<div class="categoryList">{cats.map(([key,label,description])=><a href={key?'/finds/?cat='+key:'/finds/?all=1'}><h3>{label}<small>{(key?data.filter(x=>x.category===key).length:data.length).toLocaleString('en-US')} ↗</small></h3><p>{description}</p></a>)}</div>}
+ {section==='faq'&&<div class="questions">
+<div class="tools">{topics.map((topic,i)=><a href={'#topic-'+i}>{topic}</a>)}</div>
+{topics.map((topic,i)=><section id={'topic-'+i}><h2>{topic}</h2>{faq.slice(i*6,i*6+6).map(([q,a],j)=><details open={i===0&&j===0}><summary>{q}</summary><p>{a}</p></details>)}</section>)}
+<div class="tools"><a href="/guides/">Read the illustrated guide</a><a href="https://hipobuy.com/help" rel="noopener" target="_blank"><span>Hipobuy Help Center</span> ↗</a></div></div>}
+{section==='about'&&<div class="copy"><p>Hipobuy Spreadsheet Finds is an independent directory powered by FindSpreadsheet. Use the heart to shortlist products in this browser. Before ordering, match the Weidian ID, check the exact variant and confirm the total on Hipobuy.</p>{[0,14,10].map(i=><Fragment><h3>{faq[i][0]}</h3><p>{faq[i][1]}</p></Fragment>)}</div>}
+{section==='qc-photos'&&<div class="warehouse"><p>{faq[14][1]}</p>{gallery.map(({item,photos})=><article><a href={'/product/'+item.weidianId+'/#qc'}><strong data-product={item.name} data-category={item.category}>{item.name}</strong> · {item.weidianId} ↗</a><div>{photos.map((src,i)=><a href={'/product/'+item.weidianId+'/#qc-'+i}><img src={src} alt={'QC '+(i+1)} loading="lazy"/></a>)}</div></article>)}</div>}
+{section==='saved'&&<div><p>{faq[2][1]}</p><div id="bookmarks" class="similar"></div><p id="empty" hidden>No finds here yet. Try another search or browse all finds.</p></div>}
+<a class="primary return" href="/finds/">Open full catalog <i data-lucide="arrow-right"/></a>
+<footer>Independent Hipobuy finds directory · Product data from <a href="https://findspreadsheet.com/">FindSpreadsheet</a> · Prices are estimates. We may earn a referral commission. <a href="https://hipobuy.com/estimation">Shipping estimator ↗</a></footer>
+</main>
+<script src="../home.js"></script>
+<script>
+import {localize} from '../locale.js'
+import local from '../local.js'
+const box=document.querySelector<HTMLDialogElement>('#lightbox')
+if(box){
+ document.querySelectorAll<HTMLAnchorElement>('[data-zoom]').forEach(a=>a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||!box.showModal)return
+  e.preventDefault()
+  box.querySelector('img').src=a.href
+  box.querySelector('img').alt=a.querySelector('img').alt
+  box.querySelector('a').href=a.href
+  box.showModal();box.scrollTop=0
+ })
+ box.querySelector('button').onclick=()=>box.close()
+ box.onclick=e=>{if(e.target===box)box.close()}
+}
+const grid=document.getElementById('bookmarks')
+if(grid){
+ const ids=new Set(JSON.parse(localStorage.hipofaves||'[]'))
+ const render=async()=>{
+ const items=ids.size?await fetch('/data/catalog.json').then(r=>r.json()):[]
+ for(const x of items.filter(x=>ids.has(x.id))){
+ const link=document.createElement('a')
+ link.className='tile';link.href='/product/'+x.weidianId+'/'
+ link.innerHTML='<span class="thumb"><img loading="lazy" /></span><span class="name"></span><span class="price"></span>'
+ link.querySelector('img').src=local.includes(x.id)?'/p/'+x.id+'.jpg':x.image
+ Object.assign(link.querySelector('.name').dataset,{product:x.name,category:x.category})
+ link.querySelector('.price').dataset.price=x.price
+ const card=document.createElement('div')
+ card.className='card'
+ const remove=document.createElement('button')
+ remove.className='heart on';remove.textContent='♥'
+ remove.setAttribute('aria-label','Save find');remove.setAttribute('aria-pressed','true')
+ remove.onclick=()=>{
+  const latest=new Set<string>(JSON.parse(localStorage.hipofaves||'[]'))
+  latest.delete(x.id);localStorage.hipofaves=JSON.stringify([...latest])
+  card.remove();document.getElementById('empty').hidden=!!grid.children.length
+  document.getElementById('saved').classList.toggle('on',latest.size>0)
+ }
+ card.append(link,remove);grid.append(card)
+ }
+ document.getElementById('empty').hidden=!!grid.children.length
+ localize()
+ }
+ render().catch(()=>{grid.textContent='Catalog unavailable. Please reload the page.';localize()})
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
+</script>
+</body></html>

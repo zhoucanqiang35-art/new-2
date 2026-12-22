@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/inter';
+import '../../style.css';
+import Coupon from '../../Coupon.astro';
+import Header from '../../Header.astro';
+import data from '../../../public/data/catalog.json';
+import gallery from '../../../public/data/gallery.json';
+import qc from '../../../public/data/qc.json';
+import options from '../../../public/data/options.json';
+import local from '../../local';
+export function getStaticPaths(){
+ const groups={}
+ for(const x of data)(groups[x.category]??=[]).push(x)
+ for(const g of Object.values(groups))g.sort((a,b)=>Number(local.includes(b.id))-Number(local.includes(a.id)))
+ return data.map(x=>({params:{id:x.weidianId},props:{x,related:Array.from({length:Math.min(12,groups[x.category].length-1)},(_,i)=>{const group=groups[x.category];return group[(group.indexOf(x)+i+1)%group.length]})}}))
+}
+const {x,related}=Astro.props;
+const category=({'shoes':'Shoes','jackets':'Jackets','hoodies-sweaters':'Hoodies & Sweaters','t-shirts':'T-Shirts','jersey':'Jerseys','pants-shorts':'Pants & Shorts','ShortSets':'Matching Sets','headwear':'Headwear','accessories':'Accessories','electronics':'Electronics','other-stuff':'Other Finds'})[x.category];
+const cover=local.includes(x.id)?'/p/'+x.id+'.jpg':x.image;
+const pics=qc[x.weidianId]||[];
+const title=x.name.replace(/Collectio$/,'Collection');
+const photos=[cover,...(gallery[x.id]||[]).map(url=>options.paths[url]||url),...pics];
+const buy='https://hipobuy.com/product/weidian/'+x.weidianId;
+const selection=options.variants[x.weidianId]||[];
+
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title} | Hipobuy Spreadsheet Finds · {x.weidianId}</title><meta name="description" content={title+' on Hipobuy Spreadsheet Finds. Compare product photos, reference price and shopping agents for Weidian item '+x.weidianId+'.'}/><link rel="icon" href="/favicon.png"/></head>
+<body><Header inner/>
+<main class="wrap productpage" data-source={x.sourcePath} data-product-id={x.weidianId} data-pictures={JSON.stringify(photos)} data-count={pics.length}>
+<div class="crumb"><a href="/finds/">Hipobuy Spreadsheet Finds</a> / <a href={'/finds/?cat='+x.category}>{category}</a></div>
+<div id="detail">
+<div class="media">
+<div class="frame"><h1 data-product={title} data-category={x.category}>{title}</h1>
+<div class="viewer"><img id="mainpic" alt={title} src={cover}/><button id="favorite" data-save={x.id} aria-label="Save find"><i data-lucide="heart"/></button></div></div>
+<div class="rail"><button class="prev" aria-label="Previous photo"><i data-lucide="chevron-left"/></button><div class="minis"></div><button class="next" aria-label="Next photo"><i data-lucide="chevron-right"/></button></div>
+<div class="photoLabel"><span id="caption"></span><span id="index"></span></div>
+</div>
+<div class="info">
+<a class="tag" href={'/finds/?cat='+x.category}>{category}</a>
+<div class="ref"><span>Weidian ID</span> · <b>{x.weidianId}</b></div>
+<div class="price" data-detail-price data-price={x.detailPrice}>{'$'+(+x.detailPrice/7.26).toFixed(2)}</div>
+<div id="listQuote" hidden={+x.price===+x.detailPrice}><span>FindSpreadsheet listing price</span> <b data-price={x.price}>{'$'+(+x.price/7.26).toFixed(2)}</b></div>
+<small id="verified" hidden>Price checked</small><div class="buy"><a id="hipo" class="primary" href={buy} rel="noopener sponsored" target="_blank"><img src="/favicon.png" alt="Hipobuy"/><span>Buy on Hipobuy</span><i data-lucide="arrow-up-right"/></a></div>
+<div class="agents"><button id="agents" aria-expanded="false" aria-controls="platforms"><span>Other shopping agents</span><i data-lucide="chevron-down"/></button><div id="platforms" hidden></div>
+<button id="copy" aria-live="polite">Copy product link</button></div>
+<div class="buyhelp"><a href="/guides/">How to Buy on Hipobuy</a><button id="sourceCopy">Copy Weidian link</button></div>
+<input id="manual" readonly hidden value={buy} aria-label="Product link"/>
+<div id="variants" data-initial={JSON.stringify(selection).replace(/https:[^"]+/g,u=>options.paths[u]||u)}></div>
+<a id="checkOptions" href={buy} target="_blank" rel="noopener sponsored"><span>Style</span> / <span>Size</span> · Hipobuy ↗</a>
+<Coupon/>
+<p>Reference price before international shipping.</p><p>Check the item ID and selected variant before paying.</p>
+<div class="sources"><a href={'https://findspreadsheet.com'+x.sourcePath} target="_blank" rel="noopener">FindSpreadsheet ↗</a><a href={'https://weidian.com/item.html?itemID='+x.weidianId} target="_blank" rel="noopener">Weidian ↗</a><button id="viewQC" hidden={!pics.length}><span>Warehouse QC</span> (<span id="qtotal">{pics.length}</span>)</button></div>
+<p id="qcMissing" hidden={!!pics.length}>Warehouse photos unavailable</p></div></div>
+<section class="album"><h2>Product photos</h2><div id="strip"></div></section>
+<section class="related"><div><h2>More from this category</h2><a href={'/finds/?cat='+x.category+'#finds'}>See all <i data-lucide="arrow-right"/></a></div><div class="similar">{related.map(y=><a class="tile" href={'/product/'+y.weidianId+'/'}><span class="thumb"><img loading="lazy" src={local.includes(y.id)?'/p/'+y.id+'.jpg':y.image} alt={y.name}/></span><span class="name" data-product={y.name} data-category={y.category}>{y.name}</span><span class="price" data-price={y.price}>{'$'+(+y.price/7.26).toFixed(2)}</span></a>)}</div></section>
+<section id="recent" class="related" hidden><h2>Recently viewed</h2><div class="similar"></div></section>
+<div class="mobileBuy" hidden><span class="price" data-detail-price data-price={x.detailPrice}>{'$'+(+x.detailPrice/7.26).toFixed(2)}</span><a href={buy} class="primary" target="_blank" rel="noopener sponsored">Buy on Hipobuy</a></div>
+</main><script src="../../product.js"></script></body></html>
