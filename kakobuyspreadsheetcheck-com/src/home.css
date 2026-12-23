@@ -1,0 +1,68 @@
+/* Keep the search and the main navigation on the same center axis. */
+@media(min-width:1170px){
+ html.studio:root body header>.wrap.row{grid-template-columns:minmax(302px,1fr) minmax(0,2.3fr) minmax(302px,1fr)}
+ html.studio header .logo{justify-self:start}
+ html.studio header #search{justify-self:center}
+}
+html.studio:root body header .platformBar nav.platformNav{justify-content:safe center}
+html.studio #products #title,html.studio #lowerK h2,html.studio main .info .helpHeading h2{
+ display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;
+ width:100%;font-size:clamp(22px,1.95vw,30px);letter-spacing:-.035em;line-height:1.2;
+ font-weight:760;color:#242424;margin:0;text-wrap:balance
+}
+html.studio main :is(#title,#lowerK h2,.info .helpHeading h2):before,
+html.studio main :is(#title,#lowerK h2,.info .helpHeading h2):after{
+ content:"";display:block;width:28px;height:3px;border-radius:2px;background:#ff641a;flex:none
+}
+html.studio #products #title{padding:23px 0 0}
+html.studio .listingTools{justify-content:safe center}
+html.studio #grid .card{text-align:center}
+html.studio #grid .card :is(h3,.kind){text-align:center;margin-inline:9px}
+html.studio #grid .card .price{margin-inline:0}
+html.studio #grid .card .badge{margin-inline:4px}
+html.studio #lowerK{gap:22px}
+html.studio #lowerK>div,html.studio #lowerK #why-kakobuy,html.studio main section.info{
+ background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:28px 26px;box-sizing:border-box
+}
+html.studio #lowerK .brandShelf{justify-content:center;gap:12px}
+html.studio #lowerK .brandShelf h2{margin-bottom:8px}
+html.studio #lowerK .brandShelf a{font-weight:600;padding:9px 18px;border-radius:6px;background:#fafafa}
+html.studio #lowerK .brandShelf a:hover{background:var(--active);border-color:var(--brand)}
+html.studio .qcShelf h2 a{color:inherit}
+html.studio .qcShelf>div{margin-top:20px}
+html.studio #lowerK #why-kakobuy{text-align:center}
+html.studio #lowerK #why-kakobuy h2{margin-bottom:18px}
+html.studio #why-kakobuy p{max-width:92ch;margin:0 auto 14px;text-align:start;line-height:1.72}
+html.studio main section.info{margin:22px auto 0;width:100%;max-width:none}
+html.studio main .info .helpHeading{flex-direction:column;justify-content:center;gap:9px;margin:0 auto 18px;text-align:center}
+html.studio main .info .helpHeading a{max-width:100%;font-size:14px}
+html.studio #guide .condensed{margin-top:0}
+html.studio #guide .condensed a{align-items:center;text-align:center;background:#fafafa;justify-content:center}
+html.studio #guide .condensed a:hover{background:var(--active)}
+html.studio #faq details{width:100%;max-width:980px;margin-inline:auto}
+html.studio #faq details p{max-width:96%}
+html.studio #catalogNote,html.studio footer{text-align:center}
+html.studio #catalogNote{margin-top:20px}
+html.studio #catalogNote p{margin-inline:auto;text-align:start}
+@media(max-width:780px){
+ html.studio #products #title,html.studio #lowerK h2,html.studio main .info .helpHeading h2{font-size:20px;gap:10px}
+ html.studio #products #title{padding-top:16px}
+ html.studio main :is(#title,#lowerK h2,.info .helpHeading h2):before,
+ html.studio main :is(#title,#lowerK h2,.info .helpHeading h2):after{width:18px;height:2px}
+ html.studio #lowerK{gap:12px}
+ html.studio #lowerK>div,html.studio #lowerK #why-kakobuy,html.studio main section.info{padding:16px 12px}
+ html.studio main section.info{margin-top:12px}
+ html.studio #lowerK .brandShelf{gap:7px}
+ html.studio #lowerK .brandShelf a{padding:6px 9px;font-size:12px}
+ html.studio #lowerK .brandShelf h2{margin-bottom:5px}
+ html.studio .qcShelf>div{margin-top:12px}
+ html.studio #lowerK #why-kakobuy h2{margin-bottom:12px}
+ html.studio #why-kakobuy p{line-height:1.58;margin-bottom:10px}
+ html.studio main .info .helpHeading{margin-bottom:10px;gap:6px}
+ html.studio main .info .helpHeading a{font-size:12px}
+ html.studio #guide .condensed a{padding:10px 6px;min-width:0;overflow-wrap:anywhere}
+ html.studio #guide .condensed a strong{margin-bottom:6px}
+ html.studio #guide .condensed a span{margin-top:5px}
+ html.studio #faq summary{font-size:13px;line-height:1.4;padding:12px 0}
+ html.studio footer{padding:18px 0}
+}

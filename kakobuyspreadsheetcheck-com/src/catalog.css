@@ -1,0 +1,59 @@
+html.studio body,html.studio header{background:#fff}
+html.studio header{position:relative;z-index:5;border-bottom:1px solid #e0e6ee}
+html.studio header .wrap{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;grid-template-areas:"brand search nav actions";height:auto;align-items:center;gap:clamp(16px,1.9vw,34px);padding:17px 0}
+.studio .logo{grid-area:brand}
+.studio header .tools{grid-area:actions;justify-self:end}
+.studio header nav{grid-area:nav;gap:clamp(13px,1.3vw,24px);width:auto;font-weight:550}
+html.studio header #search{grid-area:search;min-width:0;width:100%;max-width:none;background:#f4f7fb;border:1px solid #dfe6ef;border-radius:12px;padding:4px 4px 4px 15px;gap:6px}
+.studio #search:focus-within{outline:2px solid #ed244445}
+.studio #search #query{font-size:14px}
+.studio #search #lens{flex:none;background:var(--brand);color:white;display:grid;place-items:center;width:42px;height:36px;border-radius:9px}
+.studio #search #lens:hover{background:var(--deep)}
+.studio .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;margin:0;overflow:hidden}
+.studio .listingTools,.studio .pickTabs,.studio .listingOptions,.studio .catalogEnd{display:flex;align-items:center}
+.studio .listingTools{padding:20px 0 18px;gap:12px;justify-content:space-between;overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+.studio .pickTabs{gap:5px}
+.studio .pickTabs button{font-size:14px;font-weight:570;color:var(--ink);padding:10px 15px;border-radius:24px}
+.studio .pickTabs button:hover{background:var(--ice)}
+.studio .pickTabs button[aria-pressed=true]{background:var(--navy);color:white}
+.studio .listingOptions{gap:9px}
+.studio .listingOptions :is(select,button){color:var(--navy);border:1px solid var(--line);border-radius:9px;font-weight:550;font-size:13px;height:37px;max-width:175px;flex:none}
+.studio .listingOptions select{padding:0 33px 0 12px;background-position:right 11px center}
+.studio .listingOptions #reveal{padding:0 12px;max-width:none}
+.studio #reveal:after{margin-left:8px}
+.studio .listingOptions :is(select,button):hover,.studio #reveal[aria-expanded=true]{border-color:var(--brand);color:var(--brand)}
+html.studio .outfitPanel{margin:0}
+.studio #setPanel:not([hidden]){margin:0 0 18px}
+html.studio body #grid .card .photo{background:#f2f5f9;aspect-ratio:.94;max-height:none;border-radius:12px}
+.studio #grid .photo img{width:90%;height:88%;transition:transform .24s}
+.studio #grid .card h3{color:#2c3c54;letter-spacing:-.012em;font-weight:520;font-size:14px;line-height:1.34;margin:11px 0 5px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.68em}
+.studio #grid .card a:hover h3{color:var(--brand)}
+.studio #grid .price{font-weight:750;letter-spacing:-.025em;font-size:17px}
+.studio #grid .heart{background:white;width:30px;height:30px;top:8px;right:8px;box-shadow:0 1px 5px #13233f0d}
+.studio #grid .heart svg{width:17px}
+.studio .catalogEnd{flex-wrap:wrap;justify-content:center;gap:16px;margin:30px 0 40px}
+html.studio .catalogEnd #more,.studio .catalogEnd #count{margin:0}
+.studio .catalogEnd #browseAll{font-size:14px}
+.studio .catalogEnd #browseAll:after{content:' ↗'}
+.studio .condensed a{background:var(--ice)}
+@media(max-width:1180px){
+ html.studio header .wrap{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand search actions" "nav nav nav";gap:14px 20px;padding:14px 0}
+ html.studio header nav{justify-content:center;gap:5%}
+}
+html.studio:not([lang=en]) header .wrap{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand search actions" "nav nav nav";gap:12px}
+@media(max-width:760px){
+ html.studio header .wrap,html.studio:not([lang=en]) header .wrap{grid-template-columns:auto 1fr;grid-template-areas:"brand actions" "nav nav" "search search";gap:11px 2px;padding:11px 0 12px}
+ html.studio header nav,html.studio:not([lang=en]) header nav{justify-content:space-between;gap:15px;overflow-x:auto;white-space:nowrap;max-width:100%;min-width:0}
+ .studio header #search #lens{height:32px;width:38px}
+ .studio .listingTools{padding:12px 0;gap:10px;scrollbar-width:none}
+ .studio .listingOptions{gap:6px}
+ .studio .pickTabs{gap:0}
+ .studio .pickTabs button{padding:8px;font-size:12px}
+ .studio .listingOptions :is(select,button){height:32px;font-size:12px}
+ .studio .listingOptions select{max-width:127px;padding-left:8px;padding-right:23px;background-position:right 7px center}
+ .studio #grid .card h3{font-size:13px;margin:8px 0 4px}
+ .studio #grid .price{font-size:15px}
+ html.studio body #grid .card .photo{max-height:clamp(125px,22svh,195px)}
+ .studio #grid .heart{width:27px;height:27px;top:6px;right:6px}
+}
+html.studio #products #cats[hidden]{display:none}

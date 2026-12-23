@@ -1,0 +1,28 @@
+:root{--ice:#eff3fa;--navy:#131e35;--ink:#465875;--line:#d5deec;--cool:#e5edf8;--paper:#fff;--active:#fff0f3;--brand:#e91e40;--deep:#c61635}
+html body{--red:var(--brand);background:var(--ice);color:var(--navy)}
+html body header,html[data-page] header{background:var(--ice);border-color:var(--line)}
+body .logo,body nav,body h1,body h2,body .card,body .price,body #pd,html[data-page] #guide .lessons h2,.studio #products #title,.studio .helpHeading h2,#pd .tag,body #preferences button,body .sampleItem,body .condensed a{color:var(--navy)}
+#pd .crumb,#pd .note,#pd .ref,#pd .source,#pd #picNum,#pd #agentHelp>span,body #count,body .lessons p,body .condensed span,body details p,body footer,body .faqFind output,body .bar button{color:var(--ink)}
+body .info,body footer,body #faq details,body .helpRefs,body #products .bar,body #setPanel,.look #setPanel:not([hidden]),body .pref .langList,body .pref .langList a{border-color:var(--line)}
+body #products .filters select,body #more,body #preferences button,body #languageBox .langBtn,body #moneyBox .langBtn,body #products .photo,body #products .heart,body .condensed a,html[data-page] #guide .lessons article,body .faqFind,body .jumps a,body .helpRefs a,body #setPanel .piece,body .look #search,body header form,body #pd .stage,body #pd .tag,#pd #agents a,#pd .opts button,#pd .pair button,#pd .rail button{background-color:var(--paper);border-color:var(--line)}
+body #pd #bigPhoto,body #pd #fullPics button,.lessons .visual,body .look #setPanel .photo,body #pd #miniPics button{background:var(--cool);border-color:var(--line)}
+body .lessons h2 span,body .feeList strong,body #preferences button[aria-pressed=true],body .pref .langList button[aria-pressed=true],body .condensed a:hover,body .jumps a:hover,body .helpRefs a:hover,#pd #agents a:hover,#pd .pair button:hover,body #setPanel .piece.paired{background-color:var(--active);color:var(--deep)}
+body .helpHeading a,body .lessons article>a,body .condensed strong,body .sampleItem strong,body #faq summary:after,body #faq details[open] summary,body .bar button:hover,body .bar .selected,body .bar button[aria-pressed=true],body #more:hover{color:var(--brand)}
+body .bar button:is(:hover,.selected,[aria-pressed=true]),body #pd button[aria-pressed=true],body #preferences button[aria-pressed=true],body #more:hover{border-color:var(--brand)}
+body .btn,body #pd #goBuy,body .look #lens,body .demo form button{background:var(--brand);color:white}
+body .btn:hover,body #pd #goBuy:hover,body .look #lens:hover{background:var(--deep)}
+body #pd .cost,body .tally b{color:var(--navy)}
+body #products .heart.liked,body #products .heart:hover,body .logo span,body .source a:hover,body .crumb a:hover{color:var(--brand)}
+body #pd .opts button[aria-pressed=true],body #pd .rail #miniPics button[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+body input::placeholder{color:#63718a}
+html[data-page] #guide .lessons article,body .condensed a,body #faq summary{color:var(--navy)}
+body #faq summary:hover,body #faq details[open] summary{color:var(--brand)}
+body .look #setPanel #theme,body #guide .lessons article p,body #faq details p{color:var(--ink)}
+body #grid .card .photo{background-color:var(--paper)}
+/* Keep the existing responsive wordmark footprint in each header. */
+header .logo .brandSlot{position:relative;display:block;margin:0;white-space:nowrap}
+header .logo .brandMeasure{display:flex;align-items:center;visibility:hidden;margin:0}
+header .logo .brandText{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;color:var(--navy);font-weight:820;line-height:1;font-size:.91em;letter-spacing:-.05em}
+header .brandText small{display:block;font-size:.72em;font-weight:690;letter-spacing:-.034em;line-height:1.12}
+header .brandText b{color:var(--brand);font-weight:800}
+@media(max-width:700px){header .logo .brandText{font-size:1em}header .brandText small{font-size:.71em}}

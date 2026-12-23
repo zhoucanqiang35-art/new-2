@@ -1,0 +1,1 @@
+{"name":"kakobuyspreadsheetcheck-com","private":true,"type":"module","scripts":{"build":"node server/production.mjs"}}
