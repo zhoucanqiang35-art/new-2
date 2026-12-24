@@ -1,0 +1,82 @@
+---
+import fs from 'node:fs'
+import '../style.css'
+import '../edition.css'
+import '../guide6.css'
+import '../discover.css'
+import '../pine.css'
+import '../upgrade.css'
+import {brands} from '../../public/localize.js'
+import {brandSlug,collections,matchBrand,matchGroup} from '../../public/find.js'
+import Street from '../Street.astro'
+import Editorial from '../Editorial.astro'
+import {meta,sections} from '../content.js'
+export function getStaticPaths(){
+ const db=JSON.parse(fs.readFileSync('public/items.json','utf8'))
+ const routes=[undefined,'under-30','products','guide','qc','faq','saved','item']
+ return [...brands.map(brand=>({params:{path:'brand/'+brandSlug(brand)},props:{brand}})),
+ ...Array.from({length:Math.ceil(db.length/100)},(_,j)=>({params:{path:'catalog/'+(j+1)},props:{num:j+1}})),
+ ...Object.keys({...sections,...collections}).map(key=>({params:{path:"category/"+key.toLowerCase()},props:{kind:key}})),...routes.map(path=>({params:{path}})),...(process.env.LIVE?db.map(p=>({params:{path:'product/'+p[1]},props:{p}})):[])]
+}
+const {p,kind,brand,num}=Astro.props, path=(kind||brand||num)?"products":Astro.params.path||'home',home=path==='home',live=!!process.env.LIVE
+const section=brand?[brand,'HipoBuy Spreadsheet · '+brand]:num?['Spreadsheet · '+num,'HipoBuy Spreadsheet Guide']:collections[kind]?[collections[kind],'HipoBuy Spreadsheet · '+collections[kind]]:sections[kind]
+const catalog=['products','under-30','qc'].includes(path)?JSON.parse(fs.readFileSync('public/items.json','utf8')):[]
+const pages=Math.ceil(catalog.length/100)
+const origin='https://hipobuyspreadsheetguide.com'
+const canonical=origin+Astro.url.pathname
+const group=p?Object.keys(collections).find(k=>matchGroup(p,k))||p[3]:null
+const image=p?new URL(p[5],origin).href:origin+'/cover.webp'
+const structured=p?{'@context':'https://schema.org','@graph':[
+ {'@type':'Product',name:p[2],image:[image],sku:p[1],url:canonical,description:p[2]+' · Weidian '+p[1]},
+ {'@type':'BreadcrumbList',itemListElement:[['Home',origin+'/'],[collections[group]||sections[group][0],origin+'/category/'+group.toLowerCase()+'/'],[p[2],canonical]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}
+]}:null
+const usdLabel = row => row[4] === 20028 && row[2].startsWith('NEW LINK') ? 'Check listing' : '$' + (row[4] / 7.26).toFixed(2)
+const sample=num?catalog.slice((num-1)*100,num*100):catalog.filter(x=>brand?matchBrand(x,brand):kind?matchGroup(x,kind):path==='products'?true:path==='under-30'?Math.round(x[4]*100/7.26)<3000:x[8].length).slice(0,12)
+const nav=[['home','Home'],['products','All products'],['qc','QC Photos'],['guide','Shopping guide'],['faq','FAQ']]
+const [title,desc]=p?[p[2]+' · '+p[1]+' | HipoBuy '+sections[p[3]][0],'Check '+p[2]+' on HipoBuy using Weidian ID '+p[1]+'. Compare the item, price and available QC photos before ordering.']:section?['HipoBuy '+section[0]+' | Spreadsheet & Product Links',section[1]]:meta[path]
+const join='https://hipobuy.com/register?inviteCode=C6D50RQOY'
+const brandSearches=['Nike','Jordan','Dior','Louis Vuitton','Ralph Lauren']
+const examples=['Nike Dunk','Jordan 4','Dior bag','Louis Vuitton bag','Ralph Lauren polo','7854796979']
+const locales=['en','zh-CN','fr','de','es','it','pt','nl','pl','ru','ar','ja','ko','tr','vi','id','th','cs','sv','da','fi','el']
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin/><title>{title}</title><link rel="icon" href="/favicon.png"/><link rel="canonical" href={'https://hipobuyspreadsheetguide.com'+Astro.url.pathname}/><meta name="description" content={desc}/>{(!live||['saved','item'].includes(path))&&<meta name="robots" content="noindex,nofollow"/>}<meta property="og:image" content={image}/><meta property="og:title" content={title}/><meta property="og:url" content={canonical}/><meta property="og:description" content={desc}/>{structured&&<script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<','\\u003c')}/>}<meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
+<script is:inline>
+if (['hipobuyspreadsheetguide.com','www.hipobuyspreadsheetguide.com'].includes(location.hostname)) {
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('js',new Date());
+ gtag('config','G-6P4Y9HG9SV');
+ const tag=document.createElement('script');
+ tag.async=true; tag.src='https://www.googletagmanager.com/gtag/js?id=G-6P4Y9HG9SV';
+ document.head.appendChild(tag);
+}
+</script></head>
+<body data-brand-page={brand} data-num={num} data-kind={kind} data-page={p?'item':path} data-id={p?.[1]} data-live={live?'1':'0'}>
+{home&&<div class="topnote"><a href="#outfits">HipoBuy outfits</a><span>·</span><a href="#first-order">Shopping guide</a><span>·</span><a href="#answers">FAQ</a></div>}
+<header><div class="wrap row"><a href="/" class="brand"><img src="/logo.png" alt="HipoBuy"/></a>
+<nav id="nav">{nav.map(([url,name])=><a class:list={{active:path===url}} href={url==='home'?'/':'/'+url+'/'}>{name}</a>)}</nav>
+<div class="row tools">{[['language','Language',locales],['currency','Currency',['USD','EUR','GBP','CNY','CAD','AUD','HKD','CHF']]].map(([key,label,options])=><div class="chooser"><button type="button" id={key} aria-label={label} aria-controls={key+'-options'} aria-expanded="false"><span>{key==='language'?'EN':'USD'}</span><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button><div class="squarepanel" id={key+'-options'} role="group" aria-label={label} hidden>{options.map(code=><button type="button" data-code={code}><b>{code==='zh-CN'?'ZH':code.toUpperCase()}</b><small>{key==='language'?new Intl.DisplayNames(code,{type:'language'}).of(code):new Intl.DisplayNames('en',{type:'currency'}).of(code)}</small></button>)}</div></div>)}
+<a class="fav" href="/saved/" aria-label="Saved finds"><svg viewBox="0 0 24 24"><path d="M12 21 3.7 13A5.8 5.8 0 0 1 12 4.9 5.8 5.8 0 0 1 20.3 13Z"/></svg></a>
+<a class="primary" href={join} rel="sponsored" target="_blank">Join Hipobuy</a><button id="menu" aria-label="Menu">☰</button></div></div></header>
+<main>
+{(home||path==='products'||path==='qc')&&<section class:list={[home?'finder':'compact']}><div class="wrap"><div class="intro">
+{home?<><div class="eyebrow">Independent shopping guide</div><h1><span>HipoBuy</span> Spreadsheet</h1><p>Explore 8,087 finds, compare QC photos and plan your first order.</p></>:<><h1>{path==='qc'?'HipoBuy QC photos':section?"HipoBuy "+section[0]:"HipoBuy finds & product links"}</h1><p>{path==='qc'?'Browse warehouse images by Weidian ID. Open a card to see its full gallery. Compare the color and size tag with your order before using a photo as a reference.':section?section[1]:"Search by photo or paste a Weidian ID to find a listing. Sort by price to compare options in the same category."}</p></>}
+<form action={path==="qc"?"/qc/":"/products/"} id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input name="q" type="search" aria-label="Search products" placeholder="Search Nike Dunk" data-examples={JSON.stringify(examples)} aria-controls="suggestions" aria-autocomplete="list" autocomplete="off"/><datalist id="search-examples">{examples.map(term=><option value={term}/>)}</datalist> {path!=='qc'&&<label title="Search by image"  class="camera"><svg viewBox="0 0 24 24"><path d="M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><input type="file" id="photo" accept="image/*" aria-label="Search by image"/></label>}<button class="primary">Search</button><div class="suggestions" id="suggestions" hidden></div></form>
+{home&&<><div role="group" class="fastlinks" aria-label="Search by brand"><strong>Brand</strong>{brandSearches.map(brand=><a data-brand={brand} href={'/brand/'+brandSlug(brand)+'/'}>{brand}</a>)}</div><div class="paths"><a href="#browse" class="primary">Categories</a><a href="/products/" class="primary">Open full catalog</a></div></>}
+</div></div></section>}
+{home&&<Street live={live}/>}
+{path==='under-30'&&<div class="wrap editorial block"><h1>HipoBuy finds under $30</h1><p>These budget finds are below US$30 at the catalog exchange rate, before shipping. Switching currency changes the display, while the limit stays in US dollars.</p><a href="/guide/#budget" class="link">What will this order cost?</a></div>}
+{path==='products'&&<div class="wrap subcats"><a href="/under-30/">HipoBuy finds under $30</a>{Object.entries({...sections,...Object.fromEntries(Object.entries(collections).map(([k,v])=>[k,[v]]))}).map(([key,[label]])=><a href={'/category/'+key.toLowerCase()+'/'}>{label}</a>)}</div>}
+{path==='qc'&&<div class="wrap subcats"><a class="link" href="/faq/#topic-2">Warehouse evidence</a></div>}
+{path==='saved'&&<div class="wrap editorial block"><h1>Saved HipoBuy finds</h1></div>}
+{(p||path==='item')&&<section class="wrap block" id="item" data-product={p?JSON.stringify(p):undefined}>{p&&<><a href={'/category/'+p[3].toLowerCase()+'/'}>{sections[p[3]][0]}</a><h1>{p[2]}</h1><img src={p[5]} alt={p[2]}/><p>Weidian ID {p[1]} · {usdLabel(p)}</p><a href={'https://hipobuy.com/product/weidian/'+p[1]}>Buy on Hipobuy</a></>}</section>}
+{['products','qc','saved','under-30'].includes(path)&&<section class="wrap block"><div class="row heading"><h2 id="title">{path==='qc'?'Warehouse QC Photos':path==='saved'?'Saved finds':path==='under-30'?'HipoBuy finds under $30':'All Finds'}</h2>
+<div class="filters"><button id="layout">List</button><select id="category" aria-label="Choose a category"></select><select id="sort" aria-label="Sort products">{['Catalog order','Price: low first','Price: high first'].map((s,i)=><option value={i}>{s}</option>)}</select></div></div>
+<div id="grid">{sample.map(x=><article class="card"><a href={live?'/product/'+x[1]+'/':'/item/?id='+x[1]}><img loading="lazy" src={path==="qc"?x[8][0]:x[5]} alt={x[2]}/><h3>{x[2]}</h3><b>{usdLabel(x)}</b></a></article>)}</div><button class="more" id="more" hidden>Load more</button></section>}
+ {path==='products'&&<div class="wrap catalog-nav">
+ <div>{brands.map(b=><a data-brand={b} href={'/brand/'+brandSlug(b)+'/'}>{b}</a>)}</div>
+ <nav aria-label="Catalog">{Array.from({length:pages},(_,i)=>i+1).filter(i=>i===1||i===pages||Math.abs(i-(num||1))<=3||i%10===0).map(i=><a aria-current={num===i?'page':undefined} href={'/catalog/'+i+'/'}>{i}</a>)}</nav></div>}
+ <Editorial path={path} live={live}/>
+</main>
+<button type="button" id="back-top" aria-label="Back to top" hidden>↑</button><footer><div class="wrap"><div class="subcats"><a href="/under-30/">HipoBuy finds under $30</a>{nav.map(([k,v])=><a href={k==="home"?"/":"/"+k+"/"}>{v}</a>)}</div><img src="/logo.png" width="128" alt="HipoBuy"/><p>Independent shopping guide by FindSpreadsheet. Registration links include an invitation code. Prices exclude shipping and may change on HipoBuy.</p><a href={join} rel="sponsored">Join Hipobuy</a> · <a href="https://findspreadsheet.com/AllProducts/">FindSpreadsheet</a></div></footer>
+<script is:inline type="module" src="/ui.js"></script></body></html>

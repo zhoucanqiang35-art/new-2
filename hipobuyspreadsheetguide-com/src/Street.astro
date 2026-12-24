@@ -1,0 +1,32 @@
+---
+import {icons} from './category-icons.js'
+import rows from './category-rows.json'
+import fs from 'node:fs'
+const catalog=new Map(JSON.parse(fs.readFileSync('public/items.json','utf8')).map(p=>[p[0],p]))
+import Discover from './Discover.astro'
+const {live}=Astro.props
+import {categories} from './home-copy.js'
+const index=[0,3,1,2,6,4,5,8,7,9,10,11].map(i=>categories[i])
+// One-based positions in the original 12 category rows.
+const picks=[
+ [1,4],[3,1],[2,2],[10,1],[4,2],[8,4],[1,1],
+ [3,4],[5,1],[6,1],[1,2],[9,6],[2,1],[7,4],
+ [11,3],[4,3],[8,5],[10,2],[3,5],[12,4],[1,6]
+].map(([row,col])=>rows[row-1][col-1])
+---
+<section class="shelf" id="browse"><div class="wrap">
+<div class="eyebrow">HipoBuy Spreadsheet Guide</div><h2>Choose a category</h2>
+<div class="icon-categories">{index.map(([name,_,slug],i)=>{
+ const href='/category/'+({'?q=jeans':'pants','?q=shorts':'shorts','?q=bag':'bags','?q=shoes':'footwear',shoes:'sneakers'}[slug]||slug)+'/'
+ return <a href={href} title={name}>
+ <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><title>{name}</title><path d={icons[i][1]}/></svg>
+ <span>{icons[i][0]}</span></a>
+})}</div></div></section>
+<section id="featured" class="wrap featured-shop">
+<div class="feature-title"><h2>Handpicked finds</h2><a href="/products/" class="link">View all finds</a></div>
+<div class="feature-grid">{picks.map(({key,src})=>{
+ const p=catalog.get(key)
+ return <a href={live?'/product/'+p[1]+'/':'/item/?id='+p[1]} data-feature={JSON.stringify(p.slice(0,4))} title={p[2]}><img loading="lazy" decoding="async" src={src} alt={p[2]} width="320" height="320"/><span class="pick-name">{p[2]}</span><b data-price={p[1]} data-row-price={p[4]}>${(p[4]/7.26).toFixed(2)}</b></a>
+})}</div></section>
+<Discover position="looks" live={live}/>
+<Discover position="after" live={live}/>

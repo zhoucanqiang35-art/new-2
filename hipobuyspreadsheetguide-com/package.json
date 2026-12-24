@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/restore.mjs && LIVE=1 astro build && LIVE=1 node scripts/bundle.mjs",
+    "develop": "npm run dev",
+    "build:live": "npm run build",
+    "dev": "node scripts/restore.mjs && astro dev"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  }
+}

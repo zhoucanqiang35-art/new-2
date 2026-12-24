@@ -1,0 +1,22 @@
+---
+import {steps as guide} from './walk.js'
+import Screen from './Screen.astro'
+import {questions} from './home-copy.js'
+import {groups} from './content.js'
+const {path,live}=Astro.props
+const item=(id)=>live?'/product/'+id+'/':'/item/?id='+id
+---
+{path==='guide'&&<section class="wrap block manual"><div class="eyebrow">First order guide</div><h1>How to buy on HipoBuy</h1><p>Use one product link to practice the checks that matter before you spend money. You can follow the example without placing an order.</p><p class="walknote">Open any screenshot for a closer look. HipoBuy examples show other products and earlier screens. Check your own prices and options.</p><a href="https://hipobuy.com/notice/1739829963819945985" target="_blank" rel="noopener" class="link">Official HipoBuy instructions</a>
+<div class="manualbody"><aside><div class="progress"><span>First order</span><output id="count">0 / {guide.length}</output></div><progress value="0" max={guide.length}></progress>{guide.map(([h],i)=><a href={'#step-'+i}><small>{i+1}</small>{h}</a>)}<a href="#budget">Order budget</a></aside><div class="chapters"><div class="lesson"><a href={item('7854796979')}><img src="/p/6297.jpg" alt="Front and back views of the example top"/></a><div><h2>High Street Long Sleeve Top 1</h2><p>Weidian ID · 7854796979</p><a class="primary" href="/products/?q=7854796979">Find this example</a></div></div>
+<div class="read">{guide.map(([h,b,images],i)=><article id={"step-"+i}><div class="chapter"><h2><small>{String(i+1).padStart(2,'0')}</small> {h}</h2><p>{b}</p>{images.map(n=><Screen n={n} title={h}/>)}
+{i===0&&<a class="link" href="/products/?q=7854796979">Find this example</a>}
+{i===1&&<a class="link" href={item('7854796979')}>View product</a>}
+{i===3&&<a class="link" href="https://hipobuy.com/product/weidian/7854796979" target="_blank" rel="noopener">Buy on Hipobuy</a>}
+{i===7&&<><div class="shots">{[1,2,3].map((n)=><a href={'/qc/7609958711-sync-'+n+'.webp'} target="_blank"><img src={'/qc/7609958711-sync-'+n+'.webp'} alt={['Black folded hoodie','Size L label','White hoodie'][n-1]}/></a>)}</div><a class="link" href={item('7609958711')}>Weidian ID · 7609958711</a></>}
+{i===8&&<a href="https://hipobuy.com/estimation" class="link" target="_blank">HipoBuy shipping calculator</a>}<label class="done"><input type="checkbox" data-step={'walk-'+i}/> Mark as checked</label></div></article>)}</div>
+<div class="estimate" id="budget"><h2>What will this order cost?</h2><p>Use one currency for every amount. Enter your own quotes to add up the order. This worksheet does not quote shipping rates.</p><div class="figures">{['Item subtotal','Domestic shipping','International shipping','Other charges','Applied discount'].map((v)=><label>{v}<input type="number" min="0" inputmode="decimal" step="0.01" placeholder="0.00"/></label>)}</div><b>Estimated total</b> <output id="total" aria-live="polite">0.00</output></div>
+<a class="link" href="/faq/#topic-3">Shipping cost & delivery time</a></div></div></section>}
+{path==='faq'&&<section class="wrap block editorial"><h1>HipoBuy FAQ</h1><p>Choose the part of your order you want to check.</p><div class="shortcuts">{groups.map(([topic],i)=><a href={'#topic-'+i}>{topic}</a>)}</div>
+{groups.map(([topic,pairs],i)=><section class="faq" id={'topic-'+i}><h2>{topic}</h2>{pairs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}<a class="link" href={['/products/','/guide/','/qc/','https://hipobuy.com/estimation'][i]}>{['All products','Shopping guide','QC Photos','HipoBuy shipping calculator'][i]}</a></section>)}<section class="faq"><h2>HipoBuy beginner guide</h2>{questions.map(([q,_,a])=><details><summary>{q}</summary><p>{a}</p></details>)}<details><summary>How to order from HipoBuy with a saved link?</summary><p>Open the saved product and check that the Weidian ID is unchanged. Select Buy on Hipobuy, verify the variant and review the final price before paying.</p></details>
+<details><summary>What makes the best HipoBuy spreadsheet for a first order?</summary><p>Look for working HipoBuy links, clear prices, the original item ID and warehouse pictures labeled separately from seller images. Try finding the same item again by ID before you save a shortlist.</p></details>
+<details><summary>HipoBuy Spreadsheet 2027: can I reuse a saved link?</summary><p>Check the listing again before ordering in 2027. A saved link can outlast a price, an available size or a coupon. Verify each one on the current HipoBuy page.</p></details></section></section>}

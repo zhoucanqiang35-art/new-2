@@ -1,0 +1,5 @@
+---
+import {shots} from './walk.js'
+const {n,title}=Astro.props
+---
+<a class="walkshot" href={shots(n)} target="_blank" rel="noopener"><img src={shots(n)} loading="lazy" alt={'HipoBuy · '+title}/><span>↗</span></a>

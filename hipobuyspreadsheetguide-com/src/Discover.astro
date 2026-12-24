@@ -1,0 +1,28 @@
+---
+import Screen from './Screen.astro'
+import {looks,questions,lessons,categories} from './home-copy.js'
+import fs from 'node:fs'
+import {groups} from './content.js'
+const {position,live}=Astro.props
+const db=new Map(JSON.parse(fs.readFileSync('public/items.json','utf8')).map(p=>[+p[0],p]))
+const url=p=>live?'/product/'+p[1]+'/':'/item/?id='+p[1]
+const money=p=>'$'+(p[4]/7.26).toFixed(2)
+const entry='https://hipobuy.com/register?inviteCode=C6D50RQOY'
+---
+{position==='looks'&&<section class="fitdesk" id="outfits" data-items={JSON.stringify(looks.flatMap(x=>x[4]).map(k=>db.get(k).slice(0,5)))}><div class="wrap">
+<div class="fitbar"><h2>HipoBuy outfits</h2><div class="switches">{looks.map(([title],i)=><button aria-pressed={i===0?'true':'false'} data-look={i}>{title}</button>)}</div></div>
+{looks.map(([title,_,tip,__,ids],i)=><div class="look" hidden={i!==0} data-look-panel={i}>
+<figure class="onbody"><div><img loading="lazy" src="/walk/looks.webp" style={'left:-'+100*i+'%'} alt={title}/></div><figcaption>AI styling preview</figcaption></figure><div class="fitnotes"><h3>{title}</h3><p>{tip}</p><div class="sumline"><span>Selected items</span><output aria-live="polite"></output></div><small>Before shipping and fees</small><a class="link" href="/guide/#budget" data-budget>Plan this order</a></div>
+<div class="pieces">{ids.map(id=>{const p=db.get(id);return <article><a href={url(p)}><img loading="lazy" src={p[5]} alt={p[2]}/><strong data-gname={p[1]}>{p[2]}</strong></a><label><input type="checkbox" checked data-pick={p[1]} aria-label={p[2]}/><span data-gprice={p[1]}>{money(p)}</span></label></article>})}</div></div>)}
+</div></section>}
+{position==='after'&&<>
+<section class="wrap morehome tutor" id="first-order"><div class="fitbar"><div><div class="kicker">HipoBuy first order guide</div><h2>How to buy on HipoBuy</h2></div><a href="/guide/" class="link">HipoBuy tutorial</a></div>
+<div class="lessonlist">{lessons.map(([name,_,body,__,link,cta],i)=><article><Screen n={[3,1,10,24][i]} title={name}/><small>0{i+1}</small><h3>{name}</h3><p>{body}</p><a href={link} class="link">{cta}</a></article>)}</div></section>
+<section class="parcel" id="shipping"><div class="wrap morehome"><div class="parcelcopy"><div class="kicker">HipoBuy shipping guide</div><h2>What will it cost?</h2><details open class="home-note"><summary>HipoBuy shipping cost</summary><p>Get a quote for the parcel you plan to send. Enter it below with your item price and local delivery fee to see the estimated total.</p></details><details open class="home-note"><summary>HipoBuy shipping time</summary><p>Compare the delivery window for each route. Leave time for your seller to send the order to the warehouse first.</p></details><a href="https://hipobuy.com/estimation" target="_blank" rel="noopener">HipoBuy shipping calculator</a></div>
+<div class="slip"><h3>Order budget</h3><p>Use one currency for all five amounts.</p><div class="figures">{['Item subtotal','Domestic shipping','International shipping','Other charges','Applied discount'].map((v)=><label>{v}<input min="0" type="number" step="0.01" inputmode="decimal" placeholder="0.00"/></label>)}</div>
+<div class="sumline"><strong>Estimated total</strong><output id="total" aria-live="polite">0.00</output></div><a href="https://hipobuy.com/notice/1740653781924810754" target="_blank" rel="noopener" class="link">Official fee breakdown</a></div></div></section>
+<section class="wrap morehome codes" id="offers"><div class="pass"><div class="kicker">HipoBuy referral code</div><strong>C6D50RQOY</strong><div><a class="primary" href={entry} target="_blank" rel="sponsored noopener">Join Hipobuy</a><button id="copycode">Copy code</button></div><output id="copymsg" aria-live="polite"></output></div>
+<div><h2>HipoBuy coupons</h2><details open class="home-note"><summary>HipoBuy sign up bonus</summary><p>The invitation code is included in the registration link. Check your account for current offers, minimum spend and expiry dates. A bonus is not guaranteed.</p></details><details open class="home-note"><summary>HipoBuy discount code</summary><p>A referral code identifies an invitation. For a discount, check which order or shipping coupon you can apply and confirm the reduced amount at checkout.</p></details></div></section>
+<section class="homeqa" id="answers"><div class="wrap morehome"><div><div class="kicker">HipoBuy beginner guide</div><h2>How to use HipoBuy</h2><p>Use this HipoBuy guide to check a first order. The full FAQ covers size charts, returns and how to compare two parcel quotes.</p><a class="link" href="/faq/">All questions</a><div class="further">{groups.map(([topic],i)=><a href={"/faq/#topic-"+i}>{topic}</a>)}</div></div><div class="answers">{questions.filter((_,i)=>[0,1,4,7,10].includes(i)).map(([q,_,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+</div></div></section>
+</>}
