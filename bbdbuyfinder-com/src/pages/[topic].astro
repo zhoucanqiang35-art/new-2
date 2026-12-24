@@ -1,0 +1,8 @@
+---
+import Finder from './index.astro';
+import topics from '../topics.json';
+export function getStaticPaths(){
+ return topics.map(topic=>({params:{topic:topic[0]},props:{topic}}))
+}
+---
+<Finder topic={Astro.props.topic}/>
