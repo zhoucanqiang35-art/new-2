@@ -1,0 +1,11 @@
+{
+  "name": "litbuyspreadsheetpro",
+  "type": "module",
+  "scripts": {
+    "build": "node prepare.mjs && astro build && node postbuild.mjs",
+    "dev": "astro dev"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  }
+}

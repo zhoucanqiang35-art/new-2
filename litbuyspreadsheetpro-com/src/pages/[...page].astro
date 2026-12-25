@@ -1,0 +1,26 @@
+---
+import {brandWall} from '../../public/brands.js'
+import {walk} from '../../public/walk.js'
+import fs from 'node:fs'
+import english from '../../public/lang/en.json'
+import {pages,cats,slugs,categoryPairs,intro,steps} from '../../public/config.js'
+export function getStaticPaths(){
+const all=JSON.parse(fs.readFileSync('public/products.json','utf8'))
+return [...Object.keys(pages).map(p=>({params:{page:p||undefined},props:{all}})),...all.map(d=>({params:{page:'product/'+d.i},props:{d}}))]
+}
+const {d,all}=Astro.props,key=d?'product':Astro.params.page||'',name=d?.t||pages[key],idx=slugs.indexOf(key)
+const first=d?[d]:!key?[]:all.filter(x=>idx>=0?x.c===idx:key==='qc-photos'?x.n:key==='under-30'?x.p/7.26<30:['shop','spreadsheet','new'].includes(key)).slice(0,key==='spreadsheet'?80:24)
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content={['compare','saved'].includes(key)?'noindex,follow':'index,follow,max-image-preview:large'}/><link rel="canonical" href={'https://litbuyspreadsheetpro.com/'+(Astro.params.page?Astro.params.page+'/':'')}/><meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"/>
+<script is:inline>
+if(['litbuyspreadsheetpro.com','www.litbuyspreadsheetpro.com'].includes(location.hostname)){
+ const tag=document.createElement('script')
+ tag.src='https://www.googletagmanager.com/gtag/js?id=G-E8SB8M9BTE'
+ tag.async=true
+ window.dataLayer=window.dataLayer||[]
+ window.gtag=function(){dataLayer.push(arguments)}
+ gtag('js', new Date())
+ gtag('config','G-E8SB8M9BTE',{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false})
+ document.head.appendChild(tag)
+}
+</script><title>{key?name+' | LitBuy Spreadsheet Pro':'LitBuy Spreadsheet Pro – Sneakers, Hoodies, T-Shirts & QC Photos'}</title><meta name="description" content={!key?intro:name+' – Browse LitBuy finds by category, compare prices and review warehouse photos.'}/><link rel="stylesheet" href="/style.css"/><link rel="icon" href="/favicon.ico"/><link rel="preload" href="/products.json" as="fetch" crossorigin="anonymous"/></head><body data-path={key} data-id={d?.i}><header></header><main>{!key&&<div class="lead"><h1>LitBuy Spreadsheet <em>PRO</em></h1><p>{intro}</p></div>}{!key&&<section class="categoryWall"><h2>All categories</h2><nav>{categoryPairs.map(([c,a,b])=><a href={'/'+(slugs[c]||'shop')+'/'}><img src={'/p/'+a+'.webp'} alt=""/><img src={'/p/'+b+'.webp'} alt=""/><span>{cats[c]||'All finds'}</span></a>)}</nav></section>}{!key&&<Fragment set:html={brandWall(all,"en")} />}{key&&<h1>{name}</h1>}{key==='how-to-buy'&&<div class="walk full">{walk.map(([f,h,a],i)=><article><img width="156" src={'/guide/'+f} alt={h}/><h3>{i+1}. {h}</h3><p>{a}</p></article>)}</div>}{key&&!d&&<nav class="cats">{cats.map((c,i)=><a href={'/'+slugs[i]+'/'}>{c}</a>)}</nav>}{key&&<div class="grid">{first.map(x=><a href={'/product/'+x.i+'/'}><img loading="lazy" class="sample" src={x.img} alt=""/>{x.t} · {'$'+(x.p/7.26).toFixed(2)}</a>)}</div>}{d&&<a href={'https://litbuy.com/product/weidian/'+d.w} rel="sponsored">Buy on LitBuy</a>}{!key&&<section class="how"><div class="top"><h2>How to buy</h2><a href="/how-to-buy/">Open the guide</a></div><ol>{walk.map(([f,h,a],i)=><li><a href={"/how-to-buy/#step-"+(i+1)}>{i+1}. {h}</a><p>{a}</p></li>)}</ol></section>}{!key&&<section class="homefaq"><h2>FAQ</h2>{[0,9,10,4,7,2,3,14].map(i=><details><summary>{english.faq[i][0]}</summary><p>{english.faq[i][1]}</p></details>)}<a href="/faq/">View all (21)</a></section>}</main><footer></footer><dialog></dialog><script is:inline type="module" src="/app.js"></script></body></html>
