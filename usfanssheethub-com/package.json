@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "node prepare.mjs && astro build && node bundle.mjs",
+    "dev": "astro dev --ignore-lock"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "lucide": "latest",
+    "@fontsource-variable/inter": "latest"
+  },
+  "name": "usfanssheethub"
+}
