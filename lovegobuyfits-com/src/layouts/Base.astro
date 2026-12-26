@@ -16,6 +16,16 @@ const nav = [['/spreadsheet/', 'Spreadsheet'], ['/outfits/', 'Outfits'], ['/qc-p
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  {isProductionBuild && <>
+    <meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-SNENHCZSZ0"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-SNENHCZSZ0');
+    </script>
+  </>}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-product-name={productCategory}>{title}</title>
   <meta name="description" content={description} />
