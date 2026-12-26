@@ -6,7 +6,16 @@ const preload=['4070','7153','5293','1095','3594','7302','4605','6192','6769','8
 export function getStaticPaths(){return [undefined,'brands','spreadsheet','how-to-buy','faq','product','image-search','qc'].map(path=>({params:{path}}))}
 const titles={'brands':'USFans Brands – Shop by Brand','':'USFans Spreadsheet – Finds, QC Photos & Shopping Guide','spreadsheet':'USFans Spreadsheet – Sneakers, Hoodies & Matching Sets','how-to-buy':'How to Buy on USFans','faq':'USFans FAQ – Sizing, QC Photos & Shipping','image-search':'USFans Image Search','qc':'USFans QC Finder','product':'USFans Product Details'}
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{titles[Astro.params.path||'']} | USFans Sheet Hub</title><meta name="description" content="Search the USFans spreadsheet by photo, Weidian ID or product name, check QC photos and compare prices."/><link rel="preload" as="font" type="font/woff2" href="/font.woff2" crossorigin="anonymous"/>{!Astro.params.path && preload.map((id,i)=><link rel="preload" as="image" href={covers.get(id)} fetchpriority={i<6?'high':'auto'}/>)}<link rel="icon" href="/usfans.webp"/><link rel="stylesheet" href="/style.css?v=35"/><script is:inline defer src="/app.js?v=36"></script><script is:inline defer src="/hub.js?v=36"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"/>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-C9YPDLVG4S"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments)}
+  gtag('js', new Date());
+  gtag('config', 'G-C9YPDLVG4S');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{titles[Astro.params.path||'']} | USFans Sheet Hub</title><meta name="description" content="Search the USFans spreadsheet by photo, Weidian ID or product name, check QC photos and compare prices."/><link rel="preload" as="font" type="font/woff2" href="/font.woff2" crossorigin="anonymous"/>{!Astro.params.path && preload.map((id,i)=><link rel="preload" as="image" href={covers.get(id)} fetchpriority={i<6?'high':'auto'}/>)}<link rel="icon" href="/usfans.webp"/><link rel="stylesheet" href="/style.css?v=35"/><script is:inline defer src="/app.js?v=36"></script><script is:inline defer src="/hub.js?v=36"></script></head>
 <body><header><nav id="nav"></nav></header><main id="main"></main><footer id="foot"></footer>
 <dialog><div class="bar"><h2 id="title"></h2><button id="close" onclick="this.closest('dialog').close()">✕</button></div><div id="body"></div></dialog>
 <div role="status" id="status"></div>
