@@ -1,0 +1,61 @@
+---
+
+import Shortcuts from './Shortcuts.astro'
+import {sheetGroup,sheetNames} from './shop.js'
+import CategoryShelf from './CategoryShelf.astro'
+import {t} from './learn.json'
+const {page='',label='Spreadsheet'}=Astro.props
+import rows from './data.json'
+const cats={'':'All','bags':'Bags','shoes':'Shoes','tops':'Tops','t-shirts':'T-Shirts','hoodies-sweaters':'Hoodies','jackets':'Jackets','pants-shorts':'Pants & Shorts','ShortSets':'Sets','accessories':'Accessories','headwear':'Hats','jersey':'Jerseys','electronics':'Tech','other-stuff':'Other'}
+const picks=(!page?'2127 4108 7637 7852 3663 7206 2257 661 4904 1510 3511 8779 1451 1703 5583 7808 3284 6026 446 2314 4745 1002 4039 2882':'7775 4268 6056 7773 4244 1748 7860 4484 4848 7674 4329 8315 7735 4089 7365 7687 4262 5619 7771 4283 4731 2617 4499 6041').split(' ').map(n=>rows.find(x=>x.n===n))
+---
+<section class:list={["finder",{"frontHero":!page}]}>
+
+
+<h1>KakoBuy <em>{label}</em></h1>
+{page==='image-search'&&<div class="drop"><label class="upload" id="drop"><svg><use href="#cam"/></svg><b>{t[204]}</b><input type="file" accept="image/*" id="inlineFile"/></label><span>{t[205]}</span> <span>{t[207]}</span><button id="sample"><img loading="lazy" alt="Orange" src="/versions/7857789312.webp"/> {t[33]}</button><output id="inlineInfo" role="status"></output></div>}
+{page==='qc-photos'&&<div class="hint">{t[166]}</div>}
+{page==='saved'&&<div class="hint">{t[128]}</div>}
+<p>8,087 · FindSpreadsheet · USD</p>
+<form action="/search/" method="get" role="search"><svg><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" name="q" type="search" enterkeyhint="search" required aria-label="Find products" placeholder="Search products or ID"/><button id="camera" type="button" title="Search by image" aria-label="Search by image"><svg><use href="#cam"/></svg></button><button class="btn">Search</button></form>
+{!page&&<div class="quick"><span>Try</span>{['Bags','Sneakers','Hoodies'].map(t=><button data-term={t}>{t}</button>)}</div>}
+{!page&&<div class="frontLinks">
+<a href="/finds/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M10 9v12"/></svg><span>KakoBuy <span>Spreadsheet</span></span></a>
+<a href="/outfits/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-6 4 3 6 3-2v10h8V11l3 2 3-6-6-4q-4 5-8 0"/></svg><span>Outfits</span></a>
+</div>}
+{!page&&<a class="offer15" href="https://ikako.vip/r/wtqaa" rel="sponsored nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2M6 14l5-5M6 9h.1m4.9 5h.1"/></svg><span>New user coupons</span><i>→</i></a>}
+</section>
+{!page&&<><Shortcuts/>
+<a class="giftBand" href="https://ikako.vip/r/wtqaa" rel="sponsored nofollow">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 9h40v10a5 5 0 0 0 0 10v10H4V29a5 5 0 0 0 0-10zM32 10v4m0 5v3m0 5v3m0 5v3M13 29l10-10M14 19h.1M22 29h.1"/></svg>
+<div><h2>New user coupons</h2><p>After signup, check your coupons in the user center for available offers, minimum spend and expiry.</p></div>
+<strong><span>Join KakoBuy</span> ↗</strong></a>
+<h2 class="categoryTitle">Shop by category</h2><CategoryShelf/></>}
+<dialog id="dialog"><button id="close" aria-label="Close">×</button><h2>Image search</h2><p>Choose a clear product photo. Your image stays on this device.</p><label class="upload"><svg><use href="#cam"/></svg>Choose an image<input type="file" accept="image/*" id="file"/></label><p id="info" role="status"></p></dialog>
+<section id="catalog" aria-busy="true" inert class:list={{featured:!page}}>
+{!page&&<div class="pickTop">
+<div class="pickTabs">{['Picks','Latest','Price low to high'].map((caption,i)=><button type="button" aria-pressed={i===0?'true':'false'} data-sort={i}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={['M12 1l3.3 7 7.7 1-5.6 5.4 1.4 7.6L12 18.4 5.2 22l1.4-7.6L1 9l7.7-1z','M14 1 3 14h7l-1 9L21 9h-8z','M2 3h10l10 10-9 9L2 12zM6 6v3h3V6z'][i]} fill-rule="evenodd"/></svg><span>{caption}</span></button>)}</div>
+<div class="pickActions"><button class="filterIcon" type="button" aria-label="Photo type" aria-expanded="false" aria-controls="pickOptions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 4v6m9 4v6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+</div>}{page==='search'&&<bdi id="term" hidden></bdi>}<div class="bar" id={page?undefined:"pickOptions"}><h2 id="count">Shop the picks</h2><a class="all" href={page?'/search/':'/finds/'}>{page?'View all 8,087':'View all'}</a><select id="qc" aria-label="Photo type"><option value="">All photos</option><option value="warehouse">Warehouse QC</option><option value="archive">QC references</option><option value="reference">Listing references</option></select><select aria-label="Order" id="order"><option>Recommended</option><option>Latest</option><option>Price low to high</option><option>Price high to low</option></select></div>
+{page&&<div id="categories">{Object.entries(cats).map(([k,v])=><button data-cat={k} aria-pressed={!k}>{v}</button>)}</div>}
+<div id="status" hidden><span></span><button id="reset">Clear filters</button></div>
+<div id="grid" class:list={{reel:!page}}>{!page&&picks.map(x=><div data-id={x.id} data-photos={page?undefined:new Set([x.i,...x.g]).size}><a href={'/product/'+x.id+'/'}>{page?<><img src={x.i} alt={x.t}/>{x.t}<b>≈ ${x.u.toFixed(2)}</b></>:<>
+<span class="pickMedia"><img loading="lazy" src={x.i.startsWith('/')?x.i:'/picks/'+x.id+'.jpg'} alt={x.t}/><small>{sheetNames[sheetGroup(x)]}</small>
+<span class="pickPhotos" title="Product photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h5l2-3h6l2 3h5v14H2z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2" fill="none"/></svg>{new Set([x.i,...x.g]).size}</span></span>
+<span class="pickName">{x.t}</span><span class="pickMeta">Weidian · {x.id}</span>
+<b><span data-price={x.id} data-base={x.u}>≈ ${x.u.toFixed(2)}</span></b>
+<span class="pickCta">Product details →</span><span class="pickNote">Shipping excluded</span></>}</a></div>)}</div><button id="more">Show more</button>
+{!page&&<a class="pickAll" href="/finds/"><span>View all</span><b>8,087</b> →</a>}</section>
+
+<script is:inline type="module">
+import('/search.js').catch(()=>{
+ const catalog=document.getElementById('catalog')
+ const retry=document.createElement('button')
+ retry.className='btn'
+ retry.textContent=tr('Unable to load. Retry or open the provider manually.')+' ↻'
+ retry.onclick=()=>location.reload()
+ catalog.before(retry)
+ catalog.inert=false
+ catalog.removeAttribute('aria-busy')
+})
+</script>

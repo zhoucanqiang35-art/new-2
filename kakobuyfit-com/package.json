@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash build.sh"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  },
+  "name": "kakobuyfit-com"
+}

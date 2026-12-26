@@ -1,0 +1,8 @@
+---
+import Utility from '../Utility.astro'
+import Catalog from '../Catalog.astro'
+import Layout from '../Layout.astro'
+export function getStaticPaths(){return Object.entries({'link-converter':'Link Converter','parcel-tracker':'Parcel Tracker','search':'Search results','image-search':'Image Search','qc-photos':'QC Photos','saved':'Saved finds'}).map(([tool,label])=>({params:{tool},props:{label}}))}
+const {label}=Astro.props
+---
+{['link-converter','parcel-tracker'].includes(Astro.params.tool)?<Utility/>:<Layout title={'KakoBuy '+label+' | KakoBuy Fit'} desc={label}><Catalog page={Astro.params.tool} label={label}/></Layout>}

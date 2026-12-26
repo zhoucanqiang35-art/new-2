@@ -1,0 +1,28 @@
+---
+import Layout from './Layout.astro'
+const track=Astro.params.tool==='parcel-tracker'
+const title=track?'Parcel Tracker':'Link Converter'
+---
+<Layout title={title+' | KakoBuy Fit'} desc={title}>
+<section class="utility">
+<div class="crumb"><a href="/">Home</a> / <span>{title}</span></div>
+<h1>{title}</h1>
+<form id="utilityForm" data-kind={track?'track':'convert'}>
+<label for="toolValue">{track?'Tracking number':'Weidian link or item ID'}</label>
+<div><input id="toolValue" required maxlength={track?50:2048} autocomplete="off" dir="ltr"/><button class="btn">{track?'17TRACK':'Link Converter'}</button></div>
+</form>
+<p role="status" id="toolNote"></p>
+{!track&&<section id="converted" hidden>
+<label for="resultLink">KakoBuy</label>
+<div class="linkRow"><input id="resultLink" readonly dir="ltr"/><button id="copyResult">Copy product link</button></div>
+<a id="inCatalog">Search all products</a>
+<h2 id="compare">Agent Comparison</h2>
+<div id="agentRows"></div>
+</section>}
+{track&&<div class="trackZone">
+<p>Submit to share the number with 17TRACK and see results here.</p>
+<div id="trackingResult" hidden><div id="parcelWidget"></div>
+<a id="manualTrack" target="_blank" rel="noopener noreferrer"><span>Open</span> 17TRACK ↗</a></div>
+</div>}
+</section>
+</Layout>

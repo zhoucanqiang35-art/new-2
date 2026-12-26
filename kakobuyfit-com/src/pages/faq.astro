@@ -1,0 +1,30 @@
+---
+import Layout from '../Layout.astro'
+import {faq,groups,t} from '../learn.json'
+const question=q=>q===9?'How do I buy an item from KakoBuy Fit?':t[q]
+const entries=faq.map(([q,ids])=>({ '@type':'Question',name:question(q),acceptedAnswer:{'@type':'Answer',text:ids.map(i=>t[i]).join(' ')}}))
+---
+<Layout title="KakoBuy FAQ | Spreadsheet, QC photos, shipping calculator & returns" desc="Find answers about Weidian links, image search, sizing, payment, QC and international shipping.">
+<section class="learn faqPage">
+<div class="intro"><a href="/how-to-buy/">How to Buy</a><h1>KakoBuy FAQ</h1><input type="search" id="faqQuery" placeholder={t[191]} aria-label={t[191]}/></div>
+<div class="topicLinks">{groups.map(g=><a href={'#g'+g}>{t[g]}</a>)}</div>
+<p hidden id="none">{t[192]}</p>
+{groups.map((g,i)=><section id={'g'+g} class="topic"><h2>{t[g]}</h2>{faq.slice(i*5,i*5+5).map(([q,ids])=><details id={'q'+q}><summary>{question(q)}</summary>{ids.map(k=><p>{t[k]}</p>)}<a href={['/how-to-buy/','/image-search/','/product/7857789312/','/how-to-buy/#step-6','/qc-photos/','/how-to-buy/#step-9'][i]}>{['How to Buy','Image Search',t[213],t[112],'QC Photos',t[116]][i]} →</a></details>)}</section>)}
+<div class="topicLinks"><a href="https://www.kakobuy.com/index/information?information_id=12">{t[187]}</a><a href="https://www.kakobuy.com/service/help/question?cid=35&id=76">{t[89]}</a><a href="https://www.kakobuy.com/index/information?information_id=10">{t[175]}</a></div>
+</section>
+<script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:entries})}/>
+<script is:inline>
+const input=document.getElementById('faqQuery')
+input.oninput=()=>{
+ const terms=input.value.toLowerCase().trim().split(/\s+/)
+ let n=0
+ for(const topic of document.querySelectorAll('.topic')){
+ for(const row of topic.querySelectorAll('details')){
+ row.hidden=!terms.every(w=>(topic.firstElementChild.textContent+' '+row.textContent).toLowerCase().includes(w))
+ if(!row.hidden)n++
+ }
+ topic.hidden=!topic.querySelector('details:not([hidden])')
+ }
+ document.getElementById('none').hidden=!!n
+}
+</script></Layout>

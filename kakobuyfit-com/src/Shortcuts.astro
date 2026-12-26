@@ -1,0 +1,10 @@
+---
+const tools=[
+ ['QC Photos','/qc-photos/','M3 5h18v14H3zM3 16l6-6 5 5 3-3 4 4M15 8h1'],
+ ['Link Converter','/link-converter/','M9 8l4-4a5 5 0 1 1 7 7l-4 4M15 16l-4 4a5 5 0 0 1-7-7l4-4M8 16l8-8'],
+ ['Shipping Calculator','/shipping-calculator/','M5 2h14v20H5ZM9 7h6M9 12h.5m5 0h.5M9 17h.5m5 0h.5'],
+ ['Parcel Tracker','/parcel-tracker/','M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5'],
+ ['Saved items','/saved/','M12 21 4 13C-2 6 5 0 12 7c7-7 14-1 8 6Z']
+]
+---
+<div class="fastTools">{tools.map(([label,url,icon])=><a href={url}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg><span>{label}</span></a>)}</div>

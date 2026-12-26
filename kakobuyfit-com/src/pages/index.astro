@@ -1,0 +1,24 @@
+---
+import FitBoard from '../FitBoard.astro'
+import rows from '../data.json'
+import Layout from '../Layout.astro'
+import Catalog from '../Catalog.astro'
+import {t,faq} from '../learn.json'
+const warehouse=rows.filter(x=>x.kind==='warehouse'&&x.q?.length)
+const samples='2426 7052 7034 7091 419 5967 7084 7032 7075 7041'.split(' ').map(n=>warehouse.find(x=>x.n===n))
+---
+<Layout title="KakoBuy Spreadsheet | Streetwear Finds & QC Photos · KakoBuy Fit" desc="Find sneakers, denim and streetwear in the KakoBuy spreadsheet. Search by image or Weidian ID, save an outfit and check available warehouse photos.">
+<Catalog/>
+<section class="warehouseStrip">
+<div class="sectionTitle"><h2><span>Warehouse QC photos</span> · 10</h2><a href="/qc-photos/">View all</a></div>
+<div class="qcSamples reel" id="qcRoll">{samples.map((x,i)=><a href={'/product/'+x.id+'/#album'}><b>{String(i+1).padStart(2,"0")}</b><img src={x.q[0]} alt={x.t} loading="lazy"/><span>{x.t}</span></a>)}</div>
+</section>
+<FitBoard/>
+<div class="fitShip"><span>KakoBuy shipping costs and billable weight</span><a href="/shipping-calculator/"><span>Shipping Calculator</span> →</a></div>
+<section class="fitConvert">
+<h2>Link Converter</h2>
+<form action="/link-converter/" method="get"><label for="homeLink">Weidian link or item ID</label><input id="homeLink" name="id" dir="ltr" maxlength="2048" placeholder="7871788122" required/><button class="btn"><span>Link Converter</span> →</button></form>
+</section>
+<section class="fitJoin"><img src="/logo.webp" width="56" height="56" alt=""/><h2>{t[108]}</h2><a class="btn" href="https://ikako.vip/r/wtqaa" rel="sponsored nofollow">Join KakoBuy</a></section>
+<section class="learn compact"><div class="sectionTitle"><h2>How to Buy</h2><a href="/how-to-buy/">View all</a></div><div class="miniSteps">{[94,85,89,91].map((k,i)=><a href={'/how-to-buy/#step-'+[1,6,8,9][i]}><b>0{i+1}</b><h3>{t[k]}</h3><p>{t[[96,86,90,92][i]]}</p></a>)}</div>
+<div class="sectionTitle"><h2>FAQ</h2><a href="/faq/">View all</a></div>{faq.filter(([q])=>[80,143,154,165].includes(q)).map(([q,ids])=><details><summary>{t[q]}</summary>{ids.map(n=><p>{t[n]}</p>)}</details>)}</section><script is:inline type="module" src="/reels.js"></script><script is:inline type="module" src="/home-height.js"></script></Layout>

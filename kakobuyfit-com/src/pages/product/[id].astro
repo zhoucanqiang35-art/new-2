@@ -1,0 +1,30 @@
+---
+import Layout from '../../Layout.astro'
+import rows from '../../data.json'
+export function getStaticPaths(){return rows.map(x=>({params:{id:x.id},props:{x}}))}
+const {x}=Astro.props
+const buy='https://item3.kakobuy.com/item/details?url='+encodeURIComponent('https://weidian.com/item.html?itemID='+x.id)
+const pics=[...new Set([x.i,...x.g])]
+const separate=new Set([...(x.packaging||[]),...(x.shared||[])])
+const productPhotos=pics.filter(url=>!separate.has(url))
+const category=x.c.replaceAll('-',' ')
+---
+<Layout title={x.t+' | KakoBuy Spreadsheet '+x.id} desc={'Compare '+x.t+' listing photos and check Weidian item '+x.id+' on KakoBuy.'}>
+<div class="product" data-item={x.id}>
+<div class="crumb"><a href="/finds/">Spreadsheet</a> / <a href={'/'+x.c.toLowerCase()+'/'}>{category}</a></div>
+<div class="split">
+<div><div class="stage"><h1>{x.t}</h1><button id="zoom"><img id="mainPic" src={x.i} data-fallback={x.g[0]} alt={x.t}/></button></div>
+<div class="rail"><button id="prev" aria-label="Previous photo">‹</button><div id="thumbs">{pics.map((url,i)=><button aria-pressed={i===0?'true':'false'}><img src={url} alt={x.t+' '+(i+1)}/></button>)}</div><button id="next" aria-label="Next photo">›</button></div><div id="counter" aria-live="polite">1 / {pics.length}</div></div>
+<section class="purchase"><a class="badge" href={'/'+x.c.toLowerCase()+'/'}>{category}</a><button class="fav" aria-label="Save product" data-save={x.id}><svg><use href="#heart"/></svg></button><p>Weidian item <b>{x.id}</b></p><strong data-price={x.id} data-base={x.u}>≈ ${x.u.toFixed(2)}</strong>
+<a class="btn" href={buy} rel="sponsored nofollow">Buy on KakoBuy</a>
+<a class="registerTicket" href="https://ikako.vip/r/wtqaa" rel="sponsored nofollow">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2M6 14l5-5M6 9h.1m4.9 5h.1"/></svg>
+<span>New user coupons</span><span><span>Join KakoBuy</span> ↗</span></a>
+<div class="actions"><button id="others">Other purchasing platforms</button><button id="copy">Copy product link</button></div>
+<div id="options"></div>
+<p id="checked">Checking FindSpreadsheet…</p>
+<p>Confirm the style, size and final price on KakoBuy.</p>
+<div class="sources"><a href={x.s}>Original FindSpreadsheet listing</a><a id="wd" href={'https://weidian.com/item.html?itemID='+x.id}>Open Weidian listing</a></div></section></div>
+<section class="gallery"><h2>Product photos</h2><div class="photos">{productPhotos.map(u=><a href={u}><img loading="lazy" src={u} alt={x.t}/></a>)}</div></section>
+<div id="album"></div>{[['Shoe box photos',x.packaging||[]],[x.kind==='archive'?'Archived QC references':'Warehouse QC photos',x.q],['Historical listing references',x.ref||[]],['Shared style references',x.shared||[]]].filter(([title,list])=>list.length||title==='Listing photos').map(([title,list])=><section><h2><span>{title}</span> · {list.length}</h2>{list===x.packaging&&<p class="notice">These archived photos show only the packaging. They do not verify the shoes inside.</p>}{list===x.q&&<p class="notice">{x.kind==='archive'?'Inspection references from a seller gallery. The order and variant are unconfirmed.':'Historical warehouse photos for this item ID. Check the photos of your own order before shipping.'}</p>}{list===x.ref&&<p class="notice">Saved seller photos for comparison. These do not verify your order.</p>}{list===x.shared&&<p class="notice">Multiple listings share these images. The exact order and variant are unconfirmed.</p>}{list.length?<div class="photos">{list.map(u=><a href={u}><img loading="lazy" src={u} alt={title+' · '+x.t}/></a>)}</div>:<p>No additional photos saved.</p>}</section>)}<dialog id="large"><button aria-label="Close">×</button><img alt={x.t}/></dialog><dialog id="agents"><button aria-label="Close">×</button><h2>Other purchasing platforms</h2><div></div></dialog>
+<script is:inline type="module" src="/detail.js"></script></div></Layout>

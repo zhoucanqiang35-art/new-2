@@ -1,0 +1,17 @@
+---
+import {t} from './learn.json'
+const {title,desc}=Astro.props
+const path=Astro.url.pathname.replace(/\/?$/, '/')
+const canonical=new URL(path,'https://kakobuyfit.com')
+const hidden=['/search/','/saved/'].includes(path)
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href={canonical.href}/>{hidden&&<meta name="robots" content="noindex,follow"/>}<title>{title}</title><meta name="description" content={desc}/><link rel="icon" href="/favicon.ico"/><link rel="stylesheet" href="/style.css"/><link rel="stylesheet" href="/finder.css"/></head>
+<body><svg style="display:none"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.5C-2 6 6 0 12 6.4 18 0 26 6 20.4 12.5Z"/></symbol><symbol id="cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v10q0 1-2 1H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol></svg>
+<header><a href="/" class="brand"><img src="/logo.webp" alt="KakoBuy" width="58" height="58"/><strong>FIT</strong></a><nav><a href="/">Home</a><button type="button" id="toolsTrigger" aria-expanded="false" aria-controls="toolLinks">Tools</button><a href="/qc-photos/">QC Photos</a><a href="/how-to-buy/">How to Buy</a><a href="/faq/">FAQ</a></nav><div class="prefs"><button id="language" aria-label="Language" aria-expanded="false">EN</button><button id="currency" aria-label="Currency" aria-expanded="false">USD</button><div id="panel" hidden></div></div><a href="/saved/" class="saved" aria-label="Saved items"><svg><use href="#heart"/></svg></a><a class="btn" href="/join/">Join KakoBuy</a></header>
+<div id="toolLinks" hidden>
+<a href="/link-converter/"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Link Converter</a>
+<a href="/shipping-calculator/"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1M12 12h.1M16 12h.1M8 16h.1M12 16h.1M16 16h.1"/></svg>Shipping Calculator</a>
+<a href="/parcel-tracker/"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Parcel Tracker</a>
+</div>
+<main><slot/></main><footer><p>{t[77]}</p><span>FindSpreadsheet · </span><span>Shipping excluded</span> · ≈ <span>Saved estimate</span></footer>
+<script is:inline src="/prefs.js"></script><script is:inline src="/common.js"></script><script is:inline type="module" src="/prices.js"></script><script is:inline type="module" src="/finder.js"></script></body></html>

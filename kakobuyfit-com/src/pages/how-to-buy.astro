@@ -1,0 +1,24 @@
+---
+import Layout from '../Layout.astro'
+import {t} from '../learn.json'
+const jacket='/product/7857789312/',help='https://www.kakobuy.com/index/information?information_id=12'
+const steps=[
+[38,96,'/search/?q=7857789312',210,'id'],[102,103,'/image-search/',204,'search'],[104,97,jacket,213,'jacket'],[110,111,jacket,213,'style'],[108,124,'/join/',108,'join'],[112,113,help,187,'order'],[85,86,'https://www.kakobuy.com/service/help/question?cid=35&id=74',187,'estimate'],[114,115,'/qc-photos/',214,'warehouse'],[116,117,'/shipping-calculator/',116,'shipping'],[118,119,'/parcel-tracker/','Parcel Tracker','tracking']]
+---
+<Layout title="How to buy on KakoBuy | Weidian, warehouse QC & international shipping" desc={t[81]}><section class="learn guide"><div class="intro"><a href="/faq/">FAQ</a><h1>How to buy on KakoBuy</h1><p>{t[81]}</p><p>{t[82]}</p></div>
+<div class="topicLinks">{[0,3,5,7,8,9].map(n=><a href={'#step-'+(n+1)}>{t[steps[n][0]]}</a>)}</div>
+{steps.map(([name,body,url,cta,key],i)=><section class="lesson" id={'step-'+(i+1)}><div><b class="num">{String(i+1).padStart(2,'0')} / 10</b><h2>{t[name]}</h2><p>{t[body]}</p>{[0,6,7,8,9].includes(i)&&<p>{t[({0:133,6:155,7:170,8:179,9:185})[i]]}</p>}<a class="stepLink" href={url}><span>{t[cta]||cta}</span> ↗</a></div>
+{['order','estimate','warehouse','tracking'].includes(key)?<a class="shot" href={'/guide/'+key+'.webp'}><img loading="lazy" src={'/guide/'+key+'.webp'} alt={t[name]}/><span>{t[188]}</span></a>:
+key==='id'?<form class="practice" action="/search/"><input name="q" value="7857789312" aria-label="Weidian item"/><button class="btn">Search</button></form>:
+key==='style'?<a href={jacket} class="practice demo"><img src="/versions/jacket1.webp" alt="Blue"/><b>XL</b></a>:
+key==='jacket'?<a href={jacket} class="practice demo"><img src="/versions/7857789312.webp" alt="Orange"/><b>7857789312</b></a>:
+key==='search'?<a class="practice" href={url}><svg><use href="#cam"/></svg><span>Image Search</span></a>:
+key==='join'?<a class="practice" href={url}><img src="/logo.webp" width="58" alt="KakoBuy"/><span>Join KakoBuy</span></a>:
+<a class="practice" href={url}><b>kg</b> + <b>cm × cm × cm</b> ↗</a>}
+</section>)}
+<dialog id="bigGuide"><button aria-label="Close">×</button><img alt="KakoBuy"/></dialog>
+</section><script is:inline>
+const pop=document.getElementById('bigGuide')
+for(const link of document.querySelectorAll('.shot'))link.onclick=e=>{e.preventDefault();pop.lastElementChild.src=link.href;pop.showModal()}
+pop.onclick=()=>pop.close()
+</script></Layout>

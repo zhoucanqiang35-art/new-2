@@ -1,0 +1,32 @@
+---
+import Layout from '../Layout.astro'
+import {t} from '../learn.json'
+---
+<Layout title="Shipping Calculator | KakoBuy Fit" desc="Check shipping routes and compare parcel costs on KakoBuy Fit.">
+<section class="shippingPage">
+<div class="crumb"><a href="/">Home</a> / <span>Shipping Calculator</span></div>
+<h1>Shipping Calculator</h1>
+<div class="shipTabs">
+<button id="ownRates" aria-pressed="true">Route rates</button>
+<button id="officialRates" aria-pressed="false">Check on KakoBuy</button>
+</div>
+<section id="localRate">
+<p>Enter the rates for your route. No live tariff feed.</p>
+<form id="rateForm" autocomplete="off">
+<label><span>Destination country or region</span><select id="toCountry" required><option value="">—</option></select></label>
+<label><span>Shipping route</span><input id="shipLine" maxlength="80"/></label>
+{[['charge','Chargeable weight','g'],['baseMass','First weight','g'],['baseFee','First charge',''],['extraMass','Additional weight step','g'],['extraFee','Charge per step','']].map(([id,label,u])=>
+<label><span>{label}</span> (<small class={u?'gram':'payCode'}>{u}</small>)<input id={id} type="number" required min={u?1:0} max={u?1000000:10000000} step={u?'1':'0.01'} inputmode={u?'numeric':'decimal'} placeholder="—"/></label>)}
+<button class="resetRates" type="reset">Reset</button>
+</form>
+<div class="shipTotal"><div><strong>Shipping estimate</strong><small id="math"></small></div><output id="totalCost" aria-live="polite">—</output></div>
+<p>{t[179]}</p>
+</section>
+<section id="officialRate" hidden>
+<p>Enter the destination and weight in the official form below.</p>
+<div class="officialWindow"><iframe id="kakoEstimate" title="Shipping Calculator" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div>
+<a href="https://www.kakobuy.com/tools/estimate" target="_blank" rel="noopener noreferrer"><span>Open</span> KakoBuy ↗</a>
+</section>
+</section>
+<script is:inline type="module" src="/shipping.js"></script>
+</Layout>

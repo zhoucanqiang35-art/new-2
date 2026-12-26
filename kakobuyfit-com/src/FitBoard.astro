@@ -1,0 +1,29 @@
+---
+import {outfits} from './looks.js'
+import rows from './data.json'
+---
+<section class="fitBoard">
+<div class="fitHead"><h2>KakoBuy outfits</h2>
+<div>{outfits.map(([a,b],i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'fit'+i} data-look={i}>0{i+1}</button>)}</div>
+</div>
+{outfits.map(([a,b,nums],i)=><div class="combo" id={'fit'+i} hidden={i>0}>
+<div class="comboIntro">
+<h3><span>{a}</span> + <span>{b}</span></h3>
+<div><span>Selected total</span><output></output><small>Shipping excluded</small></div>
+<a href={'/outfits/#look-'+(i+1)}><span>Outfits</span> →</a>
+</div>
+<div class="lookPieces">{nums.map(n=>{
+ const x=rows.find(x=>x.n===String(n))
+ return <a href={'/product/'+x.id+'/'}><img loading="lazy" src={x.i} alt={x.t}/><span>{x.t}</span><b data-price={x.id} data-base={x.u}>≈ ${x.u.toFixed(2)}</b></a>
+})}</div>
+</div>)}
+</section>
+<script is:inline>
+for(const btn of document.querySelectorAll('[data-look]'))btn.onclick=()=>{
+ for(const other of document.querySelectorAll('[data-look]')){
+  other.setAttribute('aria-pressed',String(other===btn))
+  document.getElementById(other.getAttribute('aria-controls')).hidden=other!==btn
+ }
+ document.dispatchEvent(new Event('fit-total'))
+}
+</script>

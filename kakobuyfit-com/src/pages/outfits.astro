@@ -1,0 +1,50 @@
+---
+import Layout from '../Layout.astro'
+import history from '../weight-history.json'
+import rows from '../data.json'
+import {t} from '../learn.json'
+import {outfits} from '../looks.js'
+---
+<Layout title="KakoBuy Outfits | Weight & shipping calculator" desc="Compare shipping quotes from KakoBuy for your outfit and destination.">
+<section class="directory looks">
+<div class="crumb"><a href="/">Home</a> / <span>Outfits</span></div>
+<h1>KakoBuy outfits</h1>
+<p>Enter weights in grams. Check available routes on KakoBuy for your destination, then enter each full shipping quote here. No automatic sync.</p>
+{outfits.map(([first,second,items],i)=><section class="look" id={"look-"+(i+1)}>
+<h2><small>0{i+1}</small> <span>{first}</span> + <span>{second}</span></h2>
+<div class="set">
+<div class="bundle"><div class="pieces">
+{items.map((n)=>{
+ const x=rows.find(row=>row.n===String(n))
+ const record=history[x.id]?.n===x.n?history[x.id]:null
+ return <div class="piece">
+ <a href={'/product/'+x.id+'/'}><img src={x.i} alt={x.t}/>{x.t}</a>
+ <label class="toggle"><input type="checkbox" data-id={x.id} value={Math.round(x.u*100)} checked/><span data-price={x.id} data-base={x.u}>≈ ${x.u.toFixed(2)}</span></label>
+ <label class="mass"><input type="number" aria-label="Item weight" inputmode="numeric" min="1" max="50000" step="1" value={record?.grams} placeholder="—" required/> g</label>
+ {record&&<small class="historical"><span>Historical weight, varies by variant</span> · <bdi>{record.grams} g · {record.date}</bdi></small>}
+ </div>
+})}
+</div>
+<div class="shipment">
+<label><span>Destination country or region</span><select class="country" autocomplete="off"><option value="">—</option></select></label>
+<a class="official" href="/shipping-calculator/"><span>Shipping Calculator</span> →</a>
+<form class="entry" autocomplete="off">
+<label><span>Shipping route</span><input class="routeName" required maxlength="100" pattern=".*\S.*"/></label>
+<label><span>Shipping quote</span> (<small class="currency"></small>)<input class="cost" type="number" min="0" step="0.01" required inputmode="decimal"/></label>
+<button class="btn add" disabled>Add quote</button>
+</form>
+</div></div>
+<aside class="quote">
+<div class="line"><span>Selected total</span><output></output></div>
+<label class="line"><span>Packaging</span><span><input class="pack" type="number" min="0" max="50000" required step="1" inputmode="numeric" placeholder="—"/> g</span></label>
+<div class="line"><strong>Packed weight</strong><b class="kg"></b></div>
+<label class="compare"><span>Compare routes</span><select class="routes" disabled autocomplete="off"><option value="">—</option></select></label>
+<div class="line"><span>Shipping quote</span><b class="freight"></b></div>
+<div class="line grand"><span>Items + shipping</span><b class="due"></b></div>
+<div class="actionsRow"><button class="btn save">Save selected items</button><button class="undo">Reset</button></div>
+</aside>
+</div>
+</section>)}
+<details class="shippingNotes"><summary>{t[178]}</summary><p>{t[179]}</p><p>{t[155]}</p></details>
+</section>
+<script is:inline type="module" src="/outfits.js"></script></Layout>

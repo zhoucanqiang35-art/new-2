@@ -1,0 +1,29 @@
+---
+import {t} from '../learn.json'
+import Layout from '../Layout.astro'
+import rows from '../data.json'
+import {groups,pathFor,sheetKeys,sheetRows,sheetGroup,catalogCategory} from '../shop.js'
+export function getStaticPaths(){
+ const all=rows.slice().sort((a,b)=>Number(b.i.startsWith('/'))-Number(a.i.startsWith('/')))
+ const sheets=sheetRows(all)
+ return groups.flatMap(([key,label,note])=>{
+ const items=sheets[key]??all.filter(x=>catalogCategory(x)===key)
+ const pages=Math.ceil(items.length/48)
+ return Array.from({length:pages},(_,i)=>({params:{browse:pathFor(key,i+1).slice(1,-1)},props:{keyName:key,label,note,pages,page:i+1,total:items.length,items:items.slice(i*48,i*48+48)}}))
+ })
+}
+const {keyName:key,label,note,pages,page,total,items}=Astro.props
+const sheet=key==='finds'||sheetKeys.includes(key)
+const counts=Object.fromEntries(groups.map(([k])=>[k,k==='finds'?rows.length:rows.filter(x=>sheetKeys.includes(k)?sheetGroup(x)===k:catalogCategory(x)===k).length]))
+const heading=key==='finds'?'KakoBuy Spreadsheet':('KakoBuy '+label)
+---
+<Layout title={heading+' | '+total+' finds · Page '+page+' | KakoBuy Fit'} desc={note}>
+<section class="directory">
+<div class="crumb"><a href="/">Home</a> / <a href="/finds/">Spreadsheet</a> {key!=='finds'&&<span> / {label}</span>}</div>
+<div class="bar"><h1>{heading}</h1><form action="/search/" class="mini"><input type="search" required name="q" placeholder="Search all products or IDs" aria-label="Search all products"/><button class="btn">Search</button></form></div>
+<p>{key==="shoes"?t[148]:key==="jackets"?t[146]:key==="finds"?t[96]:t[97]}</p>
+<div class="tabs sheetTabs">{groups.map(([k,l])=><a aria-current={key===k?'page':undefined} href={pathFor(k)}><span>{k==='finds'?'All':l}</span><small>{counts[k].toLocaleString('en-US')}</small></a>)}</div>
+<div class="bar"><strong>{total.toLocaleString('en-US')} items</strong><span>{page} / {pages}</span><a class="filter" href={sheet?'/search/?sheet='+key:'/search/?cat='+key+'#catalog'}>Sort &amp; filter</a></div>
+<div id="grid">{items.map(x=><div><a href={'/product/'+x.id+'/'}><img loading="lazy" src={x.i} data-fallback={x.g[0]} alt={x.t}/><small>{groups.find(g=>g[0]===catalogCategory(x))[1]}</small>{x.t}<b><span data-price={x.id} data-base={x.u}>≈ ${x.u.toFixed(2)}</span>{x.kind==='archive'?' · QC ref':x.q.length?' · QC':''}</b></a><button aria-label={'Save '+x.t} data-save={x.id}><svg><use href="#heart"/></svg></button></div>)}</div>
+<div class="pager">{page>1&&<a href={pathFor(key,page-1)}>Previous</a>}{[...new Set([1,page-1,page,page+1,pages])].filter(n=>n>=1&&n<=pages).map(n=><a href={pathFor(key,n)} aria-current={n===page?'page':undefined}>{n}</a>)}{page<pages&&<a href={pathFor(key,page+1)}>Next</a>}</div>
+</section></Layout>
