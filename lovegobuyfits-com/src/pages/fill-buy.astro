@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro'
+import {ArrowUpRight,ImagePlus,ClipboardList} from 'lucide-astro'
+const official='https://www.lovegobuy.com/user/diy/index'
+---
+<Base title="Fill & Buy | LoveGoBuy Fits" description="Prepare a LoveGoBuy shopping agent order. Check a Weidian listing, record options and estimate domestic costs in CNY.">
+<article class="wrap section diy">
+ <div class="diy-heading"><h1>Fill &amp; Buy</h1><a href={official} target="_blank" rel="noopener">Official form <ArrowUpRight size={17}/></a></div>
+ <p>Paste a Weidian link or item ID to open the listing on LoveGoBuy. Choose size, color and quantity there. Notes and estimates stay here.</p>
+ <form id="quick-buy" class="quick" action="https://www.lovegobuy.com/product" method="get" target="_blank" rel="noopener noreferrer">
+  <label for="item-link">Weidian link or item ID</label>
+  <div class="quick-row"><input type="text" id="item-link" required maxlength="2048" placeholder="Paste a product link or Weidian ID" autocomplete="off" enterkeyhint="go"/>
+  <input type="hidden" name="id"/><input type="hidden" name="shop_type" value="weidian"/>
+  <button type="submit">Open product on LoveGoBuy <ArrowUpRight size={16}/></button></div>
+  <small role="status" id="link-status"></small>
+ </form>
+ <details class="estimate"><summary>Optional cost estimate and notes</summary>
+ <form id="diy-order" autocomplete="off">
+  <section>
+   <h2>Product details</h2>
+   <button type="button" data-lookup>Find item</button>
+   <div data-found role="status"></div>
+   <label for="item-name">Product name</label>
+   <input id="item-name" name="titleText" required maxlength="240" placeholder="Enter product name"/>
+   <label for="item-options">Specifications</label>
+   <input id="item-options" name="specs" required maxlength="500" placeholder="Color, size, model or style"/>
+   <label for="item-image">Product image</label>
+   <label class="diy-image" for="item-image"><ImagePlus size={23}/><span>Choose a photo to preview</span><img hidden alt="Product preview"/><input class="sr-only" id="item-image" type="file" accept="image/jpeg,image/webp,image/png"/></label>
+   <small>Photos stay on this device.</small>
+   <label for="item-notes">Product notes</label>
+   <textarea name="notes" id="item-notes" maxlength="1000" rows="3" placeholder="Any special instructions for the buyer?"></textarea>
+  </section>
+  <section>
+   <h2>Estimated cost</h2>
+   <label for="item-unit">Unit price (CNY)</label>
+   <input type="number" id="item-unit" name="unit" required min="0.01" max="9999999" step="0.01" placeholder="0.00"/>
+   <label for="item-count">Quantity</label>
+   <input type="number" id="item-count" name="qty" required min="1" step="1" max="9999" value="1"/>
+   <label for="item-shipping">Domestic shipping (CNY)</label>
+   <input type="number" id="item-shipping" name="freight" required min="0" max="999999" step="0.01" placeholder="Seller to warehouse"/>
+   <div class="diy-total"><div><span>Item subtotal</span><b data-subtotal data-catalog-copy>—</b></div><div><span>Service fee per order</span><b data-catalog-copy>¥5.00</b></div>
+    <div><strong>Estimated total</strong><output data-catalog-copy>—</output></div>
+   </div>
+   <small data-freight-hint hidden>Enter domestic shipping to see the estimated total.</small>
+   <small>International shipping is separate. Check the final price and fees on LoveGoBuy.</small>
+   <details class="manual"><summary>Manual form and copy options</summary>
+    <button disabled type="submit"><ClipboardList size={17}/>Copy order details</button>
+    <div data-copy-note role="status"></div>
+    <textarea readonly hidden rows="7" aria-label="Order details"></textarea>
+    <a class="official-diy" href={official} target="_blank" rel="noopener">Open blank official form <ArrowUpRight size={16}/></a>
+   </details>
+  </section>
+ </form>
+ </details>
+</article>
+</Base>
+<script>
+ import '../lib/diy.js'
+</script>
+<style>
+.diy{max-width:1120px;padding-block:40px 60px}
+.diy-heading,.diy-heading a,.diy li,.lookup-line,.diy-total>div,.diy button,.official-diy,.diy-image{display:flex;align-items:center;gap:10px}
+.diy-heading,.diy-total>div{justify-content:space-between}
+.diy-heading h1{font-size:clamp(32px,4vw,48px);margin:0}
+.diy-heading a{font-size:14px;color:#bf322b;font-weight:600}
+.diy p,.diy small{display:block;color:#555052;margin:10px 0;line-height:1.55}
+.diy ol{padding:19px 22px;list-style:none;display:flex;gap:18px;justify-content:space-between;background:#fff9f8;border-radius:14px;margin:23px 0}
+.diy li{font-size:14px;font-weight:600}
+.diy li b{display:grid;place-items:center;border-radius:50%;background:#bf322b;color:white;flex:none;width:31px;height:31px}
+.diy form{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;align-items:start}
+.diy section{padding:26px;min-width:0;border:1px solid #f8d8d5;border-radius:16px;background:white;box-shadow:0 7px 22px #17171706}
+.diy h2{font-size:23px;margin:0 0 20px}
+.diy label:not(.diy-image){display:block;font-size:14px;font-weight:650;margin:15px 0 7px}
+.diy input:not([type=file]),.diy textarea{width:100%;min-width:0;padding:11px 13px;font:inherit;background:white;border:1px solid #787274;color:#222224;border-radius:9px}
+.diy button,.official-diy{border:1px solid #bf322b;border-radius:9px;justify-content:center;font-size:14px;font-weight:600;padding:13px 15px;line-height:1.4;color:white;background:#bf322b;text-decoration:none;text-align:center}
+.diy button[type=button]{flex:none;color:#bf322b;background:white}
+.diy button[type=submit]{width:100%;margin:18px 0 10px;background:#fff9f8;color:#bf322b}
+.diy-image{justify-content:center;cursor:pointer;min-height:98px;background:#fff9f8;border:1px dashed #bf322b;color:#bf322b;border-radius:10px;font-size:14px;flex-wrap:wrap;padding:12px}
+.diy-image img{width:85px;height:80px;object-fit:contain}
+.diy-total{margin:19px 0 8px;padding:16px;border-radius:10px;background:#fff9f8;font-size:14px}
+.diy-total>div+div{border-top:1px dashed #ffb4ac;padding-top:12px;margin-top:12px}
+.diy output{font-size:20px;font-weight:730;color:#bf322b;overflow-wrap:anywhere}
+.diy [role=status]:not(:empty){font-size:14px;margin:9px 0;color:#bf322b}
+@media(max-width:760px){.diy form{grid-template-columns:100%}.diy ol{flex-direction:column;gap:9px;padding:12px}.diy section{padding:17px}.diy{padding-block:26px}.diy-heading a{gap:2px;font-size:12px}.diy button[type=button]{padding-inline:10px}}
+
+.diy .quick{display:block;padding:clamp(15px,3vw,32px);background:#fff2f0;border-radius:20px;margin:24px 0}
+.quick-row{display:flex;gap:12px;align-items:center}
+.diy .quick label{margin:0 0 12px}
+.diy .quick button[type=submit]{margin:0;width:auto;flex:none;background:#bf322b;color:white;border:none}
+.diy .quick input{min-height:48px}
+.diy .quick small:empty{display:none}
+.diy summary{cursor:pointer;color:#bf322b;font-weight:650;padding:14px 0}
+.diy .estimate{border-block:1px solid #f8d8d5;padding:4px 0}
+@media(max-width:730px){.quick-row{display:grid;grid-template-columns:100%}.diy .quick button[type=submit]{width:100%}}
+</style>

@@ -1,0 +1,101 @@
+---
+import SearchPanel from '../components/SearchPanel.astro';
+import Rotator from '../components/Rotator.astro';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import HomeHelp from '../components/HomeHelp.astro';
+import {catalog,join} from '../lib/data.js';
+import {Search,Camera,ArrowRight,ArrowUpRight,Heart,Gift,ChevronDown} from 'lucide-astro';
+import '../hub8.css';
+const picks=["7847735455","7869064925","7867274855","7857820688","7871821866","7844340355","7872674544","7871752754","7871766314","7847086379","7866252761","7869160229","7867734639","7843638191","7852862292","7859931712","7872188026","7851376894","7869731729","7869189935","7871719564","7849185230","7868781997","7680269461","7869170181","7850741484","7869693867","7869628447","7529907298","7848381373"].map(id=>catalog.find(p=>p.id===id));
+import {categories} from '../lib/category-cards.js';
+import TileBoard from '../components/TileBoard.astro';
+const total=catalog.length.toLocaleString('en-US');
+// USD examples verified on the HR595U welcome offer on 2026-12-26. Check before public launch.
+const welcome={total:'541',coupons:[['1.63','0.00'],['2.28','14.71'],['4.57','32.70']]}
+const comparison=[
+ ['Finding items','Search by keyword, photo or ID','Open each seller link'],
+ ['Prices','See prices together in one currency','Check each listing separately'],
+ ['Photos','Compare available archived QC','Review the seller’s gallery'],
+ ['Budget','Filter by item price','Check each price by hand'],
+ ['Shortlist','Save featured items with a heart','Bookmark individual links'],
+ ['Ordering','Open a product on LoveGoBuy','Copy the listing into an agent site']
+]
+const brands=[['nike','Nike'],['jordan','Jordan'],['adidas','adidas'],['newbalance','New Balance'],['thenorthface','North Face'],['puma','Puma'],['underarmour','Under Armour']];
+---
+<Base title="LoveGoBuy Spreadsheet | Streetwear, Sneakers & QC Photos" description="Browse LoveGoBuy streetwear and sneakers. Shop by brand, compare item prices and check warehouse photos before ordering.">
+<SearchPanel/>
+<div class="hub8">
+<section class="hub-hero">
+ <div class="wrap hub-split">
+  <div class="hub-intro">
+   <span class="hub-badge"><i></i><span data-catalog-copy>{total}</span> <span>products from Findspreadsheet</span></span>
+   <h1>LoveGoBuy <span>Spreadsheet</span></h1>
+   <p class="hub-tagline">Your shopping hub</p>
+   <p class="hub-copy">Find sneakers, streetwear and accessories from Weidian. Compare prices, check available QC photos and open your picks on LoveGoBuy.</p>
+    <form class="hub-search" action="/spreadsheet/">
+     <Search size={18}/><input type="search" name="q" aria-label="Search products" data-search-hints placeholder="Search Nike Air Max…"/>
+     <a href="/image-search/" aria-label="Image Search" title="Image Search"><Camera size={20}/></a><button aria-label="Search"><ArrowRight size={19}/></button>
+    </form>
+   <div class="hub-select"><select aria-label="Select product category" id="hub-choice"><option value="">Select Product Category</option><option value="/spreadsheet/">All categories</option>{categories.map(c=><option value={c.url}>{c.label}</option>)}</select><ChevronDown size={18}/></div>
+   <div class="hub-links"><a href="/spreadsheet/">LoveGoBuy Spreadsheet</a><a href="#featured">Shop featured <ArrowRight size={16}/></a></div>
+  </div>
+  <aside class="coupon-pack" aria-labelledby="offer-heading">
+    <div class="offer-title"><Gift size={23}/><h2 id="offer-heading">New user welcome pack</h2></div>
+    <div class="offer-value" data-catalog-copy><sup>$</sup>{welcome.total}</div>
+    <p>Combined value of shipping coupons</p>
+    <div class="offer-examples">
+      {welcome.coupons.map(([amount,threshold])=><div class="mini-ticket">
+       <strong data-catalog-copy>${amount}</strong><b>OFF</b>
+       <small><span>Shipping over</span> <span data-catalog-copy>${threshold}</span></small>
+      </div>)}
+    </div>
+    <a href={join} target="_blank" rel="sponsored noopener"><span>Claim on LoveGoBuy</span><ArrowRight size={19}/></a>
+    <small>USD examples. Check LoveGoBuy for current amounts, eligibility and terms.</small>
+  </aside>
+ </div>
+</section>
+<section class="wrap hub-shop">
+ <h2>Shop by Category</h2>
+ <p>Explore all 11 categories or open the full spreadsheet.</p>
+ <TileBoard/>
+</section>
+<div class="wrap lookbook">
+<section class="highlights" id="featured" data-roll="picks"><div class="headline"><h2>Featured Products</h2><Rotator/><button id="saved"><Heart size={17}/><span>Saved</span> <output>0</output></button><a href="/spreadsheet/?sort=popular">View all <ArrowRight size={17}/></a></div>
+<div class="pick-window" aria-label="Top picks"><div class="pickgrid">{picks.map((n,i)=><div class="pick" data-kind={n.category}><Card item={n} eager={i<7}/><button class="love" aria-label={'Save '+n.name} data-id={n.id}><Heart size={17}/></button></div>)}</div></div>
+<p hidden id="none">Tap a heart to save a pick on this device.</p>
+</section>
+<h2 class="brands-heading">Shop by brand</h2>
+<section class="brand-strip" aria-label="Brands">
+{brands.map(([logo,name])=><a href={'/spreadsheet/?q='+encodeURIComponent(name)} title={name}><img src={'/labels/'+logo+'.svg'} alt={name}/></a>)}
+</section>
+<div class="priceband"><h2>Shop by budget</h2>{[10,20,30,50].map(cap=><a href={'/spreadsheet/?budget='+cap}>Shop under ${cap} <ArrowUpRight size={16}/></a>)}</div>
+</div>
+<section class="hub-compare"><div class="wrap">
+ <div><small>COMPARISON HUB</small><h2>LoveGoBuy Spreadsheet vs. manual shopping</h2>
+ <p>What is the LoveGoBuy Spreadsheet? It’s an independent catalog that brings product links, prices and photos together so you can compare finds before checkout.</p>
+ <a href="/blog/best-spreadsheet/">How to compare items <ArrowRight size={16}/></a></div>
+ <div class="hub-matrix"><table><thead><tr><th>Feature</th><th>LoveGoBuy Spreadsheet</th><th>Manual shopping</th></tr></thead><tbody>{comparison.map(row=><tr>{row.map(cell=><td>{cell}</td>)}</tr>)}</tbody></table>
+ <p>≈ marks a saved item price. Shipping is separate.</p></div>
+</div></section>
+<HomeHelp/>
+<section class="hub-end"><div class="wrap"><h2>Find your next fit</h2><p>Browse the spreadsheet, save your favorites and order through LoveGoBuy.</p>
+ <div class="hub-links"><a href="/spreadsheet/">LoveGoBuy Spreadsheet</a><a href={join} target="_blank" rel="sponsored noopener">Join LoveGoBuy</a></div>
+</div></section>
+</div>
+<script>
+import '../lib/rotate.js'
+const choice=document.querySelector<HTMLSelectElement>('#hub-choice')!; choice.onchange=()=>{if(choice.value)location.assign(choice.value)}; window.addEventListener('pageshow',()=>choice.selectedIndex=0)
+const saved=new Set(JSON.parse(localStorage.getItem('lgf-picks')||'[]')),switcher=document.querySelector('#saved')!,buttons=document.querySelectorAll<HTMLButtonElement>('.love')
+let only=false
+function render(){
+const count=[...buttons].filter(b=>saved.has(b.dataset.id)).length
+switcher.setAttribute('aria-pressed',String(only))
+switcher.querySelector('output')!.textContent=String(count)
+document.getElementById('none')!.hidden=!only||!!count
+buttons.forEach(btn=>{const yes=saved.has(btn.dataset.id);btn.setAttribute('aria-pressed',String(yes));btn.parentElement!.hidden=only&&!yes})
+}
+buttons.forEach(btn=>btn.onclick=()=>{const id=btn.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem('lgf-picks',JSON.stringify([...saved]));render()})
+switcher.addEventListener('click',()=>{only=!only;render()});render()
+</script>
+</Base>

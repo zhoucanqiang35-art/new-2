@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --ignore-lock",
+    "build": "bash build.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "astro": "7.5.3",
+    "lucide-astro": "^0.556.0"
+  },
+  "name": "lovegobuyfits-com"
+}

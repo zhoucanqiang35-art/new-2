@@ -1,0 +1,15 @@
+---
+import {cards} from '../lib/category-cards.js';
+import {ArrowUpRight,ShoppingBag,Footprints,Shirt,Watch,Headphones,Layers,Grid2X2,Package,Tags,ShoppingBasket,UserRound,Crown,ChevronLeft,ChevronRight} from 'lucide-astro';
+const icons=[Footprints,Layers,Shirt,ShoppingBag,Tags,Watch,Crown,UserRound,ShoppingBasket,Headphones,Package,Grid2X2];
+const {activeCategory}=Astro.props
+const row=activeCategory!==undefined
+const Container=row?'nav':'div'
+---
+{row&&<div class="rail-controls" hidden>
+ <button type="button" aria-label="Previous categories" aria-controls="category-rail"><ChevronLeft size={18}/></button>
+ <button type="button" aria-label="Next categories" aria-controls="category-rail"><ChevronRight size={18}/></button>
+</div>}
+<Container class={row?'category-rail':'hub-tiles'} id={row?'category-rail':undefined} aria-label={row?'Browse by category':undefined}>
+ {cards.map((c,index)=>{const Icon=icons[index]||ShoppingBag;return <a href={c.url} data-catalog-category={row?c.key:undefined} aria-current={row&&c.key===activeCategory?'page':undefined}><i><Icon size={22}/></i><ArrowUpRight size={15}/><strong>{c.label}</strong><small><span data-catalog-copy>{c.n.toLocaleString('en-US')}</span> <span>products</span></small></a>})}
+</Container>

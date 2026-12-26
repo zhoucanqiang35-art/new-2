@@ -1,0 +1,105 @@
+---
+import { Search, Camera, ScanLine, Package, Scale, Link2, ArrowUpRight } from 'lucide-astro';
+import {categoryNames,categorySlug} from '../lib/shared.js'
+const terms=['Jordan 4','Moncler','Stone Island','Chrome Hearts','Corteiz','Ralph Lauren','Nike Tech','Trapstar']
+---
+<dialog id="quick-shop" aria-label="Search products">
+ <div class="qs-box" data-image-finder>
+  <form class="qs-search" action="/spreadsheet/">
+   <button aria-label="Search"><Search size={21}/></button>
+   <input name="q" type="search" maxlength="240" autofocus autocomplete="off" aria-label="Search products" placeholder="Search items, brands, categories…"/>
+   <button type="button" data-camera aria-label="Choose image"><Camera size={18}/></button>
+   <button type="button" data-close aria-label="Close">Esc</button>
+  </form>
+  <label class="qs-drop" id="image-drop" for="image-file">
+   <i><Camera size={21}/></i><span><b>Search by image</b><small>Paste an image (Ctrl+V) or drag it here</small></span><strong>Choose image</strong>
+   <input class="sr-only" id="image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"/>
+  </label>
+  <div id="image-query" class="image-query" hidden>
+   <img id="image-preview" alt="Your search image" width="54" height="54" hidden/><span id="image-name"></span>
+   <button id="image-retry" type="button" hidden>Try again</button><button id="image-reset" type="button">Remove</button>
+  </div>
+  <p id="image-status" role="status"></p>
+  <div id="image-results" class="cards"></div>
+  <button type="button" class="qs-paste" data-paste><ScanLine size={20}/><span>Got a link or a tracking number? Click to paste it</span></button>
+  <div class="qs-tools" hidden>
+   <label for="qs-link">Product link, Weidian ID or tracking number</label>
+   <input id="qs-link" autocomplete="off" placeholder="Paste here" maxlength="2048"/>
+   <div class="qs-actions"><button type="button" data-convert>Convert link</button><a data-track target="_blank" rel="noreferrer" hidden>Track on 17TRACK <ArrowUpRight size={14}/></a></div>
+   <a data-converted target="_blank" rel="noopener sponsored" hidden></a>
+   <div role="status" data-link-note></div>
+  </div>
+  <div class="qs-suggestions" hidden><h3>Matching products</h3><div></div></div>
+  <h3>Popular</h3>
+  <div class="qs-terms">{terms.map(t=><a href={'/spreadsheet/?q='+encodeURIComponent(t)} data-catalog-copy>{t}</a>)}</div>
+  <h3>Categories</h3>
+  <div class="qs-grid">{Object.entries(categoryNames).map(([id,label])=><a href={'/categories/'+categorySlug(id)+'/'}><img src={'/category-icons/'+categorySlug(id)+'.png'} width="23" height="23" alt=""/><span>{label}</span></a>)}<a href="/spreadsheet/"><img src="/category-icons/all.png" alt="" width="23" height="23"/>All products</a></div>
+  <h3>Shortcuts</h3>
+  <div class="qs-shortcuts">
+   <a href="/spreadsheet/"><Package size={18}/><span>Product Base</span></a>
+   <a href="/blog/#group-2"><Scale size={18}/><span>Agent Comparison</span></a>
+   <button type="button" data-tools><Link2 size={18}/><span>Link Converter</span></button>
+  </div>
+  <footer><span>↑ ↓ Navigate</span><span>↵ Open</span><span>Esc Close</span><span>Ctrl + V &nbsp; Paste an image to search</span></footer>
+ </div>
+</dialog>
+<script>
+ import '../lib/image-finder.js'
+ import '../lib/quick-shop.js'
+</script>
+<style is:global>
+html:has(#quick-shop[open]){overflow:hidden}
+#quick-shop{width:min(684px,96vw);max-width:none;max-height:93dvh;overflow:auto;margin:auto;padding:0;border:none;border-radius:20px;box-shadow:0 24px 100px #17171744;color:#272327;background:#fff;scrollbar-width:thin;overscroll-behavior:contain}
+#quick-shop::backdrop{background:#17171777;backdrop-filter:blur(4px)}
+.qs-box{padding:13px 14px 0;font-size:14px}
+.qs-box :is(button,a,.qs-drop){color:inherit;display:flex;align-items:center;gap:9px;background:#fff2f0;border:1px solid transparent;border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font-weight:580;text-decoration:none;font-size:13px;line-height:1.3}
+.qs-box :is(a,button,.qs-drop):hover,.qs-box .qs-selected,.qs-box .is-dragging{background:#fff9f8;color:#bf322b;border-color:#ffb4ac}
+.qs-box svg{color:#bf322b;flex-shrink:0}
+.qs-box .qs-search{display:flex;align-items:center;gap:6px;background:white;border-radius:15px;padding:6px;border:2px solid #bf322b;position:sticky;top:0;z-index:5;box-shadow:0 0 0 5px white}
+.qs-box .qs-search input{flex:1;width:0;min-width:0;padding:0;border:none;outline:none;background:none;font-size:16px;height:40px}
+.qs-box .qs-search button{height:40px;justify-content:center;padding:0 11px}
+.qs-box .qs-search button:first-child{padding:0 5px;background:white}
+.qs-box .qs-drop,.qs-box .qs-paste{width:100%;gap:12px;padding:12px;margin-top:11px;background:#fff9f8}
+.qs-drop i{display:grid;place-items:center;background:white;border-radius:9px;border:1px dashed #bf322b;width:42px;height:42px;flex:none}
+.qs-drop small{display:block;font-size:12px;color:#555052;margin-top:3px;font-weight:450}
+.qs-drop strong,.qs-box .qs-actions button{margin-left:auto;background:#bf322b;color:white;white-space:nowrap;padding:10px 13px;border-radius:9px;font-weight:600}
+.qs-box .qs-paste{background:#fff2f0;min-height:48px}
+.qs-box h3{font-size:14px;margin:17px 0 9px;letter-spacing:0}
+.qs-terms,.qs-actions{display:flex;flex-wrap:wrap;gap:7px}
+.qs-terms a{padding:8px 12px;border-radius:24px}
+.qs-grid,.qs-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.qs-grid a,.qs-shortcuts :is(a,button){padding:9px;min-height:46px;font-size:12px;overflow-wrap:anywhere}
+.qs-grid img{filter:hue-rotate(280deg) saturate(2)}
+.qs-shortcuts{grid-template-columns:repeat(3,1fr)}
+.qs-box footer{display:flex;gap:18px;margin-top:16px;padding:12px 0;border-top:1px solid #eee;color:#555052;font-size:12px}
+.qs-box footer span:last-child{margin-left:auto}
+.qs-tools{padding:12px;background:#fff9f8;border-radius:10px}
+.qs-tools input{display:block;width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ffb4ac;background:white;font-size:16px}
+.qs-tools .qs-actions button{margin:0}
+.qs-tools [data-converted]{word-break:break-all;color:#bf322b;background:white;margin-top:6px}
+.qs-tools [role=status]:not(:empty){margin-top:8px}
+.qs-suggestions a{margin:4px 0}
+.qs-suggestions img{object-fit:contain;height:38px;width:38px}
+.qs-suggestions small{margin-left:auto}
+.qs-box #image-results:not(:empty){grid-template-columns:repeat(3,1fr);gap:8px;max-height:40dvh;overflow:auto}
+.qs-box #image-results .card-link{display:block;padding:4px}
+.qs-box #image-results .card-image{height:100px}
+.qs-box #image-name{overflow-wrap:anywhere;min-width:0}
+.qs-box #image-status:empty,.qs-box #image-results:empty{display:none}
+@media(max-width:600px){
+ #quick-shop{max-height:96dvh}
+ .qs-box{padding:9px 9px 0}
+ .qs-box .qs-search{padding:4px;gap:3px}
+ .qs-box .qs-search button{padding:0 7px;height:34px}
+ .qs-box .qs-search input{height:34px}
+ .qs-box .qs-drop{gap:7px;padding:9px}
+ .qs-drop i{width:30px;height:34px}
+ .qs-drop strong{font-size:11px;padding:9px 6px}
+ .qs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .qs-grid a,.qs-shortcuts :is(a,button){flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:6px 3px;font-size:11px}
+ .qs-terms a{padding:6px 9px;font-size:12px}
+ .qs-box footer{display:none}
+ .qs-shortcuts{padding-bottom:14px}
+ .qs-box #image-results:not(:empty){grid-template-columns:repeat(2,1fr)}
+}
+</style>

@@ -1,0 +1,10 @@
+---
+import { ChevronLeft,ChevronRight,ChevronUp,ChevronDown,Play,Pause } from 'lucide-astro'
+const {vertical=false}=Astro.props
+const First=vertical?ChevronUp:ChevronLeft,Last=vertical?ChevronDown:ChevronRight
+---
+<div class="rotate-tools">
+<button type="button" data-prev aria-label="Previous"><First size={19}/></button>
+<button type="button" data-play aria-label="Pause"><Play size={15} class="start-icon"/><Pause size={15} class="stop-icon"/></button>
+<button type="button" data-next aria-label="Next"><Last size={19}/></button>
+</div>

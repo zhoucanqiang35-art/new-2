@@ -1,0 +1,44 @@
+---
+import PhotoViewer from '../components/PhotoViewer.astro';
+import qc from "../../public/data/qc-preview.json";
+import {faqs} from '../data/help.js';
+import {catalog,categoryNames} from "../lib/data.js";
+import Base from '../layouts/Base.astro';
+import { sampleId } from '../lib/shared.js';
+const archive=catalog.filter(p=>p.qcCount);
+const groups=Object.keys(categoryNames).map(key=>[key,archive.filter(p=>p.category===key).length]).filter(([,n])=>n>0);
+---
+<Base title="LoveGoBuy QC Photos | Findspreadsheet Warehouse Photo Lookup" description="Look up available Findspreadsheet warehouse QC photos by Weidian item ID before choosing a LoveGoBuy product.">
+  <section class="wrap section qc-panel" data-qc>
+    <h1>LoveGoBuy QC photos</h1>
+    <p class="qc-purpose">Warehouse photos from previous orders</p>
+    <form class="search-form" aria-label="Look up QC">
+      <label class="sr-only" for="qc-id">Paste a Weidian ID or product link</label>
+      <input id="qc-id" name="item" type="search" maxlength="2048" required placeholder="Paste a Weidian ID or product link" />
+      <button class="button" type="submit">Check QC</button>
+    </form>
+    <p class="qc-error" role="alert" hidden>Use a Weidian ID or a Weidian product link from Weidian or LoveGoBuy.</p>
+    <div class="qc-response" hidden>
+    <div data-match hidden></div><strong data-catalog-copy data-qc-number></strong>
+    <p role="status" data-qc-status></p>
+    <p class="qc-actions"><a href="/spreadsheet/?qc=1">Listings with QC</a><a data-qc-source href="https://weidian.com/" target="_blank" rel="noopener" hidden>Open Weidian listing</a></p>
+    <div class="qc-grid" data-qc-results></div>
+    <button class="button outline" type="button" data-qc-retry hidden>Retry QC lookup</button>
+    </div>
+    <ol class="qc-flow">
+      <li><strong>Paste a Weidian ID or product link</strong><p>{faqs[0][2][0][1]}</p><code data-catalog-copy>itemID={sampleId}</code></li>
+      <li><strong>Check QC</strong><p>{faqs[0][2][2][1]}</p><a href={'?item='+sampleId}>Try 7321418559 · 12 QC photos</a></li>
+      <li><strong>Compare color, size and stitching</strong><p>{faqs[0][2][1][1]}</p><a href="/blog/qc-photos/">How to read warehouse QC photos</a></li>
+    </ol>
+    <h2 class="archive-title">Browse archived inspections</h2>
+    <div class="archive-tabs" role="group" aria-label="Category">
+      <button type="button" data-group="" aria-pressed="true"><span>All categories</span><small>{archive.length}</small></button>
+      {groups.map(([key,n])=><button type="button" data-group={key} aria-pressed="false"><span>{categoryNames[key]}</span><small>{n}</small></button>)}
+    </div>
+    <div class="cards storefront-grid" data-archive>{archive.map(p=><a class="inspect" data-kind={p.category} href={"/products/"+p.id+"/#warehouse-qc"}><img loading="lazy" data-product-name={p.category} data-title-id={p.id} alt={p.name} src={qc[p.id].images[0].thumbnail}/><span data-product-name={p.category} data-title-id={p.id}>{p.name}</span><small data-catalog-copy>#{p.id} · {qc[p.id].images.length} QC</small></a>)}</div>
+  </section>
+  <PhotoViewer />
+</Base>
+<script>
+  import '../lib/qc-ui.js';
+</script>

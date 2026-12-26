@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Reading from '../../components/Reading.astro';
+import {groups,articles} from '../../data/articles.js';
+import {catalog} from '../../lib/data.js';
+import '../../reading.css';
+export function getStaticPaths(){return articles.map(x=>({params:{slug:x.slug},props:{x}}))}
+const {x}=Astro.props;
+const item=catalog.find(i=>i.id===x.id);
+const related=articles.filter(a=>a.group===x.group&&a.slug!==x.slug).slice(0,3);
+---
+<Base title={x.title+' | LoveGoBuy Spreadsheet QC'} description={x.summary} structured={{'@context':'https://schema.org','@type':'Article',headline:x.title,description:x.summary,mainEntityOfPage:new URL(x.url,Astro.site).href}}>
+<article class="wrap library4">
+<a href={'/blog/#group-'+x.group}>← {groups[x.group]}</a>
+<div class="readbody"><div><h1>{x.title}</h1><p>{x.summary}</p>
+<h2>{x.first}</h2><p>{x.a}</p><h2>{x.second}</h2><p>{x.b}</p>
+<div class="links4"><a href={x.target}>{x.action} →</a>{x.group===2&&<a href="/how-to-buy/">LoveGoBuy walkthrough</a>}{x.slug==='vs-oopbuy'&&<a href="https://oopbuy.com/pages/goods/details?channel=1688&id=661242988447">OopBuy cost example</a>}</div></div>
+<aside><small>Example listing</small><Card item={item} image={x.id==='7321418559'?'/media/item-7321418559.webp':'/featured/'+x.id+'.webp'} eager/><a href={'/spreadsheet/?q='+x.id}>Weidian ID {x.id} ↗</a></aside></div>
+<section><h2>Related guides</h2><Reading entries={related}/><a href="/blog/">View all 20 guides →</a></section>
+</article></Base>

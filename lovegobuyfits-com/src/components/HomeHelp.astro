@@ -1,0 +1,43 @@
+---
+import Rotator from './Rotator.astro';
+import { guides, faqs, faqTitle } from '../data/help.js';
+const arrows=[[91,43],[74,46],[75,87],[80,87],[80,52],[84,86]];
+const homeTopics = new Set(['spreadsheet', 'warehouse-qc', 'price-payment']);
+const homeFaqs = faqs.filter(([id]) => homeTopics.has(id));
+---
+<div class="wrap hub-help">
+  <section class="home-block" aria-labelledby="home-guide">
+    <div class="section-head">
+      <h2 id="home-guide">How to buy on LoveGoBuy</h2>
+      <a href="/how-to-buy/">Full buying guide</a>
+    </div>
+    <div class="steps-roll" data-roll="guide">
+      <div class="step-rail" role="group" aria-label="Buying steps">
+       {guides.map(([,title],i)=><button type="button" title={title} aria-label={title} aria-pressed={String(i===0)}>{i+1}</button>)}
+      </div>
+      <div class="steps-window">
+        {guides.map(([id,title,copy,image,alt,href,label],i)=><div class="step-pane" inert={i!==0} style={'--offset:'+i}>
+          <div class="step-info">
+            <h3>{title}</h3>
+            <p>{copy}</p>
+            <a href={href} target={href.startsWith('https:')?'_blank':undefined} rel="noopener">{label}</a>
+          </div>
+          <a class="guide-shot" href={'/guide/'+image+'.webp'} target="_blank" rel="noopener">
+            <img src={'/guide/'+image+'.webp'} alt={alt} loading="lazy"/>
+            <span class="shot-arrow" style={'--arrow-x:'+arrows[i][0]+'%;--arrow-y:'+arrows[i][1]+'%'} aria-hidden="true">↘</span>
+          </a>
+        </div>)}
+      </div>
+      <div class="step-footer"><Rotator vertical/></div>
+    </div>
+  </section>
+  <section class="home-block" aria-labelledby="home-faq">
+    <div class="section-head">
+      <h2 id="home-faq">{faqTitle}</h2>
+      <a href="/faq/">All FAQs</a>
+    </div>
+    {homeFaqs.map(([, , [[question, answer]]]) => (
+      <details><summary>{question}</summary><p>{answer}</p></details>
+    ))}
+  </section>
+</div>
