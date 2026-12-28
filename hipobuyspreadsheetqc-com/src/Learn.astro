@@ -1,0 +1,26 @@
+---
+import {flow,topics} from './help'
+import {join} from './content'
+const dims={"6.webp": [1181, 340], "35.webp": [1746, 743], "1.webp": [1602, 555], "31.webp": [1663, 526], "10.webp": [1259, 759], "33.webp": [1753, 540], "3.webp": [1697, 608], "30.jpg": [1820, 2119], "22.webp": [1758, 660], "26.png": [465, 333], "7.webp": [1575, 735], "12.webp": [1496, 743], "24.webp": [1811, 563], "14.webp": [1461, 743]}
+const {page}=Astro.props,home=page==='',how=page==='how-to-buy',faq=page==='faq'
+const links=[['Help Center','/help'],['Warehouse & shipping','/notice/1739829963819945985'],['Costs','/notice/1740653781924810754'],['Returns','/notice/1740667069341470722'],['Coupons','/help/details/1901914602812821505']]
+const num=n=>String(n+1).padStart(2,'0')
+const common=[topics[0][1][1],topics[1][1][0],topics[1][1][2],topics[2][1][2],topics[3][1][5],topics[4][1][0]]
+---
+{home&&<>
+<section class="saveBand"><div><span class="kicker">Spreadsheet</span><h2>Shop by budget</h2></div><div class="priceCuts">{[10,20,30,50].map(n=><a href={'/spreadsheet/?max='+n}>Under <b data-budget={n}>${n}</b><i data-i="chevron-right"></i></a>)}</div></section>
+<section class="primer"><div><span class="kicker">HipoBuy spreadsheet</span><h2>What do the photos show?</h2><p>Browse 7,988 Weidian listings. Use the photo labels to tell what you can check before ordering.</p><a href="/spreadsheet/">Browse all products →</a></div>
+<div>{[['QC photos','See earlier inspections for this listing. Check the actual color and size in your own order.','qc'],['Inspection references','Compare saved images for the same item ID. The order and variant are unverified.','reference'],['Shared & packaging','Check packaging or shared views separately. They cannot confirm the item inside.','shared']].map(([name,body,kind])=><a href={'/qc/?kind='+kind}><div><b>{name}</b><p>{body}</p></div><i data-i="chevron-right"></i></a>)}</div></section>
+<section class="learnhome"><div class="sectitle"><div><span class="kicker">Illustrated guide</span><h2>How to buy on HipoBuy</h2></div><a href="/how-to-buy/">All 14 steps →</a></div>
+<div class="teasers">{[0,9,12].map((i,k)=><a href={'/how-to-buy/#step-'+(i+1)}><img src={'/guide/'+flow[i][4]} alt={flow[i][3]} loading="lazy"/><div><span>{['Find','Inspect','Track'][k]}</span><h3>{flow[i][0]} →</h3></div></a>)}</div></section>
+<section class="quickfaq"><div class="sectitle"><div><span class="kicker">Help center</span><h2>HipoBuy FAQ</h2></div><a href="/faq/">All 34 answers →</a></div>{common.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section></>}
+{!home&&<div class="learning">
+<section class="helphead"><span class="kicker">{how?'14 illustrated steps':'34 questions · 5 topics'}</span><h1>{how?'How to buy on HipoBuy':'HipoBuy FAQ'}</h1>
+<p>{how?'Follow one item from a spreadsheet link to your doorstep. Tap any screenshot to enlarge it. These saved HipoBuy screens show examples. Buttons, prices and available services may change.':'Find answers about HipoBuy spreadsheet links, QC photos, shipping costs, tracking and returns.'}</p>
+{how?<div class="chapters">{[[1,'Search'],[5,'Buy'],[9,'Inspect'],[11,'Ship'],[13,'Track']].map(([n,s])=><a href={'#step-'+n}>{s}</a>)}</div>:<><input id="faqfilter" type="search" placeholder="Search questions, e.g. size, coupons, tracking" aria-label="Search questions"/><div class="chapters">{topics.map(([name],i)=><a href={'#topic-'+i}>{name}</a>)}</div><p id="faqcount" aria-live="polite"></p></>}
+</section>
+{how&&<>
+<div class="tryit"><img src="/item/ar3.jpg" alt="Orange jacket"/><div><b>Try it here · Weidian 7857789312</b><p>Open the jacket, switch between Reference and Seller, then select Buy on HipoBuy. Check the same ID on the next page.</p><a href="/product/7857789312/?view=qc">Open example →</a> <a href={join} rel="sponsored">Register on HipoBuy ↗</a></div></div>
+{flow.map(([name,tag,body,tip,file],i)=><section class="guided" id={'step-'+(i+1)}><div><span class="kicker">{num(i)} / 14 · {tag}</span><h2>{name}</h2><p>{body}</p>{i===2&&<a href="#step-5">Listing opened? Skip to step 5 →</a>}{i===9&&<a href="/faq/#topic-1">QC photo checklist →</a>}</div><figure><button data-zoom aria-label={'Enlarge '+name}><img width={dims[file][0]} height={dims[file][1]} src={'/guide/'+file} alt={tip} loading={i<2?'eager':'lazy'}/><i data-i="expand"></i></button><figcaption>{tip}</figcaption></figure></section>)}</>}
+{faq&&topics.map(([name,items],i)=><section class="faqgroup" id={'topic-'+i}><h2>{name}</h2>{items.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>)}
+<section class="sources"><h2>HipoBuy official resources</h2><p>Use your account for current terms, order assistance and parcel updates.</p>{links.map(([name,url])=><a href={'https://hipobuy.com'+url}>{name} ↗</a>)}<a href={how?'/faq/':'/how-to-buy/'}>{how?'Explore the FAQ':'See the illustrated guide'} →</a></section></div>}

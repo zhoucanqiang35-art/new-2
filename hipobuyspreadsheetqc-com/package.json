@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "node restore.mjs && astro build"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "astro": "7.5.3",
+    "lucide-static": "^1.96.0"
+  },
+  "name": "hipobuyspreadsheetqc-com"
+}

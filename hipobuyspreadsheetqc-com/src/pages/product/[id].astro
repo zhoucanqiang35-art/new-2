@@ -1,0 +1,6 @@
+---
+import Page from '../../Page.astro'
+import {rows,byId} from '../../data'
+export function getStaticPaths(){return rows.map(x=>({params:{id:x.id}}))}
+---
+<Page page="product" x={byId.get(Astro.params.id)}/>

@@ -1,0 +1,17 @@
+---
+import {cats} from './content'
+---
+<dialog id="palette" aria-label="Search">
+<div class="pbox"><form id="quick"><button aria-label="Search"><i data-i="search"></i></button><input type="search" placeholder="Search items, brands, categories..." aria-label="Search items" autocomplete="off"/><button type="button" id="pick" aria-label="Choose image"><i data-i="camera"></i></button><button type="button" data-close>Esc</button></form>
+<div id="pcontent">
+<button id="upload"><i data-i="camera"></i><span><b>Search by image</b><small>Paste an image (Ctrl+V) or drag it here</small></span><b>Choose image</b></button><input hidden id="picfile" type="file" accept="image/*"/>
+<button id="paste"><i data-i="scan-line"></i>Paste a HipoBuy or Weidian link or item ID</button>
+<div id="feedback" role="status"></div>
+<section id="quicklinks">
+<h4>Popular</h4><div class="popular">{['Jordan 4','Moncler','Stone Island','Chrome Hearts','Corteiz','Ralph Lauren','Nike Tech','Trapstar'].map(q=><button data-term={q}>{q}</button>)}</div>
+<h4>Categories</h4><div class="qcats">{['shoes','t-shirts','hoodies-sweaters','jackets','pants-shorts','ShortSets','bags','accessories'].map(c=>cats.find(a=>a[0]===c)).map(([k,n,i])=><a href={'/spreadsheet/?cat='+k}><i data-i={i}></i>{n}</a>)}</div>
+<h4>Shortcuts</h4><div class="shortcuts"><a href="/spreadsheet/"><i data-i="grid-2x2"></i>Product Base</a><a href="/qc/"><i data-i="images"></i>QC Archive</a><button id="convert"><i data-i="scan-line"></i>Link Converter</button></div>
+</section>
+<div id="hits"></div>
+</div><div class="keys">↑ ↓ &nbsp; Navigate &nbsp; · &nbsp; Enter &nbsp; Open &nbsp; · &nbsp; Esc &nbsp; Close <span>Ctrl + V &nbsp; Paste image</span></div></div>
+</dialog>

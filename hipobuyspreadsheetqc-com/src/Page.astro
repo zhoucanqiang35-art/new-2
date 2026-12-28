@@ -1,0 +1,51 @@
+---
+import {absolute,live,ga,bing} from './seo.js'
+import {firstPage} from './data.js'
+import {cats,nav,join,guides} from './content'
+import {rows,featured,picks,qc} from './data'
+import photos from './photos.json'
+import Learn from './Learn.astro'
+import Listing from './Listing.astro'
+import Palette from './Palette.astro'
+import Finder from './Finder.astro'
+import Card from './Card.astro'
+const {page,x,g}=Astro.props,home=!page,list=['qc','spreadsheet','saved'].includes(page)
+const name=home?'HipoBuy QC Finder & Spreadsheet':x?.name||g?.[0]||nav.find(n=>n[0]===page)?.[1]||'Saved finds'
+const title=x?x.name+' | '+x.id+' | HipoBuy QC':page==='faq'?'HipoBuy FAQ | Spreadsheet, QC Photos, Shipping & Returns':page==='how-to-buy'?'How to Buy on HipoBuy | Illustrated Weidian & QC Guide':home?name+' | Compare Warehouse Photos':name+' | HipoBuy Spreadsheet QC'
+const canonical=absolute(Astro.url.pathname)
+const description=x?'Check '+x.name+' (Weidian '+x.id+') on HipoBuy. '+(x.q.length?'Browse '+x.q.length+' inspection photos':x.refs?'Compare inspection references and seller photos':'See seller photos')+' and check the listing price and available options.':null
+const schema=x?{'@context':'https://schema.org','@type':'Product',name:x.name,sku:x.id,url:canonical,image:absolute(x.img),description,offers:{'@type':'Offer',url:'https://hipobuy.com/product/weidian/'+x.id,priceCurrency:'USD',price:x.price.toFixed(2)}}:null
+const guideUrl=g=>'/blog/'+g[0].toLowerCase().replaceAll(' ','-')+'/'
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description|| (page==='faq'?'Find answers about HipoBuy spreadsheet links, QC photos, shipping estimates, warehouse orders, coupons and returns.':page==='how-to-buy'?'Follow HipoBuy screenshots from Weidian product search through QC inspection, parcel consolidation and international tracking.':x?'Check '+x.name+' photos, estimated price and Weidian listing '+x.id:'Find HipoBuy products by name, photo or link. Compare seller pictures with historical warehouse QC photos before buying.')}/><meta name="robots" content={live&&page!=='saved'?'index,follow,max-image-preview:large':'noindex,nofollow'}/>
+{page!=='saved'&&<link rel="canonical" href={canonical}/>}
+<meta property="og:title" content={title}/><meta property="og:url" content={canonical}/><meta property="og:image" content={absolute(x?.img||'/logo.png')}/>
+{schema&&<script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<','\\u003c')}/>}
+{bing&&<meta name="msvalidate.01" content={bing}/>}
+{ga&&<script is:inline async src={'https://www.googletagmanager.com/gtag/js?id='+ga}></script>}
+{ga&&<script is:inline define:vars={{ga}}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',ga)</script>}
+<script src="/rescue.js" type="module" is:inline></script><link rel="icon" href="/favicon.png"/><link rel="stylesheet" href="/style.css"/><link rel="preload" as="font" type="font/woff2" href="/font.woff2" crossorigin="anonymous"/><script src="/app.js" type="module" is:inline></script><link rel="stylesheet" href="/finder.css"/><link rel="stylesheet" href="/six.css"/><link rel="stylesheet" href="/eight.css"/><link rel="stylesheet" href="/hipo.css"/></head>
+<body data-page={page}><header><div class="wrap top"><button id="menu" aria-label="Menu"><i data-i="menu"></i></button><a href="/"><img class="logo" src="/logo.png" alt="HipoBuy"/></a><nav>{nav.filter(([path])=>path!=='blog'&&path!=='image-search').map(([path,n])=><a class:list={{active:path===page}} href={path?'/'+path+'/':'/'}>{n}</a>)}<a class="narrow-saved" href="/saved/">Saved finds</a></nav><div class="actions"><button id="openSearch" aria-label="Search"><i data-i="search"></i></button><a aria-label="Saved finds" class="saved" href="/saved/"><i data-i="heart"></i></a><a href={join} class="btn join" rel="sponsored">Join HipoBuy</a><button id="locale" aria-label="Language">EN</button><button id="currency" aria-label="Currency">USD</button></div></div></header>
+<main>
+{home&&<Finder/>}
+{list&&<section class="compact"><div class="wrap heroIn"><div class="copy">
+<h1>{name}</h1>
+<form id="search" role="search" action={page==="qc"?"/qc/":"/spreadsheet/"}><i data-i="search"></i><input name="q" type="search" placeholder="Search products, paste a link or enter an ID" aria-label="Search products" /><a class="cam" aria-label="Image search" href="/image-search/"><i data-i="camera"></i></a><button class="btn">{page=='qc'?'Find QC':'Search'}</button></form>
+</div></div></section>}
+<div class="wrap">
+{list&&<div class="catrow">{cats.map(([key,label,icon])=><a href={'/'+(page==='qc'?'qc':'spreadsheet')+'/'+(key?'?cat='+key:'')} data-cat={key}><i data-i={icon}></i>{label}</a>)}</div>}
+{list&&<section class="block">{page==='qc'&&<div class="origin"><a data-kind="" href="/qc/">All albums</a><a data-kind="qc" href="/qc/?kind=qc">QC only</a><a data-kind="warehouse" href="/qc/?kind=warehouse">Warehouse QC</a><a data-kind="archive" href="/qc/?kind=archive">Archived QC</a><a data-kind="reference" href="/qc/?kind=reference">Inspection references</a><a data-kind="shared" href="/qc/?kind=shared">Shared &amp; packaging</a></div>}<div class="bar filters"><b id="total"></b><select id="sort" aria-label="Sort"><option value="">Default order</option><option value="new">Latest arrivals</option><option value="popular">Most viewed</option><option value="asc">Price low to high</option><option value="desc">Price high to low</option><option value="qc">Most photos</option></select></div><div class:list={['cards',{pairs:page==='qc'}]} id="results">{(page==='qc'?qc.slice(0,12):page==='spreadsheet'?firstPage:[]).map(item=><Card x={item} pair={page==='qc'}/>)}</div><div id="pagination"></div></section>}
+{page==='image-search'&&<section class="block center"><h1>Image Search</h1><label id="drop"><i data-i="image-plus"></i><b>Choose image</b><span>Drop a photo here or browse your device</span><input type="file" accept="image/*" hidden/><img hidden alt="Uploaded preview"/></label><button id="sample" class="btn">Try a sample photo</button><p id="status" role="status">Your photo stays in this browser. Results are visual matches.</p><div class="cards" id="results"></div></section>}
+{x&&<section class="detail"><Listing x={x}/>
+<section class="checkblock"><h2 id="inspection">{x.archive?'Archived QC photos':x.refs||x.supp?'Photo archive':'Warehouse QC photos'}</h2><p>{x.archive?'Historical inspection photos from the LoveGoBuy archive, matched by Weidian ID. Your order and variant may differ.':(x.refs||x.supp)?'No verified warehouse album for this listing.':x.q.length?'Same listing, historical orders. Size and color may vary.':'No warehouse QC available. Only seller photos are available for this item.'}</p>
+{x.supp&&<section class="references supplementary"><h3>{x.suppKind==='box'?'Packaging only':x.suppKind==='weigh'?'Shared weighing photo':'Shared listing photos'}</h3><p>{x.suppKind==='box'?'These saved images show the shoe box only. They cannot confirm the shoes inside.':x.suppKind==='weigh'?'Multiple listings use this image. The displayed weight is not verified for this item.':'These images appear in archived listing galleries. They do not verify this item, variant or order.'}</p><div class="albums">{x.supp.map(url=><button data-zoom><img loading="lazy" src={url} alt={x.suppKind==='box'?'Packaging only':'Shared listing photo'}/></button>)}</div></section>}
+{x.refs&&<div class="references"><h3>Inspection references</h3><p>Saved listing images for this Weidian ID. The warehouse, order and variant are unverified.</p><div class="albums">{x.refs.map(url=><button data-zoom><img src={url} loading="lazy" alt="Inspection reference"/></button>)}</div></div>}
+{x.q.length>0&&<><div class="compare"><button data-zoom><img src={x.img} alt="Seller" /><small>Seller</small></button><button data-zoom><img id="chosen" src={x.q[0]} alt={x.archive?'Archived QC':'Warehouse QC'}/><small>{x.archive?'Archived QC':'Warehouse QC'}</small></button></div><div class="albums">{x.q.slice(0,12).map(url=><button data-qc><img src={url} loading="lazy" alt="QC photos"/></button>)}</div>{x.q.length>12&&<button id="more" class="btn" data-id={x.id}>Load more</button>}</>}
+</section><section class="sellerphotos"><h2>Product photos</h2><div class="albums">{photos[x.id].map(u=><button data-zoom><img loading="lazy" referrerpolicy="no-referrer" src={u} alt={x.name}/></button>)}</div></section>
+</section>}
+{(home||page==='how-to-buy'||page==='faq')&&<Learn page={page}/>}
+{page==='blog'&&<section class="block read"><div class="bar"><h2>Buying guides</h2></div><div class="steps">{guides.map((g,i)=><a class="post" href={guideUrl(g)}><img src={featured[[0,8,1,2,4,11,7,10,5,3][i]].img} loading="lazy" alt=""/><h3>{g[0]}</h3></a>)}</div></section>}
+{g&&<section class="block intro"><a href="/blog/">Buying guides</a><h1>{g[0]}</h1>{g.slice(1).map(t=><p>{t}</p>)}<a class="btn" href="/qc/">QC Finder</a></section>}
+</div></main>
+<footer><div class="wrap"><b>HipoBuy Spreadsheet QC</b><p>Independent guide by FindSpreadsheet. We may earn a referral reward from qualifying links.</p><a href="https://findspreadsheet.com/">FindSpreadsheet.com</a></div></footer>
+<Palette/><dialog id="settings"><button data-close aria-label="Close"><i data-i="x"></i></button><div id="choices"></div></dialog><dialog id="zoom"><button data-close aria-label="Close"><i data-i="x"></i></button><img alt="Enlarged product"/></dialog></body></html>

@@ -1,0 +1,37 @@
+---
+import {rows,byId} from './data'
+import {cats} from './content'
+import meta from './meta.json'
+const picks=meta.gallery.map(id=>byId.get(id))
+const albums=rows.filter(x=>x.q.length||x.refs?.length)
+const files=x=>x.refs||x.q
+const label=x=>x.refs?'Reference':x.archive?'Archived QC':'Warehouse QC'
+const types=[['','All albums',albums.length],['qc','QC only',albums.filter(x=>x.q.length).length],['reference','References',albums.filter(x=>x.refs).length],['shared','Shared & packaging',rows.filter(x=>x.supp).length]]
+const tabs=['','shoes','hoodies-sweaters','t-shirts','pants-shorts','jackets','bags','accessories','headwear','electronics','ShortSets','jersey','other-stuff'].map(c=>cats.find(row=>row[0]===c))
+---
+<section class="finder">
+ <div class="lookup">
+ <h1>HipoBuy <em>QC Finder</em></h1>
+ <form id="search" role="search" action="/qc/"><i data-i="search"></i><input name="q" aria-label="Search QC photos" type="search" placeholder="Paste a HipoBuy or Weidian link, item ID or product name"/><a class="cam" aria-label="Image Search" title="Image Search" href="/image-search/"><i data-i="camera"></i></a><button class="btn">Find QC</button></form>
+ </div>
+</section>
+<section class="wrap cataloglinks">
+<div><h2>Shop by category</h2><a href="/spreadsheet/">All products <i data-i="chevron-right"></i></a></div>
+<div class="cattiles">{tabs.slice(1).map(([k,n,i])=><a href={'/spreadsheet/?cat='+k}><i data-i={i}></i><b>{n}</b><span>{rows.filter(x=>x.cat===k).length.toLocaleString('en-US')}</span></a>)}</div>
+</section>
+<section class="wrap library" id="gallery">
+ <div class="libtop"><h2>Photo gallery</h2><div class="tools">
+ <select id="order" aria-label="Sort albums"><option value="curated">Featured</option><option value="count">Most photos</option><option value="new">Latest arrivals</option><option value="asc">Price low to high</option><option value="desc">Price high to low</option></select>
+ <button class="flip" title="Compare" aria-pressed="false"><i data-i="columns-2"></i><span>Compare</span></button>
+ </div></div>
+ <div class="origins">{types.map(([key,name,n])=><button data-source={key} aria-pressed={key===''?'true':'false'}>{name} <b>{n.toLocaleString('en-US')}</b></button>)}</div>
+ <div class="browse"><div class="topics">{tabs.map(([key,n,icon])=><button data-topic={key} aria-pressed={key===''?'true':'false'}><i data-i={icon}></i>{key?n:'All'}</button>)}</div><button id="scrollcats" aria-label="More categories"><i data-i="chevron-right"></i></button></div>
+ <div class="matchline" hidden><span aria-live="polite"></span><button id="reset" aria-label="Clear filters"><i data-i="x"></i></button></div>
+ <div class="wall">{picks.slice(0,12).map((x,i)=><article><a class="cover" href={'/product/'+x.id+'/?view=qc'}><img src={files(x)[0]} alt={label(x)+' · '+x.name} loading={i<4?'eager':'lazy'}/><span class="count" data-open={x.id} title="Quick view"><i data-i="images"></i>{files(x).length}</span></a><button class="fav" data-save={x.id} aria-label="Save item"><i data-i="heart"></i></button><a class="titlelink" href={'/product/'+x.id+'/'}><b data-title={x.id}>{x.name}</b><div><strong data-price={x.id} data-usd={x.price} data-cny={x.cny}>${x.price.toFixed(2)}</strong><span>{label(x)}</span></div></a></article>)}</div>
+ <div class="below"><button class="btn" id="nextset">More albums</button><a id="seeall" href="/qc/">See all albums</a></div>
+</section>
+<dialog id="viewer" aria-label="QC photo viewer"><div class="viewerhead"><b></b><button aria-label="Close album" data-close><i data-i="x"></i></button></div>
+<div class="viewstage"><button id="sellerZoom"><img alt="Seller" referrerpolicy="no-referrer"/><small>Seller</small></button><button id="actualZoom"><img alt="QC photos"/><small></small></button></div>
+<div class="pager"><button aria-label="Previous photo" id="prevshot"><i data-i="chevron-left"></i></button><span></span><button aria-label="Next photo" id="nextshot"><i data-i="chevron-right"></i></button></div>
+<div class="strip"></div><p class="note">Archived warehouse photos. Your order may differ.</p>
+<div class="viewfoot"><button class="flip" title="Compare" aria-pressed="false"><i data-i="columns-2"></i><span>Compare</span></button><a class="btn" id="viewitem">View product</a></div></dialog>

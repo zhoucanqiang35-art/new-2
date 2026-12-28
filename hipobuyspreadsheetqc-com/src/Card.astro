@@ -1,0 +1,4 @@
+---
+const {x,pair=false}=Astro.props
+---
+<article class:list={['card',{pair}]}><a href={'/product/'+x.id+'/'+(pair?'?view=qc':'')}><div class="photos"><figure><img src={x.img} loading="lazy" referrerpolicy="no-referrer" alt={x.name}/>{pair&&<small>Seller</small>}</figure>{pair&&<figure><img src={x.q[0]} loading="lazy" alt={(x.archive?'Archived QC · ':'Warehouse QC · ')+x.name}/><small>{x.archive?'Archived QC':'Warehouse QC'}</small></figure>}{pair&&<i class="mid" data-i="columns-2"></i>}</div><div class="caption"><b data-title={x.id}>{x.name}</b><div><strong data-price={x.id} data-usd={x.price} data-cny={x.cny}>${x.price.toFixed(2)}</strong>{x.q.length>0&&<span><i data-i="images"></i>{x.q.length} {x.archive?'archived':'QC'}</span>}</div></div></a><button class="fav" aria-label="Save item" data-save={x.id}><i data-i="heart"></i></button></article>

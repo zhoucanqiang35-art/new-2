@@ -1,0 +1,25 @@
+---
+import {cats,join} from './content'
+import photos from './photos.json'
+const {x}=Astro.props, list=photos[x.id],cat=cats.find(c=>c[0]===x.cat)?.[1]||'Other', album=x.refs||x.supp||x.q
+---
+<div class="trail"><a href="/spreadsheet/">Spreadsheet</a> / <a href={'/spreadsheet/?cat='+x.cat}>{cat}</a></div>
+<div class="columns" id="listing" data-id={x.id}>
+<div>
+<div class="productframe"><h1 data-title={x.id}>{x.name}</h1>{album.length>0&&<div class="picmode"><button id="listingMode" aria-pressed="true">Seller</button><button id="albumMode" data-files={JSON.stringify(album)} data-albumtype={x.refs?"ref":x.supp?"supp":"qc"} aria-pressed="false">{x.refs?'Reference':x.supp?'Shared & packaging':x.archive?'Archived QC':'Warehouse QC'} · {album.length}</button></div>}<button class="bigpic" data-zoom><img src={list[0]} alt={x.name} referrerpolicy="no-referrer"/></button></div>
+<div class="film"><button id="backpic" aria-label="Previous photo"><i data-i="chevron-left"></i></button><div class="thumbs">{list.map((u,i)=><button aria-pressed={i===0?'true':'false'} aria-label={'Photo '+(i+1)}><img src={u} alt="" loading="lazy" referrerpolicy="no-referrer"/></button>)}</div><button id="forwardpic" aria-label="Next photo"><i data-i="chevron-right"></i></button></div>
+<div id="albumInfo" hidden></div><div id="counter">1 / {list.length}</div>
+</div>
+<aside>
+<div class="bar"><a class="pill" href={'/spreadsheet/?cat='+x.cat}>{cat}</a><button class="fav" data-save={x.id} aria-label="Save item"><i data-i="heart"></i></button></div>
+<div>Weidian item <b>{x.id}</b></div>
+<strong data-price={x.id} data-usd={x.price} data-cny={x.cny}>${x.price.toFixed(2)}</strong>
+<a class="btn buy" href={'https://hipobuy.com/product/weidian/'+x.id} rel="sponsored">Buy on HipoBuy</a>
+<div class="pairtools"><button id="others">Other purchasing platforms</button><button id="copylink">Copy product link</button></div>
+<dialog id="platforms"><button data-close aria-label="Close"><i data-i="x"></i></button><h3>Other purchasing platforms</h3><div class="agents"></div></dialog>
+<div id="options"></div>
+<p class="hint">Catalog price from FindSpreadsheet. Other currencies are estimates. Confirm the style, size and final price on HipoBuy.</p>
+<div class="links"><a href={'https://findspreadsheet.com'+x.link}>Original FindSpreadsheet listing</a><a href={'https://weidian.com/item.html?itemID='+x.id}>Open Weidian listing</a></div>
+{album.length>0&&<a class="albumjump" href="#inspection"><i data-i="images"></i>{album.length} {x.refs?'Inspection references':x.supp?'Shared & packaging':x.archive?'Archived QC':'Warehouse QC'}</a>}
+<a href={join} rel="sponsored" class="offer">Check new user offers on HipoBuy</a>
+</aside></div>

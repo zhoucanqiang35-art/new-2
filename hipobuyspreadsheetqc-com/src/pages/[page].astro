@@ -1,0 +1,6 @@
+---
+import Page from '../Page.astro'
+import {nav} from '../content'
+export function getStaticPaths(){return [...nav.slice(1).map(n=>n[0]),'saved'].map(page=>({params:{page}}))}
+---
+<Page page={Astro.params.page}/>
