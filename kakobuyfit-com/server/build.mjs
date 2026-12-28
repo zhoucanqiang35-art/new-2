@@ -41,6 +41,8 @@ for(const name of fs.readdirSync(dest,{recursive:true})){
  if(!/(^|\/)index\.html$/.test(name))continue
  const path='/'+name.slice(0,-10)
  const html=fs.readFileSync(dest+'/'+name,'utf8')
+ if(!html.includes('</head>')||/msvalidate\.01|googletagmanager\.com/.test(html))throw Error('Unexpected head '+path)
+ fs.writeFileSync(dest+'/'+name,html.replace('</head>',`<meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB" /><script>if(location.hostname==="kakobuyfit.com"||location.hostname==="www.kakobuyfit.com"){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-Y8C3THVG88');const ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-Y8C3THVG88';document.head.appendChild(ga)}</script></head>`))
  const link='https://kakobuyfit.com'+path
  if(!html.includes('rel="canonical" href="'+link+'"'))throw Error('canonical '+path)
  if(['/search/','/saved/'].includes(path))continue
