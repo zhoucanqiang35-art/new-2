@@ -1,0 +1,134 @@
+body{--orange:#111;--ink:#191919;color:#101318}
+#nav,#main{width:90%;max-width:1680px}
+#nav{height:76px;gap:1.55vw}
+#nav .identity{gap:5px}
+#nav .identity strong{font-size:33px}
+#nav .identity img{width:38px;height:38px}
+#nav .join{border-radius:50px;background:#0e1217;padding:13px 21px}
+#nav #links{gap:clamp(14px,1.85vw,36px)}
+#nav #links a{font-weight:550;font-size:clamp(14px,1.02vw,17px);border:0}
+#nav #links .current{color:#111}
+#nav .chooser>button{font-weight:550}
+#nav .preferences{gap:12px}
+#nav #saved svg{width:21px;height:21px}
+#menuOpen{display:none}
+header{position:relative;z-index:9;border:0}
+#lookup .finder{margin:0;max-width:none;color:#111}
+#lookup .finder .find,#lookup .warm{box-shadow:0 5px 20px #00346425;background:white;border:0;height:clamp(52px,4.4vw,78px);border-radius:60px;padding:6px 6px 6px 0;display:flex;align-items:center;gap:3px}
+#lookup .finder .find input,#lookup .warm input{width:20%;min-width:0;flex:1;color:#191919;border:0;outline:none;background:none;padding:0 0 0 48px;font-size:clamp(14px,1.07vw,19px);text-overflow:ellipsis}
+#lookup .finder .find input::placeholder{color:#191919}
+#lookup .finder>svg{left:18px;width:20px}
+#lookup .finder .find a{padding:0 12px;width:auto;height:auto;border-radius:0}
+#lookup .finder .find a:hover{color:#111}
+#lookup .finder .find button{height:100%;font-size:clamp(14px,1vw,18px);background:#191919;color:white;padding:0 clamp(16px,1.8vw,40px);border-radius:50px;font-weight:550}
+#lookup .finder .find:focus-within{outline:3px solid #ffffff7a}
+#lookup .finder .find button:hover,#nav .join:hover{background:#191919}
+.trends{display:flex;gap:1.2vw;align-items:center;margin:1.25vw 0 0 4px;white-space:nowrap;text-shadow:0 1px 5px #00468465}
+.trends span,.trends a{font-size:clamp(13px,1vw,19px);font-weight:500}
+.trends a{color:white;border-bottom:1px solid #fff9;line-height:1.4}
+.trends a:hover{border-color:white}
+.trends span{font-weight:700}
+.spot{position:absolute;right:0;bottom:7%;border-radius:50px;display:flex;gap:10px;background:#111a27bd;box-shadow:0 4px 25px #112f4920;backdrop-filter:blur(14px);padding:6px 18px 6px 6px;color:white;transition:.25s}
+.spot:hover{color:white;background:#191919}
+.spot .target{display:grid;place-items:center;width:32px;height:32px;font:400 24px/1 Arial;background:white;color:#111;border-radius:100%;transition:transform .25s}
+.spot:hover .target{transform:rotate(90deg)}
+.spotDesc{font-size:14px;letter-spacing:-.02em}
+.spotDesc b{border-inline-start:1px solid #ffffff60;padding-inline-start:10px;margin-inline-start:7px;font-weight:500}
+.deptHead,.fitHome .lookHead{display:flex;align-items:center;justify-content:space-between;margin:clamp(30px,3vw,60px) 0 clamp(16px,1.45vw,26px)}
+.deptHead h2,.fitHome .lookHead h2,.fitHome .budgets h2{font-size:clamp(28px,2.45vw,48px);font-weight:670;letter-spacing:-.056em}
+.deptHead button{gap:10px;font-size:15px;font-weight:550}
+.deptHead button span{border:1px solid #dbdbdb;border-radius:100%;width:30px;height:30px;display:grid;place-items:center;font:20px Arial}
+.deptHead button:hover{color:#111}
+#extraCats:not([hidden]){display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}
+#extraCats a{padding:20px 5px;background:#f1f5f8;border-radius:12px;text-align:center}
+#extraCats a:hover{background:#eee;color:#111}
+.fitHome .lookHead i{display:none}
+.fitHome .rack{gap:26px 1.22vw}
+.fitHome .rack .tile>div{background:#f3f5f7}
+.fitHome .rack .tile>span{margin-top:10px}
+.fitHome .rack .tile small{display:block;margin-top:4px}
+#allItems{border-radius:50px}
+#main .head{font:700 clamp(32px,4.3vw,72px)/1.1 Inter,sans-serif;text-transform:none;letter-spacing:-.06em}
+@media(max-width:1190px){
+ #nav{flex-wrap:nowrap;height:66px;padding:0;gap:16px}
+ #nav #saved{margin-inline-start:auto}
+ #nav #links{display:none}
+ #nav #links.unfold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;top:100%;inset-inline:0;gap:0;padding:9px 4% 18px;background:white;box-shadow:0 16px 24px #13243918}
+ #nav #links a{justify-content:flex-start;padding:13px 6px;white-space:normal}
+ #menuOpen{display:flex;width:27px;height:40px}
+ #menuOpen svg{width:23px;height:23px}
+ #lookup .finder .find a{padding:0 7px}
+ #lookup .finder .find a svg{width:20px}
+ .trends{gap:1.1vw}
+}
+@media(max-width:900px){
+ #lookup .finder .find button{padding:0 12px}
+ #lookup .finder .find input{padding-inline-start:34px}
+ #lookup .finder>svg{left:10px;width:17px}
+ .trends a:last-child{display:none}
+ .spot{bottom:4%;font-size:13px}
+ .spot .target{width:24px;height:24px}
+ .spotDesc{font-size:12px}
+}
+@media(max-width:760px){
+ #nav,#main{width:92%}
+ #nav{gap:10px;height:60px}
+ #nav .identity strong{font-size:24px}
+ #nav .identity img{width:29px;height:29px}
+ #nav .preferences{gap:4px}
+ #nav .join{font-size:12px;padding:8px 11px}
+ #nav #saved svg{width:18px}
+ #nav .chooser>button{font-size:12px}
+ #nav #menuOpen{width:20px}
+ #lookup .finder .find{height:48px;padding:4px}
+ #lookup .finder .find input{font-size:16px;padding-inline-start:30px}
+ #lookup .finder .find input::placeholder{font-size:13px}
+ #lookup .finder .find a{width:32px;padding:0}
+ #lookup .finder .find button{padding-inline:16px}
+ .trends{display:none}
+ .spot{bottom:12px;right:0;padding:4px 10px 4px 4px;gap:6px}
+ .deptHead,.fitHome .lookHead{margin:24px 0 14px}
+ .deptHead h2,.fitHome .lookHead h2,.fitHome .budgets h2{font-size:23px}
+ .deptHead button{font-size:13px;gap:6px}
+ .deptHead button span{width:24px;height:24px}
+ #extraCats:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #extraCats a{font-size:13px;overflow-wrap:anywhere}
+ .fitHome .rack{gap:20px 10px}
+}
+@media(max-width:383px){#nav{gap:6px}#nav .join{padding:7px}#nav .identity strong{font-size:21px}#nav #saved{min-width:15px}}
+#nav{min-height:0}
+#nav .chooser>button:after{min-width:5px;flex:none}
+.shoeLink{position:absolute;right:0;inset-block:4% 8%;width:53%;clip-path:polygon(0 83%,61% 0,100% 0,100% 59%,23% 100%,0 100%)}
+.spot{z-index:3}
+#nav .options button[aria-pressed=true],#nav .options button:hover{background:#eee;color:#111;box-shadow:inset 0 0 0 1px #eee}
+.guideTools svg,.guideTools span,.guideTools div>div a{color:#191919}
+@media(max-width:375px){#nav .preferences{gap:0}#nav .join{max-width:81px;line-height:1.15}}
+#nav .join,#lookup .find button,#lookup .find,#extraCats a{border-radius:0}
+#nav #links .current{text-decoration:underline;text-underline-offset:6px}
+.street h1{font:600 clamp(12px,1vw,22px)/1.4 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:0;color:white;text-align:left}
+.campaign{font:400 8.4vw/.99 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.018em;margin:1.35vw 0 2.2vw -.24vw}
+.shoplinks{display:flex;gap:2vw;align-items:center}
+.shoplinks a,.shoplinks button{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(14px,1.02vw,22px);font-weight:600;color:white}
+.shoplinks a{background:white;color:black;padding:0 2vw;min-height:clamp(46px,3.65vw,76px)}
+.shoplinks a:hover{background:#ddd}.shoplinks button:hover{text-decoration:underline}.shoplinks svg{width:1.4em}
+#lookup{width:min(39vw,630px);margin-top:13px}
+.labels{display:flex;align-items:center;justify-content:space-around;direction:ltr;border-bottom:1px solid #ddd}
+.labels a{display:grid;place-items:center;width:12%;height:8vw}
+.labels img{width:5vw;transition:transform .25s}
+.labels a:nth-child(2) img,.labels a:nth-child(4) img,.labels a:nth-child(5) img{width:3.6vw}
+.labels a:hover img{transform:scale(1.12)}
+.edits{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3vw}
+.edits a{aspect-ratio:1.05;display:flex;align-items:end;padding:2vw;position:relative;isolation:isolate;overflow:hidden;background:#222}
+.edits a:after{background:linear-gradient(transparent 44%,#0009)}
+.edits a:hover:before{transform:scale(1.045)}
+.edits strong{color:white;font:400 3vw/1.15 Anton,Inter,sans-serif;text-transform:uppercase}
+@media(max-width:1000px){.street{height:45vw;background-position:66% top}.labels a{height:10vw}#lookup{width:46vw}.street:has(#lookup:not([hidden])) .campaign{font-size:7vw}}
+@media(max-width:760px){
+.street h1{font-size:11px}.campaign,.street:has(#lookup:not([hidden])) .campaign{font-size:clamp(58px,15vw,86px);margin:14px 0 22px}
+.shoplinks{gap:24px}.shoplinks a{padding:0 20px}#lookup{width:90vw}
+.labels{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0}.labels a{height:clamp(48px,12vw,70px);width:auto}
+.labels img{width:clamp(43px,12vw,68px)}.labels a:nth-child(2) img,.labels a:nth-child(4) img,.labels a:nth-child(5) img{width:clamp(30px,8vw,50px)}
+.edits{gap:2vw;display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.edits a{flex:0 0 61%;padding:16px;scroll-snap-align:start}.edits strong{font-size:29px}
+.deptHead h2{font-size:clamp(19px,5.3vw,28px)}
+}
+@media(max-width:760px){.street{padding-inline:6vw;background-position:82% top}}

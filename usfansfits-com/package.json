@@ -1,0 +1,13 @@
+{
+  "name": "usfansfits",
+  "type": "module",
+  "scripts": {
+    "build": "node restore.mjs && astro build && node bundle.mjs && node pages.mjs",
+    "dev": "node restore.mjs && astro dev --ignore-lock"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "@fontsource-variable/inter": "latest",
+    "@fontsource/anton": "latest"
+  }
+}

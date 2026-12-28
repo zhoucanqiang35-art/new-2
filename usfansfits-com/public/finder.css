@@ -1,0 +1,93 @@
+dialog.finding{padding:0;background:#202b40;color:white;border-radius:21px;max-width:none;width:min(680px,96vw);max-height:94dvh;overflow:hidden;border:1px solid #ffffff24;box-shadow:0 24px 80px #10172744}
+dialog.finding::backdrop{background:#101727aa;backdrop-filter:blur(4px)}
+.finding>.bar{display:none}
+#palette{font:500 14px/1.4 Inter,sans-serif;display:flex;flex-direction:column;max-height:92dvh;gap:0;padding:12px;text-align:start}
+#palette *{box-sizing:border-box;letter-spacing:0}
+#palette :is(a,button){font:inherit;display:flex;align-items:center;justify-content:start;text-align:start;gap:8px;color:inherit;background:#303f59;border:0;border-radius:11px;margin:0;padding:10px 13px;overflow-wrap:anywhere;line-height:1.35;text-decoration:none}
+#palette svg{width:19px;height:19px;flex:none}
+#palette :is(button,a):is(:focus-visible,:hover,.moving){background:#465674;outline:1px solid #ff9267}
+#searchNow{display:flex;align-items:center;background:white;color:#202b40;border-radius:14px;padding:6px;gap:6px;outline:2px solid #ff4800;outline-offset:3px;margin:0 1px 15px;flex:none}
+#palette #searchNow button{padding:0;width:40px;height:40px;justify-content:center;background:#fff1eb;font-size:12px;font-weight:650;flex:none}
+#palette #searchNow button:first-child{background:white;width:32px}
+#searchNow input{min-width:0;width:100%;flex:1;font:400 16px/1.4 Inter,sans-serif;outline:none;border:0;color:#202b40;background:white;padding:0;margin:0}
+#findScroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7d8fb3 transparent;padding:4px 2px}
+#palette #photoDrop,.pasteLine{display:flex;gap:12px;align-items:center;background:#303f59;border-radius:13px;padding:12px}
+#palette #photoDrop.over{outline:2px dashed #ff9267}
+#palette #photoDrop button{background:#465674;padding:9px 12px;font-size:13px;flex-shrink:0;max-width:34%}
+#palette #photoDrop button:first-child{color:#ff9267;background:#202b40;border:1px dashed #ff9267;padding:11px}
+#photoDrop div{flex:1}
+#photoDrop small{display:block;font-size:13px;color:#dfe3eb;margin-top:3px;font-weight:400}
+#palette .pasteLine{margin-top:9px;padding:6px 10px;justify-content:space-between}
+#palette .pasteLine a{font-size:12px;color:#ffd4c4}
+#palette .pasteLine button{padding:9px 4px}
+#palette #matching:not(:empty){margin-top:8px;color:#ffdbc9}
+#palette h3{font-size:14px;color:#ffffff;line-height:1.3;margin:18px 0 8px;text-transform:none}
+.hotTerms,.keyHelp{display:flex;flex-wrap:wrap;gap:7px}
+#palette .hotTerms a{padding:8px 12px;font-size:13px}
+.catTerms,.jumpTerms{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.jumpTerms{grid-template-columns:repeat(3,1fr)}
+#palette .catTerms a,#palette .jumpTerms a{min-height:48px;font-size:13px}
+#palette :is(.jumpTerms,.pasteLine) svg{color:#ff9267}
+.keyHelp{border-top:1px solid #ffffff26;padding:12px 3px 0;margin-top:12px;gap:22px;color:#dfe3eb;font-size:12px}
+#palette #quickResults a{margin-bottom:5px;padding:7px 10px;gap:12px}
+#quickResults img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:7px}
+#quickResults b{margin-inline-start:auto}
+#palette #quickResults .fullQuery{background:transparent;font-weight:600;padding:10px 6px}
+@media(max-width:620px){
+dialog.finding{margin:2dvh auto auto;border-radius:16px}
+#palette{font-size:13px;padding:11px;max-height:min(95dvh,var(--available,95dvh))}
+#palette #searchNow button{width:34px;height:35px}
+#palette #searchNow button:first-child{width:23px}
+#searchNow{gap:3px;margin-bottom:9px}
+#searchNow input::placeholder{font-size:13px}
+#palette #photoDrop{gap:7px;padding:9px}
+#palette #photoDrop button:first-child,.keyHelp{display:none}
+#photoDrop small{font-size:11px}
+#palette .pasteLine{gap:4px;padding:4px 7px}
+#palette .pasteLine a{padding:5px;max-width:38%}
+#palette h3{margin:12px 0 6px}
+.hotTerms,.catTerms,.jumpTerms{gap:5px}
+#palette .hotTerms a{font-size:12px;padding:7px 9px}
+#palette .catTerms a,#palette .jumpTerms a{font-size:11px;flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:9px 2px}
+}
+#palette{background:#202b40}
+#palette .hotTerms a,#palette .pasteLine a,#palette .pasteLine button{width:auto;max-width:none}
+#palette .hotTerms a{flex:none}
+#palette small{font-family:Inter,sans-serif;letter-spacing:0;text-transform:none}
+#palette .pasteLine a{flex-shrink:0;max-width:40%}
+#palette #matching{margin:0}
+#palette #matching:empty{display:none}
+#palette #quickResults a{width:100%}
+#palette .catTerms a,#palette .jumpTerms a{padding-inline:8px}
+#palette #photoDrop button{width:auto}
+@media(max-width:620px){#palette .catTerms a,#palette .jumpTerms a{padding-inline:2px}}
+.walkCapture{position:relative;display:block;width:100%;overflow:hidden;border-radius:12px;background:white}
+.walkCapture svg{position:absolute;width:13%;left:var(--x);top:var(--y);transform:translateY(-50%);filter:drop-shadow(0 1px 3px #0005)}
+#main .learn .lesson .walkCapture img,dialog .walkCapture img{width:100%;height:auto;max-height:none;display:block}
+dialog:has(.walkCapture){width:min(96%,1160px);max-height:94dvh;overflow:auto}
+dialog .walkCapture{margin:10px auto;max-width:1100px}
+dialog .walkCapture:has(img[src="/steps/0.webp"]){max-width:72vh}
+#main .learn .howTip{display:block;margin-bottom:12px;color:#a93100;font:600 16px/1.5 Inter,sans-serif}
+#main .learn .lesson p{margin:0 0 15px;line-height:1.65}
+#main .learn .lesson figure button{background:transparent;border:0;border-radius:12px}
+#main .topics details>.sourceFAQ{display:inline-block;color:#b63300;margin:0 0 16px;background:none;padding:0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#main .learn details{scroll-margin-top:16px}
+#main .topics details[hidden],#main .topics>div[hidden]{display:none}
+@media(max-width:760px){#main .learn .lesson{gap:16px}dialog:has(.walkCapture){padding:12px}#main .learn .howTip{font-size:14px}}
+.walkCapture:has(img[src="/steps/9.webp"]) svg{display:none}
+#palette .hotTerms a{max-width:100%}
+#palette #quickResults a>span{flex:1;min-width:0}
+#palette #quickResults a>b{font-size:13px}
+#palette #quickResults .fullQuery{overflow-wrap:anywhere}
+#palette #quickResults img{flex:none}
+@media(max-width:620px){#palette #photoDrop button:last-of-type{font-size:12px;padding:9px}}
+#findText{text-overflow:ellipsis}
+@media(max-width:780px){
+ #main #answers .faqTools .faqJump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
+ #main #answers .faqTools .faqJump a{min-width:0;white-space:normal;overflow-wrap:anywhere;background:#f2f4f8;border-radius:10px;justify-content:center;padding:9px 4px;font-size:12px}
+ #main #guide .stepIndex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;margin:8px 0 18px;padding:0}
+ #main #guide .stepIndex a{display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:0;gap:0;padding:10px;background:#f2f4f8;min-width:0}
+ #main #guide .stepIndex small{font:600 13px/1.2 Inter,sans-serif;color:#202b40}
+ #main #guide .stepIndex a[aria-current=step]{background:var(--brand)}
+ #main #guide .stepIndex a[aria-current=step] small{color:white}
+}
