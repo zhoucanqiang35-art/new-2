@@ -1,0 +1,122 @@
+[
+ [
+  "How to use the KakoBuy Max spreadsheet to find a Weidian item",
+  "A listing number is the quickest way to return to a product on kakobuymax.com. This walkthrough uses a real hoodie set to show how a broad search becomes a single, checkable listing.",
+  "Start with the information you have",
+  "When you know only the garment type, open a category and compare the first few covers. A search for a hoodie can include a single top, a two-piece set or several versions of one design. Use the product name to narrow the field, then use the item page to establish what is actually being offered.",
+  "Check the number before the picture",
+  "Type 7871788122 into the homepage search box. Open the result and find the same number next to the Weidian label. The number identifies the listing even when the English name changes after you switch languages. The smaller number sometimes printed in a product name is not a substitute for it.",
+  "Build a shortlist that survives a refresh",
+  "Save two candidates using the hearts. Open each in a separate tab and write down the price for the option you want, whether trousers are included, and which measurements are visible. Keep a copy of each source link if you plan to switch devices.",
+  "Hand the correct item to the agent",
+  "Open your preferred agent from the detail page. Look for the same item and confirm the option description again. If the agent shows a new listing number, an unavailable product or a bundle with different contents, go back to the original listing and resolve that difference before ordering."
+ ],
+ [
+  "KakoBuy image search with a phone screenshot",
+  "A cropped screenshot can be more useful than a long description. On kakobuymax.com the camera searches a local product index, so the result tells you what looks similar within the catalog.",
+  "Make two crops for different questions",
+  "For a shoe photographed on a shelf, save one crop showing the full side profile and another showing the heel and outsole. Remove the price sticker, chat overlay and most of the background. Keep the full outline in the first crop so the search has a reliable shape to compare.",
+  "Compare the results side by side",
+  "Open the camera beside the search field. Start with the full shoe, save two promising results and run the close-up separately. A candidate that appears in both searches is worth inspecting. Its position alone cannot prove that it is the same version.",
+  "Read beyond the cover",
+  "A result may match a gallery photo or an older warehouse angle. Check the shape of the sole, panel boundaries and heel stitching against your screenshot. If only the background and color agree, discard the match and try another angle.",
+  "Know when to switch to text",
+  "If the source post gives a Weidian number, use that number to resolve ambiguous results. Otherwise search a model code visible on the label and compare it with the saved candidates. A missing result only means the current catalog did not produce a close match."
+ ],
+ [
+  "KakoBuy shoe sizing with foot and insole measurements",
+  "A size label is useful only when you know which measurement the seller uses. Before choosing a shoe on KakoBuy Max, prepare one foot measurement and one measurement from a pair you already trust.",
+  "Record two different lengths",
+  "Measure both feet while standing, wearing the socks intended for the shoes. Mark the heel and longest toe. Then remove an insole from a comfortable pair and measure its full length separately. Write the units beside both numbers so a millimeter value cannot be mistaken for centimeters.",
+  "Read the column heading",
+  "Suppose your longer foot is 26 cm and the familiar insole is 27 cm. A chart headed foot length should be compared with 26 cm. A chart explicitly headed insole length should be compared with 27 cm. This example does not establish a universal allowance or a particular EU size.",
+  "Compare the exact version",
+  "Open two shoe listings and check whether each seller offers a different chart for different versions. Save the chosen variant label together with its size row. If only a regional size is shown, ask for the specific chart instead of converting from another brand.",
+  "Use warehouse photos for a final check",
+  "When the shoes arrive, compare the labels on both shoes with the order. If the insole can be removed, request a ruler photo showing both ends. A tape that starts outside the heel edge cannot settle a close size decision. Resolve the uncertainty before packing."
+ ],
+ [
+  "How to read KakoBuy QC photos and seller references",
+  "The QC page on kakobuymax.com separates different kinds of evidence. Knowing which type you are looking at matters more than the number of images attached to the card.",
+  "Read the section label first",
+  "An archived warehouse photo documents an earlier purchase. A listing reference comes from a seller gallery. A supplementary picture might show a box, a scale or a shared style. These sources answer different questions. A box label can identify packaging but does not show the condition of the contents.",
+  "Match the listing and the variant",
+  "Open the item page and compare the Weidian number, color swatch and label in the photograph. A jacket with several color choices may have an album showing just one of them. Record what you can actually see and leave the other variants unconfirmed.",
+  "Check the photographs as a sequence",
+  "For a jacket, start with the whole front and back, then look at the cuff, zip and neck tag. For shoes, compare both sides and both heels. An apparent difference in color can come from lighting. Look for the same difference in another angle before drawing a conclusion.",
+  "Decide what to ask for next",
+  "If a critical angle is missing, write a short request for one additional image. Tie it to the order number and a visible detail. When the agent receives your own item, compare the new photos with the listing and keep unresolved items out of the parcel."
+ ],
+ [
+  "KakoBuy shipping calculator and the cost of a parcel",
+  "The shipping calculator on KakoBuy Max lets you reproduce a quoted weight-based rate. Start with a route available for your destination and use the same currency throughout the comparison.",
+  "Copy the four rate values",
+  "Record the first weight allowance, its fee, the additional weight interval and the fee for that interval. Enter the billable weight in grams. If the carrier quotes a dimensional weight, use the weight the carrier actually bills. Do not treat a seller’s unpacked estimate as a final parcel weight.",
+  "Calculate a partial step",
+  "Consider a 1,250 g parcel. The first 500 g costs $12 and each additional 500 g costs $4. After the first allowance, 750 g remains. That needs two charged steps, so the estimated shipping fee is $20. These are example rates, not a current carrier offer.",
+  "Test the boundary before adding an item",
+  "At 1,500 g the example still costs $20. At 1,501 g a third additional step raises the estimate to $24. A small accessory may therefore change the rate even if it barely changes the size of the box. Compare the packed quote with and without it.",
+  "Compare the final amount",
+  "Repeat the calculation for a second available route. Add packaging and optional services only once, and check whether the agent already included them. The cheaper weight formula may not give the lowest final total. Use the checkout quote to make the decision."
+ ],
+ [
+  "How to open a Weidian link on KakoBuy or another agent",
+  "The same product can have several different web addresses. The stable part of a Weidian product link is the item number. KakoBuy Max uses it to construct each purchasing link.",
+  "Separate the listing from the store",
+  "A shop homepage identifies a seller but does not tell an agent which item to buy. On a Weidian product page, look for itemID followed by digits. In the example below, 7871788122 identifies one particular listing. A shop ID or a screenshot filename cannot replace it.",
+  "Use the converter for a known product",
+  "Open Tools, then Link Converter. Paste the direct Weidian URL or the digits alone. The converter checks the number against the selected stores in this catalog. If it cannot find a match, return to the product page and copy the source number again. A short link may need to be opened first.",
+  "Compare purchasing platforms without changing the item",
+  "For another agent, use Other purchasing platforms on the product page. Some agents show the number directly in the address. Others put the complete Weidian URL inside their own link. In either case, inspect the product name, picture and available options after the agent loads.",
+  "Handle a redirect safely",
+  "A login screen may interrupt the handoff. After signing in, reopen the same product link. If the agent returns to a generic search page or shows a replacement listing, stop and check the original. A similar picture is not authorization to substitute a different seller."
+ ],
+ [
+  "How to compare a jacket size chart on KakoBuy Max",
+  "Use the hooded jacket numbered 7857789312 to practice reading a listing. The goal is to compare the shape and measurements of a known garment with the specific option you intend to buy.",
+  "Set up a repeatable comparison",
+  "Choose a jacket that fits over the layer you normally wear. Fasten it, lay it on a flat surface and smooth it without pulling. Measure underarm to underarm, center back length and sleeve length. Take a photo of the tape position for each measurement.",
+  "Convert only when the chart requires it",
+  "A flat chest width of 58 cm gives a garment circumference of about 116 cm. If the chart lists a flat width of 60 cm, the difference is 2 cm flat or roughly 4 cm around. A body measurement is a different reference and cannot be substituted for garment width.",
+  "Check sleeve construction",
+  "The distance from shoulder seam to cuff changes when the seam drops down the arm. Compare the seam position in both photographs. If the jacket has no obvious shoulder seam, ask for a measurement from the center back of the neck to the cuff on both garments.",
+  "Verify the actual option",
+  "Preview Blue and XL in the example, then check the same labels on the agent page. The preview is not a size recommendation. Before dispatch, ask the warehouse to photograph the relevant measurement on your own jacket if the chart leaves little room for error."
+ ],
+ [
+  "Why a KakoBuy checkout total can differ from the listing",
+  "To investigate a price difference, compare the same unit at each stage. A single-item estimate on kakobuymax.com and a complete cart total measure different things.",
+  "Build a price record",
+  "Record the Weidian ID, selected color, size, quantity and currency. Note whether the catalog price has an approximation sign. Open the agent page in another tab and select the same option. Some sellers show an entry price for the cheapest variant before a choice is made.",
+  "Reconcile the first payment",
+  "Suppose two items cost $24 each. Domestic delivery adds $3 and an eligible coupon subtracts $5. The result is $46 before other charges. Comparing that amount with the $24 single-item price would suggest a problem where none exists. Check each line before changing the order.",
+  "Keep international costs separate",
+  "When the goods reach the warehouse, record the parcel charge and any packing services as a second transaction. If one parcel contains several products, decide whether you want to split the shipping equally or allocate it by weight. Use one method consistently when comparing purchases.",
+  "Resolve an uncertain payment",
+  "If the order remains unpaid after a debit, keep the transaction reference and contact official support. Avoid a second payment while the first is unresolved. If the only discrepancy is a size change, send the exact old and new variants rather than creating a duplicate order."
+ ],
+ [
+  "How to ask for useful KakoBuy warehouse measurements",
+  "A useful inspection request names one item, one measurement and two visible endpoints. This makes it possible to compare the answer with a saved chart instead of guessing from a distant photograph.",
+  "Choose the one detail that affects your decision",
+  "If sleeve length is the concern, another front view will not help. If a shoe label is unclear, a picture of the shipping box alone may still leave both shoes unverified. Decide what would change your shipping decision before paying for an additional service.",
+  "Write a precise request",
+  "For the jacket example, ask for a flat photo of the blue XL jacket with the tape starting at the shoulder seam and ending at the cuff. Ask that the zero mark and the final number appear in one frame. Include your own order number privately and confirm any extra fee.",
+  "Read the response carefully",
+  "Check whether the tape is straight and whether the garment has been stretched. Compare the same endpoints with the reference garment. If the seller measures from the collar but the warehouse starts at the shoulder, the two numbers cannot answer the same question.",
+  "If the item does not match",
+  "Keep the item out of the outgoing parcel. Save the seller chart, warehouse image and order option together. Ask the purchaser about the available correction, the return deadline and domestic postage. Wait for confirmation before authorizing shipment."
+ ],
+ [
+  "From KakoBuy Max search to parcel delivery",
+  "Follow one listing from the initial search to a completed parcel. At every stage, keep the identifier that belongs to that stage so you can recover the correct record if you need support.",
+  "Start with the Weidian listing",
+  "Search for 7857789312 on KakoBuy Max. Compare the product gallery and the available colors. Save the item and write down the preferred color and size. When you open the agent page, verify the listing number and choose the options again.",
+  "Move from listing to order",
+  "Check the quantity and domestic delivery fee before paying for the merchandise. Once the agent creates a purchase order, keep that order number alongside the listing number. The first identifies your transaction while the second identifies the product that other people can also order.",
+  "Move from order to parcel",
+  "Wait for your own warehouse photographs. Check labels and quantity, then select only the items ready to leave. Confirm the full destination, compare the available routes and check the packed quote. Keep any outstanding return separate from the shipment.",
+  "Follow the international handoff",
+  "Open the parcel record after dispatch and note the international tracking number. The earlier domestic number ends at the warehouse. On delivery, compare the parcel contents with your list before confirming receipt. If something is missing, retain the packaging and contact the agent with the parcel and order numbers."
+ ]
+]

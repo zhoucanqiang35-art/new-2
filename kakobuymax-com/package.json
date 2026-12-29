@@ -1,0 +1,1 @@
+{"name":"kakobuymax-com","private":true,"type":"module","scripts":{"build":"node restore.mjs && MAX_PUBLIC=yes astro build && MAX_PUBLIC=yes node server/build.mjs","build:pages":"npm run build"},"dependencies":{"astro":"7.5.3","lucide-static":"^1.96.0"}}

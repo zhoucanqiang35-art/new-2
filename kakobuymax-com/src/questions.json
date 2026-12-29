@@ -1,0 +1,130 @@
+[
+ [
+  "What can I do on KakoBuy Max before placing an order?",
+  "KakoBuy Max is a searchable Weidian spreadsheet. You can compare listing photos, prices and available warehouse pictures without signing in. Select a result to see the Weidian item number, then choose a purchasing platform on the product page.",
+  "Your saved items stay in this browser. The agent handles stock, payment, inspection and delivery. Signing up through the header does not place an order or transfer a shopping list."
+ ],
+ [
+  "How do I find the exact item from a shared link?",
+  "Copy the digits after itemID in the Weidian link and paste them into the search box on kakobuymax.com. For example, search for 7857789312 and check the number above the jacket price. A similar name or photograph is not enough to identify a listing.",
+  "If the number has no result, check for spaces, a tracking suffix or a shop number copied by mistake. The catalog only includes items matched to one of the three selected stores. Do not assume a different listing is a replacement."
+ ],
+ [
+  "Which number should I use when I contact the seller?",
+  "Use the Weidian item number from the product page together with the exact color, size and quantity. A catalog position, shop number and parcel number serve different purposes. For a purchase already in progress, add the agent order number in a private support message."
+ ],
+ [
+  "Why do two products have the same photograph but different prices?",
+  "A seller can use the same picture for several versions. Open both pages and compare the item numbers, variant labels, included accessories and price for the exact option. A photo of a set does not guarantee that the lowest price includes every piece.",
+  "Save both items before switching tabs. If the description still leaves the contents unclear, ask for the exact package contents before paying."
+ ],
+ [
+  "How can I search with a screenshot from my phone?",
+  "Tap the camera inside the search field or open Image Search from Tools. Choose one clear JPG, PNG or WebP image. Crop out captions, borders, faces and address labels. For a complete outfit, run a separate search for each piece.",
+  "Compare the top results with the original. Look for two details such as the pocket position and zip shape. Image matching suggests visually similar items and cannot establish seller identity."
+ ],
+ [
+  "Can I use a photo from the warehouse to find a listing?",
+  "Yes. The search index includes product covers, galleries and available archived photos. A match may come from a secondary angle. Open the entire gallery before dismissing a result that has a different cover.",
+  "If the warehouse floor dominates the image, crop tightly around the item. Run another search with a different view. Use the listing number to confirm the result."
+ ],
+ [
+  "How do I save a shortlist without losing it?",
+  "Tap the heart on a product, then open Saved finds in the header. Use the same browser profile and site address when you return. A private window, another device or a different preview domain will not share the list.",
+  "For a permanent reference, copy the product link and note the Weidian number beside the size you considered. A saved product is not reserved stock."
+ ],
+ [
+  "Does a size selected here transfer to every purchasing agent?",
+  "No. The outgoing link identifies the Weidian listing. It does not reserve or carry your selected variant. For the example jacket, choose Blue and XL again on the agent page, check the thumbnail and read the cart line before paying.",
+  "If the agent translates the color differently, compare the seller option image and original label. Do not choose the first available size just to continue."
+ ],
+ [
+  "What if a size or color is missing from the product page?",
+  "Open the source listing and compare its available choices with the agent page. A missing option can mean the seller changed the listing or the saved specification is incomplete. A photograph by itself does not confirm availability.",
+  "If the option is essential, ask the agent to confirm the exact label and current price. Avoid substituting another option without checking the difference."
+ ],
+ [
+  "How do I compare a sneaker size with a pair I own?",
+  "Measure both feet while standing and record the longer length in centimeters. If the chart lists insole length, remove the insole from a comfortable pair and measure it separately from heel to toe. Foot length and insole length are different measurements.",
+  "Read the chart for the chosen version. If the label and chart disagree, request a photo showing the size tag and a ruler before international shipment."
+ ],
+ [
+  "How do I read a jacket measurement chart?",
+  "Zip a jacket that fits, lay it flat and measure between the underarm seams. A flat width of 58 cm corresponds to about 116 cm around the garment. Compare width with width and circumference with circumference.",
+  "Check the shoulder seam, sleeve starting point and back length as well. A dropped shoulder can change the sleeve measurement even when the total reach is similar."
+ ],
+ [
+  "What is the difference between a QC photo and a reference image?",
+  "The QC section separates archived warehouse pictures from seller references and supplementary pictures. A box, scale reading or shared image may help with context, but cannot confirm the color or condition of a specific order.",
+  "Open the same Weidian number and look for a clear label and multiple angles. Use the photos attached to your own warehouse order for the shipping decision."
+ ],
+ [
+  "Why is there no QC album for this item?",
+  "Some catalog items have only seller photos. KakoBuy Max does not label a similar shoe or another seller’s album as inspection evidence. An empty QC section says nothing about whether an item is in stock.",
+  "If a particular detail matters, ask the agent what inspection photos can be provided after arrival and whether an extra photo costs more."
+ ],
+ [
+  "What should I check before shipping from the warehouse?",
+  "Match the order number, variant, quantity and visible label. For shoes, compare both heels, toe shapes and soles. For garments, check the front, back, fasteners and measurement points. Save a clear photo of any discrepancy.",
+  "If an item is incorrect, leave it out of the parcel. Contact the purchaser with the order number and a marked comparison image before the seller’s return window closes."
+ ],
+ [
+  "How do I request a useful additional inspection photo?",
+  "Ask one precise question at a time. For a sleeve, request a flat photo showing both the shoulder seam and the cuff, with the zero mark on the seam. For a shoe, ask for both size tags in the same frame.",
+  "Confirm the price and processing time first. When the photo arrives, check that both ends of the ruler are visible and that the item number belongs to your order."
+ ],
+ [
+  "Why does the price on KakoBuy differ from the spreadsheet?",
+  "The displayed amount is a catalog reference. A leading approximation sign means the site is showing an estimate. Check the exact variant, quantity, seller discount, domestic postage and settlement currency on the purchasing page.",
+  "Compare the item subtotal first. International shipping is normally calculated separately once the warehouse has the packed weight and dimensions. Do not compare a single item price with a complete parcel total."
+ ],
+ [
+  "Will changing the display currency change the checkout price?",
+  "No. The currency control changes how prices are displayed on this site. The agent may use a different exchange rate or charge in another currency. Compare the same variant at the same time and check the final currency before authorizing payment."
+ ],
+ [
+  "How do I open the same Weidian product on another platform?",
+  "Open the item on KakoBuy Max and note its Weidian number. Select Other purchasing platforms and choose an agent. Each button is generated from that item number. Verify the destination product and the selected options before adding it to the cart.",
+  "If a platform asks you to sign in, reopen the product link after signing in. Stop if you land on a different listing. Use the original Weidian link on the detail page to check the source."
+ ],
+ [
+  "Why will the link converter not accept my URL?",
+  "The converter accepts a numeric item ID or a direct Weidian product URL from the verified catalog. Short links, shop homepages and unrelated marketplace links are not enough to confirm the product.",
+  "Try 7871788122 as a working example. For your own item, copy the number from its detail page. If a listing is excluded, the converter will not silently send you to another product."
+ ],
+ [
+  "What if a purchasing page is blank or says the product was removed?",
+  "Return to the detail page and open the original Weidian listing. If it is still active, compare the number and try the same listing through another supported agent. A sign-in screen is not proof that the seller removed the item.",
+  "If the source has disappeared or redirects to a new number, do not pay against the old link. Ask the agent to verify availability and the replacement listing."
+ ],
+ [
+  "How do I estimate international shipping on this site?",
+  "Open Tools and choose Shipping Calculator. Enter the billable weight in grams, the first weight allowance and fee, then the weight and fee for each additional step. Use one currency for all fields and copy the rates for the same route.",
+  "The calculator rounds a partial extra step up. It does not fetch an individual carrier quote. Check the packed dimensions, destination and optional services on the agent page before paying."
+ ],
+ [
+  "Should I combine several orders into a single parcel?",
+  "Compare two quotes for the same destination and service level. Combining goods can avoid another first-weight charge, but a larger box can change billable weight or available routes. Include packaging and service fees in both calculations.",
+  "Only select items that passed your own checks. Leave items with unresolved measurements or return requests in the warehouse until the issue is settled."
+ ],
+ [
+  "What should I do if payment succeeded but the order still says unpaid?",
+  "Refresh the order page and compare its number, amount and time with your payment record. If a debit is visible, contact official support before trying to pay again. Share only the transaction reference and relevant order details privately.",
+  "Never post a full card number, password or verification code in a screenshot. Keep the response with your order record until the status is resolved."
+ ],
+ [
+  "Can I change a size after the agent has placed the order?",
+  "Check the purchase status first. Send the purchaser the current option and requested replacement in one message. For example, specify a change from black L to black XL with quantity unchanged. Wait for confirmation before creating a second order.",
+  "If the seller already dispatched the item, ask about exchange eligibility, domestic return postage and deadlines. The final decision depends on the seller and the current order status."
+ ],
+ [
+  "Which tracking number should I use after the parcel leaves China?",
+  "The seller’s domestic number follows the item to the warehouse. Open Parcel in your agent account and use the international number for the consolidated shipment. Look at the last carrier scan and its time rather than the order creation date.",
+  "If the stated delivery window has passed, send support the parcel number, route and most recent scan. A label created without a pickup scan is not proof of collection."
+ ],
+ [
+  "What should I do if the delivered parcel is damaged or incomplete?",
+  "Keep the shipping label, outer box and packaging. Photograph visible damage and compare the received items with the parcel list and warehouse pictures. Record which order number is missing or affected.",
+  "Contact the agent through the parcel page before confirming receipt. Ask what evidence is required and when it must be submitted. Keep personal address details out of public posts."
+ ]
+]
