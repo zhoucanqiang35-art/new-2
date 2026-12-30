@@ -1,0 +1,49 @@
+name: LitBuy Max temporary Pages release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/litbuymax-release-4f066b5.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'zhoucanqiang35-art/new-2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4f066b5257d7915e22505462609fc27dd939ec99
+          sparse-checkout: litbuymax-com
+          persist-credentials: false
+      - name: Verify assets and build Astro release
+        working-directory: litbuymax-com
+        run: |
+          node build.mjs
+          node --check dist/_worker.js
+          grep -q 'msvalidate.01' dist/index.html
+          grep -q 'G-LTRWVGCQQQ' dist/analytics.js
+          test -s dist/product/4247/index.html
+      - name: Install Pages client
+        run: npm install --prefix "$RUNNER_TEMP/cf" --no-audit --no-fund wrangler@4
+      - name: Publish litbuymax-com
+        working-directory: litbuymax-com
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ac67274378b1e60c15b19325bfcf4277
+          CLOUDFLARE_API_TOKEN: ${{ secrets.LITBUYMAX_PAGES_4F066B5 }}
+        run: '"$RUNNER_TEMP/cf/node_modules/.bin/wrangler" pages deploy dist --project-name litbuymax-com --branch main --commit-dirty=true --commit-hash 4f066b5257d7915e22505462609fc27dd939ec99'
+      - name: Check production
+        run: |
+          for i in {1..10}; do
+            if curl -fsSL --max-time 15 https://litbuymax.com/ | grep 'msvalidate.01' >/dev/null; then
+              curl -fsSL https://litbuymax.com/analytics.js | grep 'G-LTRWVGCQQQ' >/dev/null || exit 1
+              curl -fsSL https://litbuymax.com/sitemap.xml | grep -c '<url>'
+              curl -fsS 'https://litbuymax.com/api/prices?ids=4247' >/dev/null
+              sleep 6
+              curl -fsS 'https://litbuymax.com/api/prices?ids=4247' | node -e 'let x=JSON.parse(require("fs").readFileSync(0,"utf8"));console.log("Latest rate",x.rate,"pages",x.updates.length,"4247",x.updates.flatMap(p=>p[1]).find(p=>p[0]==="4247"))'
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
