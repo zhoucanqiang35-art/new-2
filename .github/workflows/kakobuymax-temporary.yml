@@ -1,0 +1,42 @@
+name: KakoBuy Max temporary Pages release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'zhoucanqiang35-art/new-2' && github.ref == 'refs/heads/main' && github.actor == 'zhoucanqiang35-art'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch only the reviewed KakoBuy Max commit
+        run: |
+          git init -q
+          git remote add origin https://github.com/zhoucanqiang35-art/new-2.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --no-tags --depth=1 --filter=blob:none origin c7f2fde1f8e132ecfd9530aeca2894cbb6f01e44
+          git sparse-checkout init --cone
+          git sparse-checkout set kakobuymax-com
+          git checkout --detach FETCH_HEAD
+          git rev-parse FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and check site
+        working-directory: kakobuymax-com
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          test "$(grep -o '<loc>' dist/sitemap.xml | wc -l)" = 8077
+          grep -q 'index,follow' dist/index.html
+          npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund wrangler@4
+          "$RUNNER_TEMP/cli/node_modules/.bin/wrangler" pages functions build functions --outdir="$RUNNER_TEMP/functions"
+      - name: Publish KakoBuy Max only
+        working-directory: kakobuymax-com
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.KAKOBUYMAX_EPHEMERAL_PAGES }}
+          CLOUDFLARE_ACCOUNT_ID: ac67274378b1e60c15b19325bfcf4277
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          "$RUNNER_TEMP/cli/node_modules/.bin/wrangler" pages deploy dist --project-name=kakobuymax-com --branch=main --commit-hash=c7f2fde1f8e132ecfd9530aeca2894cbb6f01e44 --commit-dirty=true
