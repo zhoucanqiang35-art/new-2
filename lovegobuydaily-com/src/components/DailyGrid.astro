@@ -1,0 +1,14 @@
+---
+import {price,productPath} from '../lib/data.js'
+import {Heart,Camera} from 'lucide-astro'
+import qc from '../../public/data/qc-preview.json'
+const {items,notes=false,photo=false}=Astro.props
+const reasons={shoes:'Low profile for everyday wear',jackets:'An easy outer layer','hoodies-sweaters':'Layers well over a tee',accessories:'A small accent for a simple fit',headwear:'Finishes a casual look',electronics:'Easy to carry on the go',jersey:'A sporty color accent','pants-shorts':'Pairs with a plain top','t-shirts':'A base for layering',ShortSets:'Two pieces in one look'}
+---
+<div class="dailygrid">{items.map((p,i)=><article class="ditem" data-item={p.id}>
+<a href={productPath(p.id)+(photo?'#warehouse-qc':'')}>
+<div class="dphoto"><img data-alt-src={photo?undefined:p.fallback} src={photo?qc[p.id].images[0].display:p.image} width="304" height="304" loading={i<6?'eager':'lazy'} data-product-name={p.category} data-title-id={p.id} alt={p.name}/>{p.qcCount>0&&<span><Camera size={12}/> QC · {p.qcCount}</span>}</div>
+{!notes&&!photo&&<time style="font-size:11px;color:#656976" datetime={new Date(p.date*1000).toISOString()}>{new Date(p.date*1000).toISOString().slice(0,10)}</time>}<h3 data-product-name={p.category} data-title-id={p.id}>{p.name}</h3>
+{notes&&<small>{reasons[p.category]}</small>}
+<strong data-price-id={p.id} data-price-cny={p.price}>{price(p.price)}</strong></a>
+<button type="button" class="dheart" aria-label={'Save '+p.name} data-save={p.id}><Heart size={17}/></button></article>)}</div>

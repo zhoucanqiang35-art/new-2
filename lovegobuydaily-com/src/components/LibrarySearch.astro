@@ -1,0 +1,66 @@
+---
+const {faq=false}=Astro.props
+---
+<div class="topic-search" data-type={faq?'faq':'blog'}>
+ <label><span>Search</span><input type="search" placeholder={faq?'Frequently asked questions':'Shopping guides'} autocomplete="off" /></label>
+ <output aria-live="polite"></output><button type="button" hidden>Reset filters</button>
+</div>
+<script>
+import {subscribeLocale} from '../lib/locale-state.js'
+import {translateCopy} from '../lib/locales.js'
+const box=document.querySelector<HTMLElement>('.topic-search')!
+const faq=box.dataset.type==='faq'
+const field=box.querySelector('input')!, reset=box.querySelector('button')!, count=box.querySelector('output')!
+const topics=[...document.querySelectorAll<HTMLElement>(faq?'.faq-full .faq-topic':'.library4>section')]
+const clean=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim()
+let none='No results'
+function filter(){
+ const words=clean(field.value).split(/\s+/).filter(Boolean)
+ let n=0
+ for(const topic of topics){
+   const title=topic.querySelector('h2')!.textContent
+   const entries=topic.querySelectorAll<HTMLElement>(faq?'.faq-question':'.reading>a')
+   let visible=0
+   for(const row of entries){
+     const text=clean(title+' '+row.textContent)
+     row.hidden=!words.every(w=>text.includes(w))
+     if(!row.hidden)visible++
+   }
+   topic.hidden=!visible
+   const link=document.querySelector<HTMLElement>('a[href="#'+topic.id+'"]')
+   if(link)link.hidden=!visible
+   n+=visible
+ }
+ reset.hidden=!words.length
+ count.textContent=!words.length?'':n?String(n):none
+}
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1))
+ if(!target)return
+ if(target.closest('[hidden]')){field.value='';filter()}
+ if(target instanceof HTMLDetailsElement){
+  target.open=true
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
+ }
+}
+field.addEventListener('input',filter)
+reset.onclick=()=>{field.value='';filter();field.focus()}
+window.addEventListener('hashchange',reveal)
+subscribeLocale(({dictionary})=>{none=translateCopy('No results',dictionary);filter()})
+reveal()
+</script>
+<style is:global>
+.topic-search{display:flex;align-items:center;gap:12px;margin:20px 0;flex-wrap:wrap}
+.topic-search label{display:flex;align-items:center;gap:12px;flex:1 1 255px;max-width:650px;font-weight:650}
+.topic-search input{flex:1;min-width:0;border-radius:8px;border:1px solid #dadce1;background:white;padding:12px;font:inherit;font-weight:400;font-size:16px;color:#18191b}
+.topic-search button,.answer-links a,.also-asked a{font-size:14px;font-weight:650;cursor:pointer;border:0;background:none;color:#ba3029;text-decoration:underline;text-underline-offset:3px}
+.faq-page [hidden],.library4 [hidden]{display:none!important}
+.faq-full .faq-question summary{font-weight:680;cursor:pointer;line-height:1.5;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq-full summary::-webkit-details-marker{display:none}
+.faq-full .faq-question summary:after{content:'+';color:#c43128;font-size:22px;line-height:1.1}
+.faq-full .faq-question[open] summary:after{content:'−'}
+.faq-full .faq-question[open] summary{color:#bd332b}
+.faq-full .faq-question p{margin:12px 0;line-height:1.72;max-width:78ch}
+.faq-full .faq-question,.chapter,.faq-topic,.library4>section{scroll-margin-top:100px;overflow-wrap:anywhere}
+.answer-links{display:flex;gap:12px 24px;flex-wrap:wrap;padding-bottom:10px}
+</style>

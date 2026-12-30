@@ -1,0 +1,294 @@
+{
+  "answers": {
+    "daily-0": [
+      "If the first card has changed since yesterday, open Saved finds or search for the item number. The carousel advances while it is visible. Use Pause to keep one page in place while you compare prices. A different position does not tell you whether the seller has restocked a size.",
+      "daily-rotation"
+    ],
+    "daily-1": [
+      "Open the product and compare the selected variant with the one you priced earlier. A listing can offer a single accessory alongside a complete set. Check the quantity and the price in yuan before changing currencies. If the estimate stays visible after reloading, use the amount on the agent’s checkout screen for your decision.",
+      "price-watch"
+    ],
+    "daily-2": [
+      "One recorded price can establish a starting point, but it cannot show a trend. Save the item and come back later. If two checks show the same price, a flat line is expected. If an old link now opens a different product number, compare its history separately.",
+      "price-watch"
+    ],
+    "daily-3": [
+      "Suppose a jacket remains at 180 yuan while its displayed dollar amount falls. A shopper paying in dollars might see a smaller estimate even though the seller has made no change. To check for an actual discount, compare dated amounts in yuan and confirm that the same jacket option still qualifies.",
+      "price-watch"
+    ],
+    "daily-4": [
+      "Before changing phones, open each saved item and copy its detail link into a note. Add the selected size and color yourself because the link identifies the listing. On the new phone, open each link and tap the heart again. A different browser profile can have an entirely separate list.",
+      "spreadsheet-link"
+    ],
+    "daily-5": [
+      "For a spending limit of $50, a $28 jacket and an $18 shirt leave $4 for every remaining charge. Check domestic delivery on both items, then estimate the packed parcel. If the numbers no longer fit, remove one item and calculate again before paying.",
+      "budget-outfit"
+    ],
+    "qc-identifiers-0": [
+      "For example, enter 7708809364 to open an archived listing. Check that the item name and photo match your link. A seller ID identifies a shop, while a tracking number follows a parcel. Neither can identify the inspection record for an individual listing.",
+      "qc-photos"
+    ],
+    "qc-identifiers-1": [
+      "One listing can have several colors, batches and sizes. For shoes, compare the label inside each shoe with the box label and the ordered size. Use the new photos attached to your own order to check your pair. If only the box is visible, request a view of the shoes before dispatch.",
+      "shoes"
+    ],
+    "qc-identifiers-2": [
+      "The catalog offers separate filters for archived reference photos and QC. Reference photos can show a useful angle or measuring mat without enough evidence to identify a particular order. Use those photos to decide which details to ask about. Do not assume that a missing QC badge means the item failed inspection.",
+      "qc-finds"
+    ],
+    "spreadsheet-0": [
+      "Start with a category if you are exploring, or search by number when someone has already sent a link. On the detail page, compare the gallery, price and archived photos. The heart saves a local shortcut. Placing an order, paying and arranging delivery happen separately on the purchasing platform.",
+      "spreadsheet-2026"
+    ],
+    "spreadsheet-1": [
+      "If a pasted link finds nothing, clear the price limit, category and photo filters and try the digits alone. A short sharing link may hide the original number. Open the listing and copy its full address. If the number still has no match, this catalog may not include that item.",
+      "spreadsheet-link"
+    ],
+    "spreadsheet-2": [
+      "Two marketplaces can use similar numbers for unrelated products. Keep the original marketplace link intact instead of changing its shop type. For a visual alternative, search a cropped photo here, then compare the seller, measurements and included pieces. A similar result can come from a different shop.",
+      "visual-match"
+    ],
+    "spreadsheet-3": [
+      "Try one crop showing the entire silhouette and another showing a distinctive feature such as a pocket or heel. If most results match the background, remove the border and nearby objects. Open the closest results side by side and check seams and proportions before comparing prices.",
+      "visual-match"
+    ],
+    "warehouse-qc-0": [
+      "A useful test is to search for the item number, open the detail page and follow the QC link. Tap a thumbnail to enlarge it. Check that the number on the listing matches the one you intended to inspect. If you only have a screenshot, identify a candidate through image search first.",
+      "qc-photos"
+    ],
+    "warehouse-qc-1": [
+      "A seller may photograph a sample under studio lighting. An archive might show a folded garment under bright warehouse lighting. Compare details that survive that change, such as pocket position, the number of fasteners and the shape of the hem. A difference in shade alone is difficult to interpret.",
+      "qc-finds"
+    ],
+    "warehouse-qc-2": [
+      "Check that you copied the product number and that no category filter is hiding the listing. If there are only reference photos, note what remains unclear. For example, ask for a flat chest measurement with the tape visible at both ends, rather than asking for a general opinion on fit.",
+      "hoodies"
+    ],
+    "warehouse-qc-3": [
+      "Start with a full view to count pieces. Next, inspect the label and each area where two materials meet. For a bag, look closely at the strap attachments. For shoes, compare the left and right soles. If a mark appears in one view, ask for another angle to distinguish damage from a shadow.",
+      "accessories"
+    ],
+    "price-payment-0": [
+      "Before submitting an order, write down the listing number, option label and quantity. Compare these with the agent’s order summary. If a size is missing or the button opens a different item, stop and reopen the original listing. After payment, use the order record to follow the purchase.",
+      "how-to-buy"
+    ],
+    "price-payment-1": [
+      "A search result can show a starting price for the least expensive option. A different color, larger size or multipack may change it. Compare one unit in the same currency and separate domestic delivery from the merchandise subtotal. Save a screenshot of the chosen option if you need to ask about a discrepancy.",
+      "price-watch"
+    ],
+    "price-payment-2": [
+      "Keep two subtotals in your notes. The first covers the goods and delivery to the warehouse. The second covers sending the packed parcel to you and any services you select. Check the currency next to each figure. When a charge is already included in a quote, counting it again inflates the estimate.",
+      "under-30"
+    ],
+    "price-payment-3": [
+      "For example, keep the instructions in English and switch the currency to euros. Check a product card and its detail page after changing the setting. Budget shortcuts still use US dollar thresholds. The final payment currency and any conversion charge depend on the checkout method you select.",
+      "payments"
+    ],
+    "price-payment-4": [
+      "Open both agent links from the same product page. Check the item number, seller, option and quantity on each destination. If one platform only opens its home page, copy the original Weidian link from the listing and paste it into that agent’s search. Compare the full parcel cost only after matching the product.",
+      "vs-oopbuy"
+    ],
+    "shipping-0": [
+      "Use the weight of the packed parcel in the unit shown. A scale reading of 1,250 grams equals 1.25 kilograms. Enter the outside length, width and height of the package. Change one input at a time so you can see whether the route, weight or package size caused the estimate to change.",
+      "shipping-time"
+    ],
+    "shipping-1": [
+      "A pair of shoes may fit in a small bag while its retail box needs a larger carton. Ask for the packed measurements and compare the same route with both sets of dimensions. If the quote changes, check its minimum charge and rounding rules before deciding whether to keep the box.",
+      "parcel-space"
+    ],
+    "shipping-2": [
+      "Compare one combined parcel with the sum of two separate quotes. Use the actual contents of each parcel when checking route availability. A small electronic item can change which services are offered. Also consider whether waiting for a late item leaves enough time to resolve a problem with an earlier order.",
+      "earbuds-check"
+    ],
+    "shipping-3": [
+      "First distinguish the seller’s domestic tracking number from the international parcel number. Record the last scan, its date and the carrier name. If the parcel changes carriers, look for a second tracking reference. When asking for help, send the parcel number and last visible event through the agent’s support channel.",
+      "shipping-time"
+    ],
+    "shipping-4": [
+      "Keep the parcel unsubmitted while you check the discrepancy. Attach the original option, the warehouse label and a photo showing the problem. Say exactly what you want checked, such as whether both shoes have the same size. Ask support about the available remedies, costs and deadline for this order.",
+      "how-to-buy"
+    ]
+  },
+  "sections": {
+    "daily-rotation": [
+      "Make the first pass quick",
+      "Start with one gap in your wardrobe. If you need a layer that fits under a jacket, pause the carousel and save two candidates. Open each detail page and look for a side view, the thickness of the hem and the cut of the sleeves. Eliminate anything that conflicts with how you plan to wear it.",
+      "Return to the same choice tomorrow",
+      "Save the item link and write down the color and size beside it. A heart keeps the listing, but the seller can change the options. If the card has moved when you return, search by item number. Check the chosen option again before comparing the price with yesterday’s note."
+    ],
+    "price-watch": [
+      "Work out the saving per piece",
+      "Imagine that a shirt falls from 120 to 105 yuan. Two shirts would save 30 yuan if both colors qualify. Open each color separately. If the lower figure belongs only to a different size, the saving on your order is zero. Record the exact variant beside the date so the comparison can be repeated.",
+      "When the seller changes the bundle",
+      "A replacement strap, a bag without the strap and a complete set can all share one listing. Read the option description before treating a lower price as a discount. If the old bundle has disappeared, start a new comparison with the replacement, even when the product number is unchanged."
+    ],
+    "budget-outfit": [
+      "Choose which piece gets more of the budget",
+      "Start with the part of the outfit that is harder to replace. For wide trousers, compare the waist, rise and leg opening with a pair that hangs correctly over your shoes. If a well-fitting pair costs $32, search for tops below the remaining $18 and leave a margin for price changes.",
+      "Check the silhouette without relying on the model",
+      "Lay a shirt over your reference trousers with the waistband where you normally wear it. Mark the ideal hem with a folded edge. Compare that shoulder-to-hem distance with the seller’s dimensions. If the shirt is much longer, decide whether you would actually tuck it in before committing to the combination."
+    ],
+    "qc-sleeves": [
+      "Reconstruct the reach from two measurements",
+      "On a conventional sweatshirt, half the shoulder width plus one sleeve gives a rough center-to-cuff distance. A garment with 50 cm shoulders and 60 cm sleeves gives about 85 cm. One with 56 cm shoulders and 57 cm sleeves gives the same estimate. The seam can sit lower even when the cuff lands in the same place.",
+      "Ask for a useful retake",
+      "For raglan sleeves, a shoulder seam may be missing. Request a straight view from the center back of the collar to the cuff, with the fabric resting naturally. Compare the same route on your own garment. If the cuff is folded under, the photograph cannot settle a close sizing decision."
+    ],
+    "parcel-space": [
+      "Measure the outside of the parcel",
+      "Compare two possible cartons. A box measuring 35 × 25 × 15 cm takes up 13,125 cubic centimeters. Increasing only the height to 20 cm raises the volume to 17,500 cubic centimeters. The shoes weigh the same, yet the package occupies about a third more space. Use the route calculator to see whether that difference affects the charge.",
+      "Decide what protection you need",
+      "A stiff shoe box can protect a structured upper or a gift presentation. Before requesting its removal, ask how the toe and heel will be protected and whether the original box can be folded. Compare the revised packed dimensions with the original quote. Packing changes may have little effect if the route already charges its minimum."
+    ],
+    "cap-fit": [
+      "Read the shape of the crown",
+      "A front view shows the height and stiffness of the panels. A side view shows how sharply the crown slopes toward the back. Compare the distance from the brim seam to the top button with a cap you wear often. A tall structured crown can sit differently even when the circumference matches.",
+      "Check the available adjustment",
+      "Ask for a rear view with the strap visible and a measurement around the inside sweatband. For a snapback, note how many holes are engaged at that measurement. If your preferred circumference requires the last hole, there will be little room to adjust. For a fitted cap, check the actual size label."
+    ],
+    "visual-match": [
+      "Use two crops to test the result",
+      "First include the entire jacket with the background trimmed close to the outline. Then try a second crop around a distinctive chest pocket, zipper pull or hood seam. If both searches return the same listing, open it and compare the front closure, lining and cuff shape. A shared color is weak evidence on its own.",
+      "Resolve a near match",
+      "Two black jackets can look identical from the front while one has a detachable hood and the other has a fixed collar. Look for the attachment seam in a rear photograph. If that view is missing, save both numbers and ask for the exact detail you need. Do not infer the construction from the product title."
+    ],
+    "new-listings": [
+      "Read the dates in the right order",
+      "A listing can first appear in the catalog on Monday, receive a price check on Wednesday and appear in a recommendation on Friday. Each date answers a different question. Use the catalog date to discover additions, the price history for a cost comparison and the seller’s current options to check availability.",
+      "Spot a relisted product",
+      "If two cards use the same cover, open both and compare their Weidian numbers. Different numbers mean separate histories even if the photographs look identical. Look for a change in the size table, bundle or color names. Keep the link that actually offers your preferred option and remove the duplicate from your shortlist."
+    ],
+    "knit-care": [
+      "Compare the layers together",
+      "Put on the shirt you intend to wear underneath and choose a sweater that still lets you bend your elbows comfortably. Lay the sweater flat and measure the width under the arms, the upper sleeve and the bottom band. A wide chest with a narrow sleeve can still feel restrictive over an overshirt.",
+      "Allow for the way the hem sits",
+      "Ribbing can pull the hem inward and make a long sweater sit higher on the body. Check a side view for bunching at the waistband and compare the relaxed hem with your reference sweater. Ask for a close view of the care label before deciding how to wash or dry an unfamiliar knit."
+    ],
+    "earbuds-check": [
+      "Make a contents list before ordering",
+      "Write down each component you expect to receive, including the left and right earbuds, charging case, cable and spare tips. Compare the list with the selected option text. A photo of a complete kit can appear beside a case-only option. If the description is ambiguous, ask the seller to confirm exactly what that selection contains.",
+      "Separate visible checks from functional checks",
+      "An open-case photo can show whether both pieces are present and whether the charging port matches the listing. It cannot establish battery life, microphone quality or pairing reliability. Ask what testing is available before paying for extra services. Check eligibility with the carrier for the actual packed contents before combining them with clothing."
+    ],
+    "spreadsheet-2026": [
+      "Follow one listing from search to inspection",
+      "Try searching for 7708809364. Check the item number on the result, then open the warehouse section and enlarge a photo. Return to the results and switch on the QC filter. This exercise shows how a precise lookup differs from browsing the entire archive. You can repeat it with any saved Weidian number.",
+      "Recognize what can change",
+      "The listing number is the most useful reference to keep. A translated title, the order of search results and the converted price can all change. Record the option label and quantity separately. When you return to a saved link, confirm those details on the agent page before relying on an old screenshot."
+    ],
+    "best-spreadsheet": [
+      "Build a comparison you can repeat",
+      "Choose three listings for the same type of garment. For each, record the size you would buy, flat chest width, body length, item price and one unanswered question. Leave an empty measurement blank. Replacing it with the number from a similar listing can make the wrong item appear to be the best fit.",
+      "Decide between two close candidates",
+      "Suppose both shirts meet your price limit but one has a visible tape measurement and the other only a model photograph. If fit is your priority, the first gives you more evidence. If a particular fabric matters more, ask for the composition label on both and compare that information before choosing."
+    ],
+    "spreadsheet-link": [
+      "Send enough context with a link",
+      "A useful message contains the direct product link, the Weidian number, the color name as the seller writes it and the desired size. If your friend only needs ideas, share a filtered catalog link instead. A search link can show different products later as the catalog and prices change.",
+      "Test what the recipient will see",
+      "Open the link in a separate browser profile. Check that it lands on the intended listing and that the number matches your note. A recipient may see another currency or language. Avoid copying a signed-in checkout address, a warehouse record or a screenshot that exposes delivery details."
+    ],
+    "qc-photos": [
+      "Inspect one view at a time",
+      "Begin with the widest photo and count the pieces. Move to the label, then inspect the seams, closures and areas hidden by folds. For a pair of shoes, look for both heels in the same frame. A single shoe photographed from two angles cannot establish whether the pair matches.",
+      "Turn a concern into a precise request",
+      "If the sleeve appears stained, identify the side and its distance from the cuff. Ask for one closer photo in even lighting and one wider view showing the whole sleeve. Keep the original image for comparison. A mark that follows a crease may look different once the fabric is unfolded."
+    ],
+    "how-to-buy": [
+      "Follow the order through both deliveries",
+      "After placing the item order, look for the purchase record and its domestic delivery progress. When the warehouse receives the item, compare the order line with the inspection photos. Select the goods you want to send together only after resolving size, color and quantity questions. Review the packing choices before requesting international delivery.",
+      "When one item arrives early",
+      "A shirt and a pair of shoes from different sellers may reach the warehouse on different days. Check the available storage time for the shirt and any after-sales deadline while you wait. Compare a combined parcel with two separate quotes. Save the international tracking number once the chosen parcel is dispatched."
+    ],
+    "safety": [
+      "Check the destination before signing in",
+      "Start from the official LoveGoBuy site when you need to sign in. If a shared link opens a page with an unfamiliar address or asks for payment outside the order flow, close it. Reopen the product through the original item number and compare the seller, option and total in your account.",
+      "Keep a useful order record",
+      "Save the order number, the option you chose and the visible price breakdown. If a problem appears later, send those details privately through the official support channel. Crop personal information from any screenshot you share publicly. A past inspection photo cannot confirm the authenticity or condition of a future delivery."
+    ],
+    "shipping-time": [
+      "Build a timeline from actual events",
+      "Write down when the purchase was placed, when the seller dispatched it, when the warehouse received it and when the international carrier accepted it. If your parcel is waiting for another item, that delay belongs to consolidation. A route estimate alone cannot describe the time from the original purchase to your door.",
+      "Find the owner of the next update",
+      "If the goods are still with the seller, check the purchase record. If the parcel is packed but has no carrier scan, check dispatch details with the agent. After carrier acceptance, use the tracking events for that parcel. Provide the last dated event when asking for help so support can identify the affected stage."
+    ],
+    "payments": [
+      "Reconcile a split order",
+      "Imagine two items costing 80 and 120 yuan with 12 yuan of domestic delivery. The goods and that delivery total 212 yuan. Compare the same lines on the order record before adding optional services. Keep the later international parcel payment in a separate row so it does not appear to be a duplicate item charge.",
+      "If the payment status looks unclear",
+      "Check the order number and payment status before trying again. A pending entry in a payment app and an unpaid order screen do not by themselves explain the outcome. Keep the time, amount and transaction reference and ask the platform to trace the payment. Never include a password or verification code in the message."
+    ],
+    "customs": [
+      "Prepare an itemized record",
+      "For a parcel containing a sweatshirt and shoes, keep a separate row for each product with its description, quantity, purchase amount and currency. Keep the receipt for delivery as well. If the carrier requests information, compare the request with the order and parcel records before sending documents through its official channel.",
+      "Use the destination’s current instructions",
+      "Look up the customs authority for the country receiving the parcel. Check the product type, origin and shipment date against its current guidance. If a form asks for a value you cannot reconcile with your receipts, ask the carrier or authority which figures belong in that field. An example from another country may not apply."
+    ],
+    "vs-pandabuy": [
+      "Recover a product from an old screenshot",
+      "Look for a marketplace name and a product number near the original title. A number belonging to an agent’s order is not a marketplace listing. If the original product address is missing, crop the screenshot to the item and compare several visual matches. Treat each new number as a separate candidate.",
+      "Rebuild the comparison using current inputs",
+      "An old haul receipt may combine several items, shipping charges and a discount. Separate the merchandise amount from freight before comparing it with a current listing. Check the size table again and request the current parcel estimate. If you cannot establish the same seller and variant, describe the result as an alternative."
+    ],
+    "vs-oopbuy": [
+      "Run a controlled comparison",
+      "Open the example listing on each platform and place the two pages side by side. Match the Weidian number, option label and quantity. Record the item subtotal, domestic delivery and any optional service you would actually select. Leave a missing charge blank until the platform provides it.",
+      "Calculate the break-even difference",
+      "Suppose one agent quotes $4 less for the goods but $7 more for the same packed parcel. With all other charges equal, its combined estimate is $3 higher. Repeat the calculation with a route available to your address. This example uses hypothetical figures and does not rank either platform."
+    ],
+    "vs-kakobuy": [
+      "Compare equivalent services",
+      "Record the destination, contents, packed weight and all three outside dimensions. Enter the same values into both estimates and check what each service includes. A tracked route with optional protection and a basic route can have different prices for reasons unrelated to the agent. Note the delivery range beside each quote.",
+      "Try a second packing scenario",
+      "Run the same comparison with a smaller carton only if that packing method is actually available. A jacket might compress while a structured bag needs support. If the apparent saving vanishes after adding protection or a packing charge, keep the original quote as the more realistic baseline."
+    ],
+    "review": [
+      "Score the parts you can observe",
+      "For a first order, record whether the listing opened correctly, whether the variant description was clear and whether the warehouse photos answered your main question. Keep the time of each step. A slow seller dispatch and a slow international route call for different changes on your next purchase.",
+      "Decide what would make you return",
+      "Compare the final amount with your first estimate and mark each difference. A missing package dimension can explain a freight change. A different selected color can explain a price change. If a problem remains unexplained, ask support for a breakdown before judging the experience. This is a review checklist, not a personal delivery report."
+    ],
+    "shoes": [
+      "Distinguish foot length from insole length",
+      "A foot measurement, an insole measurement and the outside length of a shoe describe different things. Read the heading on the seller’s chart before using a number. If the chart uses foot length, measure both feet while standing and compare the larger reading with that chart. Avoid applying an insole measurement to a foot-length column.",
+      "When the size label is hard to read",
+      "Ask for a close view of the label inside each shoe and a separate view of the box end. Compare the printed size systems and model code. If an insole can be removed, ask for a straight measurement from heel to toe. A curved tape on the outsole cannot answer the same question."
+    ],
+    "hoodies": [
+      "Compare width and length separately",
+      "Lay a hoodie flat without pulling the fabric. Measure from one underarm seam to the other, then from the high shoulder point to the bottom hem. A flat width of 58 cm corresponds to roughly 116 cm around the garment. Check whether the seller lists a flat width or a full circumference before comparing.",
+      "Choose between a wider and a longer cut",
+      "Two hoodies can have the same chest width but very different lengths. Mark where each proposed hem would sit on a hoodie you own. For a cropped cut, check whether the bottom band rests at your preferred height. For layering, compare the upper sleeve and armhole as well as the chest."
+    ],
+    "jerseys": [
+      "Review the customization line by line",
+      "Copy the requested name exactly, including spaces, accents and capitalization. Check the number, front and back placement, sleeve patches and competition version against the option summary. If a custom detail is absent from the summary, ask for confirmation before the seller starts work.",
+      "Read the print in a flat photograph",
+      "Ask for a full back view with the jersey lying flat. Compare the center of the number with the collar and lower hem. A fold can make straight lettering look tilted. For a close check, ask for the edge of the print and the area around the seams in the same light."
+    ],
+    "accessories": [
+      "Check the narrowest usable opening",
+      "A bag may be wide enough at the base and still have a zipper too short for your tablet. Measure the device with its case, then compare the width of the opening and the depth of the compartment. Ask whether the listed dimensions describe the inside or outside of the bag.",
+      "Read belt and strap measurements carefully",
+      "For a belt, measure from the buckle pin to the hole you actually use. Compare that distance with the seller’s usable range. For a shoulder strap, ask whether the clips are included in the length. A photo showing the entire strap beside a tape is more useful than a close-up of one end."
+    ],
+    "best-finds": [
+      "Rank evidence before price",
+      "Give each candidate a short note covering fit, included pieces and the least certain detail. If one pair of trousers has a clear waist measurement and another only has a model photo, the cheaper pair still carries a sizing question. Decide whether you can resolve it before ordering.",
+      "Use a final elimination test",
+      "Imagine the item arrives exactly as described in the least flattering photo. Would it still work with what you own? Remove anything that requires an unconfirmed feature, such as a removable lining or an adjustable waistband. Compare the remaining choices using the cost of the complete parcel."
+    ],
+    "under-30": [
+      "Read a strict price limit",
+      "A filter for items under $30 includes a $29.99 listing and excludes one priced at exactly $30. A different size can move an item over that boundary. If you are browsing in another currency, check the dollar threshold separately and verify the selected option before treating it as a budget match.",
+      "Compare two inexpensive options",
+      "A $22 item with $11 in estimated delivery costs more overall than a $26 item with $5 in delivery, assuming the other charges are equal. For a shared parcel, compare the quote before and after adding the item. That difference is a better estimate of its extra shipping cost than dividing freight evenly."
+    ],
+    "qc-finds": [
+      "Choose the right photo filter",
+      "Select the QC filter to see items with archived inspections. Use the separate reference filter to explore seller and historical gallery images when you need another angle. An inspection record linked to an older listing does not establish the size, color or condition of a new order.",
+      "Judge coverage rather than photo count",
+      "For shoes, a single readable label may answer a sizing question better than several pictures of a closed box. For a sweatshirt, a flat view with the tape ends visible may matter more than several folded views. Write down the missing angle and ask for that specific view when your order arrives."
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import detail from '../../data/detail.json';
+import {faqs} from '../../data/help.js';
+import Reading from '../../components/Reading.astro';
+import {groups,articles} from '../../data/articles.js';
+import {catalog} from '../../lib/data.js';
+import '../../reading.css';
+export function getStaticPaths(){return articles.map(x=>({params:{slug:x.slug},props:{x}}))}
+const {x}=Astro.props;
+const [third,c,fourth,d]=detail.sections[x.slug];
+const rows=[[x.first,x.a],[x.second,x.b],[third,c],[fourth,d]]
+const questions=faqs.flatMap(([id,,items])=>items.map(([q],i)=>({key:id+'-'+i,q}))).filter(v=>detail.answers[v.key][1]===x.slug)
+const item=catalog.find(i=>i.id===x.id);
+const related=articles.filter(a=>a.group===x.group&&a.slug!==x.slug).slice(0,3);
+---
+<Base title={x.title+' | LoveGoBuy Daily'} description={x.summary} structured={{'@context':'https://schema.org','@type':'Article',headline:x.title,description:x.summary,mainEntityOfPage:new URL(x.url,Astro.site).href}}>
+<article class="wrap library4">
+<a href={'/blog/#group-'+x.group}>← {groups[x.group]}</a>
+<div class="readbody"><div><h1>{x.title}</h1><p>{x.summary}</p>
+<nav class="chapter-list">{rows.map(([title],i)=><a href={'#part-'+(i+1)}><b aria-hidden="true">{i+1}</b><span>{title}</span></a>)}</nav>
+{rows.map(([title,body],i)=><section class="chapter" id={'part-'+(i+1)}><h2>{title}</h2><p>{body}</p></section>)}
+{questions.length>0&&<div class="also-asked"><h2>Frequently asked questions</h2>{questions.map(v=><a href={'/faq/#'+v.key}>{v.q}</a>)}</div>}
+<div class="links4"><a href={x.target}>{x.action} →</a>{x.group===2&&<a href="/how-to-buy/">LoveGoBuy walkthrough</a>}{x.slug==='vs-oopbuy'&&<a href={"https://oopbuy.com/product/weidian/"+item.id}>OopBuy cost example</a>}</div></div>
+<aside><div class="stay"><small>Example listing</small><Card item={item} image={item.image} eager/><a href={'/spreadsheet/?q='+x.id}>Weidian ID {x.id} ↗</a></div></aside></div>
+<section><h2>Related guides</h2><Reading entries={related}/><a href="/blog/">View all 30 guides →</a></section>
+</article></Base>

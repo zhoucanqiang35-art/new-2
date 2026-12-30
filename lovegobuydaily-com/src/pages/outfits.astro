@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import {outfits} from '../data/outfits.js';
+import {catalog,buy,productPath,price,outfitTotal} from '../lib/data.js';
+const byId=new Map(catalog.map(item=>[item.id,item]));
+const looks=outfits.map(o=>({...o,items:o.ids.map(id=>byId.get(id))}));
+---
+<Base title="LoveGoBuy Outfits" description="Browse complete looks and compare item prices.">
+ <div class="lookbook wrap">
+  <header>
+   <h1>LoveGoBuy Outfits</h1>
+   <p>AI styling previews. Check each product for exact details.</p>
+   <div class="swatches">{looks.map(o=><a href={'#'+o.slug}><i></i>{o.name}</a>)}</div>
+  </header>
+  {looks.map((o,index)=><article data-look={o.slug} id={o.slug}>
+   <div class="model">
+    <img width="1860" height="846" src={o.image} alt={o.name} loading={index?'lazy':'eager'} fetchpriority={index?'auto':'high'}/>
+    <h2><small data-catalog-copy>0{index+1}</small>{o.name}</h2>
+   </div>
+   <div class="pieces">
+    {o.items.map(item=><div class="piece">
+     <a href={productPath(item.id)}><img src={item.image} width="72" height="72" alt=""/><span data-product-name={item.category} data-title-id={item.id}>{item.name}</span></a>
+     <div><strong data-price-id={item.id} data-price-cny={item.price}>≈ {price(item.price)}</strong>
+     <a class="shop" href={buy(item.id)} target="_blank" rel="sponsored noopener">Buy on LoveGoBuy</a></div>
+    </div>)}
+    <div class="sum"><div><b>Outfit total</b><small>Shipping not included</small></div><strong data-catalog-copy data-outfit-total>{outfitTotal(o.items.map(item=>({priceCny:item.price})))}</strong></div>
+   </div>
+  </article>)}
+ </div>
+</Base>
+<style>
+.lookbook{max-width:1220px;padding-block:42px 60px;overflow-wrap:anywhere}
+header{text-align:center;margin-bottom:30px}
+h1,h2,p{margin:0;line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(30px,4vw,48px)}
+p{font-size:14px;letter-spacing:0;color:#645e60;margin:12px auto 22px;line-height:1.45}
+.swatches,.swatches a,h2,.piece,.piece>a,.sum{display:flex;align-items:center;gap:12px}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:770px;margin-inline:auto;align-items:stretch}.swatches a{justify-content:center}.swatches i{flex-shrink:0}
+.swatches a{border:1px solid #e6dfde;border-radius:50px;padding:10px 16px;font-weight:600;font-size:14px;gap:8px;background:white}
+i{width:12px;height:12px;border-radius:50%;background:#bb2129}
+a:nth-child(2) i{background:#687fa3}
+a:nth-child(3) i{background:#bf996f}
+a:nth-child(4) i{background:#2652a6}
+a:nth-child(5) i{background:#898987}
+a:nth-child(6) i{background:#172640}
+a:nth-child(7) i{background:#d69b24}
+a:nth-child(8) i{background:#f2eadc;border:1px solid #b6a88f}
+article:target{border-color:#f0564c}
+article{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:26px;border:1px solid #e9e2e0;border-radius:22px;padding:18px 26px 18px 18px;background:white;scroll-margin-top:160px;margin-block:24px}
+.model img{width:100%;border-radius:14px;display:block;height:auto}
+h2{font-size:26px;margin:18px 0 0}
+h2 small{font-size:14px;color:#bf322b;background:#fff1ee;padding:8px;border-radius:10px;letter-spacing:0}
+.piece,.sum{justify-content:space-between;font-size:14px;font-weight:600;padding:10px 0;border-bottom:1px solid #eee8e7}
+.piece>a{flex:1}
+.piece img{object-fit:contain;flex:none;border-radius:10px;border:1px solid #eee8e7}
+.piece>div{text-align:end;max-width:42%}
+strong,.shop,small{display:block}
+.shop{font-size:12px;color:#bf322b;margin-top:5px}
+a:hover{color:#bf322b;text-decoration:underline}
+.sum{border:0;padding:16px 0 0;font-size:17px}
+.sum small{font-size:12px;color:#645e60;font-weight:400;margin-top:3px}
+.sum strong{font-size:21px;color:#bf322b}
+@media(max-width:940px){article{grid-template-columns:1fr;gap:8px;padding:14px}.lookbook{max-width:680px;padding-block:26px}h2{font-size:22px;margin-top:12px}}
+@media(max-width:730px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+@media(max-width:560px){.swatches a{padding:8px;min-height:38px;font-size:12px;gap:5px}i{width:8px;height:8px}.piece,.piece>a{font-size:13px;gap:7px}.piece img{width:52px;height:52px}.sum strong{font-size:17px}.shop{font-size:12px;padding-block:6px}.sum{font-size:15px}article{margin-block:16px;scroll-margin-top:185px}header{margin-bottom:18px}}
+</style>

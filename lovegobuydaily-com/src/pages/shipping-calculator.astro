@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'
+import '../daily.css'
+---
+<Base title="LoveGoBuy Shipping Calculator | Parcel Weight" description="Calculate the chargeable weight for your parcel."><div class="dw dpage"><h1>Shipping calculator</h1><p>Enter packed measurements in centimeters. Use the divisor from your shipping line.</p>
+<form id="parc">{['Weight (kg)','Length (cm)','Width (cm)','Height (cm)','Volumetric divisor'].map((s,i)=><label>{s}<input type="number" min=".01" step="any" value={i===4?6000:undefined} required/></label>)}<button class="button">Calculate</button></form><h2 id="kg" aria-live="polite"></h2><p>Estimate before carrier rounding. The example divisor is editable. Check rates and restrictions for your destination.</p><a class="button" href="https://m.lovegobuy.com/shipping/estimation/index" target="_blank" rel="noopener">Get a LoveGoBuy shipping quote ↗</a></div>
+<script>
+document.querySelector('#parc')!.addEventListener('submit',e=>{e.preventDefault();let [kg,l,w,h,k]=Array.from(document.querySelectorAll<HTMLInputElement>('#parc input'),x=>x.valueAsNumber);document.querySelector('#kg')!.textContent='Chargeable weight: '+Math.max(kg,l*w*h/k).toFixed(2)+' kg'})
+</script>
+<style>form{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-bottom:25px}input{display:block;padding:12px;max-width:145px;border:1px solid #aaa;border-radius:9px}.dpage h1,#kg,.dpage label{overflow-wrap:anywhere}.dpage .button{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere;height:auto;min-height:44px}@media(max-width:540px){#parc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#parc input{width:100%;max-width:none;min-width:0;font-size:16px;margin-top:5px}#parc button{width:100%;min-height:46px}.dpage h1{font-size:clamp(28px,8vw,36px)}}</style></Base>

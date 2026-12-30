@@ -1,0 +1,7 @@
+.card,.product-photo-frame{position:relative}
+button.save-item{position:absolute;right:8px;top:8px;z-index:4;display:grid;place-items:center;height:36px;width:36px;padding:0;background:white;color:#26252a;box-shadow:0 1px 6px #19292e21;border:1px solid #16172010;border-radius:50%;cursor:pointer}
+button.save-item[aria-pressed=true] svg{fill:#cf3129;color:#cf3129}
+.product-page .product-photo-frame h1{padding-right:50px}
+#timeline{font-size:14px;line-height:1.9;font-variant-numeric:tabular-nums}
+.qc-browse{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qc-browse a{color:#ac2822;background:#fff1ef;border-radius:10px;font-size:14px;font-weight:650;padding:10px 14px}

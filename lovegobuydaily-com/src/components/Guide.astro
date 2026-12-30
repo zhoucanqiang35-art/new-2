@@ -1,0 +1,43 @@
+---
+import { guides, officialGuide, freight } from '../data/help.js';
+const { compact = false } = Astro.props;
+const Step = compact ? 'details' : 'section';
+const StepHeading = compact ? 'summary' : 'h3';
+const GroupHeading = compact ? 'h3' : 'h2';
+const stages = [
+  ['find-and-order', 'Find and order'],
+  ['payment-and-qc', 'Pay and inspect'],
+  ['shipping-and-delivery', 'Shipping and delivery'],
+];
+const arrows = {
+  find: ['↘', 91, 43], compare: ['↘', 74, 46], order: ['↘', 75, 87],
+  pay: ['↘', 80, 87], enquire: ['↘', 17, 42], inspect: ['↘', 80, 52],
+  ship: ['↘', 84, 86], track: ['↘', 24, 44], receive: ['↘', 78, 29],
+};
+---
+{!compact && <nav class="help-jumps" aria-label="Buying guide sections">
+  {stages.map(([id, title]) => <a href={'#' + id}>{title}</a>)}
+</nav>}
+<div class:list={['guide-list', compact ? 'guide-preview' : 'guide-full']}>
+  {stages.map(([stageId, stageTitle], stageIndex) => (
+    <section class="guide-stage" id={compact ? undefined : stageId}>
+      <GroupHeading>{stageTitle}</GroupHeading>
+      {guides.slice(stageIndex * 2, stageIndex * 2 + 2).map(([id, title, copy, image, alt, href, label], index) => (
+        <Step class="guide-step" id={'step-' + id}>
+          <StepHeading class="guide-step-heading"><span>{stageIndex * 2 + index + 1}.</span> {title}</StepHeading>
+          <div class="guide-body">
+            <div><p>{copy}</p><a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel={href.startsWith('https:') ? 'noopener' : undefined}>{label}</a></div>
+            <figure>
+              <a class="guide-shot" href={'/guide/' + image + '.webp'} target="_blank" rel="noopener" aria-label={alt}>
+                <img loading={compact || stageIndex > 0 || index > 0 ? 'lazy' : 'eager'} decoding="async" src={'/guide/' + image + '.webp'} alt={alt} />
+                <span class="shot-arrow" style={'--arrow-x:' + arrows[id][1] + '%;--arrow-y:' + arrows[id][2] + '%'} aria-hidden="true">{arrows[id][0]}</span>
+              </a>
+              <figcaption>{alt}</figcaption>
+            </figure>
+          </div>
+        </Step>
+      ))}
+    </section>
+  ))}
+</div>
+{!compact && <p class="guide-sources"><a href={officialGuide}>Official LoveGoBuy walkthrough</a><a href={freight}>LoveGoBuy Freight Calculator</a></p>}

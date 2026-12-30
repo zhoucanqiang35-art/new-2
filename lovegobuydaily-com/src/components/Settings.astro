@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'
+import { languages } from '../lib/locales.js'
+import { currencies } from '../lib/shared.js'
+import {Check,ArrowRight,Globe2,Coins,LayoutGrid} from 'lucide-astro'
+const {setting}=Astro.props
+const label={language:'Language',currency:'Currency',menu:'Menu'}[setting]
+const Icon={language:Globe2,currency:Coins,menu:LayoutGrid}[setting]
+const links=[['/','Home'],['/spreadsheet/','Spreadsheet'],['/image-search/','Image Search'],['/qc-photos/','QC Photos'],['/saved/','Saved finds'],['/blog/','Blog'],['/how-to-buy/','Buying Guide'],['/faq/','FAQ'],['/shipping-calculator/','Shipping calculator'],['/language/','Language'],['/currency/','Currency']]
+const options=setting==='language'?Object.entries(languages):currencies.map(c=>[c,c])
+---
+<Base title={label+' | LoveGoBuy Daily'} description={label} noindex>
+<section class="selector">
+ <Icon size={30} color="#d5352e"/><h1>{label}</h1>
+ <div class="setting-grid">
+ {setting==='menu'?links.map(([href,name])=><a href={href}>{name}<ArrowRight size={16}/></a>):
+ options.map(([code,name])=><a data-catalog-copy href={'/?'+(setting==='language'?'lang':'currency')+'='+code} data-choice={code} data-kind={setting} lang={setting==='language'?code:undefined}><span>{name}{setting==='currency'&&<small data-money={code}></small>}</span><Check size={18}/></a>)}
+ </div>
+ <a class="return" href="/"><span>Home</span></a>
+</section>
+</Base>
+<style>
+.selector{margin:auto;width:min(94%,650px);text-align:center;padding:36px 0;min-height:68vh}
+.selector h1{font-size:clamp(27px,3vw,39px);margin:8px 0 25px;letter-spacing:-.04em}
+.setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:58dvh;overflow:auto;padding:3px;gap:10px}
+.setting-grid a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#22242a;min-height:56px;padding:12px 16px;border-radius:12px;border:1px solid #e5e6ea;background:white;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.setting-grid small{display:block;margin-top:3px;color:#646972;font-weight:450}
+.setting-grid a[data-choice]:not([aria-current]) svg{visibility:hidden}
+.setting-grid a svg{flex-shrink:0}
+.setting-grid a:hover,.setting-grid a[aria-current]{border-color:#e13c34;background:#fff5f4;color:#bf3029}
+.return{display:inline-block;margin-top:22px;font-weight:600;color:#be302a}
+@media(max-width:570px){.setting-grid{gap:7px}.setting-grid a{font-size:14px;padding:10px}.selector{padding:22px 0}}
+</style>

@@ -1,0 +1,24 @@
+---
+import agents from '../data/purchase-agents.json';
+import { agentTargets } from '../lib/purchase-links.js';
+const { id, seller } = Astro.props;
+if(seller!=='https://weidian.com/item.html?itemID='+id)throw Error('Unexpected seller link '+seller)
+const destinations = agents.filter((agent) => agent.key !== "lovegobuy").map((agent) => ({ ...agent, ...agentTargets(agent.href, id) }));
+---
+<details class="agent-menu">
+  <summary class="button outline">Other purchasing platforms</summary>
+  <div class="choice-panel agent-panel">
+    <strong class="agent-source"><span>Weidian item</span> <bdi data-catalog-copy>{id}</bdi></strong>
+    <div class="agent-fallback" data-agent-fallback>
+      <a href={seller} target="_blank" rel="noopener" aria-label="Open Weidian listing"><span data-catalog-copy>{seller}</span> ↗</a>
+      <button class="button outline" type="button" data-copy-seller>Copy product link</button>
+      <p data-copy-status role="status"></p>
+      <input data-copy-input type="url" aria-label="Product link" readonly value={seller} hidden />
+    </div>
+    <div class="choice-grid agent-grid" role="group" aria-label="Other purchasing platforms" tabindex="0">
+      {destinations.map((agent) => <a href={agent.product} data-platform={agent.key} target="_blank" rel="noopener nofollow" data-catalog-copy>
+        <img src={'/agents/' + agent.key + '.webp'} alt="" width="24" height="24" loading="lazy" /><span>{agent.name}</span>
+      </a>)}
+    </div>
+  </div>
+</details>

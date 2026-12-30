@@ -1,0 +1,67 @@
+/* Background layer only. The original controls keep their own palettes. */
+html:root {
+ --page-green:linear-gradient(130deg,#62d867 0%,#3bce40 44%,#30c932 76%,#29bc33 100%);
+ --panel-space:clamp(14px,2.25vw,30px);
+ --panel-radius:clamp(16px,1.7vw,24px);
+ background:#33cb36;
+}
+html:root body{background:var(--page-green) fixed;min-height:100svh}
+html:root body #main{background:transparent;display:flow-root;min-height:65vh;padding-bottom:clamp(18px,3vw,44px)}
+html:root body #main>.daily,
+html:root body #main .department-grid,
+html:root body #main .storefront .intro-white,
+html:root body #main .storefront .hub8{background:transparent}
+html:root body #main .storefront .intro-white:before{
+ background:radial-gradient(ellipse 28% 79% at 97% 92%,#127d222d 0 70%,transparent 70.5%),
+ radial-gradient(ellipse 26% 64% at 0 10%,#ffffff13 0 66%,transparent 66.5%);
+ mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)
+}
+html:root body #main .storefront .intro-white{width:min(94%,1380px);margin-bottom:12px}
+html:root body #main .storefront .intro-white h1,
+html:root body #main .storefront .intro-white h1 span{color:#141419;font-weight:860;font-style:italic}
+html:root body #main .storefront .intro-white h1 span:after{display:none}
+html:root body #main .storefront .intro-white p{color:#122b18}
+html:root body #main .storefront .shortcuts{background:white;width:fit-content;max-width:100%;margin-inline:auto;border-radius:14px;padding:7px 4px}
+html:root body #main .storefront .brandlinks{border:0;padding-bottom:0}
+html:root body #main .storefront .hub8{margin:0}
+html:root body #main .storefront .hub-help{padding:0}
+html:root body #main .storefront :is(.shelf,.aboutdaily,.resources,.home-block){
+ background:white;border:0;border-radius:var(--panel-radius);margin-block:clamp(14px,1.6vw,24px) 0;
+ padding:var(--panel-space);box-shadow:0 4px 0 #12591818;
+}
+html:root body #main .storefront .shelf{padding-top:10px}
+html:root body #main>.market-catalog{background:none;padding-block:clamp(20px,3vw,42px) 0}
+html:root body #main>.market-catalog :is(.intro,h1),html:root body #main .breadcrumb{color:#102015}
+html:root body #main>.market-catalog [data-catalog],html:root body #main>.product-page .detail{
+ background:white;border-radius:var(--panel-radius);padding:var(--panel-space)
+}
+html:root body #main>.product-page{background:none;padding-block:18px 0}
+html:root body #main>.product-page .photo-shelf{background:white;border:0;border-radius:var(--panel-radius)}
+html:root body #main>:is(.wrap:not(.market-catalog,.product-page),.selector,.dpage){
+ margin-block:clamp(16px,2.3vw,34px) 0;background:#fff;border-radius:var(--panel-radius);
+ padding:var(--panel-space);box-shadow:0 4px 0 #12591818;
+}
+html:root body #main>:is(.wrap:not(.market-catalog,.product-page),.selector,.dpage) h1{
+ background:radial-gradient(ellipse 20% 125% at 98% 100%,#116d2521 0 70%,transparent 71%),var(--page-green);
+ color:#141419;border-radius:clamp(12px,1.3vw,18px);overflow-wrap:anywhere;
+ padding:clamp(17px,2.6vw,36px) clamp(14px,2.4vw,32px);line-height:1.16;
+}
+@media(max-width:760px){
+ html:root{--panel-space:12px;--panel-radius:16px}
+ html:root body #main .storefront .shortcuts{width:100%}
+ html:root body #main .storefront .shelf{padding-top:2px}
+ html:root body #main>.product-page .detail,html:root body #main>.market-catalog [data-catalog]{padding:10px}
+ html:root body #main>.product-page .detail-copy{min-width:0}
+}
+
+.storefront .department-grid a:not(:hover,:focus-visible){background:#fff}
+.storefront .department-grid a,.storefront .brandlinks a{box-shadow:0 2px 4px #0e45110f}
+.storefront .brandlinks a{min-height:44px}
+.storefront .ditem h3{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow-wrap:anywhere;line-height:1.34;min-height:2.68em;margin:6px 0 0}
+.storefront .ditem strong{margin-top:4px}
+.storefront .ditem .dheart{width:36px;height:36px;top:6px;right:6px;box-shadow:0 1px 5px #182b311a}
+html:root body #main .breadcrumb a,html:root body #main>.market-catalog>p a{color:#122517;text-underline-offset:3px}
+@media(max-width:720px){
+ .storefront .brandlinks a{min-height:42px}
+ .storefront .shelf .dheading .roll-switch{width:40px;height:40px}
+}

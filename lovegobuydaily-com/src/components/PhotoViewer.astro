@@ -1,0 +1,14 @@
+<dialog class="qc-viewer" aria-label="Warehouse QC photos">
+  <div class="viewer-bar">
+    <strong>QC photos</strong><span data-slide-count aria-live="polite"></span>
+    <button aria-label="Zoom" title="Zoom" data-zoom aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button>
+    <a data-full target="_blank" rel="noopener" aria-label="Open full image" title="Open full image">↗</a>
+    <button data-dismiss aria-label="Close" autofocus>×</button>
+  </div>
+  <div class="viewer-stage"><img alt="Warehouse QC photos" /></div>
+  <button class="prev-photo" aria-label="Previous photo">‹</button>
+  <button class="next-photo" aria-label="Next photo">›</button>
+</dialog>
+<script>
+  import '../lib/photo-viewer.js';
+</script>

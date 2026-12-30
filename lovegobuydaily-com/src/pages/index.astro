@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro'
+import DailyGrid from '../components/DailyGrid.astro'
+import SearchPanel from '../components/SearchPanel.astro'
+import {faqs} from '../data/help.js'
+import HomeHelp from '../components/HomeHelp.astro'
+import {departments} from '../lib/department.js'
+import {catalog,categorySlug} from '../lib/data.js'
+import {picks,inspected,homeQC} from '../lib/daily.js'
+import {bySlug} from '../data/articles.js'
+import {Search,Camera,ArrowRight,ArrowLeft,Flame,Pause,Play,ShoppingBag,LayoutGrid} from 'lucide-astro'
+import '../hub8.css'
+import '../daily.css'
+import '../landing.css'
+import {popular,brandPath} from '../lib/brands.js'
+const definition=faqs.find(([key])=>key==='spreadsheet')[2][0][1]
+// Give the article row topics distinct from the guide and FAQ.
+const stories=['shoes','price-watch','budget-outfit'].map(slug=>bySlug[slug])
+const reads=['qc-sleeves','parcel-space','cap-fit','visual-match','jerseys','knit-care','earbuds-check','customs'].map(slug=>bySlug[slug])
+const slides=[["Today's Picks",'/daily-finds/',Flame,picks],['Archived QC Photos','/spreadsheet/?qc=1',Camera,homeQC]]
+---
+<Base title="LoveGoBuy Spreadsheet | Daily Finds & QC Photos" description="Browse the LoveGoBuy spreadsheet for daily streetwear picks, sneakers, budget finds, price history and warehouse QC photos.">
+<div class="daily storefront">
+<section class="intro-white dw">
+  <h1>LoveGoBuy <span>Spreadsheet</span></h1>
+  <p>Browse the spreadsheet, save your favorites and order through LoveGoBuy.</p>
+  <form action="/spreadsheet/" class="dsearch" data-home-search><Search size={21}/><input aria-label="Search products" data-search-hints name="q" autocomplete="off" maxlength="240" aria-controls="quick-shop" type="search" placeholder="Search products, Weidian ID or link"/><a href="/image-search/" title="Search by image" aria-label="Search by image"><Camera size={22}/></a><button>Search</button></form>
+  <div class="shortcuts">
+    <a href="/spreadsheet/"><ShoppingBag size={16}/>{catalog.length.toLocaleString('en-US')} <span>Products</span></a>
+    <a href="/qc-photos/"><Camera size={16}/>{inspected.reduce((n,x)=>n+x.qcCount,0).toLocaleString('en-US')} <span>QC Photos</span></a>
+    <a href="#picks" class="pick-jump"><Flame size={16}/><span>Today's Picks</span></a>
+    <a href="/categories/"><LayoutGrid size={16}/>{departments.length} <span>Categories</span></a>
+  </div>
+</section>
+<SearchPanel compact/>
+<nav class="department-grid dw" id="categories" aria-label="Shop by Category">
+ {departments.map(([key,name,image],i)=><a href={'/categories/'+categorySlug(key)+'/'}><img src={image} width="216" height="216" alt="" loading={i<6?'eager':'lazy'}/><span>{name}</span></a>)}
+</nav>
+<div class="dw">
+<nav class="brandlinks"><h2>Brands</h2><div>{popular.map(name=><a href={brandPath(name)}>{name}</a>)}</div></nav>
+<div class="shelf">
+<div role="tablist" class="shelf-tabs" hidden></div>
+{slides.map(([title,url,Icon,items],i)=><section class="dsection" id={i===1?"qc-showcase":"picks"} data-section={i}>
+<div class="dheading"><h2><Icon size={27}/>{title}</h2>{i===0&&<button class="roll-switch" aria-label="Pause"><Pause size={15}/><Play size={15}/></button>}{i===1&&<span class="qc-totals">{inspected.length} <span>Products</span> · {inspected.reduce((sum,p)=>sum+p.qcCount,0)} <span>QC Photos</span></span>}{i===1&&<a class="shoe-shortcut" href="/spreadsheet/?category=shoes&qc=1">Shoes</a>}<a href={url}>View all <ArrowRight size={16}/></a>{items.length>6&&<div><button aria-label="Previous"><ArrowLeft size={17}/></button><button aria-label="Next"><ArrowRight size={17}/></button></div>}</div>
+{i===0&&<div class="dbudgets">{[10,20,30,50].map(n=><a href={'/spreadsheet/?budget='+n}><span data-limit={n} data-catalog-copy>Under ${n}</span><ArrowRight size={18}/></a>)}</div>}
+<DailyGrid items={items.slice(0,i===0?30:24)} photo={i===1}/>
+</section>)}
+<div class="recent-panel"><section id="recent" hidden>
+ <div class="dheading"><h2>Recently viewed</h2><button type="button" data-clear>Clear history</button></div>
+ <div class="recent-items"></div>
+</section></div>
+</div></div>
+<section class="dw aboutdaily">
+  <div><h2>What is the LoveGoBuy spreadsheet?</h2>
+  <p>{definition}</p></div>
+  <div class="readmore home-tools"><a href="/image-search/">Image Search</a><a href="/shipping-calculator/">Shipping calculator</a></div>
+</section>
+<section class="dw resources"><div class="title-row"><div><h2>Explore LoveGoBuy guides</h2></div><a href="/blog/">View all <ArrowRight size={16}/></a></div>
+<div class="reading-strip"><div class="stories">{stories.map((x,i)=><a href={x.url}><img loading="lazy" src={['/brand/courtside.webp','/brand/alpine-navy.webp','/brand/coastal-linen.webp'][i]} alt=""/><h3>{x.title}</h3><p>{x.summary}</p><span>Read guide <ArrowRight size={15}/></span></a>)}</div>
+<div class="dreads">{reads.map(x=><a href={x.url}>{x.title}<ArrowRight size={16}/></a>)}</div></div></section>
+
+<div class="hub8"><HomeHelp/></div>
+</div>
+<script>
+import '../lib/rotate.js'
+import '../lib/home-shelf.js'
+const deck=document.querySelector('[data-section="0"] .dailygrid')!
+const list=[...deck.children]
+const start=(4+Math.floor((Date.now()+28800000)/86400000))%list.length
+for(let i=0;i<start;i++)deck.append(list[i])
+for(const s of document.querySelectorAll('.dsection')){
+ const grid=s.querySelector('.dailygrid')
+ if(!grid)continue
+ const btn=s.querySelectorAll('.dheading div button')
+ const toggle=s.querySelector<HTMLButtonElement>('.roll-switch')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let paused=reduced.matches,visible=false,hover=false,touch=false,timer=0
+ function move(dir:number){
+   if(!grid)return
+   const max=grid.scrollWidth-grid.clientWidth
+   const step=grid.clientWidth+parseFloat(getComputedStyle(grid).columnGap)
+   const left=dir>0?(grid.scrollLeft>=max-3?0:grid.scrollLeft+step):(grid.scrollLeft<3?max:grid.scrollLeft-step)
+   grid.scrollTo({left,behavior:reduced.matches?'instant':'smooth'})
+ }
+ function schedule(){
+   clearTimeout(timer)
+   if(!toggle||paused||!visible||hover||touch||document.hidden||grid?.querySelector(':focus-within'))return
+   timer=window.setTimeout(()=>{move(1);schedule()},5000)
+ }
+ btn.forEach((b,i)=>b.addEventListener('click',()=>{move(i?1:-1);schedule()}))
+ if(!toggle)continue
+ function state(){
+   toggle?.classList.toggle('paused',paused)
+   toggle?.setAttribute('aria-label',paused?'Play':'Pause')
+   schedule()
+ }
+ toggle.onclick=()=>{paused=!paused;if(paused)grid.scrollTo({left:grid.scrollLeft,behavior:'instant'});state()}
+ reduced.onchange=()=>{paused=reduced.matches;state()}
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.2}).observe(grid)
+ grid.addEventListener('pointerenter',e=>{hover=(e as PointerEvent).pointerType==='mouse';schedule()})
+ grid.addEventListener('pointerleave',()=>{hover=false;schedule()})
+ grid.addEventListener('touchstart',()=>{touch=true;schedule()},{passive:true})
+ for(const event of ['touchend','touchcancel'])grid.addEventListener(event,()=>{touch=false;schedule()},{passive:true})
+ grid.addEventListener('scroll',schedule,{passive:true})
+ grid.addEventListener('focusin',schedule)
+ grid.addEventListener('focusout',()=>requestAnimationFrame(schedule))
+ document.addEventListener('visibilitychange',schedule)
+ state()
+}
+</script>
+</Base>

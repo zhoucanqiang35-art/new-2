@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import {guides} from '../data/help.js';
+import Guide from '../components/Guide.astro';
+---
+<Base title="How to Buy on LoveGoBuy | Ordering, QC & Shipping Guide" description="Follow a LoveGoBuy order from finding a Weidian item through variants, warehouse QC, parcel consolidation and international shipping.">
+  <article class="wrap section">
+    <h1>How to buy on LoveGoBuy</h1>
+    <p class="intro">Follow the process from finding a product to reviewing warehouse photos and receiving your parcel.</p>
+    <div class="full-steps">
+      <nav class="step-rail" aria-label="Buying steps">{guides.map(([id,title],i)=><a href={'#step-'+id} title={title} aria-label={title}>{i+1}</a>)}</nav>
+      <div><Guide /></div>
+    </div>
+    <script>
+      const anchors=[...document.querySelectorAll<HTMLAnchorElement>('.full-steps .step-rail a')]
+      const sections=anchors.map(a=>document.querySelector(a.hash)!)
+      function updateStep(){
+        let index=0
+        sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.38)index=i})
+        if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)index=sections.length-1
+        anchors.forEach((a,i)=>i===index?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'))
+      }
+      addEventListener('scroll',updateStep,{passive:true});updateStep()
+    </script>
+  </article>
+</Base>

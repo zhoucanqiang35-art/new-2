@@ -1,0 +1,62 @@
+export const departments=[
+ [
+  "shoes",
+  "Shoes",
+  "/collection/shoes.webp"
+ ],
+ [
+  "hoodies-sweaters",
+  "Hoodies/Sweaters",
+  "/collection/hoodies-sweaters.webp"
+ ],
+ [
+  "t-shirts",
+  "T-Shirts",
+  "/collection/t-shirts.webp"
+ ],
+ [
+  "jackets",
+  "Jackets",
+  "/collection/jackets.webp"
+ ],
+ [
+  "pants-shorts",
+  "Pants/Shorts",
+  "/collection/pants-shorts.webp"
+ ],
+ [
+  "headwear",
+  "Headwear",
+  "/collection/headwear.webp"
+ ],
+ [
+  "fitness",
+  "Fitness Stuff",
+  "/collection/fitness.webp"
+ ],
+ [
+  "other-stuff",
+  "Other Stuff",
+  "/collection/other-stuff.webp"
+ ],
+ [
+  "accessories",
+  "Accessories",
+  "/collection/accessories.webp"
+ ],
+ [
+  "jersey",
+  "Jerseys",
+  "/collection/jersey.webp"
+ ],
+ [
+  "ShortSets",
+  "Matching Sets",
+  "/collection/ShortSets.webp"
+ ],
+ [
+  "electronics",
+  "Electronics",
+  "/collection/electronics.webp"
+ ]
+]

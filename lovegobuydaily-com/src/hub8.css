@@ -1,0 +1,305 @@
+.hub8{--red:#b92c26;--edge:#e8e8ea;--muted:#56565e;--line:#e8e8ea;--ink:#18181b;--brand-ink:var(--red);background:#f8f8f7;color:#18181b;overflow:clip}
+.hub8 .wrap{width:min(1280px,94%)}
+.hub8 a{color:inherit;text-decoration:none}
+.hub8 p{color:var(--muted);line-height:1.6;margin:0}
+.hub8 h1,.hub8 h2,.hub8 h3,.hub8 .headline h2,.hub8 .home-block h2,.hub8 .priceband h2{color:var(--ink);font:700 clamp(28px,2.7vw,36px)/1.15 "Inter Variable",sans-serif;letter-spacing:-.035em;text-transform:none;margin:0}
+.hub8 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hub-hero{background:radial-gradient(ellipse at 88% 87%,#b92c26,transparent 60%),linear-gradient(120deg,#18181b,#b92c26 58%,#b92c26);position:relative;isolation:isolate;color:#fff}
+.hub-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;min-height:690px;padding-block:70px 82px}
+.hub-badge{display:inline-flex;align-items:center;gap:5px;background:#e8e8ea;color:var(--red);border:1px solid #ffb4ac;border-radius:50px;font-size:14px;font-weight:600;padding:6px 15px}
+.hub-badge i{width:7px;height:7px;background:var(--red);border-radius:100%;margin-right:4px}
+.hub8 h1{margin:30px 0 10px;font-size:clamp(50px,4.5vw,64px);line-height:1.02}
+.hub8 h1 span{display:block;color:var(--red)}
+.hub8 .hub-tagline{font-size:clamp(30px,3.35vw,47px);color:#b92c26;line-height:1.15;letter-spacing:-.035em}
+.hub8 .hub-copy{font-size:18px;max-width:565px;margin:30px 0}
+.hub-select{position:relative;max-width:390px}
+.hub-select select{appearance:none;background:#fffdf9;border:1px solid #ffb4ac;color:#18181b;border-radius:8px;width:100%;height:54px;padding:0 40px 0 16px;font:inherit;cursor:pointer}
+.hub-select svg{position:absolute;right:16px;top:18px;pointer-events:none}
+.hub-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.hub-links a,.hub-compare .wrap>div>a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:6px;background:#fff;color:#b92c26;font-weight:680;line-height:1.35}
+.hub-intro .hub-links a:first-child{background:#b92c26;color:white}
+.hub-links a:hover,.hub-compare .wrap>div>a:hover{box-shadow:0 0 0 3px #b92c2626}
+.hub-search{display:flex;align-items:center;gap:12px}
+.hub-tiles i{display:grid;place-items:center;width:40px;height:40px;background:#e8e8ea;color:var(--red);border-radius:8px}
+.hub-tiles small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.hub-search{background:#fff6ed;border:1px solid #ffb4ac;padding:7px 8px 7px 13px;border-radius:9px;color:#b92c26;gap:9px}
+.hub-search input{width:0;flex:1;min-width:0;border:0;padding:0;background:none;font:inherit;font-size:14px;color:var(--ink);height:34px}
+.hub-search input::placeholder{color:#56565e}
+.hub-search button,.hub-search a{display:grid;place-items:center;cursor:pointer}
+.hub-search button{height:34px;width:34px;background:#b92c26;border-radius:6px;border:0;color:white;padding:0}
+.hub-shop{text-align:center;padding-block:84px}
+.hub-shop>p{max-width:530px;margin:15px auto 45px}
+.hub-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;text-align:left}
+.hub-tiles a,.hub-matrix,.hub8 .steps-roll{border:1px solid var(--edge);background:#ffffff;border-radius:12px}
+.hub-tiles a{padding:20px;position:relative;transition:background .2s,border-color .2s}
+.hub-tiles i{background:#f8f8f7;color:#b92c26;margin-bottom:12px}
+.hub-tiles a>svg{position:absolute;top:30px;right:18px;color:#56565e}
+.hub-tiles strong{font-size:16px;font-weight:600}
+.hub-tiles a:hover{border-color:#ffb4ac;background:#f8f8f7}
+.hub-tiles a:hover i,.hub-tiles a:hover>svg{color:var(--red)}
+.hub8 .highlights{scroll-margin-top:110px}
+.hub8 .highlights .headline{margin:0 0 26px}
+.hub8 .headline h2{margin-right:auto}
+.hub8 .headline #saved,.hub8 .headline a,.hub8 .step-info a,.hub8 .hub-help a,.hub8 .step-info strong,.hub8 .pickgrid .card-text strong{color:var(--red)}
+.hub8 .pickgrid .card{background:#fff;border:none}
+.hub8 .pickgrid .card-text h3{color:var(--ink);font-size:14px;line-height:1.4;margin-bottom:6px}
+.hub8 .rotate-tools button{background:#b92c26;border-color:#b92c26;color:white}
+.hub8 .pickgrid .card-image{border-radius:9px}
+.hub8 .brand-strip{margin-top:32px;border:0;background:#fff;min-height:74px;border-radius:10px}
+.hub8 .priceband{background:#b92c26;margin:16px 0 60px;border-radius:10px}
+.hub8 .priceband h2{font-size:24px;margin-right:auto}
+.hub8 .priceband a{color:#b92c26;background:#fff7eb}
+.hub-compare{background:linear-gradient(180deg,#f8f8f7,#ffffff);padding:72px 0}
+.hub-compare .wrap{display:grid;grid-template-columns:30% 1fr;gap:6%;align-items:center}
+.hub-compare small{font-weight:600;color:var(--red);letter-spacing:.055em}
+.hub-compare h2{margin:18px 0}
+.hub-compare .wrap>div>a{margin-top:22px;font-size:14px;padding:11px 18px}
+.hub-matrix{overflow:hidden}
+.hub-matrix table{text-align:left;border-collapse:collapse;width:100%;font-size:14px;color:#18181b}
+.hub-matrix th{background:#f8f8f7;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.hub-matrix th,.hub-matrix td{padding:13px 15px;border-bottom:1px solid var(--edge)}
+.hub-matrix :is(th,td):nth-child(2),.hub-matrix th:first-child{color:var(--red)}
+.hub-matrix p{padding:11px 15px;font-size:13px}
+.hub8 .home-block h2{font-size:30px}
+.hub8 .section-head{margin-bottom:20px}
+.hub8 .hub-help{padding:0 0 72px}
+.hub8 .step-info a{text-decoration-color:var(--red)}
+.hub8 .step-info h3{font-size:26px;margin:10px 0}
+.hub8 .step-info p{margin-bottom:20px}
+.hub8 .hub-help summary{color:var(--ink)}
+.hub-end{background:linear-gradient(115deg,#b92c26,#b92c26,#b92c26);padding:74px 0;text-align:center}
+.hub-end h2{font-size:clamp(32px,4vw,48px)}
+.hub-end p{color:#fff2f0;margin-top:20px;font-size:18px}
+.hub-end .hub-links{justify-content:center}
+.hub-end .hub-links a+a{background:transparent;color:white;border:1px solid #ffffff80}
+@media(max-width:1100px){.hub-tiles{grid-template-columns:repeat(4,1fr)}.hub-intro .hub-links a{padding:13px 15px;font-size:14px}.hub-split{gap:2%}}
+@media(max-width:800px){.hub-split,.hub-compare .wrap{grid-template-columns:100%;gap:38px}.hub-split{padding:44px 0 50px}.hub8 .hub-copy{margin:18px 0;font-size:16px}.hub8 h1{font-size:clamp(39px,10.8vw,55px);margin-top:20px}.hub8 .hub-tagline{font-size:30px}.hub8 .wrap{width:92%}.hub-links{gap:9px;margin-top:16px}.hub-intro .hub-links a{font-size:13px;padding:13px 9px}.hub-shop,.hub-compare,.hub-end{padding-block:42px}.hub-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.hub-tiles a{padding:13px 10px}.hub-tiles strong{font-size:14px}.hub-tiles a>svg{top:20px;right:10px}.hub-tiles i{height:30px;width:30px}.hub-shop>p{margin:10px auto 22px}.hub8 .home-block h2,.hub8 .headline h2{font-size:24px}.hub-matrix td,.hub-matrix th{padding:9px 6px;overflow-wrap:anywhere;font-size:12px}.hub8 .priceband{margin-bottom:20px}.hub8 .hub-help{padding-bottom:36px}.hub8 .priceband h2{margin:0}}
+@media(max-width:480px){.hub-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hub8 .hub-badge{font-size:12px}.hub8 .headline h2{width:100%}.hub8 .highlights .headline .rotate-tools{width:auto;order:0}.hub-search input{font-size:16px}.hub8 .home-block h2{font-size:22px}}
+.hub8 .pick .love{color:#18181b}
+.hub8 .pick .love:hover,.hub8 .pick .love[aria-pressed=true]{color:#b92c26}
+.hub8 .pickgrid .card-text h3{min-height:2.8em}
+
+.hub8 .priceband h2,.hub8 .hub-end h2{color:white}
+.hub8 .priceband a:hover,.hub8 .rotate-tools button:hover{color:white;background:#b92c26}
+.hub-intro .hub-links a+a,.hub-compare .wrap>div>a{box-shadow:inset 0 0 0 1px #ffb4ac}
+.hub-intro .hub-links a:first-child:hover,.hub-search button:hover{background:#b92c26}
+.hub8 .hub-tiles a,.hub8 .hub-matrix,.hub8 .steps-roll{box-shadow:0 6px 20px #18181b06}
+.hub8 .step-pane .shot-arrow{background:var(--red)}
+.hub8 .brand-strip{border:1px solid var(--edge)}
+.hub8 .pickgrid .card-image{background:#fff}
+.hub-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at center,#ffdfac55 1px,transparent 2px) 0 0/104px 111px,radial-gradient(circle at center,#ffe4bf44 1px,transparent 3px) 16px 27px/137px 139px;mask-image:linear-gradient(120deg,transparent 10%,#000)}
+.hub8 .hub-hero h1,.hub8 .hub-hero h1 span,.hub8 .hub-tagline{color:white}
+.hub8 .hub-tagline{font-size:clamp(24px,2.3vw,34px);color:#ffe5cc}
+.hub-hero .hub-badge{background:#ffe1a4;color:#18181b;border:0}
+.hub-hero .hub-copy{color:#fff2f0;margin:18px 0 24px;font-size:17px}
+.hub8 .hub-split{padding-block:54px;min-height:655px}
+.hub-intro .hub-search{background:white;border-radius:50px;border:3px solid #f5c451;max-width:520px;padding:6px 7px 6px 18px;color:var(--red)}
+.hub-search input{font-size:16px}
+.hub-search input::placeholder{color:#56565e}
+.hub-intro .hub-search button{background:linear-gradient(135deg,#b92c26,#b92c26);width:56px;height:40px;border-radius:24px}
+.hub-hero .hub-select{max-width:270px;margin-top:13px}
+.hub-hero .hub-select select{height:40px;font-size:14px;background:#ffffff12;color:white;border-color:#ffffff70;border-radius:24px}
+.hub-hero .hub-select option{background:white;color:#212121}
+.hub-hero .hub-select svg{top:11px}
+.hub-hero .hub-links{margin-top:22px}
+.hub-hero .hub-links a{border-radius:28px}
+.hub-hero .hub-links a:first-child{background:#b92c26;border:1px solid #b92c26}
+.hub-hero :focus-visible{outline-color:#ffda7b}
+.hub8 .coupon-pack{width:min(530px,98%);justify-self:center;position:relative;text-align:center;color:white;padding:32px 5% 24px;background:radial-gradient(ellipse at 50% -10%,#b92c26,transparent 70%),linear-gradient(165deg,#b92c26,#b92c26 85%);border:2px solid #ffd5a1;border-radius:26px;box-shadow:inset 0 0 0 5px #ffb25c38,0 25px 60px #18181b55}
+.offer-title{display:flex;align-items:center;justify-content:center;gap:10px;color:#ffe4ab}
+.hub8 .offer-title h2{color:#fff8e4;font-size:clamp(18px,1.8vw,25px);letter-spacing:-.02em}
+.offer-value{font-size:clamp(88px,8.6vw,124px);font-weight:850;line-height:1.05;letter-spacing:-.065em;color:#fff3cd;text-shadow:0 5px 0 #b92c2677;margin:12px 0 4px}
+.offer-value sup{font-size:.53em;vertical-align:top;top:auto;line-height:1.45;margin-right:6px}
+.hub8 .coupon-pack p{color:#fff9ec;font-weight:550}
+.offer-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px dashed #ffc584;margin:23px 0;padding-top:23px}
+.mini-ticket{background:linear-gradient(#fff,#ffebc4);color:#b92c26;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 4px;padding-top:10px;border-radius:9px;mask:radial-gradient(circle 6px at left 60%,transparent 95%,black) left/51% 100% no-repeat,radial-gradient(circle 6px at right 60%,transparent 95%,black) right/51% 100% no-repeat}
+.mini-ticket strong{font-size:clamp(18px,1.85vw,27px);letter-spacing:-.045em}
+.mini-ticket b{font-size:11px}
+.mini-ticket small{border-top:1px dashed #b92c26;color:#b92c26;width:100%;font-size:12px;padding:7px 5px;font-weight:550}
+.coupon-pack>a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffdf8d,#f5c451);color:#18181b;font-weight:760;border-radius:32px;padding:14px 25px;min-width:75%;box-shadow:0 4px #b92c26;transition:transform .2s}
+.coupon-pack>a:hover{transform:translateY(-2px)}
+.coupon-pack>small{display:block;margin:18px auto 0;font-size:12px;line-height:1.45;max-width:350px;color:white}
+@media(max-width:1000px){.hub8 .coupon-pack{padding-inline:16px}.mini-ticket b{font-size:10px}.mini-ticket small span{display:block}}
+@media(max-width:800px){.hub8 .hub-split{gap:30px;padding-block:32px}.hub8 .hub-hero h1{margin-top:15px}.hub8 .hub-copy{font-size:15px;margin:12px 0 16px}.hub-hero .hub-links{margin-top:14px}.hub8 .coupon-pack{width:100%;padding:22px 12px}.offer-value{font-size:80px}.offer-examples{gap:6px;margin:16px 0;padding-top:16px}.hub8 .coupon-pack p{font-size:14px}.hub-intro .hub-search button{width:40px;height:35px}.hub-intro .hub-search{padding:5px 6px 5px 11px}.hub-hero .hub-select{max-width:100%}.mini-ticket strong{font-size:17px}}
+
+/* Logo palette */
+.hub8{--red:#b92c26;--ink:#18181b;--edge:#e8e8ea;--muted:#56565e}
+.hub8 .hub-hero{background:radial-gradient(ellipse at 82% 75%,#b92c26 0%,transparent 55%),linear-gradient(128deg,#18181b,#b92c26 68%,#b92c26)}
+.hub-intro,.hub8 .hub-tiles,.hub-compare,.hub8 .brands-heading{text-align:center}
+.hub-intro{min-width:0}
+.hub8 .hub-hero h1 span{color:#e8e8ea}
+.hub8 .hub-tagline,.hub8 .hub-hero .hub-copy{color:#fff2f0}
+.hub8 .hub-copy,.hub-select,.hub-search{margin-inline:auto}
+.hub8 .hub-hero .hub-copy{margin-inline:auto}
+.hub8 .hub-search{background:white;border:0;border-radius:15px;padding:9px 10px 9px 17px;box-shadow:0 10px 30px #18181b40}
+.hub8 .hub-links{justify-content:center}
+.hub8 .hub-hero .hub-links a:first-child{background:#b92c26;border-color:#ffb4ac}
+.hub8 .hub-badge,.hub8 .coupon-pack>a{background:#ffea89;color:#18181b}
+.hub8 .coupon-pack{background:radial-gradient(ellipse at top,#b92c26,transparent 70%),linear-gradient(160deg,#b92c26,#b92c26);border-color:#ffb4ac;box-shadow:0 23px 52px #18181b44,inset 0 0 0 5px #ffffff14}
+.hub8 .offer-value{color:#fff1a9;text-shadow:0 5px #b92c2666}
+.hub8 .mini-ticket{background:linear-gradient(white,#fff2f0);color:#b92c26}
+.hub8 .mini-ticket small{color:#56565e;border-color:#787274}
+.hub8 .coupon-pack>a{box-shadow:0 4px #ccaa40}
+.hub8 .hub-tiles i{margin-inline:auto;border-radius:14px;width:45px;height:45px}
+.hub8 .hub-tiles a{align-content:center;padding-inline:8px;border-radius:17px}
+.hub8 .hub-tiles a:hover{transform:translateY(-3px);box-shadow:0 10px 25px #b92c2615}
+.hub8 .hub-shop,.hub8 .highlights,.hub8 .home-block{padding-block:clamp(28px,4vw,58px)}
+.hub8 .highlights,.hub8 .home-block+.home-block{border-top:1px solid var(--edge)}
+.hub8 .highlights .headline,.hub8 .home-block .section-head{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;text-align:center}
+.hub8 .highlights .headline h2,.hub8 .home-block .section-head h2,.hub8 .priceband h2{flex:0 0 100%;margin:0;text-align:center;text-transform:none}
+.hub8 .highlights .headline .rotate-tools{margin:0;order:0;width:auto;justify-content:center}
+.hub8 .headline #saved{margin:0}
+.hub8 :is(.hub-shop,.headline,.section-head,.hub-compare)>h2:before,.hub8 .brands-heading:before{content:"";display:block;margin:0 auto 14px;width:42px;height:5px;border-radius:8px;background:#b92c26}
+.hub8 .brands-heading{margin:0 auto 24px}
+.hub8 .brand-strip{margin:0 auto 38px;background:#fff;border-radius:18px}
+.hub8 .priceband{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;background:linear-gradient(120deg,#18181b,#b92c26);padding:32px 14px;border-radius:22px}
+.hub8 .priceband a{background:white;border-radius:40px;color:#b92c26}
+.hub8 .hub-compare{background:#fff}
+.hub8 .hub-compare .wrap{display:flex;flex-direction:column;align-items:center;gap:30px}
+.hub8 .hub-compare .wrap>div:first-child{max-width:760px}
+.hub8 .hub-matrix{width:min(100%,1000px)}
+.hub8 .hub-matrix table{text-align:center}
+.hub8 .hub-help{padding:0}
+.hub8 .home-block{margin:0}
+.hub8 .home-block:last-child{max-width:980px;margin:auto}
+.hub8 .hub-end{background:linear-gradient(120deg,#18181b,#b92c26)}
+.hub8 .hub-end p{color:#fff2f0}
+@media(max-width:760px){
+.hub8 .priceband{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:24px 10px}
+.hub8 .priceband h2{grid-column:1/-1;margin-bottom:8px}
+.hub8 .priceband a{padding:10px 4px;justify-content:center;font-size:13px}
+.hub8 .hub-tiles a>svg{display:none}
+.hub8 .hub-tiles i{width:34px;height:34px}
+.hub8 .hub-matrix table{table-layout:fixed}
+.hub8 .hub-matrix :is(th,td){overflow-wrap:anywhere;padding:10px 5px}
+.hub8 .brand-strip{display:grid;grid-template-columns:repeat(4,1fr);padding:8px;gap:0}
+.hub8 .brand-strip a{min-width:0}
+.hub8 .brand-strip a:nth-child(n+5){transform:translateX(50%)}
+}
+
+.hub8 .hub-hero{background:#151517}
+.hub8 .hub-hero h1 span{color:#ff8177}
+.hub8 .hub-badge,.hub8 .coupon-pack>a{background:white;color:#191616}
+.hub8 .hub-badge i,.hub8 :is(.hub-shop,.headline,.section-head)>h2:before,.hub8 .brands-heading:before{background:#f0564c}
+.hub8 .hub-hero .hub-links a:first-child{background:#b92c26;border-color:#f0564c}
+.hub8 .coupon-pack{background:#b92c26;border-color:#f0564c;box-shadow:0 24px 52px #0003,inset 0 0 0 5px #ffffff13}
+.hub8 .offer-title,.hub8 .offer-value,.hub8 .offer-title h2,.hub8 .coupon-pack p{color:white}
+.hub8 .offer-value{text-shadow:0 5px #77181066}
+.hub8 .coupon-pack>a{box-shadow:0 4px #751814}
+.hub8 .offer-examples{border-color:#ffb4ac}
+.hub8 .priceband,.hub8 .hub-end{background:#151517}
+
+/* Homepage sizing only. Retain grid tracks, section padding, margins and gaps. */
+@media(min-width:801px){
+ .hub8 .hub-split{min-height:0}
+ .hub8 .hub-hero h1{font-size:clamp(45px,4vw,56px)}
+ .hub8 .hub-tagline{font-size:clamp(24px,2vw,29px)}
+ .hub8 .hub-hero .hub-copy{font-size:16px;line-height:1.45}
+ .hub8 .coupon-pack{padding-block:24px}
+ .hub8 .offer-value{font-size:clamp(78px,7vw,100px)}
+ .hub8 .hub-tiles a{padding-block:14px;line-height:1.3}
+ .hub8 .hub-tiles i{width:39px;height:39px}
+ .hub8 .pickgrid .card-image{aspect-ratio:1.08}
+ .hub8 .hub-matrix :is(th,td){padding-block:8px;line-height:1.4}
+ .hub8 .hub-compare p,.hub8 .hub-end p{line-height:1.45}
+ .hub8 .step-pane .guide-shot{width:min(100%,470px);justify-self:center}
+ .hub8 .hub-help summary{line-height:1.4}
+}
+@media(max-width:800px){
+ .hub8{font-size:14px;line-height:1.28}
+ .hub8 .hub-split{min-height:0}
+ .hub8 .hub-hero h1{font-size:clamp(32px,9vw,42px)}
+ .hub8 .hub-tagline{font-size:21px}
+ .hub8 p,.hub8 .hub-hero .hub-copy,.hub8 .hub-end p{font-size:14px;line-height:1.35}
+ .hub8 .hub-search{padding-block:5px}
+ .hub8 .hub-links a{padding:11px 9px;font-size:13px;min-height:40px}
+ .hub8 .coupon-pack{padding-block:14px}
+ .hub8 .offer-value{font-size:62px;line-height:1}
+ .hub8 .offer-examples{padding-top:10px}
+ .hub8 .mini-ticket{padding-top:6px}
+ .hub8 .mini-ticket small{padding-block:4px;line-height:1.2}
+ .hub8 .coupon-pack>a{padding-block:10px;min-height:42px}
+ .hub8 .coupon-pack>small{line-height:1.3}
+ .hub8 h2,.hub8 .headline h2,.hub8 .home-block h2,.hub8 .priceband h2{font-size:21px;line-height:1.14}
+ .hub8 .hub-end h2{font-size:25px}
+ .hub8 .hub-tiles a{padding-block:6px;line-height:1.15}
+ .hub8 .hub-tiles i{width:25px;height:25px;border-radius:8px}
+ .hub8 .hub-tiles i svg{width:18px;height:18px}
+ .hub8 .hub-tiles strong{font-size:13px}
+ .hub8 .hub-tiles small{font-size:12px}
+ .hub8 .pickgrid .card-image{aspect-ratio:1.32}
+ .hub8 .pickgrid .card-text{padding-block:6px}
+ .hub8 .pickgrid .card-text h3{font-size:13px;line-height:1.32;min-height:2.64em}
+ .hub8 .brand-strip a{height:44px}
+ .hub8 .brand-strip a img{max-height:42px;object-fit:contain}
+ .hub8 .priceband a{min-height:40px}
+ .hub8 .hub-compare .wrap>div>a{padding-block:10px}
+ .hub8 .hub-matrix :is(th,td){font-size:12px;line-height:1.22;padding:6px 4px}
+ .hub8 .hub-matrix th{letter-spacing:0}
+ .hub8 .hub-matrix p{font-size:12px;line-height:1.3;padding-block:7px}
+ .hub8 .steps-roll .step-info h3{font-size:17px}
+ .hub8 .steps-roll .step-info p{font-size:14px;line-height:1.35}
+ .hub8 .hub-help summary{font-size:14px;line-height:1.3}
+ .campaign .site-footer{font-size:13px;line-height:1.35}
+}
+
+/* Reserve each tutorial image's actual aspect ratio before lazy loading. */
+.hub8 .guide-shot img[src$="/order.webp"]{aspect-ratio:1240/515}
+.hub8 .guide-shot img[src$="/ship.webp"]{aspect-ratio:1240/511}
+.hub8 .guide-shot img[src$="/find.webp"]{aspect-ratio:900/533}
+.hub8 .guide-shot img[src$="/pay.webp"]{aspect-ratio:1126/800}
+.hub8 .guide-shot img[src$="/compare.webp"]{aspect-ratio:900/625}
+.hub8 .guide-shot img[src$="/inspect.webp"]{aspect-ratio:1240/709}
+@media(max-width:480px){
+ body.campaign .site-header .brand img{width:clamp(86px,25vw,108px)}
+ body.campaign .site-header .button.join{padding-inline:8px;font-size:11px}
+ .hub8 .hub-links a{font-size:12px;padding:8px 6px;letter-spacing:-.015em}
+ .hub8 .hub-hero .hub-copy,.hub8 .hub-shop>p,.hub8 .hub-compare p,.hub8 .hub-end p{font-size:13px;line-height:1.32}
+ .hub8 .hub-search input{height:36px}
+ .hub8 .hub-search{padding-block:4px}
+ .hub8 .hub-select select{height:38px}
+ .hub8 .hub-tiles a{padding-block:3px;line-height:1.1}
+ .hub8 .hub-tiles i{width:22px;height:20px}
+ .hub8 .hub-tiles strong,.hub8 .hub-tiles small{line-height:1.1}
+ .hub8 .hub-tiles small{font-size:11.5px}
+ .hub8 .hub-tiles a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+ .hub8 .hub-tiles i{margin-bottom:4px}
+ .hub8 .pickgrid .card-image{aspect-ratio:1.48}
+ .hub8 .pickgrid .card-text{line-height:1.2}
+ .hub8 .priceband{padding-block:14px}
+ .hub8 .coupon-pack{padding-block:10px}
+ .hub8 .offer-value{font-size:54px}
+ .hub8 .mini-ticket small span{display:inline}
+ .hub8 .coupon-pack .mini-ticket small{padding-inline:2px}
+ .hub8 .hub-matrix :is(td,th){padding:4px 3px;line-height:1.17;hyphens:auto}
+ .hub8 .hub-matrix th{text-transform:none}
+ .hub8 .hub-matrix p{font-size:12px}
+ .hub8 .hub-matrix tr>:first-child{width:24%}
+ .hub8 .hub-compare h2{font-size:20px}
+ .hub8 .hub-help .steps-roll{padding-block:9px}
+ .hub8 .step-pane .guide-shot{width:min(100%,180px);justify-self:center}
+ .hub8 .steps-roll .step-info p{font-size:13px;line-height:1.32}
+ .hub8 .steps-roll .step-info h3{font-size:16px}
+ .hub8 .steps-roll .step-info a{font-size:13px}
+ .hub8 .hub-help details summary{font-size:13px}
+ .hub8 .home-block .section-head h2{font-size:20px}
+ .campaign .site-footer{font-size:12px}
+}
+@media(max-width:480px){
+ .hub8 .hub-help .step-pane .step-info p{margin-bottom:10px}
+ .hub8 .hub-help .step-pane .step-info h3{margin-block:4px 6px}
+ .hub8 .hub-help .section-head a{font-size:13px;line-height:1.2}
+ .hub8 .hub-matrix th{font-size:11.5px}
+ .hub8 .hub-compare small{line-height:1.1}
+ .hub8 .mini-ticket strong{line-height:1.1}
+ .hub8 .hub-search input,.hub8 .hub-select select{min-height:38px}
+ .hub8 .hub-search{padding-block:3px}
+ .hub8 .hub-help summary{letter-spacing:-.012em}
+ .hub8 .hub-hero .hub-badge{padding-block:5px}
+ .hub8 .coupon-pack .offer-examples{padding-top:6px}
+ .hub8 .coupon-pack .mini-ticket{padding-top:4px}
+ .hub8 .brand-strip{padding-block:4px}
+ .hub8 .brand-strip a{height:40px}
+ .hub8 .brand-strip a img{max-height:38px}
+ .hub8 .pickgrid .card-text{padding-block:3px}
+}

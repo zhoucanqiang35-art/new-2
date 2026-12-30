@@ -1,0 +1,67 @@
+---
+import {languages} from '../lib/locales.js';
+import { join } from '../lib/shared.js';
+import Preferences from '../components/Preferences.astro';
+import '../style.css';
+import '../upgrade.css';
+import '../findhub.css';
+import '../navigation-qc.css';
+import '../polish.css';
+
+import '@fontsource-variable/inter';import '../fits.css';
+import '../deals.css';
+
+const { title, description, path = Astro.url.pathname, noindex = false, structured, productCategory } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const isProductionBuild = process.env.SITE_PREVIEW === '0';
+const nav = [['/spreadsheet/','Spreadsheet'],['/qc-photos/','QC Photos'],['/blog/','Blog'],['/how-to-buy/','Buying Guide'],['/faq/','FAQ']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-product-name={productCategory}>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#33ca35" />
+  {(noindex || !isProductionBuild) && <meta name="robots" content="noindex, follow" />}
+  <link rel="canonical" href={canonical} />
+  {Object.keys(languages).map(code=><link rel="alternate" hreflang={code} href={canonical.href+(code==='en'?'':'?lang='+code)} />)}
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/brand/logo.png', Astro.site)} />
+  {structured && <script type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<', '\\u003c')} />}
+</head>
+<body class:list={{campaign: Astro.url.pathname === "/"}}>
+  <script is:inline>
+  document.addEventListener('error',e=>{
+    const img=e.target;
+    if(!img.matches?.('.card-image img'))return;
+    if(img.dataset.altSrc){img.src=img.dataset.altSrc; delete img.dataset.altSrc}
+    else {img.hidden=true;const label=document.createElement('span');label.textContent='Photo unavailable';img.parentElement.append(label)}
+  },true)
+  </script>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="LoveGoBuy Daily">
+        <img src="/brand/logo.png" width="200" height="37" alt="LoveGoBuy" />
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/" aria-current={Astro.url.pathname==='/'?'page':undefined}>Home</a>
+        {nav.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+        <a class="more-nav" href="/menu/">Menu</a>
+      </nav>
+      <div class="header-tools"><a href="/saved/" aria-label="Saved finds" style="display:flex;color:inherit"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></a><Preferences /><a class="button join" href={join} rel="sponsored noopener" target="_blank">Join LoveGoBuy</a></div>
+    </div>
+  </header>
+  <script>import '../lib/tracker.js'</script><main id="main"><slot /></main>
+  <footer class="footer site-footer"><div class="wrap">
+    <strong data-catalog-copy>LoveGoBuy Daily</strong>
+    <p>An independent Findspreadsheet guide. We may earn a referral reward when you join through our link.</p>
+    <div><a href="/shipping-calculator/">Shipping</a><a href="/image-search/">Image Search</a><a href="/blog/">Guides</a><a href="/saved/">Saved</a><a href="/faq/">FAQ</a><a href="/sitemap.xml">Sitemap</a><a href="https://findspreadsheet.com/">Findspreadsheet.com</a></div>
+  </div></footer>
+</body>
+</html>

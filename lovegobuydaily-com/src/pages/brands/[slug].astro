@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro'
+import Catalog from '../../components/Catalog.astro'
+import {popular,brandPath,brandSlug,hasBrand} from '../../lib/brands.js'
+import {latestItems,productPath,categoryNames} from '../../lib/data.js'
+import {bySlug} from '../../data/articles.js'
+export const getStaticPaths=()=>popular.map((name,i)=>({params:{slug:brandSlug(name)},props:{name,i}}))
+const {name,i}=Astro.props
+const items=latestItems.filter(p=>hasBrand(p.id,name))
+const guide=bySlug[['shoes','qc-photos','jerseys','accessories','visual-match','qc-sleeves','price-watch','knit-care'][i]]
+const counts=Object.keys(categoryNames).map(k=>[k,items.filter(p=>p.category===k).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])
+const title=name+' | LoveGoBuy Spreadsheet'
+const total=items.reduce((n,p)=>n+p.qcCount,0)
+const description='Explore '+items.length+' '+name+' listings on the LoveGoBuy spreadsheet. Compare '+counts.slice(0,3).map(([k])=>categoryNames[k]).join(', ')+', browse photos and filter by item price.'
+const structured={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,mainEntity:{'@type':'ItemList',itemListElement:items.slice(0,12).map((p,j)=>({'@type':'ListItem',position:j+1,name:p.name,url:new URL(productPath(p.id),Astro.site).href}))}}
+---
+<Base {title} {description} {structured}>
+<div class="wrap section market-catalog">
+<nav class="other">{popular.map(b=><a aria-current={name===b?'page':undefined} href={brandPath(b)}>{b}</a>)}</nav>
+<h1><span class="brand-heading">{name}</span> · <span>LoveGoBuy Spreadsheet</span></h1>
+<p>{items.length} <span>Products</span> · {total} <span>QC Photos</span></p>
+<div class="other">{counts.map(([k,n])=><a data-catalog-category={k} href={brandPath(name)+'?category='+k}><span>{categoryNames[k]}</span> ({n})</a>)}</div>
+<Catalog brand={name}/>
+<aside><h2><a href={guide.url}><span>{guide.title}</span> →</a></h2><p>{guide.summary}</p></aside>
+</div>
+</Base>
+<style>
+.other{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.other a{background:#f5f5f6;padding:9px 12px;border-radius:8px;font-size:14px}
+.other a:hover,.other [aria-current]{color:#b02a22;background:#fff0ee}
+aside{margin-top:30px;max-width:740px}aside p{line-height:1.6}
+</style>

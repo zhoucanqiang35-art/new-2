@@ -1,0 +1,56 @@
+---
+import detail from '../data/detail.json'
+import Rotator from './Rotator.astro';
+import { guides, faqs, faqTitle } from '../data/help.js';
+const homeFaqs = [
+  ['daily',1], ['warehouse-qc',1], ['price-payment',4], ['shipping',1]
+].map(([id,i])=>{
+ const [question,answer]=faqs.find(([key])=>key===id)[2][i]
+ return {question,answer,more:detail.answers[id+'-'+i][0]}
+})
+---
+<div class="wrap hub-help">
+  <section class="home-block" aria-labelledby="home-guide">
+    <div class="section-head">
+      <h2 id="home-guide">How to buy on LoveGoBuy</h2>
+      <a href="/how-to-buy/">Full buying guide</a>
+    </div>
+    <div class="steps-roll" data-roll="guide">
+      <div class="step-rail" role="group" aria-label="Buying steps">
+       {guides.map(([,title],i)=><button type="button" title={title} aria-label={title} aria-pressed={String(i===0)}>{i+1}</button>)}
+      </div>
+      <div class="steps-window">
+        {guides.map(([id,title,copy,image,alt,href,label],i)=><div class="step-pane" inert={i!==0} style={'--offset:'+i}>
+          <div class="step-info">
+            <h3>{title}</h3>
+            <p>{copy}</p>
+            <a href={href} target={href.startsWith('https:')?'_blank':undefined} rel="noopener">{label}</a>
+          </div>
+          <a class="step-preview" href={'/how-to-buy/#step-'+id}>
+            <img src={'/guide/'+image+'.webp'} alt={alt} loading="lazy" decoding="async" />
+          </a>
+        </div>)}
+      </div>
+      <div class="step-footer"><Rotator vertical/></div>
+    </div>
+  </section>
+  <section class="home-block" aria-labelledby="home-faq">
+    <div class="section-head">
+      <h2 id="home-faq">{faqTitle}</h2>
+      <a href="/faq/">All FAQs</a>
+    </div>
+    {homeFaqs.map(({question,answer,more}) => (
+      <details><summary>{question}</summary><p>{answer}</p><p>{more}</p></details>
+    ))}
+  </section>
+</div>
+
+<style>
+.step-preview{display:block;max-width:100%;width:460px;justify-self:center;border-radius:12px;border:1px solid #eee6e4;overflow:hidden;background:#faf9f8}
+.step-preview img{width:100%;height:clamp(185px,19vw,255px);object-fit:contain}
+.step-preview:is(:hover,:focus-visible){border-color:#c7372d}
+@media(max-width:760px){
+ .step-preview{width:100%;max-width:300px}
+ .step-preview img{height:120px}
+}
+</style>

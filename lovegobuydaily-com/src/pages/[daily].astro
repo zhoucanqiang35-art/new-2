@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'
+import DailyGrid from '../components/DailyGrid.astro'
+import {pages} from '../lib/daily.js'
+import '../daily.css'
+export function getStaticPaths(){return Object.entries(pages).map(([daily,[title,copy,items]])=>({params:{daily},props:{title,copy,items}}))}
+const {title,copy,items}=Astro.props
+---
+<Base title={title+' | LoveGoBuy Daily'} description={copy}><div class="dw dpage"><a href="/">← LoveGoBuy Daily</a><h1>{title}</h1><p>{copy}</p>
+{Astro.params.daily==='price-drops'&&<div id="drop-list"></div>}
+{Astro.params.daily!=='price-drops'&&<DailyGrid items={items} notes={Astro.params.daily==='daily-finds'}/>}<a class="button" href={Astro.params.daily==='under-30'?'/spreadsheet/?budget=30':'/spreadsheet/'}>Browse all finds</a></div></Base>

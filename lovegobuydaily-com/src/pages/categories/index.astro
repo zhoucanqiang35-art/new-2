@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro'
+import {departments} from '../../lib/department.js'
+import {categorySlug} from '../../lib/data.js'
+import '../../daily.css'
+import '../../landing.css'
+---
+<Base title="Shop by Category | LoveGoBuy Daily" description="Browse LoveGoBuy finds by category and open the full spreadsheet.">
+  <div class="daily"><div class="dw cat-title"><h1>Shop by Category</h1><a href="/spreadsheet/">All products</a></div>
+  <nav class="department-grid dw" aria-label="Shop by Category">
+    {departments.map(([key,name,image])=><a href={'/categories/'+categorySlug(key)+'/'}><img src={image} width="216" height="216" alt=""/><span>{name}</span></a>)}
+  </nav></div>
+</Base>
+<style>.cat-title{text-align:center;padding:38px 0 10px}.cat-title h1{letter-spacing:-.04em;font-size:clamp(29px,4vw,52px);margin:0 0 14px}.cat-title a{color:#bb2f29;font-weight:620}</style>
