@@ -1,0 +1,1 @@
+{"name":"litbuymax-com","version":"29.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","unpack":"node build.mjs --unpack","rebuild":"node build.mjs --unpack && npx --yes astro@7.5.5 build && node build.mjs --from-astro"}}

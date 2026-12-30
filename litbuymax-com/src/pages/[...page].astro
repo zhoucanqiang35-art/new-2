@@ -1,0 +1,43 @@
+---
+import {under,usdLabel} from '../../public/price.js'
+import fs from 'node:fs'
+import {pages,intro,buy,slugs,articles} from '../../public/config.js'
+import {mast,paper,tile,safe,guide,library14,story,heading14} from '../../public/paper.js'
+import en from '../../public/lang/en.json'
+export function getStaticPaths(){
+ const catalog=JSON.parse(fs.readFileSync('public/products.json','utf8'))
+ return [...Object.keys(pages).map(p=>({params:{page:p||undefined},props:{all:p?null:catalog,initial:p?catalog.filter(x=>slugs.includes(p)?x.c===slugs.indexOf(p):p==="qc-photos"?x.n:p==="under-30"?under(x,30):["shop","spreadsheet","new"].includes(p)).sort((a,b)=>p==="new"?b.time-a.time:0).slice(0,12):[]}})),...catalog.map(item=>({params:{page:'product/'+item.i},props:{item}}))]
+}
+const {item,all,initial}=Astro.props
+const path=Astro.params.page||'', key=item?'product':path
+const name=item?.t||heading14(key,en,pages[key])
+const num=Number(key.split('/')[1])-1
+const desc=en.posts[num]?.[0]||({'how-to-buy':'Follow nine illustrated steps from a Weidian item number to LitBuy checkout, warehouse QC photos, parcel submission and tracking.',faq:'Answers about LitBuy coupons, RapidShip, warehouse storage, returns, shipping estimates and parcel tracking.',blog:'Choose a Weidian listing, read QC photos and estimate international delivery costs with ten LitBuy shopping guides.'})[key]||intro
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="canonical" href={'https://litbuymax.com/'+(path?path+'/':'')}/>
+<title>{key?name+' | LitBuy Max':'LitBuy Spreadsheet – MAX Picks, Prices & QC Photos | LitBuy Max'}</title>
+<meta name="description" content={item?item.t+' · Weidian '+item.w:desc}/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="preload" href="/condensed.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+{key&&<link rel="stylesheet" href="/style.css"/>}
+<link rel="stylesheet" href="/paper.css"/>
+<link rel="stylesheet" href="/deep.css"/>
+{!['faq','privacy','blog','how-to-buy'].includes(key)&&!key.startsWith('blog/')&&<link rel="preload" href="/products.json" as="fetch" crossorigin="anonymous"/>}
+</head><body class={key?'inside':'landing'} data-path={key} data-id={item?.i}>
+<header set:html={mast()}/>
+<main>
+{!key&&<Fragment set:html={paper(all,en)}/>}
+{item&&<article class="detail"><img src={item.img} alt={name}/><div><h1>{name}</h1><h2>{usdLabel(item)}</h2><a class="ink" href={buy(item.w)} rel="sponsored">Buy on LitBuy</a></div></article>}
+{key&&!item&&<h1>{name}</h1>}
+{initial?.length>0&&<div class="grid" set:html={initial.map(x=>tile(x,0,usdLabel,d=>safe(d.t),'en')).join('')}/>}
+{key==='faq'&&en.faq.map(([h,a])=><details><summary>{h}</summary><p>{a}</p></details>)}
+{key==='how-to-buy'&&<Fragment set:html={guide()}/>}
+{key==='blog'&&<Fragment set:html={library14(en)}/>}
+{key.startsWith('blog/')&&<Fragment set:html={story(en,num)}/>}
+</main>
+<footer></footer><dialog></dialog><script is:inline type="module" src="/app.js"></script>
+</body></html>
