@@ -1,0 +1,36 @@
+name: LoveGoBuyList production one-time delivery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lgl20-pages-once.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7ab1bd047f9431463742fe17da77e914a5b1df50
+          sparse-checkout: lovegobuylist-com
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and verify the selected production version
+        working-directory: lovegobuylist-com
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node verify-finder.mjs
+          node verify-list.mjs
+      - name: Prepare Cloudflare CLI
+        run: npm install --prefix "$RUNNER_TEMP/pages-tool" wrangler@4 --no-audit --no-fund
+      - name: Publish only lovegobuylist-com
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.LGL20_PAGES_TMP_1231 }}
+          CLOUDFLARE_ACCOUNT_ID: ac67274378b1e60c15b19325bfcf4277
+        run: |
+          cd "$RUNNER_TEMP"
+          ./pages-tool/node_modules/.bin/wrangler pages deploy "$GITHUB_WORKSPACE/lovegobuylist-com/dist" --project-name=lovegobuylist-com --branch=main --commit-hash=7ab1bd047f9431463742fe17da77e914a5b1df50 --commit-message="LoveGoBuyList v20 production" --commit-dirty=false
