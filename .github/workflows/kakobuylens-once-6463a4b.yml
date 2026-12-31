@@ -1,4 +1,4 @@
-name: Publish KakoBuy Lens 6463a4b once
+name: Verify and publish KakoBuy Lens GA4 and Bing
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6463a4b8a35f233fae8aad0890e23d592eabac74
+          ref: 513056982e85691547749e8e908ddc7f7f109436
           sparse-checkout: kakobuylens-com
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -29,9 +29,11 @@ jobs:
           node --check dist/_worker.js
           test "$(find dist/product -mindepth 2 -name index.html | wc -l)" = 7985
           grep -Fq 'Allow: /' dist/robots.txt
+          grep -Fq 'G-JTW8FWD21B' dist/index.html
+          grep -Fq 'msvalidate.01' dist/index.html
           npm install --prefix "$RUNNER_TEMP/lens-cli" --no-audit --no-fund wrangler@4
       - name: Publish only kakobuylens-com
         env:
           CLOUDFLARE_ACCOUNT_ID: ac67274378b1e60c15b19325bfcf4277
           CLOUDFLARE_API_TOKEN: ${{ secrets.KAKOBUYLENS_TMP_6463A4B }}
-        run: '"$RUNNER_TEMP/lens-cli/node_modules/.bin/wrangler" pages deploy dist --project-name kakobuylens-com --branch main --commit-hash 6463a4b8a35f233fae8aad0890e23d592eabac74 --commit-dirty=true'
+        run: '"$RUNNER_TEMP/lens-cli/node_modules/.bin/wrangler" pages deploy dist --project-name kakobuylens-com --branch main --commit-hash 513056982e85691547749e8e908ddc7f7f109436 --commit-dirty=true'
