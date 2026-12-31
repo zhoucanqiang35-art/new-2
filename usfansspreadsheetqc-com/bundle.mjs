@@ -55,3 +55,11 @@ fs.copyFileSync('dist/server/index.js',root+'_worker.js')
 fs.writeFileSync(root+'_routes.json',JSON.stringify({version:1,include:['/api/*','/titles/*','/product/*'],exclude:[]}))
 fs.writeFileSync(root+'404.html','<!doctype html><title>404 | USFans</title><h1>404</h1><a href="/">USFans Spreadsheet</a>')
 console.log(urls.size+' URLs')
+
+// Prevent missing verification and duplicate page views on future releases.
+for (const file of fs.readdirSync(root,{recursive:true}).filter(p=>p.endsWith('index.html'))) {
+ const html=fs.readFileSync(root+file,'utf8')
+ for(const marker of ["gtag('config','G-FKRT8ZNZE3'",'name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"']){
+  if(html.split(marker).length!==2)throw Error('Missing or duplicate measurement tag on '+file)
+ }
+}
