@@ -1,9 +1,9 @@
-export async function readOptions(request,allowed,source=fetch){
+export async function readOptions(request,allowed,source=(...args)=>fetch(...args)){
  const id=new URL(request.url).searchParams.get('id')
  if(request.method!=='GET'||!allowed.includes(id))return new Response('Invalid item',{status:400})
  const respond=(state,groups=[])=>Response.json({id,state,groups},{headers:{'Cache-Control':'private,no-store'}})
  try{
- const r=await source('https://findspreadsheet.com/api/Goods/getSkuData?weidian_id='+id,{redirect:'error',headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000)})
+ const r=await source('https://findspreadsheet.com/api/Goods/getSkuData?weidian_id='+id,{redirect:'manual',headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000)})
  if(!r.ok)return respond('HTTP '+r.status)
  const obj=await r.json(),d=obj?.data?.weidian_id?obj.data:obj
  if(String(d.weidian_id)!==id)return respond('unconfirmed')

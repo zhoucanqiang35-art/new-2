@@ -61,7 +61,7 @@ for(const path of urls.filter(u=>!u.startsWith('/product/'))){
  const file='dist'+path+'index.html'
  if(fs.existsSync(file))write(file,alternates(read(file)))
 }
-write('dist/robots.txt','User-agent: *\n'+(prod?'Allow: /\nSitemap: '+host+'/sitemap.xml\n':'Disallow: /\n'))
+write('dist/robots.txt','User-agent: *\n'+(prod?'Allow: /\nSitemap: '+host+'/sitemap.xml\nSitemap: '+host+'/image-sitemap.xml\n':'Disallow: /\n'))
 console.log('Product pages',d.length,'Sitemap',urls.length)
 // Only ship media for the approved catalog. Keep the complete offline archive in source.
 const activeHistory=new Set(d.flatMap(x=>[x.i,...x.g,...x.q,...(x.refs||[]),...(x.supp||[])]))

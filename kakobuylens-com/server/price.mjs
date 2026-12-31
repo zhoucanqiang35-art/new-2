@@ -12,12 +12,12 @@ export function parseDetail(html,id,path,number){
     !(cny>0&&Number.isFinite(cny))||Number(field('price'))!==cny)throw Error('unverified detail')
  return {cny,script}
 }
-export function createService(paths,source=fetch,now=Date.now){
+export function createService(paths,source=(...args)=>fetch(...args),now=Date.now){
  const jobs=new Map(),recent=new Map()
  let pausedUntil=0
  async function read(path){
   if(now()<pausedUntil)throw Error('source 503')
-  const res=await source(origin+path,{headers:{'Cache-Control':'no-cache','Accept':'*/*'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)})
+  const res=await source(origin+path,{headers:{'Cache-Control':'no-cache','Accept':'*/*'},redirect:'manual',cf:{cacheTtl:0},signal:AbortSignal.timeout(9000)})
   if(!res.ok){
    if(res.status===403||res.status===429)pausedUntil=now()+Math.max(60000,Math.min(600000,Number(res.headers?.get('Retry-After'))*1000||0))
    throw Error('source '+res.status)
