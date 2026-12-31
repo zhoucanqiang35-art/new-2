@@ -1,0 +1,315 @@
+---
+import brandPages from '../brand-pages.json'
+import {norm,hasBrand,repeatedNames} from "../../public/search-tools.js"
+import {tiles,more,matches} from '../../public/departments.js'
+import photos from '../tile-images.json'
+import fs from 'node:fs'
+import examples from '../examples.json'
+import faq from '../faq.json'
+import articles from '../articles.json'
+import questions from '../questions.json'
+
+export function getStaticPaths(){return [undefined,"compare","about","privacy","contact",...brandPages.map(x=>"brands/"+x.slug),'language','currency',...more.map(t=>t[1]),'shoes','jackets','hoodies','t-shirts','pants','bags','hats','accessories','electronics','jerseys','sets','other','lens-picks','under-30','brands','coupons','tools','shipping-calculator','link-converter','categories','spreadsheet','image-search','qc-photos','saved','product','faq','how-to-buy'].map(page=>({params:{page}}))}
+const ratesText=fs.readFileSync('public/rates.json','utf8').trim()
+const route=Astro.params.page||'',home=!route
+const paths={...Object.fromEntries(more.map(([,key])=>[key,key])),'shoes':'shoes','hoodies-sweaters':'hoodies','jackets':'jackets','t-shirts':'t-shirts','pants-shorts':'pants',bags:'bags',headwear:'hats',accessories:'accessories',electronics:'electronics',jersey:'jerseys',ShortSets:'sets','other-stuff':'other'}
+const category=Object.keys(paths).find(k=>paths[k]===route)||''
+const collection=['lens-picks','under-30'].includes(route)?route:''
+const brand=brandPages.find(x=>route==='brands/'+x.slug)
+const brandUrl=name=>'/brands/'+brandPages.find(b=>b.name===name).slug+'/'
+const p=brand||category||collection?'spreadsheet':route
+const urlFor=c=>'/'+(paths[c]||'spreadsheet')+'/'
+const extra={about:'About',privacy:'Privacy',contact:'Contact',compare:'Compare','?track=1#maxQuery':'Parcel Tracker',language:'Language',currency:'Currency','lens-picks':'Lens Picks','under-30':'Under $30',brands:'Popular brands',coupons:'New user coupons',tools:'Tools','shipping-calculator':'Shipping Calculator','link-converter':'Link Converter'}
+const brands=['Nike','Adidas','New Balance','ASICS','Carhartt','Moncler','UGG','Jordan','Puma','Stussy','Supreme','Lacoste','Salomon','Stone Island','Timberland','Birkenstock','Arc’teryx','Vans','Converse','Reebok','Burberry','Bape','North Face','Yeezy','Chrome Hearts','Corteiz','Ralph Lauren','Trapstar','Louis Vuitton','Gucci','Balenciaga','Dior','Prada','Hoka','Onitsuka Tiger','Mizuno','Bottega Veneta','Comme des Garçons','Oakley']
+const utilities=[['shipping-calculator','truck'],['?track=1#maxQuery','package-check'],['link-converter','arrow-up-right'],['coupons','gift'],['image-search','camera']]
+const count=matches
+const origin='https://kakobuylens.com',canonical=origin+'/'+(route?route+'/':'')
+const year=new Date().getUTCFullYear()
+const data=JSON.parse(fs.readFileSync('public/catalog.json','utf8'))
+const titles=home||p==='spreadsheet'||p==='brands'?data.map(x=>norm(x.t)):[]
+const brandCounts=brands.map(b=>{const term=norm(b);return [b,titles.filter((t,i)=>hasBrand(data[i].t,term,t)).length]}).filter(([,n])=>n).sort((a,b)=>b[1]-a[1])
+const icons=['clipboard-paste','scale','link','scan-line','wrench','gift','package-check','truck','menu','search','camera','globe','chevron-down','arrow-up-right','arrow-right','heart','grid-2x2','sport-shoe','shirt','jacket','handbag','cap','watch','headphones','plus','x','check','image','sliders-horizontal']
+const icon=(i)=>'<svg class="ic" aria-hidden="true"><use href="#i-'+i+'"/></svg>'
+const sym=icons.map(i=>'<symbol id="i-'+i+'" viewBox="0 0 24 24">'+fs.readFileSync('node_modules/lucide-static/icons/'+i+'.svg','utf8').split(/<svg[^>]+>/)[1].split('</svg>')[0]+'</symbol>').join('')
+const nav=[['','Home'],['categories','Categories'],['spreadsheet','Spreadsheet'],['image-search','Image search'],['qc-photos','QC photos'],['how-to-buy','How to buy'],['faq','FAQ']]
+const cats=[['grid-2x2','All finds',''],['sport-shoe','Shoes','shoes'],['shirt','T-Shirts','t-shirts'],['hood','Hoodies','hoodies-sweaters'],['jacket','Jackets','jackets'],['pants','Pants','pants-shorts'],['handbag','Bags','bags'],['cap','Hats','headwear'],['watch','Accessories','accessories'],['headphones','Electronics','electronics']]
+const directories=[...cats.slice(1),['','Jerseys','jersey'],['','Matching sets','ShortSets'],['','Other','other-stuff'],...more.map(([n,c])=>['',n,c])]
+const homeNav=[['/','Home'],['/spreadsheet/','All finds'],['/categories/','Categories'],['/image-search/','Image search'],['/qc-photos/','QC photos'],['/tools/','Tools'],['/how-to-buy/','How to buy'],['/faq/','FAQ']]
+const byGuide=[1,1,1,1,2,2,1,6,6,3,7,4,4,4,9,8,8,6,6,6,5,5,8,8,10,10]
+const sections=[['Search and image matches',0,7],['Style, fit and availability',7,11],['QC photos and the warehouse',11,15],['Prices, payment and orders',15,20],['Shipping, tracking and returns',20,26]]
+const title=brand?brand.name:home?'KakoBuy Lens':extra[route]||directories.find(x=>x[2]===category)?.[1]||nav.find(x=>x[0]===p)?.[1]||(p==='saved'?'Saved finds':'Product details')
+const picks=JSON.parse(fs.readFileSync('public/picks.json','utf8')).map(id=>data.find(x=>x.id===id))
+const brandMarks={
+  "Nike": "/marks/nike.svg",
+  "Jordan": "/marks/jordan.svg",
+  "Dior": "/marks/dior.svg",
+  "Louis Vuitton": "/marks/louis-vuitton.svg",
+  "Gucci": "/marks/gucci.svg",
+  "Ralph Lauren": "/marks/ralph-lauren.svg",
+  "Burberry": "/marks/burberry.svg",
+  "Balenciaga": "/marks/balenciaga.svg",
+  "Adidas": "/marks/adidas.svg",
+  "Prada": "/marks/prada.svg",
+  "Chrome Hearts": "/marks/chrome-hearts.png",
+  "Stone Island": "/marks/stone-island.svg",
+  "Moncler": "/marks/moncler.svg",
+  "Supreme": "/marks/supreme.svg",
+  "New Balance": "/marks/new-balance.svg",
+  "Lacoste": "/marks/lacoste.svg",
+  "Stussy": "/marks/stussy.svg",
+  "Corteiz": "/marks/corteiz.png",
+  "Bape": "/marks/bape.png",
+  "ASICS": "/marks/asics.svg",
+  "North Face": "/marks/north-face.svg",
+  "Yeezy": "/marks/yeezy.png",
+  "Trapstar": "/marks/trapstar.png",
+  "Carhartt": "/marks/carhartt.svg"
+}
+const categoryPaths=[
+  "M4 31V19Q5 16 8 19Q15 24 19 14L32 25L41 28Q45 30 44 36H6Q4 36 4 34ZM4 31H44M19 23L23 18M24 27L28 22M10 25L16 27",
+  "M15 16C9 4 39 4 33 16L40 21L44 36L37 38L33 26V42H15V26L11 38L4 36L8 21ZM15 16L24 20L33 16M21 19V26M27 19V24M18 36L21 31H27L30 36",
+  "M17 7Q24 16 31 7L44 14L39 24L34 21V41H14V21L9 24L4 14ZM17 7Q24 23 31 7M28 22H31",
+  "M18 6H30L32 11L40 16L44 37L37 39L34 26V41H14V26L11 39L4 37L8 16L16 11ZM18 6L24 16L30 6M24 16V41M17 32L20 28M31 32L28 28",
+  "M13 5H35L39 42H27L24 20L21 42H9ZM13 11H35M19 11Q19 17 13 18M29 11Q29 17 35 18M24 11V15",
+  "M11 10H37L42 37H27L24 24L21 37H6ZM11 16H37M24 16L21 21M24 16L27 21M10 33H18M30 33H38",
+  "M9 16H39L42 40H6ZM17 21V12A7 7 0 0 1 31 12V21M19 30H29",
+  "M6 30V25A16 16 0 0 1 38 25L45 32Q40 38 29 33L23 30ZM6 25H38M23 9Q15 14 16 25M20 9V7H24V9",
+  "M37 24A13 13 0 1 1 11 24A13 13 0 1 1 37 24M16 13L18 4H30L32 13M16 35L18 44H30L32 35M24 16V24L29 27M40 22V26",
+  "M6 29V24A18 18 0 0 1 42 24V29M6 24H14V39H10Q6 39 6 35ZM42 24H34V39H38Q42 39 42 35ZM10 20Q24 0 38 20",
+  "M12 8L18 6Q24 18 30 6L36 8Q34 19 40 22L38 41H10L8 22Q14 19 12 8ZM19 22H24L20 32M29 22V32M10 37H38",
+  "M6 35Q3 31 8 28L19 23L24 15Q29 11 37 17L43 23V29L23 38Q12 41 6 35ZM6 31Q12 36 22 33L43 23M19 23Q28 22 30 29M24 17Q33 17 36 26"
+]
+const catImage=n=>data.find(x=>x.n===String(n)).thumb
+const featureCats=[1,2,4,3,26,8,14,10,19,23,22,11].map((i,j)=>[tiles[i][0],tiles[i][1],[catImage(4149),catImage(5614),catImage(5583),catImage(6021),'/lens-jeans.webp',catImage(8768),catImage(7898),catImage(8934),catImage(7428),'/lens-tech.webp','/lens-jersey.webp',catImage(5977)][j]])
+const seen=new Set(featureCats.map(t=>t[2]))
+function selectRows(source,count,limit=count){
+ const chosen=[],counts=new Map()
+ for(const x of source){
+  if(!x||(counts.get(x.c)||0)>=limit)continue
+  const keys=[x.id,x.i,norm(x.t),x.q[0]].filter(Boolean)
+  if(keys.some(k=>seen.has(k)))continue
+  keys.forEach(k=>seen.add(k))
+  counts.set(x.c,(counts.get(x.c)||0)+1)
+  chosen.push(x)
+  if(chosen.length===count)break
+ }
+ return chosen
+}
+const first=[15,7,2,5,4,6,8,3,13,17,14,21,9,10,12,19,20,27].map(i=>picks[i])
+const fresh=selectRows(data.filter(x=>x.i.startsWith('/items/')).sort((a,b)=>b.n-a.n),12,3)
+const real=selectRows(data.filter(x=>x.q.length&&x.c==='shoes'),6).concat(selectRows(data.filter(x=>x.q.length&&x.c!=='shoes'),6))
+const shelves=[['Lens Picks','/lens-picks/',first],['Latest arrivals','/spreadsheet/?sort=1',fresh],['QC photos','/qc-photos/',real]]
+const sameName=repeatedNames(data)
+const brandIDs=new Set(brand?.ids||[])
+const catalogRows=brand?data.filter(x=>brandIDs.has(x.id)):(category?data.filter(x=>count(x,category)):route==='lens-picks'?picks:route==='under-30'?data.filter(x=>x.u<30):route==='qc-photos'?data.filter(x=>x.q.length):data)
+const metrics=[['/spreadsheet/','package-check',data.length,'items'],['/categories/','grid-2x2',tiles.length-1,'Categories'],['/qc-photos/','camera',data.reduce((n,x)=>n+x.q.length,0),'QC photos']]
+const brandCats=brand?directories.map(([,label,key])=>({label,key,count:catalogRows.filter(x=>matches(x,key)).length})).filter(c=>c.count).sort((a,b)=>b.count-a.count):[]
+const brandQC=brand?catalogRows.filter(x=>x.q.length).length:0
+const low=brand?catalogRows.reduce((a,x)=>a.u<x.u?a:x):null
+const brandFAQ=brand?[brandCats[0]?.key==='shoes'?9:brandCats[0]?.key==='jackets'?10:7,brandQC?11:12,15]:[]
+const desc=p==='image-search'?'Crop a screenshot or start with a sample. Filter similar Weidian items by brand, price and warehouse photos, then compare up to four finds.':p==='qc-photos'?'Review '+metrics[2][2]+' archived warehouse photos across '+catalogRows.length+' listings. Check item IDs and distinguish seller references from QC.':brand?'Browse '+brand.ids.length+' '+brand.name+' '+(brand.ids.length===1?'listing':'listings')+' on KakoBuy Lens. Compare '+brandCats.slice(0,3).map(c=>c.label.toLowerCase()).join(', ')+', check Weidian IDs and review '+(brandQC?'archived QC photos':'product photos')+' before ordering.':p==='faq'?'Answers for KakoBuy Lens shoppers about Weidian links, shipping, QC photos, sizes, prices and order changes.':p==='how-to-buy'?'Follow ten steps to buy on KakoBuy with screenshots, shipping and QC checks. Explore ten practical tips on sizes, costs, ordering and delivery.':home?'Search '+data.length.toLocaleString('en-US')+' Weidian finds by name, photo or ID. Browse '+metrics[2][2]+' historical warehouse photos, compare prices and open your selection on KakoBuy.':category||collection||['spreadsheet','qc-photos'].includes(p)?'Browse '+catalogRows.length+' KakoBuy '+title+' listings with item IDs, price estimates and available warehouse photos.':title+' on KakoBuy Lens. '+ 'Independent shopping resources for Weidian finds, shipping and QC.'
+const seoTitle=p==='how-to-buy'?'How to Buy on KakoBuy – Step-by-Step Guide & Shopping Tips | KakoBuy Lens':p==='image-search'?'KakoBuy Image Search – Crop & Compare Finds | KakoBuy Lens':p==='qc-photos'?'KakoBuy QC Finder – Warehouse Photos | KakoBuy Lens':brand?brand.name+' KakoBuy Spreadsheet – '+brandCats[0].label+(brandQC?' & QC Photos':'')+' | KakoBuy Lens':home?'KakoBuy Spreadsheet – Image Search, QC Photos & Finds':(category||collection?'KakoBuy ':'')+title+' | KakoBuy Lens'
+const structured=brand?{'@context':'https://schema.org','@type':'CollectionPage',name:seoTitle,url:canonical,description:desc,inLanguage:'en',breadcrumb:{'@type':'BreadcrumbList',itemListElement:[['Home','/'],['Popular brands','/brands/'],[brand.name,'/'+route+'/']].map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:origin+path}))},mainEntity:{'@type':'ItemList',numberOfItems:catalogRows.length,itemListElement:catalogRows.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.t,url:origin+'/product/'+x.id+'/'}))}}:p==='how-to-buy'?{'@context':'https://schema.org','@type':'WebPage',name:seoTitle,url:canonical,description:desc,hasPart:articles.map(([name],i)=>({'@type':'Article',name,url:canonical+'#tip-'+(i+1)}))}:p==='faq'?{'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions.map(([q,...a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a.join(' ')}}))}:null
+const noindex=process.env.MAX_PUBLIC!=='yes'||['compare','saved','product','language','currency'].includes(route)
+
+const catalog=['spreadsheet','qc-photos','saved'].includes(p)
+const officialGuide='https://www.kakobuy.com/index/information?information_id=3'
+const steps=[
+ ['Find your item',faq[2][1][0],'find-lens.jpg','/?q=7857789312#maxQuery','Search this ID'],
+ ['Preview a style and size',faq[7][1][0],'options-lens.jpg','/product/7857789312/','Product details'],
+ ['Open the KakoBuy listing',faq[2][1][2],'order.webp'],
+ ['Confirm the purchase on KakoBuy',faq[12][1][0],'estimate.webp'],
+ ['Check your order','Open My Orders and check the purchase status. Use Message to contact the buyer before the seller ships.','review.png'],
+ ['Review warehouse QC',faq[19][1][0],'ten.jpg'],
+ ['Create a parcel',"In Warehouse, select the items you want to ship together and choose Submit. Check the address and leave out any item awaiting a return.",'eleven.jpg'],
+ ['Pay for international shipping',"Compare delivery estimates and route restrictions. Choose Select for your route, check the total and pay international shipping separately.",'thirteen.jpg'],
+ ['Track delivery','After dispatch, open the parcel details in KakoBuy. Copy the tracking number and check the carrier’s first scan before estimating arrival.','sixteen.jpg','/?track=1#maxQuery','Parcel Tracker'],
+ ["Confirm receipt","Check the contents first. Only after delivery, open Parcel in KakoBuy and select Confirm receipt. Report missing or damaged items to support before confirming.",'tracking.webp']
+]
+const pairs=home?["7846504572", "7705090119", "7850741484", "7844020135", "7707367708", "7850745058", "7843565345", "7850129756", "7705913757", "7848349201", "7708036708", "7846307176", "7847747157", "7702513741", "7673417232", "7713429234", "7846324830", "7692243971"].map(id=>data.find(x=>x.id===id)):[]
+const join='https://ikako.vip/r/wtqaa'
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{seoTitle}</title><meta name="description" content={desc}/><meta name="robots" content={noindex?'noindex':'index,follow'}/><link rel="canonical" href={canonical}/><link rel="preconnect" href="https://si.geilicdn.com"/><meta property="og:title" content={seoTitle}/><meta property="og:site_name" content="KakoBuy Lens"/><meta property="og:url" content={canonical}/><meta property="og:description" content={desc}/><meta property="og:image" content={new URL(brand?catalogRows[0].i:first[0].i,origin).href}/>{home&&<script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'KakoBuy Lens',alternateName:'KakoBuyLens',url:origin+'/'})}/>}<link rel="preconnect" href="https://findspreadsheet.com"/>{catalog&&<link rel="preload" href={brand?'/'+route+'/items.json?v=60':'/cards-v29.json?v=60'} as="fetch" crossorigin="anonymous"/>}<link rel="icon"  href="/favicon.ico"/><link rel="stylesheet" href="/max.css?v=54"/><link rel="stylesheet" href="/paper.css?v=54"/><link rel="stylesheet" href="/seven.css?v=54"/><link rel="stylesheet" href="/street.css?v=55"/>{home&&<link rel="stylesheet" href="/store.css?v=54"/>}<link rel="stylesheet" href="/kako.css?v=54"/>{structured&&<script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<','\\u003c')}/>}<link rel="stylesheet" href="/lens.css?v=61"/>{!home&&<link rel="stylesheet" href="/extras.css?v=13"/>}</head>
+<body data-brand-list={brand?route+'/items':undefined} data-brand-page={brand?.name} data-page={p} data-category={category} data-collection={collection} class:list={{market:catalog,daily:!catalog}}>
+<svg style="display:none" aria-hidden="true"><Fragment set:html={sym}/><symbol id="i-hood" viewBox="0 0 24 24"><path d="M8 6Q8 1 12 1T16 6L21 9 23 20 19 21 17 13V22H7V13L5 21 1 20 3 9 8 6 12 9 16 6M10 8V12M14 8V11M9 19L10 16H14L15 19"/></symbol><symbol id="i-pants" viewBox="0 0 24 24"><path d="M6 2H18L20 22H14L12 9 10 22H4ZM6 5H18M12 5V8"/></symbol></svg>
+<script is:inline>
+/* Keep fast taps while the page modules load. */
+window.earlyTopTap = function(event) {
+ const target = event.target.closest('#topBar button')
+ window.pendingTop = target && window.pendingTop !== target.id ? target.id : ''
+}
+document.addEventListener('click', window.earlyTopTap)
+window.earlyCamera = function(event) {
+ if(event.target.closest('#maxCamera')) document.getElementById('quickUpload')?.click()
+}
+document.addEventListener('click',window.earlyCamera)
+</script>
+<header id="topBar" data-rates={ratesText}><div class="topInner">
+<button id="menu" aria-label="Menu" aria-controls="topNav" aria-expanded="false" set:html={icon('menu')}/>
+<a class="topLogo" href="/" aria-label="Home" aria-current={home?"page":undefined}><img src="/logo.webp" alt="KakoBuy"/><b>Lens</b></a>
+<nav id="topNav">{homeNav.filter(([url])=>!["/","/categories/","/faq/"].includes(url)).map(([url,n])=>url==='/tools/'?<button id="toolsDesk" class="compact toolsToggle" aria-expanded="false" aria-controls="topOptions" data-t>Tools</button>:<a href={url} aria-current={url===canonical.slice(origin.length)?'page':undefined} data-t>{n}</a>)}</nav>
+<div class="topActions">
+<button id="toolsMobile" class="compact toolsToggle" aria-label="Tools" aria-expanded="false" aria-controls="topOptions" set:html={icon('wrench')}/>
+<button id="language" class="compact" aria-label="Language" aria-expanded="false" aria-controls="topOptions">EN</button>
+<button id="currency" class="compact" aria-label="Currency" aria-expanded="false" aria-controls="topOptions">USD</button>
+<a class="topSaved" aria-label="Saved finds" href="/saved/" set:html={icon('heart')}/>
+<a class="topJoin" href={join} rel="sponsored noopener" target="_blank"><span data-t>Join KakoBuy</span><Fragment set:html={icon('arrow-up-right')}/></a>
+<div id="topOptions" hidden><strong id="optionHeading"></strong><div id="optionList" role="group" aria-labelledby="optionHeading"></div>
+<div id="toolChoices" hidden role="group" aria-labelledby="optionHeading">{utilities.filter(([slug])=>slug!=="image-search").map(([slug,i])=><a href={slug.startsWith('?')?'/'+slug:'/'+slug+'/'}><Fragment set:html={icon(i)}/><span data-t>{extra[slug]||'Image search'}</span></a>)}</div></div>
+</div></div></header>
+<main>
+{brand&&<section class="brandLanding wrap">
+<nav><a href="/" data-t>Home</a> / <a href="/brands/" data-t>Popular brands</a> / <bdi data-label-brand={brand.name}>{brand.name}</bdi></nav>
+<h1><bdi data-label-brand={brand.name}>{brand.name}</bdi> <span>KakoBuy <span data-t>Spreadsheet</span></span></h1>
+<div class="brandFacts"><span><b>{brand.ids.length}</b> <span data-t>items</span></span>
+<a href="?sort=2"><span data-t>Price low to high</span> · <b data-price={low.id} data-usd={low.u} data-yuan={low.yuan}>{'$'+low.u.toFixed(2)}</b> ↗</a>
+{brandQC>0&&<a href={'/qc-photos/?brand='+encodeURIComponent(brand.name)}><span data-t>QC photos</span> · {brandQC} ↗</a>}</div>
+</section>}
+{catalog&&<form class="catalogSearch" action="/spreadsheet/"><Fragment set:html={icon('search')}/><input name="q" aria-label="Search" placeholder={p==="spreadsheet"?"Search by brand or model":"Search products, brands or Weidian ID"} autocomplete="off" maxlength="1200"/><a href="/image-search/" aria-label="Image search" set:html={icon('camera')}/><button aria-label="Search"><Fragment set:html={icon("arrow-right")}/></button></form>}
+{p==='spreadsheet'&&!brand&&<div class="brandSearch">
+<div class="brandChips">{brandCounts.map(([brand,n])=><a href={'/spreadsheet/?q='+encodeURIComponent(brand)} data-brand={brand} hidden={brandCounts.findIndex(row=>row[0]===brand)>=8}>{brand}<small>{n}</small></a>)}</div>
+<a href="/brands/" data-t>See all brands</a></div>}
+{home&&<>
+<div class="maxIntro lensHero">
+<div class="wrap">
+<h1 dir="ltr"><span>KakoBuy</span> <strong dir="auto" data-t>Spreadsheet</strong></h1>
+<p class="lensLead" data-t>Search by image, discover finds and check warehouse QC photos.</p>
+
+<div id="quickMax">
+<form id="maxQuery" action="/spreadsheet/" role="search">
+<Fragment set:html={icon('search')}/>
+<input id="maxText" type="search" name="q" aria-label="Search" placeholder="Search items, brands, categories..." autocomplete="off" maxlength="1200" enterkeyhint="search" aria-expanded="false" aria-controls="maxPanel"/>
+<button type="button" id="maxCamera" aria-label="Image search" set:html={icon('camera')}/>
+<button type="submit" class="runQuery" aria-label="Search"><span data-t>Search</span><Fragment set:html={icon('arrow-right')}/></button>
+<button type="button" id="foldMax" hidden aria-label="Close">×</button>
+</form>
+<input type="file" id="quickUpload" hidden accept="image/*"/>
+<div id="maxPanel" hidden>
+<details id="trackBox" hidden><summary><Fragment set:html={icon('truck')}/><span data-t>Parcel Tracker</span></summary>
+<form id="trackForm"><input name="tracking" maxlength="64" aria-label="Tracking number" placeholder="Tracking number" autocomplete="off" required/><button data-t>Track with 17TRACK</button></form>
+</details>
+<div id="quickFeedback" role="status"></div>
+</div>
+</div>
+<div class="lensPopular"><span data-t>Popular</span>{['Jordan 4','Nike Tech','Stussy','New Balance'].map(t=><a href={'/spreadsheet/?q='+encodeURIComponent(t)}>{t}</a>)}</div>
+</div></div>
+</>}
+
+{catalog&&!brand&&<div class="cats wrap">{[cats[0],...directories].map(([,n,c])=><a href={p==='spreadsheet'?urlFor(c):'/'+p+'/'+(c?'?cat='+c:'')} data-cat={c}><span data-t>{n}</span></a>)}</div>}
+<div class="wrap body">
+{(p==='language'||p==='currency')&&<section class="picker"><div class="row"><h1 data-t>{title}</h1><a id="returnPage" href="/" aria-label="Close" set:html={icon('x')}/></div><div class="choices" id={p==='language'?'langs':'money'}></div></section>}
+{(home||p==='brands')&&<section><div class="row"><h2 data-t>Popular brands</h2>{home&&<a class="more" href="/brands/" data-t>See all brands</a>}</div><div class="brandwall">{brandCounts.slice(0,home?24:brandCounts.length).map(([b,n],i)=><a href={brandUrl(b)}>{home&&brandMarks[b]&&<i class="markFrame"><img src={brandMarks[b]} alt="" width="100" height="40" loading={i<6?"eager":"lazy"}/></i>}<span data-label-brand={b}>{b}</span><small>{n}</small></a>)}</div></section>}
+{home&&<section class="photoStrip">
+<div class="row"><h2 data-t>Search by image</h2><a class="more" href="/image-search/"><span data-t>Advanced Search</span> ↗</a></div>
+<div id="lensZone"><button id="lensUpload"><i set:html={icon('camera')}/><span><b data-t>Choose image</b><small data-t>Paste or drop a screenshot</small></span></button>
+<div class="lensTry"><span data-t>Try a sample photo</span>{[1,12,17,3].map(i=><button data-demo={picks[i].id} aria-label="Try a sample photo"><img src={picks[i].thumb} alt={picks[i].t}/></button>)}</div></div>
+<output id="lensProgress" role="status"></output>
+</section>}
+{home&&<section class="lensQC">
+<div class="row"><h2><span data-t>Shoes</span> · <span data-t>QC photos</span></h2><a class="more" href="/qc-photos/?cat=shoes" data-t>View all</a></div>
+<div class="qcSheet">{pairs.map(x=><article>
+<a class="qcThumb" href={'/product/'+x.id+'/#photos'} data-full={x.q[0]} data-shoe={x.id}><img src={x.q[0]} width="240" height="200" loading="lazy" decoding="async" alt={x.t+' · QC'}/></a>
+<a class="qcName" data-title={x.id} href={'/product/'+x.id+'/'}>{x.t}</a>
+</article>)}</div>
+<dialog id="qcFocus" aria-labelledby="qcFocusName">
+<div class="qcHead"><span id="qcIndex"></span><button type="button" aria-label="Close" id="qcExit" set:html={icon('x')}/></div>
+<img id="qcLarge" alt=""/>
+<strong id="qcFocusName"></strong>
+<div class="qcFoot"><button type="button" aria-label="Previous photo" id="qcBack">←</button><a id="qcLink" href="/qc-photos/"><span data-t>Product details</span> ↗</a><button type="button" aria-label="Next photo" id="qcNext">→</button></div>
+</dialog>
+</section>}
+{home&&<section class="homeCategories"><div class="row"><h2 data-t>Categories</h2><a class="more" href="/categories/" data-t>View all</a></div>
+<div class="lensCats">{featureCats.map(([name,key],index)=><a href={urlFor(key)}><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d={categoryPaths[index]}/></svg></i><strong data-t>{name}</strong></a>)}</div>
+</section>}
+{p==='tools'&&<section><div class="row"><h2 data-t>Tools</h2></div><div class="toolwall">{utilities.map(([slug,i])=><a href={slug.startsWith('?')?'/'+slug:'/'+slug+'/'}><Fragment set:html={icon(i)}/><span data-t>{extra[slug]||'Image search'}</span> ↗</a>)}</div></section>}
+{['shipping-calculator','link-converter','coupons'].includes(p)&&<section class="toolbox"><a href="/tools/" data-t>Tools</a><h1 data-t>{title}</h1>
+{p==='coupons'?<><p data-t>After signup, check your coupons in the user center for available offers, minimum spend and expiry.</p><a class="join" href={join} rel="sponsored noopener" target="_blank" data-t>Join KakoBuy</a><h3 data-t>Plan international shipping</h3><p data-t>{faq[12][1][0]}</p><a href="/shipping-calculator/" data-t>Shipping Calculator</a></>:p==='link-converter'?<form id="converter"><label><span data-t>Weidian link or item ID</span><input name="item" maxlength="2048" required placeholder="7871788122"/></label><button data-t>Link Converter</button><output aria-live="polite"></output></form>:<><a href="https://www.kakobuy.com/tools/estimate" target="_blank" rel="noopener" data-t>Shipping quote</a><details id="externalEstimate"><summary data-t>Automatic estimate</summary><p data-t>Enter the destination and weight in the official form below.</p><iframe title="KakoBuy" referrerpolicy="no-referrer"></iframe></details><p data-t>Enter the rates for your route. No live tariff feed.</p><form id="calc">{['Chargeable weight','First weight','First charge','Additional weight step','Charge per step'].map((n,i)=><label><span data-t>{n}</span> <em>{[2,4].includes(i)?'USD':'g'}</em><input required type="number" min={[2,4].includes(i)?0:1} max="1000000" step={[2,4].includes(i)?'0.01':1} value={[1,3].includes(i)?500:undefined}/></label>)}<button data-t>Shipping estimate</button><button type="reset" data-t>Reset</button><output aria-live="polite"></output></form></>}
+</section>}
+ {brand&&<div class="brandFacets">{brandCats.map(c=><a data-cat={c.key} href={'?cat='+c.key}><span data-t>{c.label}</span> <small>{c.count}</small></a>)}<a data-cat="" href={canonical.slice(origin.length)} data-t>All finds</a></div>}
+{catalog&&!brand&&<div class="flat"><h1>{home?'KakoBuy Spreadsheet':<span data-t>{title}</span>}</h1>
+{home&&<p>Browse 7,985 finds from Weidian. Compare prices and check archived warehouse photos before you buy.</p>}</div>}
+{p==='categories'&&<section class="category-index"><div class="row"><h1 data-t>Categories</h1></div><div class="photoCats">{tiles.map(([n,c],i)=><a href={urlFor(c)}><span class="tilePhoto">{i===0?<span class="allTiles" aria-hidden="true">{[0,1,2,3,4,5,6,7,8].map(()=><i/>)}</span>:<img width="82" height="82" src={photos[i]} alt=""/>}</span><strong data-t>{n}</strong></a>)}</div></section>}
+{p==='qc-photos'&&<div class="switch" id="kinds"><a data-type="qc" href="/qc-photos/"><span data-t>QC photos</span> · {data.filter(x=>x.q.length).length.toLocaleString('en-US')}</a><a data-type="refs" href="/qc-photos/?type=refs"><span data-t>Listing references</span> · {data.filter(x=>x.refs?.length).length.toLocaleString('en-US')}</a><a data-type="supp" href="/qc-photos/?type=supp"><span data-t>Other references</span> · {data.filter(x=>x.supp?.length).length.toLocaleString('en-US')}</a></div>}
+{catalog&&<div class="row filters"><strong id="total">{home?'7,985 items':''}</strong>{!brand&&(home||p==='spreadsheet')&&<a class="qcOnly" href="/qc-photos/"><Fragment set:html={icon('camera')}/><span data-t>QC photos</span></a>}<select aria-label="Category" id="category">{[cats[0],...directories.filter(d=>!brand||brandCats.some(c=>c.key===d[2]))].map(([,n,c])=><option value={c} data-t>{n}</option>)}</select><select aria-label="Sort" id="sort">{['Spreadsheet','Latest arrivals','Price low to high','Price high to low'].map((n,i)=><option value={i} data-t>{n}</option>)}</select></div>}
+{['about','contact','privacy'].includes(p)&&<article class="info13">
+<h1 data-lens={p}>{title}</h1>
+{p==='about'&&<><p><span data-t>Independent shopping guide · Product data from</span> <a href="https://findspreadsheet.com/">Findspreadsheet</a>.</p>
+<p data-t>We may earn a commission from referral links.</p>
+<h2 data-t>QC photos</h2><p data-t>Archived warehouse photos. Your order may differ.</p><p data-t>Inspection references from a seller gallery. The order and variant are unconfirmed.</p>
+<a href="/qc-photos/" data-t>Browse QC photos</a></>}
+{p==='privacy'&&<><p data-lens="private">Image matching runs in your browser. A preview stays in this tab. Saved items, comparisons, preferences and history stay on this device.</p><button id="forget" data-t>Reset</button>
+<p>↗ KakoBuy · Findspreadsheet</p><p data-t>We may earn a commission from referral links.</p></>}
+{p==='contact'&&<><p data-lens="support">For an order, sign in to KakoBuy and contact support from your order. For a listing error, copy the Weidian ID and product link for Findspreadsheet.</p>
+<p><a href="https://www.kakobuy.com/" rel="noopener">KakoBuy ↗</a> · <a href="https://findspreadsheet.com/">Findspreadsheet ↗</a></p></>}
+</article>}
+{p==='compare'&&<section class="info13"><h1 data-t>Compare</h1><div id="grid"></div></section>}
+{p==='image-search'&&<><script type="application/json" id="lensMeta" is:inline set:html={JSON.stringify({brands:brandPages.map(b=>[b.name,b.ids]),cats:directories.map(([,n,k])=>[k,n])}).replaceAll('<','\\u003c')}/><h1 data-t>{title}</h1><label id="drop"><input type="file" accept="image/*" disabled id="upload"/><img hidden id="sample" alt="Search preview"/><Fragment set:html={icon('camera')}/><strong data-t>Choose image</strong><span>JPG, PNG, WebP · <span data-t>Paste an image or drag it here</span></span></label><button disabled id="example" data-t>Try a sample photo</button><p id="status" role="status"></p></>}
+{(catalog||p==='image-search')&&<><div id="grid" class="grid">{catalog&&p!=='saved'&&catalogRows.slice(0,12).map(x=><article><a href={'/product/'+x.id+'/'}><div class="pic"><img decoding="async" loading="lazy" src={p==='qc-photos'?x.q[0].replace('/history/','/qsmall/'):(x.thumb||x.i)} alt={x.t}/></div><div class="meta">{sameName.has(x.id)?'#'+x.n+' · ':''}{x.t} · {'$'+x.u.toFixed(2)}</div></a></article>)}</div><div id="pager"></div></>}
+{brand&&<section class="maxFaq brandHelp">
+<div class="brandTrail">{brandCats.slice(0,3).map(c=>{const x=catalogRows.find(x=>matches(x,c.key));return <a href={'/image-search/?demo='+x.id}><img loading="lazy" width="50" height="50" src={x.thumb||x.i} alt={x.t}/><span><b data-t>{c.label}</b><br/><small data-t>Search by image</small> ↗</span></a>})}</div>
+<div class="row"><h2><bdi data-label-brand={brand.name}>{brand.name}</bdi> <span data-t>FAQ</span></h2><a class="more" href="/how-to-buy/" data-t>How to buy</a></div>
+<details class="brandProof"><summary><bdi data-label-brand={brand.name}>{brand.name}</bdi> · <span data-t>Warehouse QC photos</span> · {catalogRows.reduce((n,x)=>n+x.q.length,0)}</summary>
+<p data-t>{brandQC?'Archived warehouse photos. Your order may differ.':'No warehouse QC available. These are listing photos.'}</p>
+{catalogRows.filter(x=>x.q.length).sort((a,b)=>b.q.length-a.q.length).slice(0,3).map(x=><a href={'/product/'+x.id+'/#photos'}><span data-title={x.id}>{x.t}</span> · QC × {x.q.length} ↗</a>)}</details>
+<details class="brandProof"><summary><bdi data-label-brand={brand.name}>{brand.name}</bdi> · <span data-t>Compare</span> · <span data-t>Price</span></summary>
+{[...new Set([low,...brandCats.slice(0,3).map(c=>catalogRows.find(x=>matches(x,c.key)))])].map(x=><a href={'/product/'+x.id+'/'}><span data-title={x.id}>{x.t}</span> · <b data-price={x.id} data-usd={x.u} data-yuan={x.yuan}>{'$'+x.u.toFixed(2)}</b> ↗</a>)}
+<p data-t>Shipping excluded</p></details>
+{brandFAQ.map(i=><details><summary><span data-t>{questions[i][0]}</span><Fragment set:html={icon('plus')}/></summary>{questions[i].slice(1).map(text=><p data-t>{text}</p>)}</details>)}
+<details class="listingIndex"><summary><bdi data-label-brand={brand.name}>{brand.name}</bdi> · <span data-t>All finds</span></summary>{catalogRows.map(x=><a href={'/product/'+x.id+'/'}><span data-title={x.id}>{x.t}</span> · {x.id}</a>)}</details>
+</section>}
+{p==='product'&&<section id="product" aria-live="polite">Loading…</section>}
+{(home||p==='how-to-buy')&&<section class:list={['walkthrough',{compactGuide:home}]}>
+<div class="row">{home?<h2 data-t>How to buy</h2>:<h1 data-t>How to buy</h1>}<a class="more" href={home?'/how-to-buy/':officialGuide} data-t>{home?'Full instructions':'Official ordering guide'}</a></div>
+{home&&<div class="stepButtons" hidden>{steps.map(([n],i)=><button type="button" aria-controls={'step-'+(i+1)} aria-pressed={i===0?'true':'false'}><span data-t>{n}</span></button>)}</div>}
+{!home&&<nav id="steps" class="guideJump"><a href="#step-1" data-t>How to buy</a><a href="#tips" data-t>Shopping Tips</a></nav>}
+{!home&&<nav class="guideSteps">{steps.map(([n],i)=><a href={'#step-'+(i+1)}><b>{i+1}</b><span data-t>{n}</span></a>)}</nav>}
+<div class="operationList">{steps.map(([n,t,img,url,action],i)=><article class="operation" id={'step-'+(i+1)}>
+<div class="explain">{!home&&<a href="#steps" class="stepBack" aria-label="How to buy">↑</a>}<span class="stepSource">{String(i+1).padStart(2,'0')} / 10 · {i<2?'KakoBuy Lens':'KakoBuy'}</span>
+<h3 data-t>{n}</h3>
+{i===0&&<code>7857789312</code>}
+<p data-t>{t}</p>
+{i===5&&!home&&<p data-t>{faq[21][1][0]}</p>}
+{i===3&&!home&&<p data-t>{faq[16][1][0]}</p>}
+{i===4&&<code dir="ltr">My Orders → Message</code>}
+{i===8&&!home&&<p data-t>{questions[24][1]}</p>}
+<a class="practice" href={url||officialGuide} data-t>{action||'Official ordering guide'}</a>
+</div>
+<a href={'/guide/'+img} class="realShot" target="_blank" rel="noopener"><picture>{i<2&&<source media="(max-width:760px)" srcset={i===0?'/guide/find-phone.jpg':'/guide/options-phone.jpg'}/>}<img decoding="async" loading={i===0?'eager':'lazy'} src={'/guide/'+img} alt={n}/></picture><span aria-hidden="true">⤢</span></a>
+{!home&&[6,7].includes(i)&&<a class="realShot extraShot" href={i===6?'/guide/address.png':'/guide/freight.png'} target="_blank" rel="noopener"><img decoding="async" loading="lazy" src={i===6?'/guide/address.png':'/guide/freight.png'} alt={n}/><span aria-hidden="true">⤢</span></a>}
+</article>)}</div>
+{home&&<div class="stepArrows" hidden><button data-t>Previous</button><output aria-live="polite">1 / 10</output><button data-t>Next</button></div>}
+</section>}
+{home&&<section><div class="row"><h2 data-t>Shopping Tips</h2><a class="more" href="/how-to-buy/#tips" data-t>View all</a></div><div class="stories featureStories">{articles.slice(0,4).map(([n],i)=><a href={'/how-to-buy/#tip-'+(i+1)}><span><b>{String(i+1).padStart(2,'0')}</b><span data-t>{n}</span></span><Fragment set:html={icon('arrow-up-right')}/></a>)}</div></section>}
+{p==='how-to-buy'&&<section id="tips"><h2 data-t>Shopping Tips</h2>
+{articles.map((article,index)=><details id={'tip-'+(index+1)} class="guideTip">
+<summary><b>{String(index+1).padStart(2,'0')}</b><span data-t>{article[0]}</span><Fragment set:html={icon('plus')}/></summary>
+<div class="tipBody"><p data-t>{article[1]}</p>
+{[2,4,6,8].map((k,i)=><div id={'tip-'+(index+1)+'-part-'+i}>
+<h3 data-t>{article[k]}</h3><p data-t>{article[k+1]}</p>
+{i===1&&<aside class="caseStudy"><h4 data-t>{examples[index][0]}</h4><p data-t>{examples[index][1]}</p><a href={examples[index][2]==='/how-to-buy/'?'#step-1':examples[index][2]} data-t>{examples[index][3]}</a></aside>}
+</div>)}<a href="#tips" data-t>Shopping Tips</a></div>
+</details>)}</section>}
+{(home||p==='faq')&&<section class="maxFaq"><div class="row">{home?<h2 data-t>FAQ</h2>:<h1>KakoBuy Lens · <span data-t>FAQ</span></h1>}{home&&<a class="more" href="/faq/" data-t>View all</a>}</div>
+{!home&&<nav class="faqIndex">{sections.map(([label],i)=><a href={'#topic-'+i} data-t>{label}</a>)}</nav>}
+{(home?[[null,0,6]]:sections).map(([label,start,end],i)=><div id={'topic-'+i} class="faqGroup">
+{label&&<h2 data-t>{label}</h2>}
+{Array.from({length:end-start},(_,k)=>k+start).map(k=><details id={'question-'+(k+1)}>
+<summary><span data-t>{questions[k][0]}</span><Fragment set:html={icon('plus')}/></summary>
+{questions[k].slice(1).map(t=><p data-t>{t}</p>)}
+{!home&&<a class="topic" href={'/how-to-buy/#tip-'+byGuide[k]} data-t>{articles[byGuide[k]-1][0]}</a>}
+</details>)}
+{home&&<details class="faqExtra">
+<summary><span class="expandLabel"><span data-t>Show more</span> (14)</span><span class="collapseLabel" data-t>Close</span><span aria-hidden="true">⌄</span></summary>
+{questions.slice(6,20).map(([question,...answers],j)=><details id={'question-'+(7+j)}>
+<summary><span data-t>{question}</span><Fragment set:html={icon('plus')}/></summary>
+{answers.map(text=><p data-t>{text}</p>)}
+</details>)}
+</details>}
+</div>)}</section>}
+</div></main>
+<footer>{home?<nav class="footnav groupedNav">{[
+[homeNav[1],homeNav[2],['/brands/','Popular brands'],['/under-30/','Under $30']],
+[homeNav[5],homeNav[3],homeNav[4],['/compare/','Compare']],
+[homeNav[6],['/how-to-buy/#tips','Shopping Tips'],homeNav[7],homeNav[0]]
+].map(group=><div>{group.map(([url,n])=><a href={url} data-t>{n}</a>)}</div>)}</nav>:<div class="footnav">{[...homeNav,["/brands/","Popular brands"],["/how-to-buy/#tips","Shopping Tips"],["/under-30/","Under $30"]].map(([url,n])=><a href={url} data-t>{n}</a>)}</div>}<div class="wrap">{home&&<nav class="homeLegal"><a href="/privacy/" data-t>Privacy</a><a href="/contact/" data-t>Contact</a></nav>}<strong><a href="/about/" style="color:inherit;text-decoration:none">KakoBuy Lens</a></strong>{!home&&<nav class="legal13"><a href="/about/" data-lens="about">About</a><a href="/privacy/" data-lens="privacy">Privacy</a><a href="/contact/" data-lens="contact">Contact</a><a href="/compare/" data-t>Compare</a></nav>}<p><span data-t>Independent shopping guide · Product data from</span> <a href="https://findspreadsheet.com/">Findspreadsheet</a> · <span data-t>We may earn a commission from referral links.</span></p><p>≈ indicates an estimate. Confirm your variant, shipping and final price on KakoBuy.</p></div></footer>
+<script type="module" src="/max.js?v=63" is:inline></script></body></html>

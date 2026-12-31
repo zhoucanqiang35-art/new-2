@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+public/*
+!public/*.js
+!public/*.css
+!public/*.txt

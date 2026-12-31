@@ -1,0 +1,8 @@
+name = "kakobuylens-com"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kakobuylens-prices"
+database_id = "eaf95a8d-8f61-4fc4-ba2f-d3dd2a7ae347"
