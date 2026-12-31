@@ -1,0 +1,37 @@
+name: Publish KakoBuy Lens 6463a4b once
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kakobuylens-once-6463a4b.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'zhoucanqiang35-art/new-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: kakobuylens-com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6463a4b8a35f233fae8aad0890e23d592eabac74
+          sparse-checkout: kakobuylens-com
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and verify catalog
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node --check dist/_worker.js
+          test "$(find dist/product -mindepth 2 -name index.html | wc -l)" = 7985
+          grep -Fq 'Allow: /' dist/robots.txt
+          npm install --prefix "$RUNNER_TEMP/lens-cli" --no-audit --no-fund wrangler@4
+      - name: Publish only kakobuylens-com
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ac67274378b1e60c15b19325bfcf4277
+          CLOUDFLARE_API_TOKEN: ${{ secrets.KAKOBUYLENS_TMP_6463A4B }}
+        run: '"$RUNNER_TEMP/lens-cli/node_modules/.bin/wrangler" pages deploy dist --project-name kakobuylens-com --branch main --commit-hash 6463a4b8a35f233fae8aad0890e23d592eabac74 --commit-dirty=true'
