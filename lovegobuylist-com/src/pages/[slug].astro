@@ -1,0 +1,9 @@
+---
+import Store from '../Store.astro'
+import '../minimal.css'
+import {sections} from '../sections.js'
+export function getStaticPaths(){
+ return sections.map(section=>({params:{slug:section.slug},props:{section}}))
+}
+---
+<Store minimal={true} section={Astro.props.section}/>

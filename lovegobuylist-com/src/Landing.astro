@@ -1,0 +1,14 @@
+---
+import {guides,faqs} from './data/help.js'
+import {hrefFor} from './sections.js'
+import qc from '../public/data/qc-preview.json'
+const {section,products}=Astro.props
+const route=section.route
+const items=products.filter(p=>route==='qc'?qc[p.id]:route.startsWith('cat/')?p.category===route.slice(4):route==='brands'?p.brands?.length:route==='all').slice(0,12)
+---
+<h1>{section.title}</h1>
+<p>{section.description}</p>
+{route==='faq'&&faqs.flatMap(g=>g[2]).map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+{route==='guide'&&<ol>{guides.map(([,title,copy])=><li><strong>{title}</strong><p>{copy}</p></li>)}</ol>}
+{route==='image'&&<a href={hrefFor('all')}>Browse the spreadsheet</a>}
+{items.length>0&&<div class="grid">{items.map(p=><a class="card" href={'#product/'+p.id}><img width="100%" loading="lazy" src={route==='qc'?qc[p.id].images[0].display:(p.cached||p.image)} alt={p.name}/>{route==='brands'?p.brands[0]+' · ':''}{p.name}</a>)}</div>}

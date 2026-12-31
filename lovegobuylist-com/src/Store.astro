@@ -2,6 +2,9 @@
 import {languages} from './lib/locales.js'
 import rates from './data/exchange-rates.json'
 import data from '../public/data/catalog.json'
+import Landing from './Landing.astro'
+import {hrefFor} from './sections.js'
+const {section}=Astro.props
 import './style.css'
 import './finder.css'
 const {edit=false,browse=false,minimal=false}=Astro.props
@@ -9,16 +12,27 @@ const cats={'shoes':'Shoes','t-shirts':'T-Shirts','hoodies-sweaters':'Hoodies','
 const top=minimal?[]:[...data].sort((a,b)=>b.views-a.views).slice(0,6)
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href="https://lovegobuylist.com/"/><title>{minimal?'LoveGoBuy Spreadsheet – Browse Brands | LoveGoBuyList':'LoveGoBuy Spreadsheet – Top 100 Finds, QC Photos & My List'}</title><meta name="description" content="Browse Weidian finds, save a personal shortlist and compare prices and archived QC photos before buying through LoveGoBuy."/><link rel="icon" href="/favicon.ico"/></head>
-<body class={edit?"editorial":browse?"browse":minimal?"minimal":""}>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>
+<meta name="msvalidate.01" content="E34A6C20A8A058592D1DC4B20523F6CB"/>
+<title>{section?.title||'LoveGoBuy Spreadsheet – Browse Brands'} | LoveGoBuyList</title>
+<meta name="description" content={section?.description||'Browse Weidian finds, compare prices and check archived QC photos before buying through LoveGoBuy.'}/>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-QCG0SEGS55"></script>
+<script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-QCG0SEGS55');
+</script>
+<link rel="icon" href="/favicon.ico"/></head>
+<body data-route={section?.route} class={edit?"editorial":browse?"browse":minimal?"minimal":""}>
 <header><div class="wrap bar">
 <button aria-label="Menu" id="menu"><i data-lucide="menu"></i></button>
-<a href="#home" class="logo"><img src="/logo.png" alt="LoveGoBuy" width="157"/>{!minimal && <b>LIST</b>}</a>
-<nav>{!minimal && <a href="#home">Home</a>}<a href="#all">Spreadsheet</a><a href="#qc">QC Photos</a><a href="#brands">Brands</a><a href="#guide">How to Buy</a><a href="#faq">FAQ</a></nav>
+<a href="/" class="logo"><img src="/logo.png" alt="LoveGoBuy" width="157"/>{!minimal && <b>LIST</b>}</a>
+<nav>{!minimal && <a href="/">Home</a>}<a href={hrefFor("all")}>Spreadsheet</a><a href={hrefFor("qc")}>QC Photos</a><a href={hrefFor("brands")}>Brands</a><a href={hrefFor("guide")}>How to Buy</a><a href={hrefFor("faq")}>FAQ</a></nav>
 <div class="actions"><button id="locale" aria-label="Language and currency"><i data-lucide="globe"></i><span>EN / USD</span><i data-lucide="chevron-down"></i></button>
 <a href="#saved" class="my"><i data-lucide="heart"></i><span>My List</span><b id="count">0</b></a><a class="join" href="https://www.lovegobuy.com/?invite_code=HR595U" target="_blank" rel="sponsored noopener">Join LoveGoBuy</a></div></div></header>
 <main class="wrap">
-<div id="hero">
+<div id="hero" hidden={!!section}>
 {browse && <div class="floaters">
 {['headwear','shoes','other-stuff','accessories'].map((key,i)=><a class={'float f'+i} href={'#cat/'+key}><img alt={cats[key]} src={'/collection/'+key+'.webp'}/></a>)}
 <svg class="sketch" viewBox="0 0 1000 200" fill="none" aria-hidden="true">
@@ -29,15 +43,15 @@ const top=minimal?[]:[...data].sort((a,b)=>b.views-a.views).slice(0,6)
 {edit && <div class="covers">{['street','red','blue'].map((look,i)=><img class={i===0?'active':''} src={'/looks/'+look+'.webp'} alt="" fetchpriority={i===0?'high':'low'}/>)}</div>}
 <div class="heroText">{edit && <div class="edition"><span></span> THE STREETWEAR EDIT</div>}<h1>LoveGoBuy <em>Spreadsheet{browse && <svg class="swoop" viewBox="0 0 330 16" aria-hidden="true"><path fill="currentColor" d="M0 11Q135 -9 321 9Q340 13 320 14Q166 5 10 15Q0 16 0 11"/></svg>}</em></h1>
 {!minimal && !browse && <p>Explore {data.length.toLocaleString('en-US')} finds, compare prices and save your favorites.</p>}
-<div id="searchSlot"><form id="search"><i data-lucide="search"></i><input type="search" placeholder="Search finds or ID" aria-label="Search"/><a href="#image" aria-label="Image Search" title="Image Search"><i data-lucide="camera"></i></a><button class="red">Search</button></form></div>
-{minimal ? <div class="quick">{['shoes','t-shirts','hoodies-sweaters','jackets','pants-shorts','accessories'].map(k=><a href={'#cat/'+k}>{cats[k]}</a>)}</div> : <div class="trends"><strong><i data-lucide="flame"></i> Popular</strong>{['Nike','Adidas','Essentials','Air Jordan'].map(s=><a href={'#search/'+encodeURIComponent(s)}>{s}</a>)}</div>}</div>
+<div id="searchSlot"><form id="search"><i data-lucide="search"></i><input type="search" placeholder="Search finds or ID" aria-label="Search"/><a href={hrefFor("image")} aria-label="Image Search" title="Image Search"><i data-lucide="camera"></i></a><button class="red">Search</button></form></div>
+{minimal ? <div class="quick">{['shoes','t-shirts','hoodies-sweaters','jackets','pants-shorts','accessories'].map(k=><a data-category={k} href={hrefFor('cat/'+k)}>{cats[k]}</a>)}</div> : <div class="trends"><strong><i data-lucide="flame"></i> Popular</strong>{['Nike','Adidas','Essentials','Air Jordan'].map(s=><a href={'#search/'+encodeURIComponent(s)}>{s}</a>)}</div>}</div>
 {edit && <div class="looknav"><div class="slides" aria-label="Lookbook">{['Streetwear','Knitwear','Skatewear'].map((n,i)=><button aria-label={n} aria-pressed={i===0?'true':'false'} data-slide={i}></button>)}</div><a id="looklink" href="#look/0"><i data-lucide="layers"></i><span>Shop the look</span><b>01 / 03</b></a></div>}</div>
 <div id="mini"></div>
-{minimal && <section id="aboutList"><h2>What is LoveGoBuyList?</h2><p>LoveGoBuyList is an independent LoveGoBuy spreadsheet for browsing Weidian products by brand. Compare prices, check available warehouse QC photos and save finds to your list. When you’re ready, open the product on LoveGoBuy to choose your options and place an order.</p></section>}
-<div id="categories">{edit && <a href="#all" class="allcat">All finds</a>}{Object.entries(cats).map(([k,v])=><a href={'#cat/'+k}><img src={'/collection/'+k+'.webp'} alt=""/><span>{v}</span></a>)}</div>
-<div id="content"><h2>{minimal?'Brands':browse?'Discover':'Top 100 Finds'}</h2><div class="grid">{top.map(i=><a href={'#product/'+i.id}><img width="100%" src={i.cached||i.image} alt=""/>{i.name}</a>)}</div></div>
+{minimal && <section id="aboutList" hidden={!!section}><h2>What is LoveGoBuyList?</h2><p>LoveGoBuyList is an independent LoveGoBuy spreadsheet for browsing Weidian products by brand. Compare prices, check available warehouse QC photos and save finds to your list. When you’re ready, open the product on LoveGoBuy to choose your options and place an order.</p></section>}
+<div id="categories" hidden={!!section}>{edit && <a href={hrefFor("all")} class="allcat">All finds</a>}{Object.entries(cats).map(([k,v])=><a data-category={k} href={hrefFor('cat/'+k)}><img src={'/collection/'+k+'.webp'} alt=""/><span>{v}</span></a>)}</div>
+<div id="content">{section?<Landing section={section} products={data}/>:<h2>Brands</h2>}</div>
 </main>
-<footer><div class="wrap"><strong>LoveGoBuy List</strong><a href="#image">Image Search</a><a href="#guide">How to Buy</a><a href="#faq">FAQ</a><a href="#articles">{minimal?'Shopping articles':'Shopping guides'}</a><p>Independent Findspreadsheet catalog. We may earn a commission through referral links. Prices are saved estimates before shipping.</p></div></footer>
+<footer><div class="wrap"><strong>LoveGoBuy List</strong><a href={hrefFor("image")}>Image Search</a><a href={hrefFor("guide")}>How to Buy</a><a href={hrefFor("faq")}>FAQ</a><a href="#articles">{minimal?'Shopping articles':'Shopping guides'}</a><p>Independent Findspreadsheet catalog. We may earn a commission through referral links. Prices are saved estimates before shipping.</p></div></footer>
 <dialog id="settings"><button class="close" aria-label="Close">✕</button><h3>Language</h3><div class="choices">{Object.entries(languages).map(([code,label])=><button data-lang={code}>{label}</button>)}</div><h3>Currency</h3><div class="choices">{Object.keys(rates.rates).map(code=><button data-money={code}>{code}</button>)}</div></dialog>
 <dialog id="light"><button class="close" aria-label="Close">✕</button><img alt="Enlarged product photo"/></dialog>
 <div id="dock" hidden></div><div role="status" id="notice" hidden></div>

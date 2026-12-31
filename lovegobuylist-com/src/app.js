@@ -15,7 +15,7 @@ import {rates} from './data/exchange-rates.json'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], content=$('#content'), form=$('#search'), field=form.querySelector('input')
 const icons=()=>createIcons({icons:{Menu,Globe,Heart,Search,Camera,Flame,ChevronDown,ArrowLeftRight,Check,BookOpen,Layers,Image,Clock,Bookmark,ChartNoAxesColumnIncreasing,LayoutGrid,List,Shuffle,SlidersHorizontal,Sparkles}})
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const enc=encodeURIComponent, icon=s=>'<i data-lucide="'+s+'"></i>', cats=Object.fromEntries($$('#categories a').map(a=>[a.hash.split('/')[1],a.textContent]))
+const enc=encodeURIComponent, icon=s=>'<i data-lucide="'+s+'"></i>', cats=Object.fromEntries($$('#categories a').map(a=>[a.dataset.category||a.hash.split('/')[1],a.textContent]))
 const texts=$$('footer p,#aboutList h2,#aboutList p,.quick a,nav a,.my span,.join,.trends strong,#categories span,footer a,#settings h3,form button,.heroText p').map(el=>[el,el.lastChild,el.lastChild.textContent])
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('list-'+k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem('list-'+k,JSON.stringify(v))}catch{note('Local storage unavailable')}}
@@ -187,7 +187,7 @@ function render(){
  if(minimal)$('#aboutList').hidden=!isHome;$('#hero').hidden=!isHome;$('#categories').hidden=!isHome&&page!=='all'
  $(isHome?'#searchSlot':'#mini').append(form)
  $('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')
- $$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+page||a.hash==='#'+page+'/'+arg))
+ $$('nav a').forEach(a=>a.classList.toggle('on',(!location.hash&&!a.hash&&a.pathname===location.pathname)||a.hash==='#'+page||a.hash==='#'+page+'/'+arg))
  field.value=page==='search'?arg:''
  let article=articles.find(a=>a.slug===arg)
  content.innerHTML=isHome?home():editorial&&page==='look'?lookPage(Number(arg)):page==='product'?detail(byId[arg]):page==='compare'?comparison():page==='brands'?row('Brands')+(minimal?brandPanel():brands()):page==='guide'?row('How to Buy')+'<section id="steps">'+guide()+'</section>'+(minimal?'':row('Shopping guides')+learn()):page==='faq'?row('FAQ')+faq():page==='articles'?row(minimal?'Shopping articles':'Shopping guides')+learn():page==='read'&&article?'<div class="article"><a class="textlink" href="#articles">'+t('Shopping guides')+'</a>'+row(article.title)+'<p>'+t(article.summary)+'</p><h3>'+t(article.first)+'</h3><p>'+t(article.a)+'</p><h3>'+t(article.second)+'</h3><p>'+t(article.b)+'</p><a class="textlink" href="#all">'+t('Browse all finds')+'</a></div>':listing()
@@ -197,7 +197,7 @@ function render(){
  dock()
 }
 function route(){
- let parts=location.hash.slice(1).split('/');page=parts.shift()||'home'
+ let parts=(location.hash.slice(1)||document.body.dataset.route||'home').split('/');page=parts.shift()||'home'
  try{arg=decodeURIComponent(parts.join('/'))}catch{arg=''}
  const view=returnedView()
  limit=view.limit;sort=view.sort;render()
@@ -227,7 +227,7 @@ async function locale(){
  if(minimal){
   $('.heroText em').textContent=t('Spreadsheet')
   $('.join').dataset.short=t('Join');$('.join').setAttribute('aria-label',t('Join LoveGoBuy'))
-  document.title='LoveGoBuy '+t('Spreadsheet')+' | LoveGoBuyList'
+  if(!document.body.dataset.route)document.title='LoveGoBuy '+t('Spreadsheet')+' | LoveGoBuyList'
  }
  for(const [sel,key] of [['#menu','Menu'],['#search input','Search'],['#search a','Image Search'],['#settings .close','Close'],['#light .close','Close'],['.my','My List']])$(sel)?.setAttribute('aria-label',t(key))
  $('#search a').title=t('Image Search')
