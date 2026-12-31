@@ -1,0 +1,113 @@
+/* Browse by item, then by fit. */
+body:has(.fitHome) #nav,#main.route-home,#main:has(.fitHome){width:92%;max-width:1570px}
+body:has(.fitHome) header{border-bottom:1px solid #ececec}
+body:has(.fitHome) #nav{height:71px}
+body:has(.fitHome) #nav .identity strong{color:#161617;font:750 24px/1 Inter,sans-serif;letter-spacing:-1.4px}
+#main .homeTitle{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#main .fitHome .pinHead{display:block;width:min(740px,100%);margin:28px auto 23px}
+#main .fitHome .pinHead .finder{width:100%;max-width:none}
+#main .fitHome .pinHead .find{height:54px;background:#f6f6f6;box-shadow:none;border:1px solid #e9e9e9;padding:5px;gap:9px;border-radius:32px}
+#main .fitHome .pinHead .find:focus-within{border-color:var(--brand);background:white}
+#main .fitHome .pinHead .finder>svg{color:#757575}
+#main .fitHome .pinHead .find a{color:#222}
+#main .fitHome .pinHead .find button{font-weight:600;min-width:112px}
+#shopStrip{display:flex;gap:clamp(10px,1vw,22px);align-items:flex-start;justify-content:space-between;padding:3px 0 22px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;border-bottom:1px solid #eee;overscroll-behavior-inline:contain}
+#shopStrip::-webkit-scrollbar{display:none}
+#main #shopStrip button{color:#202020;flex:1 0 80px;background:transparent;display:flex;flex-direction:column;gap:10px;padding:0;align-items:center;scroll-snap-align:start;justify-content:flex-start;font:500 clamp(13px,1vw,15px)/1.3 Inter,sans-serif;text-align:center;border:none;white-space:normal;max-width:152px}
+#shopStrip i{display:grid;place-items:center;width:clamp(72px,6.1vw,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#f5f5f5;transition:background .18s}
+#shopStrip img{width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:transform .22s}
+#shopStrip button[data-cat="0"] img{width:90%;height:90%;transform:rotate(-12deg)}
+#main #shopStrip button:is(:hover,[aria-pressed=true]){color:#ce4100}
+#shopStrip button:hover i{background:#fff1e8}
+#shopStrip button[aria-pressed=true] i{outline:2px solid var(--brand);outline-offset:-2px;background:#fff2e9}
+#shopStrip button:hover img{scale:1.07}
+#main .fitHome .pinTools{top:0;padding:16px 0;margin:0;background:#fff}
+#main .fitHome #groups{gap:clamp(17px,2.2vw,36px);mask-image:none;scrollbar-width:none;overflow-x:auto;padding:0;min-width:0}
+#main.route-home .fitHome #groups button,#main.route-home .fitHome #groups button[data-group=weekly]:not(:hover,[aria-pressed=true]){font:550 16px/1.2 Inter,sans-serif;letter-spacing:-.035em;padding:0;border:0;height:44px;position:relative;background:transparent;color:#717171;border-radius:0}
+#main.route-home .fitHome #groups button:is(:hover,[aria-pressed=true]){color:#111;font-weight:680}
+#main #groups button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:0;right:0;margin:auto;width:26px;height:3px;background:var(--brand);border-radius:8px}
+#main .fitHome .refine summary,#main .fitHome .filterLine select{border-color:#e6e6e6;color:#2a2a2a}
+#main .fitHome .refine[open] summary,#main .fitHome .refine summary.selected{color:white}
+#main #clearCat{display:flex;max-width:24%;padding:8px 12px;background:#fff1e9;border:0;border-radius:30px;font:550 13px Inter,sans-serif;color:#af3400}
+#main #clearCat[hidden]{display:none}
+#main .fitHome .pinMedia{border-radius:15px;background:#f6f6f6}
+#main .fitHome .pinMedia .still img{object-fit:contain;padding:7%;mix-blend-mode:multiply}
+#main .fitHome .pinMedia .worn img{object-position:50% 33%}
+#main .fitHome .pinMedia .pinLink:hover img{transform:scale(1.04)}
+#main .fitHome .pins .pinText{width:100%;display:block;padding-inline:3px;margin:11px 0 7px;text-align:start}
+#main .fitHome .pins .pinText>span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;line-height:1.4;font-weight:500;color:#303030}
+#main .fitHome .pins .pinText:hover>span{color:#c03900}
+#main .fitHome .pins .pinText .cost{position:static;display:inline-flex;max-width:100%;min-height:0;padding:0;margin:4px 0 0;background:none;border-radius:0;box-shadow:none;font:680 16px/1.27 Inter,sans-serif;letter-spacing:-.025em;color:#111;gap:2px;overflow-wrap:anywhere}
+#main .fitHome .pins .pinText [data-est]{color:#777;font-weight:400}
+#main .fitHome .pins .keep{background:#ffffffed;width:33px;height:33px;border-radius:50%;padding:0;display:grid;place-items:center;color:#252525;box-shadow:0 1px 4px #0001}
+#main .fitHome .pins .keep[aria-pressed=true]{color:var(--brand)}
+#main .fitHome .pins .peek{box-shadow:0 1px 4px #0001;min-height:29px;font-size:12px;gap:4px;padding-inline:9px}
+@media(max-width:760px){
+ body:has(.fitHome) #nav,#main.route-home,#main:has(.fitHome){width:94%}
+ body:has(.fitHome) #nav{height:55px}
+ body:has(.fitHome) #nav .identity strong{font-size:19px}
+ body:has(.fitHome) header{border:0}
+ #main .fitHome .pinHead{margin:6px auto 15px}
+ #main .fitHome .pinHead .find{height:46px;gap:2px;padding:4px}
+ #main .fitHome .pinHead .find button{min-width:0;font-size:13px;padding:0 15px}
+ #main .fitHome #shopStrip{gap:6px;padding-bottom:13px}
+ #main #shopStrip button{flex-basis:66px;font-size:11.5px;gap:7px;max-width:92px;overflow-wrap:anywhere}
+ #shopStrip i{width:56px}
+ #main .fitHome .pinTools{padding:7px 0 10px}
+ #main .fitHome #groups{gap:14px}
+ #main.route-home .fitHome #groups button,#main.route-home .fitHome #groups button[data-group=weekly]:not(:hover,[aria-pressed=true]){font-size:13px;height:37px}
+ #main .fitHome .filterLine select{color:transparent}
+ #main .fitHome .filterLine .refine summary{height:33px}
+ #main .fitHome .filterLine .refine:not(.stylePick) summary{width:33px}
+ #main .fitHome .pins .pinText{margin:7px 0 3px;padding:0 2px}
+ #main .fitHome .pins .pinText>span{font-size:12.5px}
+ #main .fitHome .pins .pinText .cost{font-size:14px;margin-top:2px}
+ #main .fitHome .pins .keep{width:29px;height:29px}
+ #main .fitHome .pinMedia{border-radius:11px}
+ #main #clearCat{font-size:11px;padding:5px 8px;max-width:23%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){#shopStrip img{transition:none}}
+#shopStrip i{display:flex;align-items:center;justify-content:center}
+#main .fitHome #shopStrip button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+#main .fitHome #groups button{flex-shrink:0}
+#main .fitHome #shopStrip button span{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){#main .fitHome .filterLine select{flex-shrink:0}#main .fitHome #groups{padding-inline-end:5px}}
+#main #groups .returnShelf svg{display:none}
+@media(max-width:760px){
+ #main #groups .returnShelf span{display:none}
+ #main #groups .returnShelf svg{display:block}
+ #main .fitHome #groups{gap:clamp(8px,2.6vw,16px)}
+ #main.route-home .fitHome #groups button,#main.route-home .fitHome #groups button[data-group=weekly]:not(:hover,[aria-pressed=true]){font-size:clamp(12px,3.3vw,14px)}
+ #main.route-home .fitHome .filterLine{display:grid;grid-template-columns:minmax(0,1fr) auto auto 27px;align-items:center;column-gap:4px;row-gap:5px}
+ #main .fitHome #groups{margin:0;padding:0;max-width:100%}
+ #main .fitHome .filterLine select{width:27px;max-width:100%}
+ #main .fitHome .filterLine #clearCat{grid-column:1/-1;grid-row:2;max-width:100%;width:fit-content;white-space:normal;padding:6px 12px;font-size:12px}
+ #main .fitHome .pins .pinText>span{display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+ #main .fitHome #groups{gap:7px}
+ #main .fitHome .stylePick summary{padding:0 5px}
+}
+
+/* Paint the position indicator inside the existing strip padding. */
+#shopStrip.scrollable {
+ background:linear-gradient(var(--brand),var(--brand)) calc(50% + var(--offset) + var(--mark)/2) calc(100% - 5px)/var(--mark) 3px no-repeat,
+            linear-gradient(#e8e8e8,#e8e8e8) center calc(100% - 5px)/52px 3px no-repeat;
+}
+#main .fitHome .pinMedia:has(.still){background:#f7f7f7}
+#main .fitHome .pinMedia .still img{background:white}
+#main .fitHome .filterLine select[data-order]:not([data-order="edit"]){color:#ac3700;background-color:#fff1e8}
+#orderHint:not([hidden]){position:absolute;inset-inline-end:0;top:95%;z-index:3;max-width:90%;border-radius:12px;background:#242424;color:white;padding:7px 12px;font:500 13px/1.4 Inter,sans-serif;pointer-events:none}
+#main .fitHome #groups .returnShelf[data-count]:not([data-count=""])::before{content:attr(data-count);position:absolute;inset-inline-end:-12px;top:1px;background:#bd3d00;border-radius:10px;color:white;font:650 10px/15px Inter,sans-serif;min-width:15px;text-align:center}
+@media(min-width:761px){
+ #main .fitHome #groups .returnShelf[data-count]:not([data-count=""])::before{display:none}
+}
+@media(max-width:760px){
+ #main.route-home .fitHome #groups .returnShelf svg{color:#c94100;filter:drop-shadow(0 0 4px #ff69002b)}
+ #main .fitHome #groups .returnShelf[data-count]:not([data-count=""])::before{top:0;inset-inline-end:-3px;min-width:12px;font:650 9px/12px Inter,sans-serif;z-index:1}
+ #main.route-home .fitHome .filterLine select[data-order]:not([data-order="edit"]){color:transparent;background-image:var(--sort-symbol);background-position:center;background-repeat:no-repeat;border-radius:12px}
+}
+.fitHome select[data-order="low"]{--sort-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%23ac3700' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M6 18V6m-4 4 4-4 4 4M13 17h8m-8-5h6m-6-5h3'/%3E%3C/svg%3E")}
+.fitHome select[data-order="high"]{--sort-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%23ac3700' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M6 6v12m-4-4 4 4 4-4M13 7h8m-8 5h6m-6 5h3'/%3E%3C/svg%3E")}
+.fitHome select[data-order="hot"]{--sort-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%23ac3700' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M12 2c2 6-4 7-2 11 2-1 4-3 5-6 4 4 6 7 4 11-3 6-13 5-14-2-1-5 4-8 7-14Z'/%3E%3C/svg%3E")}
+.fitHome select[data-order="new"]{--sort-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%23ac3700' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2'/%3E%3C/svg%3E")}

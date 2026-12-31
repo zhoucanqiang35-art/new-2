@@ -1,0 +1,452 @@
+body{--brand:#ff4918;--orange:#fa4617;color:#14181e}
+body #nav,body #main.route-home{width:min(92%,1400px);max-width:none;margin:auto;padding:0}
+body #nav{height:78px;gap:22px}
+#nav .identity{gap:7px;margin:0 auto 0 0}
+#nav .identity strong{display:block;font:850 23px Inter,Arial,sans-serif;letter-spacing:-1.25px;margin:0;color:#12151a}
+#nav .identity img{width:43px;height:43px;object-fit:contain}
+#nav #links a.current,#nav #links a:hover{color:#eb3b08}
+#nav .join{background:#f43f0c;color:white;border-radius:12px}
+#main .qcHome{padding:24px 0 60px}
+.heroQC{background:linear-gradient(105deg,#faf9f7 28%,transparent 85%),linear-gradient(#1f242607 1px,transparent 1px),linear-gradient(90deg,#1f242607 1px,transparent 1px),#f3f3f1;background-size:auto,38px 38px,38px 38px,auto;display:grid;grid-template-columns:54% 46%;align-items:stretch;overflow:hidden;border-radius:24px;position:relative;isolation:isolate}
+.qcIntro{padding:clamp(38px,3.9vw,68px) 0 clamp(36px,3.8vw,64px) 8%;position:relative;z-index:2}
+#main .qcIntro h1{font:850 clamp(52px,5.95vw,94px)/.98 Inter,Arial,sans-serif;letter-spacing:-.071em;text-align:left;margin:0;text-transform:none;color:#11151b}
+#main .qcIntro h1 span{color:#f64310}
+#main .qcIntro p{font:450 clamp(15px,1.28vw,19px)/1.5 Inter,Arial,sans-serif;color:#505359;margin:20px 0 26px;text-align:left}
+#main .qbar{display:flex;align-items:center;background:white;padding:6px 7px 6px 18px;border:1px solid #e1e1df;border-radius:16px;box-shadow:0 6px 16px #2221;height:62px;gap:12px;max-width:590px}
+.qbar>svg{width:22px;flex:none}
+#main .qbar .find{flex:1;min-width:0;display:flex;align-items:center;height:100%;background:transparent;border:0;margin:0;padding:0;gap:10px;box-shadow:none}
+#main .qbar input{font:450 16px Inter,Arial,sans-serif;min-width:0;flex:1;background:none;padding:0;margin:0;border:none;outline:0}
+#main .qbar:focus-within{border-color:var(--brand)}
+#main .qbar a{display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:#222;width:34px;height:42px}
+#main .qbar a svg{width:24px;height:24px}
+#main .qbar a span{display:none}
+#main .qbar button{display:flex;order:3;align-items:center;justify-content:center;font:650 16px Inter,Arial,sans-serif;background:#f44312;padding:0 24px;border-radius:11px;height:100%;color:#fff;width:auto}
+.hotlinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#65676a;align-items:center}
+.hotlinks a{font-size:inherit;color:#323538;font-weight:550}
+.hotlinks a:hover,.pickRow a:hover{color:#e53b09}
+.shoeQC{position:relative;display:block;mix-blend-mode:multiply;min-width:0}
+.shoeQC>img{width:102%;height:auto;max-width:none;position:absolute;left:-3%;top:50%;transform:translateY(-60%) rotate(-16deg);transition:transform .35s;mix-blend-mode:multiply;filter:drop-shadow(2px 4px 4px #0001)}
+.shoeQC:hover>img{transform:translateY(-61%) rotate(-12deg) scale(1.025)}
+.shoeQC:before{content:'';position:absolute;left:12%;top:74%;width:67%;height:8%;border-radius:50%;background:#10101042;filter:blur(15px);transform:rotate(-8deg)}
+.shoeQC>svg{width:94%;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.shoeQC>span{position:absolute;right:12%;bottom:13%;display:flex;align-items:center;gap:9px;font:650 15px Inter,Arial,sans-serif}
+.shoeQC b{border-radius:50%;background:#ff4611;color:white;display:grid;place-items:center;width:28px;height:28px;font:500 22px Arial}
+#main .qcHome #shopStrip{margin:30px auto 10px;padding:0 0 16px}
+#main .qcHome #shopStrip button{font:580 14px Inter,Arial,sans-serif;letter-spacing:-.03em}
+.pickRow{display:flex;align-items:center;justify-content:space-between;margin:26px 0 18px}
+#main .qcHome h2{font:760 clamp(24px,2.1vw,36px)/1.2 Inter,Arial,sans-serif;text-transform:none;letter-spacing:-.05em;margin:0}
+.pickRow a{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.qgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px;margin-bottom:42px}
+.pick{position:relative;min-width:0}
+.pick>a{display:block}
+.pick>a>div{display:grid;place-items:center;aspect-ratio:1.1;background:#f5f5f5;border-radius:16px;overflow:hidden}
+.pick img{width:87%;height:87%;object-fit:contain;mix-blend-mode:multiply;transition:transform .25s}
+.pick a:hover img{transform:scale(1.06)}
+.pick>a>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:550;margin:12px 0 5px}
+.pick button{position:absolute;right:10px;top:10px;border-radius:50%;background:white;padding:8px;color:#161616}
+.pick button svg{width:18px;height:18px}
+.pick button[aria-pressed=true] svg{fill:var(--brand);color:var(--brand)}
+#main .qcHome .learn,#main .qcHome .journal{margin:48px 0 20px}
+@media(max-width:1180px){body #nav{gap:12px}#nav .identity strong{display:none}#nav #links{gap:14px}}
+@media(max-width:960px){#nav #links:not(.unfold){display:none}#nav #menuOpen{display:flex}#nav #links.unfold{display:flex;position:absolute;top:100%;background:white;padding:18px;flex-direction:column;left:0;right:0;z-index:20}#nav .identity strong{display:block}.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.qcIntro{padding-left:6%}#main .qcIntro h1{font-size:5.9vw}#main .qbar button{padding:0 13px}.hotlinks{gap:9px}}
+@media(max-width:760px){
+ body #nav{height:62px;gap:8px}#nav .identity img{height:36px;width:36px}#nav .identity strong{display:none}
+ #main .qcHome{padding-top:12px}.heroQC{display:block;border-radius:18px;background-size:auto,26px 26px,26px 26px,auto}
+ .qcIntro{padding:28px 15px 20px}#main .qcIntro h1{font-size:clamp(30px,8vw,56px)}#main .qcIntro p{font-size:14px;max-width:65%;line-height:1.35;margin:13px 0 18px}
+ .shoeQC{position:absolute;top:0;right:-2%;width:45%;height:52%;z-index:3}.shoeQC>span{display:none}.shoeQC>img{width:113%;left:-8%}
+ #main .qbar{height:50px;gap:6px;padding:4px 4px 4px 10px;border-radius:12px}#main .qbar input{font-size:14px}#main .qbar .find{gap:4px}#main .qbar button{font-size:14px;max-width:32%;overflow:hidden;padding:0 12px}#main .qbar a{width:30px}.qbar>svg{width:17px}.hotlinks{font-size:12px;gap:10px;margin-top:14px}
+ #main .qcHome #shopStrip{margin:18px 0 0;gap:10px}#main .qcHome #shopStrip button{font-size:13px;flex:0 0 62px}#main .qcHome #shopStrip i{width:60px}
+ .pickRow{margin:16px 0 12px}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;margin-bottom:28px}.pick button{top:6px;right:6px;padding:6px}.pick>a>span{font-size:14px}.pick:last-child:nth-child(odd){grid-column:span 2}.pick:last-child:nth-child(odd)>a>div{aspect-ratio:2.2}
+}
+#main .shoeQC>img{filter:none}
+#main .shoeQC>svg{display:block;width:94%;height:auto;max-height:96%;opacity:.8}
+#main .pick button{border-radius:50%}
+#main .pick>a>div{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+@media(max-width:760px){#main .shoeQC>img{width:100%;left:-5%}#main .shoeQC{right:0;top:5px}}
+body #main.route-home{width:100%;max-width:none}
+#nav .join{border-radius:8px}
+body #nav{height:72px}
+.streetCover{background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;height:clamp(330px,29vw,590px);gap:24px}
+#main .streetCover h1{margin:0;color:#fff;font:400 clamp(52px,6.2vw,130px)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.018em;text-align:center}
+#main .streetCover .qbar{width:min(51%,740px);max-width:none;box-shadow:0 4px 20px #08172829;border:0;border-radius:10px;height:62px}
+#main .streetCover .qbar button{border-radius:6px;background:#f4430d;min-width:100px}
+#main .streetCover .qbar button:hover{background:#d33605}
+#main .streetCover .qbar a:hover{color:#f4430d}
+.quickTerms{display:flex;gap:10px;justify-content:center;margin-top:-8px}
+#main .quickTerms a{padding:7px 14px;font-size:14px;border-radius:30px;color:white;background:#10283d38;backdrop-filter:blur(6px);border:1px solid #ffffff75}
+#main .quickTerms a:hover{background:white;color:#17212a}
+.streetBody{width:min(92%,1400px);margin:auto;padding-bottom:60px}
+.deptRail{overflow-x:auto;scrollbar-width:thin;display:flex;gap:20px;justify-content:space-between;align-items:center;padding:25px 0 23px;border-bottom:1px solid #dedede}
+.deptRail a{flex-shrink:0;color:#191a1f;display:flex;align-items:center;flex-direction:column;gap:9px;font:530 14px Inter,sans-serif;min-width:60px}
+.deptRail a:hover,.streetRow>a:hover{color:#e9400b}
+.deptRail svg{width:32px;height:32px;stroke-width:1.35}
+.streetRow,.frontModes,.photoModes{display:flex;align-items:center;gap:22px}
+.streetRow{margin:34px 0 22px}
+.streetRow>a{margin-inline-start:auto;font-size:14px;font-weight:550;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#main .streetBody h2,#main .frontModes button{color:#14171c;font:400 clamp(27px,2.25vw,38px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;margin:0;padding:0;background:none}
+#main .frontModes button[aria-pressed=false]{color:#797d82}
+#main .frontModes button:hover{color:#f4430d}
+.frontModes button+button:before{display:block;background:#d0d3d6;width:1px;content:'';height:25px;margin-inline-end:12px}
+#main .newEdition .pick button{border-radius:50%;background:white}
+#main .newEdition .pick>a>div{border-radius:10px;aspect-ratio:1;position:relative;overflow:hidden;background:#f5f5f5}
+.newEdition .pick img{position:absolute;inset:7%;width:86%;height:86%}
+#main .newEdition .lookTile img{object-fit:cover;inset:0;width:100%;height:100%}
+#main .lookTile>a>div{aspect-ratio:4/5}
+.brandBand{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-block:28px;border-block:1px solid #e4e5e6}
+.brandBand a{display:grid;place-items:center}
+.brandBand a+a{border-inline-start:1px solid #ddd}
+.brandBand img{height:42px;width:min(75%,93px);object-fit:contain;transition:transform .2s}
+.brandBand a:hover img{transform:scale(1.12)}
+#compare{scroll-margin-top:80px}
+#photosQC{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#main .photoItem .fullshot{position:relative;display:block;padding:0;border-radius:10px;background:#f5f5f5;width:100%;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.fullshot img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.fullshot span{position:absolute;bottom:10px;left:10px;color:#fff;background:#161819d9;padding:5px 9px;font-size:13px;border-radius:5px}
+.photoItem>a{display:grid;gap:4px;font-size:15px;margin-top:10px}
+.photoItem>a span:first-child{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.photoModes{gap:0}
+#main .photoModes button{padding:9px 14px;color:#262626;font-size:14px;background:#f2f3f4}
+#main .photoModes button[aria-pressed=true]{color:white;background:#191b20}
+.qcInfo{color:#62676f;font-size:14px;margin:12px 0 32px}
+.servicePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;border-top:1px solid #dedede}
+#main .servicePair .learn{margin:34px 0;padding:0;border:0;min-width:0;width:100%}
+#main .servicePair :is(.lesson,.steps,.popular,.guideTools){grid-template-columns:1fr}
+#main .servicePair summary{font-size:16px}
+#main .streetBody .journal{margin:26px 0}
+@media(max-width:960px){
+.streetCover{height:32vw;gap:15px}
+#main .streetCover h1{font-size:6.7vw}
+#main .streetCover .qbar{width:60%;height:52px}
+.quickTerms{margin:0}
+#main .quickTerms a{font-size:13px;padding:5px 10px}
+#photosQC{grid-template-columns:repeat(2,minmax(0,1fr))}
+.servicePair{display:block}
+}
+@media(max-width:760px){
+body #nav{height:60px}.streetBody{padding-bottom:22px}
+.streetCover{height:auto;padding:10vw 0 16px;gap:14px;background:white}
+#main .streetCover h1{font-size:7vw;max-width:65%;line-height:1.1;margin-bottom:5vw}
+#main .streetCover .qbar{width:92%;height:48px;border-radius:8px}
+#main .streetCover .qbar button{min-width:0;padding-inline:14px}
+.quickTerms{gap:7px;flex-wrap:wrap}
+#main .quickTerms a{padding:5px 9px;font-size:12px}
+.deptRail{padding:16px 0 14px;gap:14px;scrollbar-width:none}
+.deptRail a{font-size:13px;min-width:49px;gap:5px}
+.deptRail svg{width:26px;height:26px}
+.streetRow{margin:20px 0 14px;gap:12px;flex-wrap:wrap}
+.frontModes{gap:13px;flex-wrap:wrap}
+#main .streetBody h2,#main .frontModes button{font-size:23px}
+.frontModes button+button:before{height:18px;margin-inline-end:3px}
+#main .newEdition .qgrid{margin-bottom:22px;gap:16px 10px}
+#main .newEdition .lookTile:last-child>a>div{aspect-ratio:1.6}
+.brandBand{padding:16px 0}.brandBand img{height:25px}
+#photosQC{gap:16px 10px}.photoModes{order:3;width:100%}
+#main .photoModes button{justify-content:center;flex:1;padding:10px 5px}
+.photoItem>a{font-size:14px}.fullshot span{font-size:12px;bottom:5px;left:5px}
+}
+#main.route-home .servicePair .learn :is(.lesson,.steps,.popular,.guideTools){grid-template-columns:minmax(0,1fr)}
+#main.route-home .servicePair .learn details summary{padding-block:15px;font-size:16px}
+#main.route-home .servicePair .learn h2{font-size:clamp(24px,2.25vw,36px)}
+#main .streetCover h1{font-family:Anton,Inter,Arial,sans-serif}
+#main .newEdition .frontModes button,#main .newEdition h2{font-family:Anton,Inter,Arial,sans-serif}
+#main .newEdition button:focus-visible,#main .newEdition a:focus-visible{outline:2px solid #f4430d;outline-offset:2px}
+@media(max-width:760px){#main .streetCover .qbar input{font-size:16px}#main .streetBody .servicePair .learn details summary{padding-block:12px;font-size:15px}}
+/* Shopping layout */
+body #nav{gap:clamp(12px,1.3vw,24px)}
+#nav #links{padding-inline:0;gap:clamp(14px,1.65vw,28px);flex:1 1 auto;justify-content:center}
+#nav .identity{margin-inline:0}
+#nav .join{flex-shrink:0}
+#main .streetCover{height:auto;padding:44px 0 34px;gap:22px;border-bottom:1px solid #ececee}
+#main .streetCover h1{font-size:clamp(54px,5.1vw,90px)}
+#main .streetCover .qbar{height:58px;width:min(640px,60%)}
+#main .streetCover .quickTerms a{border-radius:24px;background:#11263a52;padding:6px 14px}
+#main .streetCover .qbar .find button{border-radius:7px;min-width:98px}
+#main .shopLayout{display:grid;grid-template-columns:clamp(172px,15vw,228px) minmax(0,1fr);gap:clamp(24px,2.6vw,44px);margin:36px 0 40px}
+.shopAside{border-inline-end:1px solid #e6e7e9;padding-inline-end:15px}
+#main .shopAside h2{font:720 18px/1.22 Inter,sans-serif;text-transform:none;letter-spacing:-.035em;display:flex;align-items:center;min-height:36px;margin-bottom:14px}
+#main .deptRail{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;overflow:visible;border:none;padding:0}
+#main .deptRail a{flex-direction:row;min-width:0;gap:14px;align-items:center;justify-content:flex-start;font-size:15px;padding:8px 6px 8px 1px;min-height:clamp(38px,3.23vw,51px);border-radius:8px}
+#main .deptRail a:hover{color:#cd3400;background:#fff5ef}
+#main .deptRail svg{width:23px;height:23px;flex:none;stroke-width:1.55}
+#main .frontPicks{min-width:0}
+#main .frontPicks .streetRow{margin:0 0 19px;min-height:36px}
+#main .frontModes{gap:24px}
+#main .newEdition .frontModes button,#main .streetBody h2:not(.shopAside h2){font:740 clamp(23px,1.9vw,31px)/1.22 Inter,sans-serif;text-transform:none;letter-spacing:-.045em}
+#main .frontModes button{position:relative}
+#main .frontModes button+button:before{content:none}
+#main .frontModes button[aria-pressed=true]:after{content:'';position:absolute;bottom:-8px;width:32px;height:3px;background:#ff4b16;inset-inline-start:0;border-radius:2px}
+#main #frontGrid{gap:24px 15px;margin-bottom:0}
+#main .newEdition .pick>a>div{aspect-ratio:1/1.04}
+#main .newEdition .lookTile>a>div{aspect-ratio:3/4}
+#main .pick>a>span{font-size:14px;margin:10px 0 5px}
+#main .pick>a>strong{font-size:16px}
+#main #compare{border-top:1px solid #e4e5e7;margin:0 0 28px}
+#main #compare .streetRow{margin:26px 0 18px}
+#main .photoModes{padding:4px;background:#f2f3f5;border-radius:10px}
+#main .photoModes button{border-radius:7px;padding:8px 14px;background:none}
+#main .photoModes button[aria-pressed=true]{background:#fff;color:#171a20;box-shadow:0 1px 4px #0002}
+#main .servicePair{border-top:none}
+#main .brandBand{padding-block:22px}
+#main .brandBand img{height:37px}
+@media(max-width:1220px){
+ #main #frontGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #main #frontGrid:has(.lookTile){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1090px){
+ #nav #links:not(.unfold){display:none}
+ #nav #menuOpen{display:flex;flex:none;align-items:center;justify-content:center}
+ #nav #menuOpen svg{width:23px;height:23px}
+ #nav .identity{margin-inline-end:auto}
+ #nav #links.unfold{position:absolute;top:100%;inset-inline:0;padding:10px 4%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:white;gap:0 12px;box-shadow:0 10px 18px #0001;z-index:25}
+ #nav #links.unfold a{padding:13px 6px;text-align:start;white-space:normal}
+}
+@media(max-width:960px){
+ #main .shopLayout{grid-template-columns:minmax(0,1fr);gap:0;margin:0 0 28px}
+ #main .shopAside{border:none;padding:0;min-width:0}
+ #main .shopAside h2{display:none}
+ #main .deptRail{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;border-bottom:1px solid #e4e5e6;padding-block:13px}
+ #main .deptRail a{flex-direction:column;gap:5px;font-size:13px;min-width:48px;padding:3px 0;white-space:nowrap}
+ #main .deptRail svg{width:25px;height:25px}
+ #main .frontPicks .streetRow{margin:18px 0}
+ #main .streetCover{height:auto}
+ #main .streetCover .qbar{width:68%}
+}
+@media(max-width:760px){
+ #main .streetCover{height:auto;min-height:0;padding:24px 0 22px;gap:16px;background:white}
+ #main .streetCover h1{font-size:clamp(30px,8.6vw,54px);max-width:94%;margin:0;line-height:1.18}
+ #main .streetCover .qbar{height:49px;width:92%}
+ #main .streetCover .qbar .find button{min-width:0}
+ #main .streetCover .quickTerms{gap:6px;width:96%}
+ #main .streetCover .quickTerms a{font-size:12px;padding:5px 8px}
+ #main .frontModes{gap:16px}
+ #main .newEdition .frontModes button,#main .streetBody h2:not(.shopAside h2){font-size:20px}
+ #main #frontGrid,#main #frontGrid:has(.lookTile){display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;gap:16px 10px;padding-bottom:12px;scrollbar-color:#aeb2b6 #eee}
+ #main #frontGrid:has(.lookTile){grid-template-rows:auto}
+ #main #frontGrid .pick{scroll-snap-align:start;grid-column:auto;min-width:0}
+ #main .newEdition #frontGrid .lookTile>a>div{aspect-ratio:3/4}
+ #main #compare .streetRow{margin:20px 0 12px}
+ #main .brandBand img{height:24px}
+ #main .brandBand{padding-block:14px}
+ #main .servicePair .learn{margin:25px 0}
+}
+.itemBrands:empty{display:none}
+.itemBrands{margin-block:8px;font-size:14px;font-weight:650}
+.itemBrands a{text-decoration:underline;text-underline-offset:3px}
+.brandBand a{align-content:start;gap:8px}
+.brandBand bdi{text-align:center;overflow-wrap:anywhere;font:600 14px/1.25 Inter,sans-serif}
+@media(max-width:650px){.brandBand bdi{font-size:11px}.brandBand{row-gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.brandBand a:nth-child(4){border:0}}
+#main .newEdition .archiveTile img{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+#main .newEdition .pick button.openShot{inset:auto auto 65px 8px;border-radius:6px;background:#151719cf;color:white;font-size:12px;line-height:1.25;padding:6px 9px;cursor:zoom-in}
+#qcControls:not([hidden]),.outfitNav{display:flex;gap:14px;align-items:center}
+#qcControls{margin-top:18px;justify-content:space-between;font-size:14px}
+#qcControls a{text-decoration:underline;text-underline-offset:4px}
+#main #qcControls .photoModes{order:0;width:auto}
+#main #qcControls button{flex:none}
+#outfitCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#main #outfitCards .lookTile>a>div{aspect-ratio:1/1.12}
+.outfitNav{margin-inline-start:auto;color:#54565a;font-size:14px}
+#main .outfitNav button{border:1px solid #ddd;border-radius:50%;color:#18191a;background:white;width:36px;height:36px;padding:0;font:24px/1 Arial}
+[dir=rtl] .outfitNav button{transform:rotate(180deg)}
+#main .outfitNav button:hover{border-color:#ff4b16;color:#ff4b16}
+.homeBrands{border-top:1px solid #ddd}
+#main .homeBrands .brandBand{row-gap:28px;border:0;padding:8px 0 30px}
+.brandBand a:nth-child(6n+1){border:0}
+#main.route-home .streetBody>.learn{width:100%;max-width:none;margin:0;padding:34px 0;border-top:1px solid #ddd;min-width:0}
+#main.route-home .streetBody>.learn details summary{font-size:16px;padding-block:15px}
+#main.route-home .streetBody>.learn :is(.steps,.popular){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+#main.route-home .streetBody>.learn .lesson{grid-template-columns:1fr}
+@media(max-width:760px){
+ #main .newEdition .frontModes{max-width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:11px;gap:16px;scrollbar-width:none}
+ #main .newEdition .frontModes button{font-size:clamp(15px,4.6vw,20px);white-space:nowrap;flex:none}
+ #main .frontPicks .streetRow{margin-bottom:6px}
+ #main #qcControls{flex-wrap:wrap;margin-top:6px;gap:8px}
+ #main #qcControls button{font-size:12px;padding:7px 9px}
+ #outfitCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+ #main .homeBrands .brandBand{row-gap:20px;padding-bottom:22px}
+ #main.route-home .streetBody>.learn{padding:24px 0}
+ #main.route-home .streetBody>.learn :is(.steps,.popular){grid-template-columns:1fr}
+ #main.route-home .streetBody>.learn details summary{font-size:15px;padding-block:12px}
+}
+@media(max-width:650px){.brandBand a:nth-child(3n+1){border:0}}
+#main .brandBand img:is([src*="ralph-lauren"],[src*="gucci"],[src*="moncler"],[src*="dior"],[src*="stussy"],[src*="balenciaga"]){scale:1.85;clip-path:inset(30% 0);filter:grayscale(1) contrast(1.35)}
+#main .brandBand img[src*="ralph-lauren"]{filter:grayscale(1) brightness(.55) contrast(12)}
+#main .brandBand a{overflow:hidden}
+#main .brandBand img{mix-blend-mode:multiply}
+#main .shopLayout{scroll-margin-top:85px}
+#main .deptRail a[aria-current=true]{background:#fff1e9;color:#c33400;font-weight:700;box-shadow:inset 3px 0 #fb4b14}
+#main .journal .articles summary .storyPhoto{display:block;flex:none;width:clamp(82px,26%,148px);aspect-ratio:1;border-radius:9px;background-size:303% 303%;background-repeat:no-repeat;object-fit:cover;mix-blend-mode:normal;filter:none}
+@media(max-width:900px){
+ #main .deptRail a[aria-current=true]{box-shadow:inset 0 -2px #fb4b14;background:transparent;border-radius:0}
+ #main .shopLayout{scroll-margin-top:68px}
+}
+
+#main .streetCover h1{color:#151719;text-shadow:none}
+#main .streetCover .qbar{background:white;box-shadow:0 4px 15px #1517190b;border:1px solid #c8cbd0}
+#main .streetCover .qbar:focus-within{border-color:#f4430d}
+#main .streetCover .quickTerms{flex-wrap:wrap}
+#main .streetCover .quickTerms a{background:#f5f5f6;color:#393c41;border-color:transparent;backdrop-filter:none}
+#main .streetCover .quickTerms a:hover{color:#b52b00;background:#fff1ea}
+#main .streetCover{padding:clamp(62px,5vw,90px) 0 clamp(50px,4vw,74px);gap:28px}
+#main .streetCover h1{font-size:clamp(58px,5.85vw,102px);max-width:96%;overflow-wrap:anywhere}
+#main .streetCover .qbar{width:min(690px,75%);height:62px}
+@media(max-width:760px){
+ #main .streetCover{padding:39px 0 35px;gap:22px}
+ #main .streetCover h1{font-size:clamp(31px,9.55vw,56px)}
+ #main .streetCover .qbar{width:92%;height:52px}
+}
+
+/* Home sections share a heading line and separate surfaces. */
+#main.route-home .newEdition{
+ --accent:#f44710;
+ --section-gap:clamp(22px,2.2vw,36px);
+ --section-pad:clamp(24px,2.15vw,36px);
+ background:#f4f5f7;
+}
+#main.route-home .streetCover{background:#fff;border-bottom:1px solid #e7e8eb}
+#main.route-home .streetBody{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:var(--section-gap);
+ width:min(96%,1464px);padding-block:var(--section-gap) calc(1.5 * var(--section-gap));
+}
+#main.route-home .streetBody>:is(.shopLayout,#compare,.homeBrands,#guide,#answers){
+ min-width:0;width:100%;margin:0;padding:var(--section-pad);
+ border:1px solid #e6e8eb;border-radius:20px;background:#fff;
+ box-shadow:0 3px 8px #14191f04;scroll-margin-top:86px
+}
+#main.route-home .streetBody :is(#compare,.homeBrands,#guide) :is(.streetRow,.bar){
+ display:flex;align-items:center;justify-content:space-between;margin:0 0 24px;gap:16px
+}
+#main.route-home .streetBody :is(#compare,.homeBrands,#guide,#answers) h2,
+#main.route-home .streetBody .shopAside h2{
+ position:relative;padding-inline-start:18px;min-width:0;text-align:start;color:#181b21;
+ font:750 clamp(26px,2.15vw,34px)/1.18 Inter,Arial,sans-serif;
+ letter-spacing:-.04em;text-transform:none;overflow-wrap:anywhere
+}
+#main.route-home .streetBody h2:before{
+ content:'';position:absolute;inset-inline-start:0;top:.15em;height:.89em;width:5px;
+ background:var(--accent);border-radius:4px
+}
+#main.route-home .shopLayout .shopAside h2{font-size:clamp(19px,1.5vw,24px);padding-inline-start:14px}
+#main.route-home .shopLayout .shopAside h2:before{top:50%;transform:translateY(-50%)}
+#main.route-home .shopLayout .frontModes button[aria-pressed=true]{color:#14171c}
+#main.route-home .shopLayout .frontModes button[aria-pressed=true]:after{width:100%;height:3px;background:var(--accent)}
+#main.route-home .shopLayout .frontModes button[aria-pressed=false]{color:#676b73}
+#main.route-home .shopLayout .frontModes button:hover{color:#c93607}
+#main.route-home .shopLayout .deptRail a{padding-inline:9px;overflow-wrap:anywhere}
+#main.route-home #compare .outfitNav{flex:none}
+#main.route-home .streetBody :is(.homeBrands .streetRow,#guide .bar,#qcControls)>a{
+ font:650 14px/1.4 Inter,sans-serif;letter-spacing:0;color:#bd3309;text-decoration:none;text-transform:none;
+ display:inline-flex;align-items:center;white-space:normal;text-align:end;max-width:38%;flex-shrink:0
+}
+#main.route-home .streetBody :is(.homeBrands .streetRow,#guide .bar,#qcControls)>a:hover{text-decoration:underline}
+#main.route-home .homeBrands .brandBand{
+ padding:0;gap:1px;background:#e8eaee;border:1px solid #e8eaee;border-radius:12px;overflow:hidden
+}
+#main.route-home .homeBrands .brandBand a{border:0;background:white;padding:17px 5px;transition:background .16s}
+#main.route-home .homeBrands .brandBand a:hover{background:#fff6f0}
+#main.route-home #guide .steps summary b{color:#bf350b;font:700 15px/1.3 Inter,sans-serif;letter-spacing:0}
+#main.route-home #guide .guideTools>div{background:#fafafc;border-color:#ededf1;border-radius:12px}
+#main.route-home #guide .guideTools svg{color:var(--accent)}
+#main.route-home #answers .faqJump{display:flex;flex-wrap:wrap;justify-content:start;gap:8px;margin:20px 0 16px}
+#main.route-home #answers .faqJump a{background:#f4f5f7;color:#343841;border:0;border-radius:24px;padding:9px 15px;font:600 14px/1.3 Inter,sans-serif;white-space:normal}
+#main.route-home #answers .faqJump a:hover{background:#fff2e9;color:#bd3309;text-decoration:none}
+#main.route-home .streetBody .learn details[open]>summary{color:#bd3309}
+#main.route-home .streetBody .learn details summary:after{color:#d43b0d}
+@media(max-width:960px){
+ #main.route-home .newEdition{--section-pad:18px;--section-gap:16px}
+ #main.route-home .shopLayout .shopAside h2{display:flex;min-height:0;margin:0 0 4px}
+ #main.route-home .shopLayout .deptRail a{padding-inline:2px}
+}
+@media(max-width:760px){
+ #main.route-home .newEdition{--section-pad:14px;--section-gap:14px}
+ #main.route-home .streetBody{width:calc(100% - 20px)}
+ #main.route-home .streetBody>:is(.shopLayout,#compare,.homeBrands,#guide,#answers){border-radius:14px;padding-block:18px;scroll-margin-top:69px}
+ #main.route-home .streetBody :is(#compare,.homeBrands,#guide,#answers) h2{font-size:22px;padding-inline-start:12px}
+ #main.route-home .streetBody h2:before{width:4px}
+ #main.route-home .streetBody :is(#compare,.homeBrands,#guide) :is(.streetRow,.bar){gap:10px;margin-bottom:15px;flex-wrap:nowrap}
+ #main.route-home .shopLayout .deptRail{gap:13px;padding-block:10px}
+ #main.route-home .homeBrands .brandBand a{padding:12px 3px;gap:7px}
+ #main.route-home #answers .faqJump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 10px;gap:6px}
+ #main.route-home #answers .faqJump a{padding:9px 5px;font-size:13px;display:grid;place-items:center;border-radius:9px;overflow-wrap:anywhere}
+ #main.route-home .outfitNav{gap:8px}
+}
+
+#main .deptRail a small{margin-inline-start:auto;font:500 12px/1.2 Inter,sans-serif;opacity:.75;font-variant-numeric:tabular-nums}
+#main .pick [data-est]{font-size:.88em}
+#main .archiveTile>a>div{cursor:zoom-in}
+#main #qcControls #nextArchive{font-size:18px;line-height:1;min-width:36px}
+#main #nextArchive[hidden]{display:none}
+#main .homeHelp{display:flex;max-width:560px;margin:0 auto 16px;gap:8px;border:1px solid #dedede;border-radius:10px;padding:4px;background:white}
+#main .homeHelp input{font:inherit;font-size:16px;min-width:0;flex:1;padding:6px 10px;border:0;background:transparent}
+#main .homeHelp button{background:#fb4b14;color:white;border-radius:7px;font-weight:650;padding:9px 16px;max-width:48%;overflow-wrap:anywhere}
+#main .brandBand img{max-width:100%;object-fit:contain}
+#main #outfitCards{touch-action:pan-y pinch-zoom}
+@media(max-width:900px){#main .deptRail a small{margin-inline-start:0;font-size:11px}#main .homeHelp{margin-bottom:10px}}
+
+/* Compact homepage steps. Preserve the full-size standalone walkthrough. */
+#main.route-home .streetBody>#guide .lesson{grid-template-columns:minmax(0,1fr) 124px;align-items:start;gap:18px}
+#main.route-home #guide .lesson figure{width:100%;max-width:124px;margin:0}
+#main.route-home #guide .lesson .walkCapture img{max-height:88px;object-fit:contain}
+#main.route-home #guide .lesson .walkCapture svg,#main.route-home #guide .lesson figcaption{display:none}
+#main.route-home #guide .lesson button span{font-size:12px;right:3px;bottom:3px;padding:2px 5px}
+#main.route-home #guide .lesson .howTip{font-size:14px;margin-bottom:6px}
+#main.route-home #guide .lesson p{font-size:14px;line-height:1.6;margin:0 0 8px}
+@media(max-width:1050px){#main.route-home .streetBody>#guide .lesson{grid-template-columns:minmax(0,1fr) 92px;gap:10px}}
+@media(max-width:540px){#main.route-home .streetBody>#guide .lesson{grid-template-columns:minmax(0,1fr)}#main.route-home #guide .lesson figure{max-width:115px}}
+dialog:has(.stepCapture){width:min(96%,720px)}
+dialog .stepCapture{max-width:660px}
+guide-example{display:block;width:100%;min-height:1px}
+
+/* Keep the existing section grid and reserve space for longer translations. */
+#main.route-home .streetCover .homeIntro{max-width:min(92%,740px);margin:-13px auto -8px;color:#52565e;font:450 16px/1.45 Inter,Arial,sans-serif;text-align:center;text-wrap:balance}
+#main.route-home .streetCover{padding-block:clamp(54px,4.5vw,82px) clamp(42px,3.4vw,66px)}
+#main.route-home .shopAside .browseAll,#pickControls a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;font-size:14px;color:#25282c;text-decoration:underline;text-underline-offset:4px}
+#main.route-home .shopAside .browseAll:is(:hover,:focus-visible),#pickControls a:hover{color:#bd3309}
+#main.route-home .shopAside h2{margin-bottom:2px}
+#main.route-home .deptRail small{white-space:nowrap;font-size:12px;letter-spacing:0;flex:none}
+#main.route-home .deptRail a{gap:9px}
+#main.route-home .deptRail a>span{min-width:0}
+#pickControls{text-align:end;margin-top:16px}
+#main.route-home .homeBrands .brandBand a{min-width:0;border-radius:9px}
+#main.route-home .homeBrands .brandBand img{width:min(78%,100px);height:36px;transition:transform .18s ease;object-fit:contain}
+#main.route-home .homeBrands .brandBand a:is(:hover,:focus-visible){background:#fff6f0;color:#bd3309}
+#main.route-home .homeBrands .brandBand a:is(:hover,:focus-visible) img{transform:scale(1.05)}
+#main.route-home .homeHelp{border:1px solid #c8cbd0;box-shadow:0 4px 15px #1517190b;border-radius:12px;padding:5px;align-items:center;max-width:690px}
+#main.route-home .homeHelp:focus-within{border-color:#f4430d}
+#main.route-home .homeHelp button{background:#f4430d;border-radius:7px;min-height:40px;padding-inline:20px}
+#main.route-home .homeHelp button:hover{background:#d33605}
+#main.route-home .homeHelp input{outline:none}
+#main.route-home .homeHelp:before{content:'';margin-inline-start:10px;flex:none;width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' stroke='%23252a30' stroke-width='2' fill='none'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E")}
+#main.route-home #compare h2{overflow-wrap:anywhere;min-width:0}
+#main.route-home #compare .outfitNav{flex:none}
+#palette #quickResults [data-est]{font-size:13px}
+@media(max-width:960px){
+ #main.route-home .shopAside{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}
+ #main.route-home .shopAside .browseAll{justify-self:end;text-align:end;max-width:43vw;font-size:13px}
+ #main.route-home .shopAside .deptRail{grid-column:1/-1;gap:14px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#d5d5da transparent}
+ #main.route-home .shopAside .deptRail a{gap:5px;scroll-snap-align:start}
+ #main.route-home .deptRail a small{margin:0;font-size:11px}
+}
+@media(max-width:760px){
+ #main.route-home .streetCover{padding-block:31px 28px}
+ #main.route-home .streetCover .homeIntro{font-size:13px;line-height:1.42;margin:-11px auto -5px;width:91%}
+ #main.route-home .shopLayout .frontModes{display:flex;flex:1;gap:clamp(6px,2.7vw,15px);overflow:visible;align-items:stretch}
+ #main.route-home .shopLayout .frontModes button{max-width:43%;min-width:0;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.2;font-size:clamp(14px,4.15vw,18px)}
+ #main.route-home .shopLayout .frontPicks>.streetRow{min-width:0;max-width:100%;align-items:stretch}
+ #main.route-home .homeBrands .brandBand img{width:min(80%,82px);height:26px}
+ #main.route-home .homeHelp{gap:4px}
+ #main.route-home .homeHelp button{padding-inline:12px}
+ #main.route-home .homeHelp input{padding-inline:5px}
+ #main.route-home .homeHelp input::placeholder{font-size:13px}
+ #main.route-home #compare h2{font-size:clamp(17px,5.3vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){#main.route-home .homeBrands .brandBand a img{transition:none;transform:none}}
+.categoryArrows{display:none}
+@media(max-width:960px){
+ #main.route-home .shopAside{grid-template-columns:minmax(0,1fr) auto auto}
+ #main.route-home .shopAside .browseAll{max-width:35vw;overflow-wrap:anywhere}
+ #main .shopAside .categoryArrows{display:flex;gap:4px}
+ #main .categoryArrows button{display:grid;place-items:center;background:#f5f5f6;color:#25282c;min-width:32px;height:34px;padding:0;border-radius:9px;font-size:21px;line-height:1}
+ #main .categoryArrows button:hover{background:#fff1e9;color:#bd3309}
+ #main .shopAside .deptRail{min-width:0}
+ #main.route-home .shopLayout .shopAside h2{font-size:clamp(16px,4.3vw,19px);overflow-wrap:anywhere}
+}

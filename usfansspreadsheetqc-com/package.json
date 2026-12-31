@@ -1,0 +1,1 @@
+{"name":"usfansspreadsheetqc","type":"module","scripts":{"dev":"astro dev --ignore-lock","build":"astro build && node bundle.mjs","prebuild":"node restore.mjs","predev":"node restore.mjs"},"dependencies":{"astro":"7.5.5"}}
