@@ -1,0 +1,11 @@
+{
+  "name": "lovegobuylist",
+  "type": "module",
+  "scripts": {
+    "build": "bash build.sh"
+  },
+  "dependencies": {
+    "astro": "7.5.5",
+    "lucide": "latest"
+  }
+}

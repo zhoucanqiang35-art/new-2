@@ -1,0 +1,286 @@
+@font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+body.minimal{font-family:Manrope,Arial,sans-serif;background:#fff;color:#25262a;--red:#d52620;--red-hover:#b31d18;--red-soft:#fff2f0;--muted:#68696d}
+.minimal .wrap{width:min(90%,1340px)}
+.minimal .bar{height:78px;gap:22px}
+.minimal header{border-color:#eee}
+.minimal nav{gap:clamp(18px,2.3vw,38px)}
+.minimal .logo img{width:148px}
+.minimal .actions{gap:23px}
+.minimal .my b{background:none;padding:0;font-size:13px;color:inherit}
+.minimal .my b:before{content:'('}.minimal .my b:after{content:')'}
+.minimal .my{gap:5px}
+.minimal .join,.minimal .red{border-radius:30px;font-size:14px;padding:11px 21px;font-weight:650}
+.minimal .join,.minimal .red,.minimal .mkBuy{background:var(--red);color:white}
+.minimal .join:hover,.minimal .red:hover,.minimal .mkBuy:hover{background:var(--red-hover);color:white}
+.minimal .walkText a,.minimal .row>a:hover{color:var(--red)}
+.minimal .choices .on,.minimal .outline.on{color:var(--red-hover);background:var(--red-soft);border-color:#f0b1ac}
+.minimal .mkCard strong{color:#25262a}
+.minimal .heroText form:focus-within,.minimal #mini form:focus-within{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.minimal .join:focus-visible,.minimal .red:focus-visible,.minimal .mkBuy:focus-visible{outline:2px solid var(--red-hover);outline-offset:3px}
+.minimal #hero{display:block;position:static;overflow:visible;padding:clamp(64px,6vw,105px) 0 clamp(62px,5.5vw,95px);margin:0;min-height:0;border-radius:0;background:#fff}
+.minimal #hero:after,.minimal #hero:not([hidden])~#categories{display:none}
+.minimal .heroText{margin:auto;padding:0;text-align:center;width:100%}
+.minimal #hero h1{font:650 clamp(38px,4.3vw,70px)/1.17 Manrope,Arial,sans-serif;letter-spacing:-.064em;color:#161616;margin:0 0 30px}
+.minimal h1 em{display:inline;font-style:normal;color:inherit}
+.minimal form{width:min(100%,670px);gap:16px;margin:auto;border:1px solid #d9d9d9;border-radius:40px;background:#fff;padding:6px 6px 6px 23px;box-shadow:0 2px 5px #00000005}
+.minimal form input{font-size:15px}.minimal form input::placeholder{color:#868686}
+.minimal form>svg{width:21px;color:#333}
+.minimal form a{border:0;padding:0 3px;display:grid}
+.minimal form a svg{width:22px}.minimal form .red{padding:13px 30px;font-size:15px}
+.minimal form:focus-within{box-shadow:0 0 0 1px #252525}
+.minimal .quick{display:flex;align-items:center;justify-content:center;gap:clamp(17px,2.3vw,36px);margin-top:22px;color:#585858;font-size:14px;font-weight:550}
+.minimal .quick a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.minimalHeading,.minimal .row{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 22px}
+.minimal h2{font-size:clamp(23px,2vw,31px);font-weight:650;line-height:1.25;letter-spacing:-.045em}
+.minimal .row>a,.minimalHeading a{color:#242424;font-size:14px;text-decoration:underline;text-underline-offset:4px;font-weight:550}
+.minimal .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(15px,1.65vw,28px)}
+.minimal .pic{aspect-ratio:1/1.06;border-radius:5px;background:#f6f6f5}
+.minimal .pic img{object-fit:contain}
+.minimal #curated .pic img{padding:11%}
+.minimal .card .heart{width:38px;height:38px;top:12px;right:11px;border-radius:0;box-shadow:none;background:transparent}
+.minimal .card .heart svg{width:21px;height:21px;stroke-width:1.5}
+.minimal .card .name{margin:15px 0 5px;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.minimal .price{color:#25262a;font-weight:550;font-size:15px}
+.minimal .compare{font-size:13px;color:#646464}.minimal .compare.on{color:var(--red)}
+.minimal .paginator{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:20px}
+.minimal .paginator button{width:36px;height:36px;display:grid;align-items:center}
+.minimal .paginator button:before{content:'';background:#dedede;height:2px;width:100%}
+.minimal .paginator button[aria-pressed=true]:before{background:#171717}
+.minimal .below .row{margin:62px 0 24px}
+.minimal .ranked article{display:grid;grid-template-columns:36px 1fr 140px 100px 40px;gap:16px;align-items:center;border-bottom:1px solid #eee;padding:12px 0}
+.minimal .ranked article span{font-size:14px;color:#787878}
+.minimal .ranked article a{display:flex;align-items:center;gap:20px;font-size:15px;font-weight:600}
+.minimal .ranked img{width:62px;height:62px;object-fit:contain;background:#f6f6f6;border-radius:3px}
+.minimal .ranked .heart{position:static;box-shadow:none}
+.minimal .ranked strong{font-size:15px;font-weight:600}
+.minimal .bottomPair{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.minimal .brandlist a,.minimal .box,.minimal details,.minimal .reading a{border-radius:0;border:none;border-top:1px solid #e7e7e7;padding:17px 0;margin:0}
+.minimal .brandlist a{font-size:18px}.minimal .brandlist b{font-weight:600}
+.minimal .reading{grid-template-columns:1fr;gap:0}.minimal .bottomPair .reading a:nth-child(n+5){display:none}
+.minimal .step{border:0;background:#f8f8f8;padding:30px}
+.minimal #mini:not(:empty){margin:38px 0 50px}
+.minimal .detail .price{font-size:28px}
+@media(max-width:1180px){.minimal .bar{gap:12px}.minimal .actions{gap:14px}.minimal nav{gap:14px}.minimal .logo img{width:126px}.minimal .wrap{width:93%}.minimal .join{padding:11px 16px}}
+@media(max-width:900px){.minimal .bar{height:65px}.minimal .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.minimal #curated .grid,.minimal .below .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.minimal .bottomPair{display:block}.minimal .ranked article{grid-template-columns:28px 1fr 78px 32px;gap:8px}.minimal .ranked small{display:none}}
+@media(max-width:760px){.minimal .bar{height:60px}.minimal .logo img{width:110px}.minimal .quick{margin:17px auto 0;gap:18px;font-size:13px;flex-wrap:wrap}.minimal .heroText form{gap:9px;padding:5px 5px 5px 15px}.minimal form .red{padding:10px 19px;font-size:14px}.minimal form input{font-size:14px}.minimal .grid{gap:23px 13px;grid-template-columns:repeat(2,minmax(0,1fr))}.minimal #hero{padding:48px 0 52px}.minimal #hero h1{font-size:clamp(28px,6.8vw,40px);line-height:1.13;margin-bottom:23px}.minimal .card .heart{top:2px;right:1px;width:36px;height:36px}.minimal .card .heart svg{width:17px}.minimal .card .name{margin:10px 0 4px;font-size:13px;white-space:normal;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.8em}.minimal .card .price{font-size:14px}.minimal .compare{font-size:12px;gap:3px}.minimalHeading,.minimal .row{margin-bottom:16px}.minimal h2{font-size:21px}.minimalHeading a,.minimal .row>a{font-size:13px}.minimal .below .row{margin:40px 0 18px}.minimal .paginator{margin-top:10px}.minimal .ranked article{grid-template-columns:18px minmax(0,1fr) 56px 28px;gap:6px}.minimal .ranked article a{gap:9px;font-size:13px}.minimal .ranked img{width:42px;height:48px}.minimal .ranked article span,.minimal .ranked strong{font-size:12px}.minimal .step{padding:16px}.minimal .actions{gap:10px}.minimal form a svg{width:20px}}
+@media(max-width:560px){.minimal .join{font-size:0;padding:8px 14px}.minimal .my b{font-size:11px}.minimal .quick{gap:0;justify-content:space-between;font-size:12px;overflow:auto;flex-wrap:nowrap;scrollbar-width:none}.minimal .quick a{white-space:nowrap;min-width:max-content;margin-right:13px}.minimal .quick a:last-child{margin-right:0}.minimal #hero h1{font-size:7.65vw}.minimal .wrap{width:91%}.minimal .heroText .quick{padding:1px 0 5px}.minimal .actions{gap:8px}.minimal .my{gap:2px}.minimal #curated .pic img{padding:12%}}
+
+#aboutList{max-width:820px;margin:0 auto 42px;text-align:center}
+#aboutList h2{justify-content:center;margin:0 0 12px;font-size:clamp(23px,2.1vw,32px)}
+#aboutList p{font-size:16px;color:#54575d;line-height:1.75;margin:0}
+#market{background:#f5f6f7;padding:0 2.5% 24px;margin:0 -2.5% 50px;border-radius:16px;color:#25262a;font-size:13px;line-height:1.45}
+#market *{box-sizing:border-box;min-width:0}
+#market button,#market select,#market input{font:inherit;color:inherit;background:white;border:0;border-radius:8px;padding:9px;cursor:pointer}
+#market input{width:100%;cursor:text}
+#market svg{width:15px;height:15px;flex:none}
+#market button:hover{color:var(--red-hover);background:var(--red-soft)}
+#market .mkBar label:focus-within{border-color:var(--red)}
+#market .mkBuy:focus-visible{outline:2px solid var(--red-hover);outline-offset:2px}
+#market :focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.mkBar,.mkBar label,.mkBar button,.mkSwitch,.mkBrandHead,.mkPrices{display:flex;align-items:center;gap:8px}
+.mkBar{padding:13px 0;gap:12px;flex-wrap:wrap}
+.mkBar label{flex:1;min-width:190px!important;background:white;border:1px solid #d7d8db;padding:0 14px;border-radius:30px;margin-right:auto;max-width:560px}
+#market .mkBar input{padding:11px 0}
+#market #mkToggle,#market #mkSort{border-radius:22px;padding:10px 14px;font-weight:600}
+#market #mkSort{max-width:174px}
+#mkTotal{font-size:12px;overflow-wrap:anywhere}
+.mkSwitch{background:#ebedef;border:1px solid #e0e2e5;padding:3px;border-radius:30px;gap:2px}
+#market .mkSwitch button{background:none;border-radius:20px;padding:6px 12px}
+#market .mkSwitch button[aria-pressed=true]{color:var(--red);background:white;box-shadow:0 1px 3px #0001}
+.mkBody{display:flex;align-items:flex-start;gap:2%}
+#mkSide,.mkCard{border-radius:15px;border:1px solid #ebebeb;background:white;box-shadow:0 2px 6px #00000004}
+#mkSide{flex:0 0 21%;padding:16px;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin}
+#mkSide strong,#market summary{text-transform:uppercase;font-size:12px;letter-spacing:.05em;font-weight:800}
+.mkBrandHead{margin:14px 0 8px;gap:3px}
+#market #mkFind,#market #mkSide select,#market .mkPrices input{background:#f6f7f8;border:1px solid #ebebeb;font-size:12px;padding:8px}
+#market .mkBrandHead button{padding:4px;white-space:nowrap;font-size:11px}
+#market .mkBrandHead button[aria-pressed=true]{background:var(--red-soft);color:var(--red-hover);font-weight:700}
+#mkBrands{max-height:min(50vh,490px);overflow:auto;scrollbar-width:thin;margin-bottom:10px}
+#market #mkBrands button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;text-align:left;overflow-wrap:anywhere;padding:10px}
+#market #mkBrands button[aria-pressed=true]{background:var(--red);color:white;font-weight:700}
+#market #mkBrands button[aria-pressed=true] small,#market #mkBrands button[aria-pressed=true] em{opacity:1}
+#mkBrands small{opacity:.67;flex:none;font-variant-numeric:tabular-nums}
+#market details{padding:15px 0}
+#market summary{display:flex;justify-content:space-between;cursor:pointer}
+#market summary:after{content:'+'}#market details[open] summary:after{content:'−'}
+#market details select,.mkPrices{margin-top:10px;width:100%}
+#market #mkReset,#market #mkEmpty{color:var(--red-hover);font-weight:650;padding-left:0}
+.mkMain{flex:1}
+#mkCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.mkCard{display:flex;flex-direction:column;padding:11px;gap:9px}
+.mkImage{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#f5f6f7;border-radius:11px}
+.mkImage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.mkImage span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#fffe;padding:6px 12px;border-radius:20px;font-size:11px;white-space:nowrap;opacity:0}
+.mkImage:is(:hover,:focus-visible) span{opacity:1}
+.mkInfo small{display:flex;justify-content:space-between;gap:5px;color:#69707a;font:11px/1.4 monospace;text-transform:uppercase;letter-spacing:.04em}
+.mkInfo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkInfo a{margin:4px 0 9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.mkCard strong{font-size:16px;margin-top:auto;overflow-wrap:anywhere}
+.mkBuy{background:var(--red);padding:10px 3px;border-radius:10px;text-align:center;font-weight:700;font-size:12px}
+#market #mkMore{display:block;margin:18px auto 0;padding:11px 25px;border:1px solid #ddd;border-radius:30px}
+#market .mkTable{grid-template-columns:1fr;gap:6px}
+.mkTable .mkCard{display:grid;grid-template-columns:76px 1fr 17% 22%;align-items:center}
+.mkTable .mkCard strong{margin:0}.mkTable .mkImage span{display:none}
+#mkCards>p{grid-column:1/-1;text-align:center}
+@media(max-width:1120px){#mkCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#mkSide{flex-basis:26%;padding:12px}.mkBar{gap:5px}}
+@media(max-width:900px){#mkCards{grid-template-columns:repeat(2,minmax(0,1fr))}#mkSide{flex-basis:30%}.mkBar label{flex-basis:100%;max-width:none}}
+@media(max-width:760px){
+ #aboutList{margin-bottom:25px}#aboutList p{font-size:14px;line-height:1.6}
+ #market{margin:0 -4.8% 32px;padding:0 3% 16px;border-radius:0;font-size:12px}
+ .mkBar{justify-content:space-between}.mkBar label{order:-2}#mkTotal{order:2;width:100%;margin:4px 0 0}
+ #market #mkToggle,#market #mkSort,#market .mkSwitch button{padding:8px;gap:4px}
+ #market #mkSort{max-width:32%}.mkSwitch svg{display:none}
+ .mkBody{display:block}#mkSide{position:static;max-height:none;margin-bottom:10px}#mkBrands{max-height:235px}
+ .mkCard{padding:7px;gap:6px;border-radius:11px}.mkInfo a{font-size:13px}.mkInfo small{font-size:10px}.mkCard strong{font-size:14px}.mkBuy{font-size:11px}
+ .mkTable .mkCard{grid-template-columns:80px 1fr auto}.mkTable .mkImage{grid-row:1/3}.mkTable .mkInfo{grid-column:2/4}.mkTable .mkInfo a{margin:2px 0}.mkTable .mkBuy{padding:7px}
+}
+
+.minimal #steps{margin:0 auto}
+.minimal .walkTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #dedede}
+.minimal .walkTabs button{display:flex;align-items:center;justify-content:center;gap:9px;color:#62656a;padding:14px 0;font-size:15px;font-weight:650;border-bottom:2px solid transparent}
+.minimal .walkTabs b{display:grid;place-items:center;background:#f3f4f5;border-radius:50%;width:27px;height:27px;font-size:13px}
+.minimal .walkTabs [aria-current]{color:var(--red);border-color:var(--red)}
+.minimal .walkTabs [aria-current] b{background:var(--red);color:white}
+.walkBody{display:grid;grid-template-columns:40% 56%;align-items:center;gap:4%;padding:32px 3%;background:#f7f8f9}
+.walkText h3{font-size:clamp(23px,2vw,32px);line-height:1.2;letter-spacing:-.035em;margin:0}
+.walkText p{font-size:16px;color:#54575d;line-height:1.7;margin:14px 0 20px}
+.walkText a{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.walkVisual{display:grid;align-items:center;min-width:0;min-height:315px}
+.walkSample{width:100%;max-width:520px;margin:auto}
+.walkQuery{display:flex;align-items:center;gap:12px;border-radius:25px;padding:10px 18px;background:white;border:1px solid #aaa;font-size:14px;margin-bottom:14px}
+.walkSample .mkCard{display:grid;grid-template-columns:44% 1fr;gap:12px;padding:15px}
+.walkSample .mkImage{grid-row:1/4}.walkSample .mkInfo{min-width:0}
+.walkSample .mkCard strong{margin:0}
+.walkPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.minimal .walkZoom{display:grid;align-content:center;gap:10px;width:100%;min-width:0;cursor:zoom-in;font-size:13px;color:#51555b}
+.walkZoom img{display:block;width:100%;height:285px;object-fit:contain;border-radius:8px;background:white}
+.walkPair img{height:auto;aspect-ratio:1}
+.minimal #light{width:min(96vw,1260px)}
+.minimal .homeFAQ details{padding:20px 0;font-size:16px}
+.homeFAQ summary{display:flex;justify-content:space-between;gap:16px}
+.homeFAQ summary:after{content:'+'}.homeFAQ details[open] summary:after{content:'−'}
+.homeFAQ p{max-width:850px;line-height:1.7;color:#505459;margin:12px 0 0}
+@media(max-width:760px){
+ .minimal .walkTabs button{flex-direction:column;font-size:clamp(10px,2.85vw,13px);gap:5px;padding:10px 0}
+ .walkBody{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:18px 12px}
+ .walkText h3{font-size:21px}.walkText p{font-size:14px;line-height:1.55;margin:10px 0}
+ .walkVisual{min-height:0}.walkZoom img{height:auto;max-height:265px}
+ .walkSample .mkCard{padding:9px;gap:7px;grid-template-columns:40% 1fr}
+ .walkSample .mkInfo small span{display:none}.walkQuery{margin-bottom:8px}
+ .minimal .homeFAQ details{font-size:15px;padding:16px 0}
+}
+
+/* Localized navigation and product names */
+.minimal .bar,.minimal .bar nav,.minimal .actions{min-width:0}
+.minimal .bar nav a,.minimal .actions .join{text-align:center;line-height:1.3;text-wrap:balance}
+.minimal .bar nav a{max-width:155px}
+.minimal .bar .actions{flex-shrink:0}
+.minimal .bar .logo{flex-shrink:0}
+.minimal .heroText h1,#aboutList h2,.walkText h3,.homeFAQ summary,.minimal .row h2,.minimal .detail h1{overflow-wrap:anywhere;text-wrap:balance}
+.minimal .quick{flex-wrap:wrap;row-gap:12px}
+.minimal .walkTabs button{overflow-wrap:anywhere;min-width:0}
+.minimal .walkTabs button b{flex:none}
+.minimal .walkTabs button span{min-width:0}
+.minimal .walkBody,.minimal .walkText,.minimal .mkCard,.minimal .mkInfo,.minimal .detail>*{min-width:0;overflow-wrap:anywhere}
+.minimal .mkInfo b{text-transform:none;font:600 12px/1.4 Manrope,Arial,sans-serif}
+.minimal .mkInfo small{align-items:center}
+.minimal .mkInfo small span{flex-shrink:0}
+#market #mkBrands em{display:block;font-size:11px;opacity:.72;font-style:normal;line-height:1.45}
+#market #mkBrands button small{white-space:nowrap}
+#market .mkBuy{display:flex;justify-content:center;align-items:center;margin-top:0;min-height:40px}
+#market .mkInfo{flex:1}
+#market .mkCard strong{font-variant-numeric:tabular-nums}
+.minimal #market .mkBar label{min-width:min(250px,100%)!important}
+.minimal #market .mkBrandHead{flex-wrap:wrap}
+.minimal #market #mkFind{min-width:90px;flex:1}
+.minimal #market #mkSide{scrollbar-gutter:stable}
+.minimal .mkTable .mkCard{overflow-wrap:anywhere}
+.minimal #dock,.minimal #notice{max-width:94vw;white-space:normal;width:max-content;overflow-wrap:anywhere}
+.minimal #settings{max-height:92dvh;max-width:94vw}
+.minimal .choices button{min-height:39px}
+.minimal .card .name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;line-height:1.4;min-height:2.8em}
+.minimal .card .line{flex-wrap:wrap}
+.minimal .card .compare{max-width:100%;overflow-wrap:anywhere}
+.minimal .card .compare svg{flex-shrink:0}
+.minimal .card .price{overflow-wrap:anywhere}
+.minimal #market .mkTable .mkInfo{display:block}
+@media(min-width:1051px) and (max-width:1360px){
+ html:not([lang=en]) .minimal .bar nav{gap:12px;font-size:13px}
+ html:not([lang=en]) .minimal .bar .my span{display:none}
+ html:not([lang=en]) .minimal .bar .actions{gap:12px}
+ html:not([lang=en]) .minimal .bar .join{max-width:132px;padding:10px 12px}
+}
+@media(max-width:1050px){
+ .minimal nav.open{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 5%;border-bottom:1px solid #eee}
+ .minimal .bar nav.open a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;max-width:none;overflow-wrap:anywhere}
+ .minimal .bar nav a.on:after{bottom:0;height:2px}
+}
+@media(max-width:760px){
+ .minimal #market .mkBar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+ .minimal #market .mkBar label,.minimal #market #mkTotal{grid-column:1/-1}
+ .minimal #market #mkSort{width:100%;max-width:none;text-overflow:ellipsis}
+ .minimal #market .mkSwitch button{font-size:0;gap:0;min-height:36px;padding:9px}
+ .minimal #market .mkSwitch svg{display:block}
+ .minimal #market #mkToggle{max-width:32vw;overflow-wrap:anywhere;min-height:40px}
+ .minimal #market #mkToggle svg{flex:none}
+ .minimal #market .mkTable .mkCard{grid-template-columns:70px minmax(0,1fr) minmax(0,1fr)}
+ .minimal #market .mkTable .mkImage{grid-row:1/4}
+ .minimal #market .mkTable .mkInfo,.minimal #market .mkTable strong,.minimal #market .mkTable .mkBuy{grid-column:2/-1}
+ .minimal #market .mkCard .mkBuy{font-size:12px}
+ .minimal #market .mkInfo small{flex-wrap:wrap;gap:2px}
+ .minimal #market .mkInfo b{font-size:11px}
+ .minimal .walkTabs button{padding:10px 2px;justify-content:flex-start}
+ .minimal .walkTabs button span{font-size:12px}
+ .minimal .walkBody{gap:15px}
+ .minimal .walkBody .mkCard{display:grid}
+ .minimal .line{row-gap:7px}
+ .minimal .choices{max-height:29dvh}
+}
+@media(max-width:560px){
+ .minimal .actions .join:after{content:attr(data-short);font-size:12px}
+ .minimal .actions .join{max-width:24vw;overflow-wrap:anywhere;padding:8px 10px}
+ .minimal .heroText .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible}
+ .minimal .heroText .quick a{margin:0;padding:7px 1px;white-space:normal;min-width:0;overflow-wrap:anywhere}
+ .minimal #hero{padding:38px 0 32px}
+ .minimal .heroText form input{min-width:0}
+ .minimal .heroText form .red{max-width:31%;overflow-wrap:anywhere;font-size:14px;padding:10px 14px}
+ .minimal .bar .actions #locale span,.minimal .bar .actions #locale svg:last-child{display:none}
+ .minimal .bar .logo img{max-width:27vw}
+ .minimal .bar .actions{gap:8px}
+ .minimal .walkTabs button span{font-size:11px}
+ .minimal .homeFAQ details{font-size:14px}
+ .minimal #dock{gap:12px;font-size:13px}
+}
+@media(max-width:900px){.minimal #market .mkBar label{width:100%;margin:0;max-width:none}}
+.minimal #market .mkBar label input{min-width:0}
+.minimal .heroText h1{word-spacing:.04em}
+.minimal .walkText p{overflow-wrap:anywhere}
+#mkPaging{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0}
+#market #mkPaging button{width:44px;height:44px;padding:0;font-size:20px;border:1px solid #ddd;border-radius:50%}
+#market #mkPaging button:disabled{color:#999;opacity:.55;cursor:default}
+#mkPosition{min-width:68px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+#mkCards{scroll-margin-top:12px}
+
+/* Keep the two home headings on the center line, independent of the FAQ link. */
+.minimal .below .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;column-gap:0}
+.minimal .below .row h2{grid-column:2;grid-row:1;justify-content:center;text-align:center;min-width:0;max-width:86vw}
+.minimal .below .homeFAQ .row{grid-template-columns:1fr minmax(0,56%) 1fr}
+.minimal .below .homeFAQ .row h2{justify-self:center}
+.minimal .below .homeFAQ .row>a{grid-column:3;grid-row:1;justify-self:end;min-width:0;max-width:100%;text-align:right;overflow-wrap:anywhere;text-underline-offset:3px;line-height:1.45}
+.minimal .homeFAQ summary:after{flex:0 0 1.2em;text-align:center;font-weight:500}
+.minimal .homeFAQ summary:hover,.minimal .homeFAQ details[open] summary{color:var(--red)}
+.minimal .walkTabs button:focus-visible,.minimal .homeFAQ summary:focus-visible,.minimal .homeFAQ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.minimal .walkTabs button:focus-visible{outline-offset:-2px}
+@media(max-width:560px){.minimal .below .homeFAQ .row>a{font-size:13px}.minimal .homeFAQ summary{overflow-wrap:anywhere}}
+@media(min-width:1051px){
+ .minimal .bar nav{gap:clamp(9px,1vw,16px);font-size:14px;flex:1;justify-content:center}
+ .minimal .bar nav a{overflow-wrap:anywhere;min-width:0}
+ .minimal .bar .my span{display:none}
+ .minimal .bar .actions{gap:12px}
+ .minimal .bar .logo img{max-width:126px}
+ .minimal .bar{gap:14px}
+}
+@media(min-width:1051px) and (max-width:1250px){
+ .minimal .bar .actions #locale span,.minimal .bar .actions #locale svg:last-child{display:none}
+ .minimal .bar nav{font-size:13px}
+}

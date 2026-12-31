@@ -1,0 +1,52 @@
+body:has(#finder[open]){overflow:hidden}
+#finder{--tint:#fff2f1;--hot:#d52620;position:fixed;inset:0;margin:clamp(12px,8vh,88px) auto auto;width:min(665px,96vw);max-width:96vw;max-height:86dvh;background:white;color:#202025;padding:0;border:0;border-radius:20px;box-shadow:0 20px 80px #21040238;text-align:left}
+#finder[open]{display:flex;flex-direction:column}
+#finder::backdrop{background:#1f161682;backdrop-filter:blur(4px)}
+#finder :is(button,a){font-size:14px;font-weight:600;line-height:1.35;border-radius:10px;overflow-wrap:anywhere}
+#finder :is(button,a):is(:hover,:focus-visible,.active),#finder.dragging .findDrop{background:var(--tint);color:var(--hot);outline:1px solid #d5262044}
+#finder svg{color:var(--hot)}
+.findHead,.findDrop,.findPaste,.findTags,.findCats a,.findQuick a,#findMatches a{display:flex;align-items:center;gap:10px}
+.findHead{margin:14px 14px 0;padding:6px;border:1.5px solid var(--hot);border-radius:14px;box-shadow:0 0 0 3px #d5262012;gap:5px}
+.findHead input{border:0;outline:0;background:white;color:#19191c;width:0;min-width:0;flex:1;font:inherit;font-size:16px;padding:6px 0}
+.findHead button{display:grid;place-items:center;background:#f6f6f7;width:39px;height:39px}
+.findHead button:first-child{background:white}
+.findBody{overflow:auto;overscroll-behavior:contain;padding:14px 18px 20px}
+#finder h3{font-size:15px;letter-spacing:0;margin:17px 0 9px;font-weight:700}
+#finder small{font-size:13px;color:#626268;display:block;margin-top:4px;font-weight:400}
+.findDrop,.findPaste{padding:13px;width:100%;text-align:left;background:#f8f8f9}
+.findDrop{border:1px dashed #edb6b3;background:#fff8f7}
+.findDrop>svg,.findPaste>svg{width:34px;height:34px;padding:7px;border-radius:9px;background:#fff0ef}
+.findDrop strong{margin-left:auto;background:var(--hot);color:white;padding:10px 13px;text-align:center;border-radius:9px;font-size:13px}
+.findPaste{margin-top:9px}
+.findTags{flex-wrap:wrap;gap:7px}
+.findTags a,.findCats a,.findQuick a{padding:10px;background:#f6f6f7}
+.findTags a{padding:8px 11px}
+.findCats,.findQuick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.findCats img{width:29px;height:29px;object-fit:contain;mix-blend-mode:multiply}
+.findQuick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.findQuick a{min-height:48px}
+#findMatches a{padding:9px}
+#findMatches span{flex:1;min-width:0}
+#findMatches img{width:50px;height:50px;object-fit:contain}
+#findMatches b{margin-left:auto}
+@media(max-width:570px){
+ #finder{margin:8px auto;max-height:calc(100dvh - 16px);border-radius:15px}
+ .findBody{padding:10px 12px 14px}
+ .findHead{margin:10px 10px 0;padding:4px}
+ .findHead button{width:32px;height:36px}
+ .findCats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .findQuick a{flex-direction:column;gap:4px;text-align:center;justify-content:center}
+ .findTags a,.findDrop,.findPaste,.findCats a{padding:8px;gap:7px}
+ #finder :is(button,a){font-size:13px}
+ #finder h3{margin:12px 0 6px}
+ .findDrop strong{max-width:31%;padding:8px}
+ .findDrop>svg{display:none}
+}
+.findHead{flex:none}
+.findBody{min-height:0;scroll-padding-block:8px}
+#findMatches b{flex:none}
+@media(max-width:570px){
+ #finder{max-height:calc(min(100dvh,var(--keyboard-height,100dvh)) - 16px);margin-top:calc(8px + var(--keyboard-offset,0px))}
+ .findBody{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ .findHead input{font-size:16px}
+}
